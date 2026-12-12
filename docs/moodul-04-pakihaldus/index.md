@@ -4,7 +4,10 @@
 
 # Moodul 4. Tarkvara ja pakihaldus
 
-**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian, Ubuntu ja AlmaLinux · **Eeldused:** moodulid 1–3
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian, Ubuntu ja AlmaLinux · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[3](../moodul-03-kasutajad-oigused/index.md)
+
+> [!NOTE]
+> **Päriselust:** Turvateade ütleb, et OpenSSL-is on parandatud kriitiline viga. Sul on paarkümmend serverit kolmes distros ja tuleb teada, kus haavatav versioon on ja kuidas see turvaliselt uuendada nii, et midagi katki ei läheks.
 
 ## Õpiväljundid
 
@@ -20,7 +23,7 @@ Mooduli läbinud õppija:
 - võrdleb Debiani ja Red Hati perekonna pakihaldust.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -46,6 +49,8 @@ flowchart LR
     D --> K["kontrollib allkirja"] --> I["paigaldab<br>dpkg / rpm"]
     I --> F["failid: /usr/sbin/nginx,<br>/etc/nginx/, teenus"]
 ```
+
+*Joonise kirjeldus:* `apt update` toob hoidlast paketiloendi. `apt install nginx` leiab sõltuvused, laadib alla paketi koos vajalike teekidega, kontrollib allkirja ja paigaldab failid (programm, seadistus, teenus).
 
 Pakihalduri eelised:
 
@@ -561,6 +566,25 @@ FreeBSD 15-s saab ka baassüsteemi paigaldada pakettidena (**pkgbase**); siis uu
 | Väljalaske uuendus | `apt full-upgrade` uute hoidlatega / `do-release-upgrade` | `leapp preupgrade`, `leapp upgrade` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.2 Distributsioonid](../moodul-01-sissejuhatus/index.md#12-distributsioonid) - distrode perekonnad: Debian ja Ubuntu `apt`, AlmaLinux `dnf`
+- [2.9 Arhiveerimine ja pakkimine](../moodul-02-failid-tekst-torud/index.md#29-arhiveerimine-ja-pakkimine) - lähtekoodi arhiivide (`.tar.gz`) lahtipakkimine
+- [3.4 Juurkasutaja ja sudo](../moodul-03-kasutajad-oigused/index.md#34-juurkasutaja-ja-sudo) - paigaldamiseks on vaja `sudo`-t
+
+**Kasutatakse edasi:**
+
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - paigaldatud teenused käivitatakse ja lubatakse `systemctl`-iga
+- [11.4 Kernelite haldus ja kompileerimine](../moodul-11-kernel-systemd/index.md#114-kernelite-haldus-ja-kompileerimine) - kernelipaketid ja vanade kernelite eemaldamine
+- [13.2 Automaatsed turvauuendused](../moodul-13-turvalisus/index.md#132-automaatsed-turvauuendused) - turvauuendused automaatselt: `unattended-upgrades`, `dnf-automatic`
+- [13.6 Kontrollsummad ja GnuPG](../moodul-13-turvalisus/index.md#136-kontrollsummad-ja-gnupg) - pakettide ja hoidlate allkirjade kontroll GnuPG-ga
+- [29.4 Tarkvara paigaldamine töölaual](../moodul-29-toolaud-wsl/index.md#294-tarkvara-paigaldamine-töölaual) (valikmoodul) - töölaual: Flatpak, Snap ja tarkvarakeskused
+- [32.5 Tarkvara ja uuendused](../moodul-32-freebsd/index.md#325-tarkvara-ja-uuendused) (valikmoodul) - FreeBSD `pkg` ja portid võrdluseks
+<!-- /seosed -->
 
 ## Lisamaterjal
 

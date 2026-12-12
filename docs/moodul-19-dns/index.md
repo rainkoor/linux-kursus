@@ -4,9 +4,12 @@
 
 # Moodul 19. DNS ja nimelahendus
 
-**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Debian (19), Ubuntu (19B) · **Eeldused:** moodulid 1–18 (eriti 7 ja 16)
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Debian (19), Ubuntu (19B) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[18](../moodul-18-andmebaasid/index.md) (eriti [7](../moodul-07-vork-ssh/index.md) ja [16](../moodul-16-konteinerid/index.md))
 
 Iga võrguteenus algab nimest: veebisait, e-post, failiserver, Active Directory ja Kubernetes vajavad töötavat DNS-i. Kui DNS ei tööta, „ei tööta internet“, kuigi võrk on korras. Moodulis 7 kasutasid DNS-i kliendina. Selles moodulis vaatame, kuidas nimelahendus Linuxis ja DNS tervikuna töötab, ning seadistame oma DNS-serverid: primaar- ja sekundaarserveri, pöördtsooni ning kergemad alternatiivid.
+
+> [!NOTE]
+> **Päriselust:** Uus printer, uus server, uus teenus - ja kõik tahavad, et need oleksid nime järgi kättesaadavad, mitte IP-aadressi järgi. Kui sisevõrgu DNS katki läheb, ei tööta „mitte midagi“, kuigi võrk iseenesest on korras.
 
 ## Õpiväljundid
 
@@ -21,7 +24,7 @@ Mooduli läbinud õppija:
 - leiab ja parandab tüüpilisi DNS-i vigu ning varundab DNS-i seadistuse.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -92,6 +95,8 @@ flowchart TB
     COM --> G["google.com."]
 ```
 
+*Joonise kirjeldus:* DNS-i hierarhia: juur (13 juurserverite rühma), tippdomeenid (`ee.`, `com.`), nende all domeenid (`edu.ee.`, `hkhk.edu.ee.`) ja kirjed (`www.hkhk.edu.ee`).
+
 DNS-serverid jagunevad kahte liiki:
 
 | Liik | Ülesanne | Tarkvara |
@@ -119,6 +124,8 @@ sequenceDiagram
     H-->>R: 213.x.x.x (aa, TTL 3600)
     R-->>K: 213.x.x.x (salvestab vahemällu)
 ```
+
+*Joonise kirjeldus:* Rekursiivne päring: klient küsib resolverilt; resolver küsib järjest juurserverilt, `.ee` serverilt ja domeeni autoriteetselt serverilt, saab vastuse, salvestab selle vahemällu ja annab kliendile.
 
 Sama teekonna saab ise läbi käia:
 
@@ -319,6 +326,8 @@ sequenceDiagram
     P-->>S: tsooni kirjed
     Note over S: salvestab koopia,<br>vastab nüüd samamoodi
 ```
+
+*Joonise kirjeldus:* Tsooniülekanne: primaarserver teavitab sekundaari muudatusest; sekundaar küsib seerianumbrit ja kui see on suurem, küsib kogu tsooni (AXFR) ja salvestab selle.
 
 Primaaris (`debian1`) luba ülekanne ja teavitus sekundaarile:
 
@@ -563,6 +572,24 @@ AlmaLinuxis kontrollib SELinux, et `named` kirjutaks ainult lubatud kataloogides
 | `pihole status`, `pihole -q` | Pi-hole |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [7.3 Nimelahendus ja DNS](../moodul-07-vork-ssh/index.md#73-nimelahendus-ja-dns) - nimelahendus kliendis: `/etc/hosts`, `resolvectl`, `dig`
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - port 53 tulemüüris
+- [15.1 IPv6](../moodul-15-vorgu-suvendus/index.md#151-ipv6) - IPv6 kirjed (AAAA)
+- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - DNS-server konteineris
+
+**Kasutatakse edasi:**
+
+- [20.3 Kea DHCP-server](../moodul-20-dhcp/index.md#203-kea-dhcp-server) - DHCP jagab klientidele DNS-serveri aadressi
+- [26.2 DNS ja e-post](../moodul-26-e-post/index.md#262-dns-ja-e-post) (valikmoodul) - MX-, SPF- ja DKIM-kirjed e-postile
+- [28.3 Planeerimine](../moodul-28-samba-ad/index.md#283-planeerimine) (valikmoodul) - Active Directory vajab toimivat DNS-i
+- [33.4 ACME: sertifikaat automaatselt](../moodul-33-sertifikaadikeskus/index.md#334-acme-sertifikaat-automaatselt) (valikmoodul) - ACME ja nimed sisevõrgus
+<!-- /seosed -->
 
 ## Lisamaterjal
 

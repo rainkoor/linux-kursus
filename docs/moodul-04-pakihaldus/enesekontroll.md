@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="`apt update` uuendab ainult loendit; pakette uuendab `apt upgrade`." markdown>
+
+**1.** Mida teeb Debianis `sudo apt update`?
+
+- Uuendab kõik paigaldatud paketid
+- Laadib hoidlatest värske paketiloendi, aga ei paigalda midagi
+- Uuendab distro uuele väljalaskele
+- Eemaldab vanad paketid
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Debianis ja Ubuntus on hoidlad kataloogis `/etc/apt/sources.list.d/`, AlmaLinuxis `/etc/yum.repos.d/`." markdown>
+
+**2.** Kus asuvad AlmaLinuxis hoidlate seadistusfailid?
+
+- `/etc/apt/sources.list.d/`
+- `/etc/yum.repos.d/`
+- `/var/lib/rpm/`
+- `/usr/share/dnf/`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Pakettide paigaldusskriptid töötavad juurkasutajana - hoidla omanik saab sisuliselt sinu serveri üle kontrolli." markdown>
+
+**3.** Miks lisada kolmanda osapoole hoidlaid ainult usaldusväärsetest allikatest?
+
+- Need aeglustavad `apt update`-i
+- Hoidla saab sinu serverisse paigaldada tarkvara juurkasutaja õigustega
+- Need töötavad ainult töölaual
+- Need tühistavad distro turvauuendused
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on pakett, hoidla ja sõltuvus?

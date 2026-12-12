@@ -4,12 +4,15 @@
 
 # Moodul 23. Seire ja jõudlus
 
-**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian ja Ubuntu (Docker) · **Eeldused:** moodulid 1–21
+**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian ja Ubuntu (Docker) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[21](../moodul-21-failiserverid/index.md)
 
 > [!NOTE]
 > **Sissejuhatav moodul.** See moodul annab seirest ja jõudluse analüüsist **ülevaate ja alused**: kuidas leida ühe serveri jõudlusprobleemi põhjus käsurea tööriistadega ning kuidas on üles ehitatud seiresüsteemid (Prometheus, Grafana, Uptime Kuma, Zabbix). Eesmärk on mõista põhimõtteid ja ehitada laborile lihtne seire - mitte veel suurte seirelahenduste täielik valdamine.
 >
 > **HKHK õppijale:** seiret käsitletakse põhjalikult eraldi aines „IT-süsteemide monitooring“, mis läbitakse pärast Linuxi ja BSD halduse moodulit. See moodul valmistab sind selleks ette.
+
+> [!NOTE]
+> **Päriselust:** Kell 3 öösel saab ketas täis ja veebileht kukub maha. Kas sa saad sellest teada hommikul kasutajate kaebustest või sai seiresüsteem sellest teada juba nädal aega tagasi, kui ketas oli 80% täis?
 
 ## Õpiväljundid
 
@@ -26,7 +29,7 @@ Mooduli läbinud õppija:
 - seadistab serverile e-posti teavitused Postfixi relee kaudu.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -309,6 +312,8 @@ flowchart LR
     P --> A["Alertmanager<br>(häired)"]
 ```
 
+*Joonise kirjeldus:* Seire: igas masinas töötab node_exporter (port 9100); Prometheus küsib neilt iga 15 sekundi järel mõõdikuid ja salvestab need; Grafana joonistab neist graafikud ja Alertmanager saadab häired.
+
 ### node_exporter jälgitavatesse masinatesse
 
 ```bash
@@ -542,6 +547,22 @@ ExecStart=/bin/sh -c 'journalctl -u varundus.service -n 30 --no-pager | mail -s 
 | `/etc/postfix/main.cf`, `/etc/aliases`, `mail`, `mailq` | E-posti teavitused (Postfix relee) |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Seejärel proovi [proovieksamit](../proovieksam.md) ja alusta [lõpuprojektiga](../lopuprojekt.md).
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [5.2 Protsesside vaatamine](../moodul-05-protsessid-teenused/index.md#52-protsesside-vaatamine) - protsessid ja `top`
+- [8.8 Kettakasutuse jälgimine](../moodul-08-kettad-lvm/index.md#88-kettakasutuse-jälgimine) - kettakasutuse jälgimine
+- [11.1 /proc ja /sys](../moodul-11-kernel-systemd/index.md#111-proc-ja-sys) - `/proc` ja `/sys`
+- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - logid
+- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - seiresüsteem Compose'iga
+
+**Kasutatakse edasi:**
+
+- [31.11 Klastri haldus](../moodul-31-kubernetes/index.md#3111-klastri-haldus) (valikmoodul) - Kubernetese klastri seire
+<!-- /seosed -->
 
 ## Lisamaterjal
 

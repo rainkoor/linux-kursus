@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="`/proc/sys` muudatus kehtib ainult taaskäivituseni. Püsiv seade käib kataloogi `/etc/sysctl.d/`." markdown>
+
+**1.** Kuidas muuta kerneli parameeter `net.ipv4.ip_forward` püsivaks?
+
+- Kirjutada see faili `/etc/sysctl.d/*.conf` ja käivitada `sysctl --system`
+- Käivitada `echo 1 > /proc/sys/net/ipv4/ip_forward`
+- Lisada see faili `/etc/fstab`
+- Kompileerida kernel uuesti
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Sõltuvus ilma järjekorrata tähendab, et mõlemad võivad käivituda korraga. Tavaliselt on vaja mõlemat." markdown>
+
+**2.** Mis vahe on systemd seadetel `Requires=` ja `After=`?
+
+- Vahet ei ole
+- `Requires=` määrab sõltuvuse, `After=` järjekorra
+- `After=` määrab sõltuvuse, `Requires=` järjekorra
+- `Requires=` töötab ainult taimeritel
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Laaditud mooduleid näitab `lsmod`, mooduli infot `modinfo`." markdown>
+
+**3.** Mida teeb käsk `modprobe`?
+
+- Laadib kerneli mooduli (draiveri) koos sõltuvustega
+- Näitab laaditud mooduleid
+- Kompileerib kerneli
+- Kontrollib ketta tervist
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on `/proc` ja `/sys`? Kas need asuvad kettal?

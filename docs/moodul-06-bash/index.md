@@ -4,12 +4,15 @@
 
 # Moodul 6. Bashi skriptimine ja Git
 
-**Maht:** 14 tundi (12 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid 1–5
+**Maht:** 14 tundi (12 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[5](../moodul-05-protsessid-teenused/index.md)
 
 > [!NOTE]
 > **Süsteemihalduri vaade skriptimisele.** See moodul õpetab Bashi skriptimist nii palju, kui süsteemihaldur igapäevatöös vajab: korduvate tegevuste automatiseerimine, töökindlad hooldus- ja varundusskriptid, nende ajastamine ning skriptide ja seadistusfailide hoidmine Gitis. Eesmärk on kirjutada lühikesi praktilisi skripte ja lugeda teiste omi - mitte programmeerimise ega skriptimise täielik valdamine.
 >
 > **HKHK õppijale:** skriptimist, sealhulgas Pythonit, käsitletakse põhjalikult eraldi skriptimise aines. See moodul annab Linuxi serverite haldamiseks vajaliku aluse ja seob skriptimise kursuse teiste teemadega.
+
+> [!NOTE]
+> **Päriselust:** Iga esmaspäev teed käsitsi sama kümme sammu: kontrollid kettaruumi, kogud logidest vead, saadad kokkuvõtte. Pool tundi nädalas, aastas üle 20 tunni. Skript teeb sama kahe sekundiga ja ei unusta ühtki sammu.
 
 ## Õpiväljundid
 
@@ -28,7 +31,7 @@ Mooduli läbinud õppija:
 - versioonib skripte ja seadistusfaile Gitiga (sissekanded, harud, konfliktid, kaughoidla).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -139,8 +142,8 @@ Halduri igapäevased käsud korduvad: pikad valikud, sama kataloog, sama logi. N
 alias                          # kõik praegu kehtivad aliased
 alias ll='ls -lh'              # loo alias (kehtib ainult selles kestas)
 alias ..='cd ..'
-alias ports='sudo ss -tulpn'
-alias jf='journalctl -f'
+alias ports='sudo ss -tulpn'   # kuulavad pordid (ss: moodul 7)
+alias jf='journalctl -f'       # logi reaalajas (moodul 5, punkt 5.7)
 type ll                        # ll is aliased to `ls -lh'
 unalias ports                  # eemalda alias
 \ls                            # käivita päris ls, mitte alias
@@ -436,6 +439,8 @@ flowchart TD
     C & E & F --> G["fi - jätka skripti"]
 ```
 
+*Joonise kirjeldus:* `if` käivitab käsu ja vaatab väljumiskoodi: 0 korral täidetakse `then`-haru, muidu proovitakse `elif`-tingimust ja viimasena `else`-haru; pärast `fi`-d skript jätkub.
+
 `if` kontrollib käsu väljumiskoodi. Väga sageli on see käsk `test`, mida kirjutatakse nurksulgudes `[ ]`:
 
 ```bash
@@ -557,6 +562,8 @@ flowchart TD
     B -- "ei" --> E["jätka pärast done"]
 ```
 
+*Joonise kirjeldus:* `for` võtab loendist järgmise elemendi, paneb selle muutujasse ja täidab tsükli keha; kui elemente enam pole, jätkub skript pärast `done`-i.
+
 ### while
 
 `while` kordab, kuni tingimus on tõene:
@@ -582,19 +589,31 @@ done
 
 ### Faili lugemine rea kaupa
 
+Näited kasutavad mooduli 2 harjutusfaile (kataloog `~/harjutus`, vt [moodul 2, punkt 2.1](../moodul-02-failid-tekst-torud/index.md#harjutusfailid)).
+
 ```bash
 while IFS= read -r rida; do
     echo "Rida: $rida"
-done < fail.txt
+done < nimed.txt
 ```
 
-Eraldajaga failist (nt CSV) väljade lugemine:
+Eraldajaga failist (nt CSV) väljade lugemine. `tail -n +2` jätab vahele esimese (päise) rea, `IFS=,` jagab rea komade kohalt muutujatesse:
 
-```bash
-while IFS=, read -r kasutaja nimi grupp; do
-    echo "Kasutaja $kasutaja ($nimi), grupp $grupp"
-done < kasutajad.csv
+```console
+$ cat kasutajad.csv
+kasutajanimi,eesnimi,perenimi,grupp
+mmaasikas,Mari,Maasikas,tarkvara
+jtamm,Jaan,Tamm,tarkvara
+kkask,Kati,Kask,turundus
+$ tail -n +2 kasutajad.csv | while IFS=, read -r kasutaja eesnimi perenimi grupp; do
+>     echo "Kasutaja $kasutaja ($eesnimi $perenimi), grupp $grupp"
+> done
+Kasutaja mmaasikas (Mari Maasikas), grupp tarkvara
+Kasutaja jtamm (Jaan Tamm), grupp tarkvara
+Kasutaja kkask (Kati Kask), grupp turundus
 ```
+
+Sama faili põhjal loob laboritöö 6 skript `loo_kasutajad` kasutajad - nii, nagu moodulis 3 tegid käsitsi `useradd`-iga.
 
 `IFS` (*Internal Field Separator*) määrab väljade eraldaja ja `read -r` hoiab ära kaldkriipsude tõlgendamise. Kasuta `read`-iga alati võtit `-r`.
 
@@ -826,6 +845,8 @@ flowchart LR
     R -- "git pull" --> T
 ```
 
+*Joonise kirjeldus:* Giti töövoog: muudatused töökataloogis, `git add` paneb need ettevalmistusalasse, `git commit` salvestab kohalikku hoidlasse, `git push` saadab kaughoidlasse ja `git pull` toob sealt muudatused.
+
 ### Seadistamine
 
 ```bash
@@ -900,6 +921,8 @@ gitGraph
     merge https-seadistus id: "merge"
     commit id: "järgmine muudatus"
 ```
+
+*Joonise kirjeldus:* Harud: põhiharust tehakse haru `https-seadistus`, kuhu tehakse kaks muudatust; samal ajal tehakse põhiharus üks muudatus. Lõpuks liidetakse haru põhiharusse (merge) ja töö jätkub.
 
 Kui samas failis on mõlemas harus sama koht muudetud, tekib **konflikt**. Git märgib konfliktsed read failis märkidega `<<<<<<<`, `=======` ja `>>>>>>>`. Paranda fail käsitsi, seejärel `git add` ja `git commit`.
 
@@ -990,6 +1013,27 @@ Distro järgi hargnev skript saab FreeBSD ära tunda käsuga `uname -s` (väljun
 | Giti harud ja kaughoidla | `git switch -c`, `merge`, `remote add`, `push`, `pull`, `clone` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.1 Harjutusfailid](../moodul-02-failid-tekst-torud/index.md#harjutusfailid) - `nimed.txt`, `kasutajad.csv`, `juurdepaas.log`
+- [2.4 Torud](../moodul-02-failid-tekst-torud/index.md#24-torud) - torud ja ümbersuunamine skriptides
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - `grep`, `awk`, `cut`, `sort` skriptide sees
+- [3.5 Kasutajate ja gruppide haldus](../moodul-03-kasutajad-oigused/index.md#35-kasutajate-ja-gruppide-haldus) - `useradd` - laboritöö skript loob kasutajaid
+- [5.8 Ülesannete ajastamine](../moodul-05-protsessid-teenused/index.md#58-ülesannete-ajastamine) - cron ja systemd taimerid skriptide käivitamiseks
+
+**Kasutatakse edasi:**
+
+- [9.8 Varundusskript ja ajastamine](../moodul-09-varundus/index.md#98-varundusskript-ja-ajastamine) - varundusskript koos lukustuse ja logimisega
+- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - skripti teated süsteemi logisse käsuga `logger`
+- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - Compose-failid ja seadistused Gitis
+- [21.9 Failiserveri varundus](../moodul-21-failiserverid/index.md#219-failiserveri-varundus) - failiserveri varundusskript
+- [23.3 Tõrkeotsing: strace ja lsof](../moodul-23-seire/index.md#233-tõrkeotsing-strace-ja-lsof) - `strace` näitab, mida skript tegelikult teeb
+- [25.1 Miks automatiseerida?](../moodul-25-automatiseerimine/index.md#251-miks-automatiseerida) - skriptist edasi: Ansible ja infrastruktuur koodina (valikmoodul)
+<!-- /seosed -->
 
 ## Lisamaterjal
 

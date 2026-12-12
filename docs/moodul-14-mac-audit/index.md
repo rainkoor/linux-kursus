@@ -4,7 +4,10 @@
 
 # Moodul 14. SELinux, AppArmor ja audit
 
-**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux (SELinux) ja Ubuntu (AppArmor) · **Eeldused:** moodulid 1–13
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux (SELinux) ja Ubuntu (AppArmor) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[13](../moodul-13-turvalisus/index.md)
+
+> [!NOTE]
+> **Päriselust:** Audiitor küsib: „näidake, kes ja millal muutis faili `/etc/sudoers`“. Või ründaja leiab veebirakenduses vea, kuid SELinux/AppArmor ei lase tal sellest kaugemale jõuda. Mõlemal juhul aitavad sind need vahendid, mida tavakasutaja ei näe.
 
 ## Õpiväljundid
 
@@ -17,7 +20,7 @@ Mooduli läbinud õppija:
 - selgitab SIEM-i rolli ja paigaldab Wazuhi koos agentidega (valikuline).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -38,6 +41,8 @@ flowchart LR
     M -- "keelatud" --> X2["⛔ keelatud + logikirje<br>(AVC / apparmor DENIED)"]
     M -- "lubatud" --> OK["✅ lubatud"]
 ```
+
+*Joonise kirjeldus:* Ligipääsu kontroll kahes etapis: kõigepealt tavalised õigused (DAC); kui need lubavad, kontrollib SELinux või AppArmor oma poliitikat (MAC). Keeld MAC-is jätab logikirje (AVC või DENIED).
 
 | | **SELinux** | **AppArmor** |
 |---|---|---|
@@ -275,7 +280,7 @@ Wazuh oskab näiteks:
 
 ### Paigaldus Dockeriga (üks sõlm)
 
-Laboris on lihtsaim käivitada kõik komponendid konteineritena Dockeri masinas (nt `ubuntusrv`, moodul 16). Wazuh vajab vähemalt **4 GiB mälu** (soovitatavalt 8 GiB) ja 2 protsessorituuma.
+Laboris on lihtsaim käivitada kõik komponendid konteineritena Dockeri masinas (nt `ubuntusrv`). Docker ja `docker compose` tulevad alles moodulis 16 - kui seda pole veel läbinud, loe see punkt praegu ülevaatena ja tee paigaldus pärast moodulit 16 (nagu laboritöö lisaülesanne ette näeb). Wazuh vajab vähemalt **4 GiB mälu** (soovitatavalt 8 GiB) ja 2 protsessorituuma.
 
 ```bash
 # OpenSearch vajab suuremat mälukaartide arvu
@@ -360,6 +365,23 @@ Pärast muudatust taaskäivita server (`sudo docker compose restart wazuh.manage
 | `docker compose up -d` (wazuh-docker), `wazuh-agent` | Tsentraalne turvaseire (SIEM) |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [3.6 Failiõigused](../moodul-03-kasutajad-oigused/index.md#36-failiõigused) - tavalised failiõigused (DAC)
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - teenused, mida SELinux ja AppArmor piiravad
+- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - logid ja journald
+- [13.4 fail2ban](../moodul-13-turvalisus/index.md#134-fail2ban) - fail2ban - Wazuhi reageerimise eelkäija
+
+**Kasutatakse edasi:**
+
+- [16.2 Podmani kasutamine](../moodul-16-konteinerid/index.md#162-podmani-kasutamine) - konteinerid ja SELinuxi märgised (`:Z`)
+- [17.4 Apache HTTP Server](../moodul-17-veebiserverid/index.md#174-apache-http-server) - Apache ja SELinuxi tõeväärtused
+- [21.6 Samba ja SELinux, kasutajad ja prügikast](../moodul-21-failiserverid/index.md#216-samba-ja-selinux-kasutajad-ja-prügikast) - Samba ja SELinux
+<!-- /seosed -->
 
 ## Lisamaterjal
 

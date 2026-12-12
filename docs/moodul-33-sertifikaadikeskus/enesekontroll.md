@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Muidu näevad kliendid sama hoiatust nagu iseallkirjastatud sertifikaadi korral." markdown>
+
+**1.** Mis on oma CA kasutamise eeldus?
+
+- Avalik domeeninimi
+- Kõik kliendid usaldavad CA juursertifikaati
+- Let's Encrypti konto
+- Windows Server
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Sõrmejälg võrreldakse CA serveris näidatuga, enne kui CA usaldusloendisse lisatakse." markdown>
+
+**2.** Milleks kontrollitakse juur-CA **sõrmejälge**?
+
+- Et veenduda, et usaldad õiget CA-d, mitte võltsitut
+- Et sertifikaat kiiremini uueneks
+- Et vähendada sertifikaadi suurust
+- Et lubada ACME
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="AlmaLinuxis on vastav käsk `update-ca-trust`; Firefox kasutab oma usaldusloendit." markdown>
+
+**3.** Kuidas lisatakse juur-CA Debiani usaldusloendisse?
+
+- Kopeeri `root_ca.crt` kataloogi `/usr/local/share/ca-certificates/` ja käivita `update-ca-certificates`
+- Lisa see faili `/etc/hosts`
+- `step ca renew`
+- Taaskäivita nginx
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on juur-CA-l ja vahe-CA-l? Miks ei allkirjastata serverite sertifikaate otse juur-CA-ga?

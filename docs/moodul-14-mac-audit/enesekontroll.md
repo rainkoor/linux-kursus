@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="SELinuxit ei lülitata välja. Kontekst parandatakse `semanage fcontext` + `restorecon`-iga." markdown>
+
+**1.** Teenus ei pääse AlmaLinuxis failile ligi, kuigi `rwx` õigused on korras. Kust alustad?
+
+- `setenforce 0` ja unustad asja
+- `ausearch -m AVC` - vaata SELinuxi keeldu ja paranda faili kontekst
+- `chmod 777`
+- Taaskäivitad serveri
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`aa-enforce` keelab rikkumised, `aa-complain` ainult logib - sobib profiili testimiseks." markdown>
+
+**2.** Mida teeb `aa-complain` AppArmori profiilile?
+
+- Keelab programmi täielikult
+- Lubab tegevused, kuid logib rikkumised
+- Kustutab profiili
+- Lülitab AppArmori välja
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="auditd logib kerneli tasemel - ka juurkasutaja tegevused." markdown>
+
+**3.** Kuidas saad auditd-ga teada, kes muutis faili `/etc/passwd`?
+
+- `journalctl -u passwd`
+- Lisad jälgimise `auditctl -w /etc/passwd -p wa -k kasutajad` ja otsid `ausearch -k kasutajad`
+- `ls -l /etc/passwd`
+- `getfacl /etc/passwd`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on valikulisel (DAC) ja kohustuslikul (MAC) juurdepääsukontrollil?

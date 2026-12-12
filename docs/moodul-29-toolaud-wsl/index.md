@@ -4,10 +4,13 @@
 
 # Moodul 29. Linux töölaual ja WSL
 
-**Maht:** 8 tundi · **Laboritöö:** Ubuntu Desktop, Kali Linux, Windows (WSL) · **Eeldused:** moodulid 1–5, 7 · **Valikmoodul**
+**Maht:** 8 tundi · **Laboritöö:** Ubuntu Desktop, Kali Linux, Windows (WSL) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[5](../moodul-05-protsessid-teenused/index.md), [7](../moodul-07-vork-ssh/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **HKHK õppijale:** Tööjaamade paigaldust ja seadistust käsitletakse HKHK-s teistes ainetes või eriprojektides, mis seovad õpitud ained tervikuks. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.
+
+> [!NOTE]
+> **Päriselust:** Graafikadisainer tahab Linuxi tööjaama ja arendaja tahab Linuxi tööriistu Windowsi sees. Administraator peab oskama mõlemat toetada: töölaud, rakendused, kaugtöölaud ja WSL.
 
 ## Õpiväljundid
 
@@ -23,7 +26,7 @@ Mooduli läbinud õppija:
 - paigaldab ja kasutab WSL-i ning selgitab selle piiranguid.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -89,6 +92,8 @@ flowchart TB
     E["riistvara"]
     A --- B --- C --- D --- E
 ```
+
+*Joonise kirjeldus:* Töölaua kihid alt üles: riistvara, kerneli graafikadraiverid, kuvaprotokoll (Wayland või X11), töölauakeskkond koos aknahalduriga ja rakendused.
 
 | Kiht | Näited | Märkus |
 |---|---|---|
@@ -324,6 +329,8 @@ flowchart TD
     N["iga distro on eraldi failisüsteem,<br>aga sama kernel ja võrk"] -.- V
 ```
 
+*Joonise kirjeldus:* WSL 2: Windows 11 käitab kerges virtuaalmasinas Microsofti Linuxi kernelit; selle peal töötavad eraldi failisüsteemidega distrod (Ubuntu, Debian, AlmaLinux), mis jagavad sama kernelit ja võrku.
+
 ### Paigaldus ja põhikäsud (PowerShell)
 
 ```powershell
@@ -417,6 +424,19 @@ Alternatiivid Windowsis: virtuaalmasin (Hyper-V, VirtualBox), Docker Desktop (ka
 | WSL | `wsl --install -d`, `wsl -l -v`, `wsl --shutdown`, `/etc/wsl.conf`, `.wslconfig` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [4.8 Universaalsed paketid: Snap ja Flatpak](../moodul-04-pakihaldus/index.md#48-universaalsed-paketid-snap-ja-flatpak) - Snap ja Flatpak
+- [6.14 Git](../moodul-06-bash/index.md#614-git) - Git
+- [16.2 Podmani kasutamine](../moodul-16-konteinerid/index.md#162-podmani-kasutamine) - Podman WSL-is
+- [25.2 Ansible](../moodul-25-automatiseerimine/index.md#252-ansible) - Ansible'i juhtmasin WSL-is (valikmoodul)
+
+**Kasutatakse edasi:** see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.
+<!-- /seosed -->
 
 ## Lisamaterjal
 

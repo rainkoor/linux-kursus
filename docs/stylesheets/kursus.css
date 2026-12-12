@@ -91,3 +91,100 @@
 }
 .md-typeset img[height="32"]  { height: 32px;  width: auto; max-width: 96px; vertical-align: middle; }
 .md-typeset tr:has(img[height="32"]) td { vertical-align: middle; }
+
+/* ---------------------------------------------------------------
+   Mooduli riba (hooks/veebileht.py): Teooria | Laboritöö | Enesekontroll
+   --------------------------------------------------------------- */
+.md-typeset .moodulriba {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin: -0.4rem 0 1rem; padding: 0.3rem;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 8px;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .moodulriba p { display: contents; margin: 0; }
+.md-typeset .moodulriba a {
+  flex: 1 1 0; min-width: 8rem; text-align: center;
+  padding: 0.35rem 0.6rem; border-radius: 6px;
+  color: var(--md-default-fg-color); font-weight: 600; font-size: 0.75rem;
+}
+.md-typeset .moodulriba a:hover { background: var(--md-default-fg-color--lightest); }
+.md-typeset .moodulriba a.aktiivne {
+  background: var(--md-primary-fg-color); color: var(--md-primary-bg-color);
+}
+.md-typeset .moodulinfo { font-size: 0.72rem; color: var(--md-default-fg-color--light); margin: -0.4rem 0 1rem; }
+.md-typeset .moodulinfo p { margin: 0; }
+
+/* Lehe lõpp: viimati uuendatud · teata veast · muudatuste logi */
+.md-typeset .lehe-info {
+  margin-top: 2.5rem; padding-top: 0.6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.68rem; color: var(--md-default-fg-color--light);
+}
+.md-typeset .lehe-info p { margin: 0; }
+
+/* Laboritöö sammu number on link sellele sammule */
+.md-typeset a.samm { color: inherit; scroll-margin-top: 4rem; }
+.md-typeset a.samm:hover { color: var(--md-accent-fg-color); text-decoration: underline dotted; }
+.md-typeset a.samm:target, .md-typeset p:has(> a.samm:target) {
+  background: color-mix(in srgb, var(--md-accent-fg-color) 15%, transparent);
+  border-radius: 4px;
+}
+
+/* Avatav vihje (javascripts/kopeeri.js lisab nupu) */
+.md-typeset .vihje-nupp {
+  font: inherit; font-size: 0.85em; cursor: pointer;
+  padding: 0 0.45em; margin: 0 0.15em; border-radius: 1em;
+  border: 1px dashed var(--md-accent-fg-color); color: var(--md-accent-fg-color);
+  background: transparent;
+}
+.md-typeset .vihje[hidden] { display: none; }
+.md-typeset .vihje { background: color-mix(in srgb, var(--md-accent-fg-color) 10%, transparent); padding: 0 0.3em; border-radius: 3px; }
+
+/* Kiirtest (javascripts/kiirtest.js) */
+.md-typeset .kiirtest {
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 8px;
+  padding: 0.2rem 1rem 0.6rem; margin: 1em 0;
+}
+.md-typeset .kiirtest ul { list-style: none; margin-left: 0; padding-left: 0; }
+.md-typeset .kiirtest li { margin: 0.3em 0; }
+.md-typeset .kiirtest-valik {
+  width: 100%; text-align: left; font: inherit; cursor: pointer;
+  padding: 0.45em 0.8em; border-radius: 6px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.md-typeset .kiirtest-valik:hover:not(:disabled) { border-color: var(--md-accent-fg-color); }
+.md-typeset .kiirtest-valik:disabled { cursor: default; }
+.md-typeset .kiirtest-valik.oige { border-color: #2e7d32; background: color-mix(in srgb, #2e7d32 15%, transparent); }
+.md-typeset .kiirtest-valik.vale { border-color: #c62828; background: color-mix(in srgb, #c62828 15%, transparent); }
+.md-typeset .kiirtest-selgitus { margin: 0.5em 0 0; font-size: 0.75rem; }
+.md-typeset .kiirtest-kokku {
+  display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  padding: 0.5rem 1rem; border-radius: 8px; background: var(--md-code-bg-color); font-weight: 600;
+}
+.md-typeset .kiirtest-kokku button {
+  font: inherit; cursor: pointer; padding: 0.2em 0.8em; border-radius: 6px;
+  border: 1px solid var(--md-default-fg-color--lighter); background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+
+/* Prindi-nupp (javascripts/prindi.js) */
+.md-content__button.prindi-nupp { cursor: pointer; background: none; border: 0; padding: 0; color: var(--md-default-fg-color--lighter); }
+.md-content__button.prindi-nupp:hover { color: var(--md-accent-fg-color); }
+
+/* Diagrammi tekstiline kirjeldus */
+.md-typeset .joonise-kirjeldus { font-size: 0.72rem; color: var(--md-default-fg-color--light); margin-top: -0.4em; }
+
+/* ---------------------------------------------------------------
+   Printimine ja PDF: ainult sisu, avatavad plokid lahti, lingid nähtavad
+   --------------------------------------------------------------- */
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-content__button, .md-top,
+  .moodulriba, .lehe-info, .md-clipboard, .headerlink, .vihje-nupp, .kiirtest-kokku button { display: none !important; }
+  .md-typeset .vihje[hidden] { display: inline !important; }
+  .md-main__inner { margin: 0; }
+  .md-content { max-width: none; }
+  .md-typeset pre, .md-typeset table, .md-typeset .admonition, .md-typeset details, .md-typeset img { break-inside: avoid; }
+  .md-typeset h2, .md-typeset h3 { break-after: avoid; }
+  .md-typeset a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
+  .md-typeset .kiirtest-valik { border: 1px solid #999; }
+}

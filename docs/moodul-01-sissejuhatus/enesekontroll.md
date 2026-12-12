@@ -6,6 +6,56 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Linux on kernel; distro (nt Debian, Ubuntu, AlmaLinux) lisab sellele tööriistad, programmid ja pakihalduri." markdown>
+
+**1.** Mis on **distro**?
+
+- Linuxi kernel ilma muude programmideta
+- Kernel koos tööriistade, programmide ja pakihalduriga
+- Graafiline töölaud, mis töötab Linuxi peal
+- Linuxi tasuline äriversioon
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="`..` on ülemkataloog: esimene `..` viib kataloogi `/home/mari`, teine kataloogi `/home`." markdown>
+
+**2.** Oled kataloogis `/home/mari/projekt`. Kuhu viib käsk `cd ../..`?
+
+- `/home`
+- `/home/mari`
+- `/`
+- `/home/mari/projekt/..`
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="`/etc` on seadistuse koht, `/var/log` logide, `/usr/bin` programmide ja `/home` kasutajate failide koht." markdown>
+
+**3.** Kus asuvad süsteemi seadistusfailid?
+
+- `/var/log`
+- `/usr/bin`
+- `/etc`
+- `/home`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`uname -r` näitab kerneli versiooni, mitte distrot. Distro nime ja versiooni on failis `/etc/os-release`." markdown>
+
+**4.** Milline käsk näitab kõige kindlamalt, mis distro ja versioon masinas on?
+
+- `uname -r`
+- `cat /etc/os-release`
+- `lscpu`
+- `hostname`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on Linuxi kernelil ja Linuxi distributsioonil?

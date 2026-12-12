@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="3" data-selgitus="IP-aadressid näitab `ip -br a`, marsruudid `ip r`." markdown>
+
+**1.** Mida näitab `sudo ss -tulpn`?
+
+- Võrguliideste IP-aadresse
+- Marsruute ja vaikelüüsi
+- Millised programmid millistel portidel kuulavad
+- DNS-serverite aadresse
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="Kui IP-aadress vastab, töötavad liides, lüüs ja internet. Nimega ebaõnnestub - otsi viga DNS-ist." markdown>
+
+**2.** `ping 1.1.1.1` töötab, aga `ping debian.org` mitte. Kus on tõenäoliselt viga?
+
+- Võrgukaablis
+- Vaikelüüsis
+- Nimelahenduses (DNS)
+- Tulemüüris pordil 22
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Muidu lukustad end serverist välja. Testi uus seadistus enne, kui vana ühenduse sulged." markdown>
+
+**3.** Mida teha **enne** tulemüüri sisselülitamist kaugserveris?
+
+- Taaskäivitada SSH-teenus
+- Lubada SSH port
+- Keelata IPv6
+- Kustutada vanad reeglid
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Millise käsuga näed liideste IP-aadresse ja millisega marsruute?

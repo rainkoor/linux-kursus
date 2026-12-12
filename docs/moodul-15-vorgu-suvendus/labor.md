@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Kolm laborimasinat samas võrgus; Ubuntu masinal **kaks lisavõrgukaarti** (`ens19`, `ens20`) ja AlmaLinuxil **üks** (`ens19`), kõik samal Proxmoxi sillal; ligipääs mõlema masina **konsoolile** |
 | **Eesmärk** | Harjutada IPv6-t, VLAN-i, silda, NAT-i, bond'i ja WireGuardi ning analüüsida liiklust `tcpdump`-iga |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-15.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-15.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K16**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -27,6 +29,8 @@ Laboris kasutatavad aadressid (asenda `83` oma võrgu numbriga):
 ---
 
 ## 0. osa. Ettevalmistus
+
+*Ajakulu: umbes 20 min*
 
 **0.1** Lisa Proxmoxis (*Hardware* → *Add* → *Network Device*, sama sild mis `net0`, mudel VirtIO) Ubuntu masinale kaks ja AlmaLinuxile üks võrgukaart. Kooli Proxmoxis võib selle teha õpetaja.
 
@@ -46,6 +50,8 @@ sudo apt install tcpdump wireguard-tools
 ---
 
 ## 1. osa. IPv6
+
+*Ajakulu: umbes 50 min*
 
 **1.1** Vaata mõlemas masinas IPv6-aadresse ja leia **link-local** aadress (`fe80::…`):
 
@@ -96,6 +102,8 @@ sudo tcpdump -i ens18 -n icmp6
 
 ## 2. osa. VLAN
 
+*Ajakulu: umbes 35 min*
+
 **2.1** Loo AlmaLinuxis liidese `ens19` peale VLAN 20 (teooria punkt 15.3):
 
 ```bash
@@ -129,6 +137,8 @@ sudo tcpdump -i ens19 -n -e
 ---
 
 ## 3. osa. Sild, nimeruum ja NAT: kuidas konteiner võrku saab
+
+*Ajakulu: umbes 80 min*
 
 Selles osas ehitad Ubuntus käsitsi selle, mida Podman ja Docker teevad iga konteineri käivitamisel: silla, veth-paari ja eraldi **võrgunimeruumi**, ning teed Ubuntust nimeruumile ruuteri.
 
@@ -196,6 +206,8 @@ Ava Debianist või AlmaLinuxist `curl -s http://10.0.83.154:8080/ | head` ja vaa
 
 ## 4. osa. Bond
 
+*Ajakulu: umbes 25 min*
+
 **4.1** Loo Ubuntus Netplaniga `bond0` liidestest `ens19` ja `ens20` (režiim `active-backup`, aadress `10.30.0.154/24`, teooria punkt 15.4). Anna AlmaLinuxi `ens19`-le aadress `10.30.0.155/24` (`nmcli connection add type ethernet ifname ens19 con-name bondtest ipv4.method manual ipv4.addresses 10.30.0.155/24`).
 
 ```bash
@@ -223,6 +235,8 @@ sudo journalctl -k --since "5 min ago" | grep -i bond
 
 ## 5. osa. WireGuard VPN
 
+*Ajakulu: umbes 25 min*
+
 **5.1** Tee Ubuntust VPN-server ja Debianist klient (võrk `10.99.0.0/24`, teooria punkt 15.6). Loo mõlemas võtmepaar, seadista `wg0.conf` ja ava Ubuntu tulemüüris port `51820/udp`. Kliendi `AllowedIPs = 10.99.0.0/24`.
 
 ```bash
@@ -248,6 +262,8 @@ ping -c3 10.40.0.155                                # Debianist
 ---
 
 ## 6. osa. Mida näeb pealtkuulaja?
+
+*Ajakulu: umbes 10 min*
 
 **6.1** Käivita Ubuntus kaks `tcpdump`-i (kaks terminali) ja pingi Debianist `10.99.0.1`:
 

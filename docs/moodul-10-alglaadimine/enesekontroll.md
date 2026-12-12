@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Püsivara (BIOS/UEFI) leiab alglaadija, GRUB laadib kerneli ja initramfs-i, kernel käivitab systemd (PID 1)." markdown>
+
+**1.** Milline on alglaadimise etappide õige järjekord?
+
+- GRUB → püsivara → kernel → systemd
+- Püsivara → GRUB → kernel ja initramfs → systemd
+- Kernel → GRUB → systemd → püsivara
+- Püsivara → systemd → GRUB → kernel
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Muudatus jõuab GRUB-i seadistusse alles pärast `update-grub` (AlmaLinuxis `grub2-mkconfig`)." markdown>
+
+**2.** Muutsid faili `/etc/default/grub` Debianis. Mida pead veel tegema?
+
+- Mitte midagi
+- Käivitama `update-grub`
+- Käivitama `systemctl restart grub`
+- Kustutama `/boot/grub`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kui juurfailisüsteem on nt LVM-il või RAID-il, on selle haakimiseks vaja draivereid initramfs-ist." markdown>
+
+**3.** Milleks on **initramfs**?
+
+- Kasutajate failide ajutine koopia
+- Väike ajutine juurfailisüsteem draiveritega, millega haakida päris juurfailisüsteem
+- GRUB-i varukoopia
+- systemd logifail
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Nimeta Linuxi alglaadimise etapid õiges järjekorras.

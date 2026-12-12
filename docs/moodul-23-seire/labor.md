@@ -10,12 +10,16 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Varasemate laboritööde masinad, `ubuntusrv`-s Docker (või Podman) ja vähemalt 2 GiB mälu |
 | **Eesmärk** | Õppida leidma jõudlusprobleeme käsurealt ja ehitada laborivõrgule seiresüsteem |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-23.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-23.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K16**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
 ## 1. osa. Süsteemi ülevaade (Debian)
+
+*Ajakulu: umbes 25 min*
 
 **1.1** Paigalda tööriistad ja vaata masina ülevaadet:
 
@@ -31,6 +35,8 @@ iostat -xz 1 3
 > **K1.** Mitu tuuma masinal on ja mis on koormus? Kui palju mälu on tegelikult vaba (`available`) ja kui palju on failide vahemälus? Kas `top` päises on `st` väärtus suurem kui 0 - mida see Proxmoxi VM-is tähendab?
 
 ## 2. osa. Koormuse tekitamine ja tuvastamine
+
+*Ajakulu: umbes 75 min*
 
 Ava kaks terminali. Ühes tekitad koormuse, teises uurid.
 
@@ -77,6 +83,8 @@ pidstat -d 2 3
 
 ## 3. osa. Ajalugu sar-iga
 
+*Ajakulu: umbes 30 min*
+
 **3.1** Lülita sysstat'i ajaloo kogumine sisse ja tee 10 minuti pärast uuesti mõni koormustest:
 
 ```bash
@@ -95,6 +103,8 @@ sar -r
 > **K4.** Kas sar-i ajaloost on näha, millal koormust tekitasid? Mitme minuti järel sysstat andmeid kogub?
 
 ## 4. osa. Tõrkeotsing strace'i ja lsof-iga
+
+*Ajakulu: umbes 60 min*
 
 **4.1** Loo „katkine“ programm:
 
@@ -130,6 +140,8 @@ kill %1
 
 ## 5. osa. Prometheus ja Grafana
 
+*Ajakulu: umbes 35 min*
+
 **5.1** Paigalda node_exporter masinatesse `debian1` ja `ubuntusrv` (`sudo apt install prometheus-node-exporter`) ning `alma`-sse konteinerina (teooria punkt 23.5). Ava tulemüüris port 9100 ainult seireserverile. Kontrolli seireserverist:
 
 ```bash
@@ -162,6 +174,8 @@ Ava `http://10.0.83.154:9090/targets`.
 
 ## 6. osa. Kättesaadavus: Uptime Kuma
 
+*Ajakulu: umbes 15 min*
+
 **6.1** Käivita `ubuntusrv`-s Uptime Kuma (teooria punkt 23.6) ja lisa jälgimised:
 
 - HTTPS: `https://kool.lab.example` (laboritöö 17) - lisa `ubuntusrv`-le labori CA või lülita sertifikaadikontroll välja ja põhjenda;
@@ -173,6 +187,8 @@ Ava `http://10.0.83.154:9090/targets`.
 > **K11.** Kui kaua kulus probleemi märkamiseks? Millest see sõltub? Kas Uptime Kuma näitab ka sertifikaadi aegumist?
 
 ## 7. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K12.** Kasutaja kaebab, et veebileht on kell 9–10 aeglane. Kirjelda samm-sammult, kuidas põhjust otsiksid (USE meetod, käsud, sar, Grafana).
 

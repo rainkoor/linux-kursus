@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Laboritöö 19 BIND9 DNS-server tsooniga `lab.example`, laboritöö 17 oma CA (`debian1:/root/ca`) või isesigneeritud sertifikaat |
 | **Eesmärk** | Ehitada sisevõrgu e-posti server: Postfix, Dovecot, autenditud saatmine, DKIM ja DNS-kirjed ning testida ja varundada seda |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-26.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-26.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K12**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@ Laboris kasutatavad tähised: `MAIL_IP` - Ubuntu masina aadress (`10.0.83.154`),
 ---
 
 ## 0. osa. DNS-kirjed
+
+*Ajakulu: umbes 45 min*
 
 **0.1** Lisa `debian1` tsooni `lab.example` (teooria punkt 26.2):
 
@@ -44,6 +48,8 @@ dig TXT lab.example +short
 ---
 
 ## 1. osa. Postfix: kirjade vastuvõtt
+
+*Ajakulu: umbes 70 min*
 
 **1.1** Muuda Ubuntu masina nimi ja paigalda Postfix (vali **Internet Site**, *System mail name* `lab.example`):
 
@@ -88,6 +94,8 @@ swaks --to keegi@example.org --from mari@lab.example --server mail.lab.example
 
 ## 2. osa. Dovecot ja TLS
 
+*Ajakulu: umbes 50 min*
+
 **2.1** Loo serverile sertifikaat nimega `mail.lab.example` (laboritöö 17 CA-ga või isesigneeritud) ja kopeeri see kohtadesse `/etc/ssl/certs/mail.lab.example.crt` ning `/etc/ssl/private/mail.lab.example.key` (võtme õigused `600`).
 
 **2.2** Paigalda Dovecot ja seadista postkasti asukoht, TLS ja Postfixi autentimise pesa (teooria punkt 26.4):
@@ -115,6 +123,8 @@ curl --user mari:PAROOL "imap://mail.lab.example/INBOX"      # ilma TLS-ita
 ---
 
 ## 3. osa. Autenditud saatmine (submission)
+
+*Ajakulu: umbes 50 min*
 
 **3.1** Lülita `master.cf`-is sisse `submission` teenus ja lisa `main.cf`-i TLS- ja SASL-seaded (teooria punkt 26.5):
 
@@ -145,6 +155,8 @@ mailq                              # serveris
 
 ## 4. osa. DKIM ja DMARC
 
+*Ajakulu: umbes 30 min*
+
 **4.1** Paigalda OpenDKIM, loo võti valijaga `kool` ja seadista OpenDKIM ning Postfixi *milter* (teooria punkt 26.6).
 
 **4.2** Lisa `debian1` tsooni faili `kool.txt` sisu (TXT-kirje `kool._domainkey`) - pane tähele, et pikk võti on jagatud mitmeks jutumärkides osaks; see on lubatud. Suurenda seerianumbrit.
@@ -168,6 +180,8 @@ sudo grep -i opendkim /var/log/mail.log | tail -5
 ---
 
 ## 5. osa. Turvalisus ja rämpspost
+
+*Ajakulu: umbes 55 min*
 
 **5.1** Seadista fail2ban (moodul 13) kaitsma Postfixi autentimist ja Dovecoti:
 
@@ -203,6 +217,8 @@ smtpd_recipient_restrictions = permit_mynetworks, permit_sasl_authenticated, rej
 ---
 
 ## 6. osa. Teavitused ja varundus
+
+*Ajakulu: umbes 30 min*
 
 **6.1** Suuna `root`-i, `postmaster`-i ja `abuse` kirjad Marile (`/etc/aliases`, `sudo newaliases`) ja testi: `echo test | mail -s "root-ile" root`.
 

@@ -10,12 +10,16 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Laboritöö 7 Ubuntu masin (SSH karastatud, ufw sees), teise masinana Debiani virtuaalmasin ja AlmaLinuxi virtuaalmasin |
 | **Eesmärk** | Hallata logisid, seadistada automaatsed turvauuendused, kaitsta SSH-d fail2ban-iga ja auditeerida serveri turvalisust |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-13.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-13.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K11**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
 ## 1. osa. Logid
+
+*Ajakulu: umbes 75 min*
 
 **1.1** Uuri logikataloogi ja autentimislogi:
 
@@ -101,6 +105,8 @@ done
 
 ## 2. osa. Automaatsed uuendused (Ubuntu)
 
+*Ajakulu: umbes 10 min*
+
 **2.1** Kontrolli `unattended-upgrades` seadistust:
 
 ```bash
@@ -116,6 +122,8 @@ ls /var/log/unattended-upgrades/
 ---
 
 ## 3. osa. Automaatsed turvauuendused (AlmaLinux)
+
+*Ajakulu: umbes 15 min*
 
 **3.1** Vaata saadaolevaid turvauuendusi:
 
@@ -138,6 +146,8 @@ systemctl list-timers dnf-automatic.timer
 ---
 
 ## 4. osa. fail2ban
+
+*Ajakulu: umbes 40 min*
 
 **4.1** Paigalda ja seadista fail2ban:
 
@@ -188,6 +198,8 @@ sudo fail2ban-client set sshd unbanip DEBIAN_IP
 
 ## 5. osa. Turvaaudit
 
+*Ajakulu: umbes 15 min*
+
 **5.1** Käivita turvaaudit:
 
 ```bash
@@ -214,6 +226,8 @@ sudo nmap -sV UBUNTU_IP
 ---
 
 ## 6. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K11.** Loetle kõik turvameetmed, mis on sinu Ubuntu serveris laboritööde 3, 7 ja 13 järel rakendatud, ja seosta need teooria punktis 13.1 toodud põhimõtetega.
 

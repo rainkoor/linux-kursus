@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Laboritööde 17 ja 18 server `debian1`, teine Debiani masin `debian2` (sekundaarserver) ja Ubuntu klient |
 | **Eesmärk** | Lisada serverile sisevõrgu DNS koos pöördtsooni ja sekundaarserveriga, harjutada DNS-i tõrkeotsingut ja hoida tsoone Gitis |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-19.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-19.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K10**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@ Tähised on samad mis laboritöös 17 (`SERVER_IP`, `KLIENT_IP`, `VORK`, `lab.ex
 ---
 
 ## 0. osa. Ettevalmistus
+
+*Ajakulu: umbes 10 min*
 
 ```bash
 sudo apt install bind9 bind9-dnsutils git
@@ -28,6 +32,8 @@ Eemalda pärast 1. osa Ubuntu kliendi `/etc/hosts` failist laboritöös 17 lisat
 ---
 
 ## 1. osa. DNS-server
+
+*Ajakulu: umbes 45 min*
 
 **1.1** Loo tsoon `lab.example` (vt teooria punkt 19.4). Lisa kirjed:
 
@@ -73,6 +79,8 @@ curl http://info.lab.example
 
 ## 2. osa. Pöördtsoon
 
+*Ajakulu: umbes 15 min*
+
 **2.1** Loo `debian1`-s pöördtsoon oma võrgule (teooria punkt 19.4, nt `83.0.10.in-addr.arpa`) ja lisa PTR-kirjed kõigile oma laborimasinatele (`debian1`, `debian2`, `ubuntusrv`, `alma`, klient).
 
 ```bash
@@ -89,6 +97,8 @@ dig @localhost -x KLIENT_IP +short
 ---
 
 ## 3. osa. Sekundaarserver
+
+*Ajakulu: umbes 20 min*
 
 **3.1** Paigalda `debian2`-sse BIND9 ja seadista see tsoonide `lab.example` ja pöördtsooni **sekundaariks** (teooria punkt 19.5). Seadista `debian1`-s `allow-transfer` ja `also-notify` ning lisa tsooni teine nimeserver `ns2` (`debian2` aadressiga). **Suurenda seerianumbrit.** Kui `debian2`-s on tulemüür, ava port 53 (UDP ja TCP).
 
@@ -117,6 +127,8 @@ dig @DEBIAN2_IP kool.lab.example +short
 
 ## 4. osa. Tõrkeotsing
 
+*Ajakulu: umbes 20 min*
+
 Tee kõik vead ükshaaval, kirjelda sümptomit ja paranda viga enne järgmist.
 
 **4.1** Muuda tsoonifailis kirje `www IN CNAME kool` kujule `www IN CNAME kool.lab.example` (punkt puudub lõpust), suurenda seerianumbrit ja laadi uuesti.
@@ -142,6 +154,8 @@ sudo journalctl -u named -n 20
 ---
 
 ## 5. osa. Tsoonid Gitis
+
+*Ajakulu: umbes 35 min*
 
 **5.1** Loo `debian1`-s kataloogist `/etc/bind` Giti hoidla (juurkasutajana; moodul 6) ja tee esimene sissekanne. Muuda üht kirjet, suurenda seerianumbrit, tee sissekanne ja vaata ajalugu.
 
@@ -185,6 +199,8 @@ sudo git diff HEAD~1          # pärast teist sissekannet
 > **Aruanne:** vasta küsimustele **D1–D10**.
 
 ## 1. osa. Pi-hole
+
+*Ajakulu: umbes 65 min*
 
 **1.1** Kontrolli, mis Ubuntus pordil 53 juba kuulab:
 
@@ -248,6 +264,8 @@ pihole -q example.org
 
 ## 2. osa. CoreDNS konteineris
 
+*Ajakulu: umbes 30 min*
+
 Kasuta moodulis 16 õpitud Compose'i. Pi-hole'i ja CoreDNS-i korraga samal pordil käivitada ei saa - kasuta teist VM-i või peata Pi-hole (`sudo systemctl stop pihole-FTL`).
 
 **2.1** Loo kataloog ja kopeeri sinna laboritöö 19 BIND9 tsoonifail:
@@ -281,6 +299,8 @@ dig @localhost test.lab.example +short
 > **D8.** Kuidas tagab selline lahendus, et kaks DNS-serverit annavad sama vastuse? Mis on selle eelis ja puudus võrreldes BIND9 primaar-sekundaar tsooniülekandega (AXFR)?
 
 ## 3. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **D9.** Täida tabel: BIND9, dnsmasq, CoreDNS, Pi-hole - kas autoriteetne, kas rekursiivne/edastav, seadistuse vorm, kus sa seda kasutaksid?
 

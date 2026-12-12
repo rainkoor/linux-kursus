@@ -10,12 +10,16 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Laboritöö 10 Debiani masin ja **ligipääs masina konsoolile**. Enne alustamist tee masinast **hetktõmmis**. Valikulise kerneli kompileerimise jaoks soovitatavalt vähemalt 4 protsessorituuma, 4 GiB mälu ja 15 GiB vaba kettaruumi |
 | **Eesmärk** | Uurida kernelit ja riistvara, hallata kerneli mooduleid, parameetreid ja kerneleid ning kirjutada ja karastada systemd üksusi |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-11.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-11.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K14** (valikulise lisaülesande küsimused **V1–V4**). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
 ## 1. osa. /proc ja /sys
+
+*Ajakulu: umbes 15 min*
 
 **1.1** Uuri riistvara failisüsteemide `/proc` ja `/sys` kaudu ning abikäskudega:
 
@@ -47,6 +51,8 @@ ls -l /proc/$$/fd
 ---
 
 ## 2. osa. Kerneli moodulid
+
+*Ajakulu: umbes 25 min*
 
 **2.1** Uuri laaditud mooduleid:
 
@@ -97,6 +103,8 @@ Eemalda pärast fail `/etc/modprobe.d/blacklist-dummy.conf` ja moodul.
 
 ## 3. osa. Kerneli parameetrid
 
+*Ajakulu: umbes 20 min*
+
 **3.1** Uuri parameetreid:
 
 ```bash
@@ -139,6 +147,8 @@ Taaskäivita ja kontrolli, kas väärtused püsisid.
 
 ## 4. osa. Kernelite vahetamine (konsoolis)
 
+*Ajakulu: umbes 15 min*
+
 **4.1** Paigalda teine kernel, et oleks, mille vahel valida. Lihtsaim on lubada Debiani **backports** hoidla ja paigaldada sealt uuem kernel. Vaata oma Debiani koodnime (`. /etc/os-release; echo $VERSION_CODENAME`) ja lisa hoidla:
 
 ```bash
@@ -176,6 +186,8 @@ Pärast alglaadimist: `uname -r`. Taaskäivita veel kord ja kontrolli uuesti.
 ---
 
 ## 5. osa. systemd süvitsi
+
+*Ajakulu: umbes 85 min*
 
 Selles osas kasutad teooria punkti 11.5 näiteid. Kõik failid lähevad kataloogi `/etc/systemd/system/` ja pärast iga muudatust käivita `sudo systemctl daemon-reload`.
 

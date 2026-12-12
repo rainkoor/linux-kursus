@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Laborivõrk (moodul 24) koos DNS-nimedega (`debian1.lab.example` jt), moodulis 17 loodud oma CA (või loo uus) |
 | **Eesmärk** | Ehitada kooli kasutajate kataloog ja panna Linuxi masinad sellest autentima |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-27.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-27.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K16**. Hoia kõik LDIF-failid kataloogis `~/ldap` ja lisa need oma Giti hoidlasse (moodul 6) - ilma paroolideta! Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@
 ---
 
 ## 1. osa. Paigaldus
+
+*Ajakulu: umbes 50 min*
 
 **1.1** Kontrolli, et `debian1` nimi lahendub ja kellaaeg on õige (TLS ja autentimine vajavad õiget aega):
 
@@ -48,6 +52,8 @@ sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config -LLL dn | head -20
 
 ## 2. osa. Struktuur, grupid ja kasutajad
 
+*Ajakulu: umbes 30 min*
+
 **2.1** Loo LDIF-failiga konteinerid `ou=People` ja `ou=Groups` (teooria punkt 27.4) ja lisa need.
 
 **2.2** Loo grupid ja kasutajad:
@@ -71,6 +77,8 @@ ldapadd -x -H ldap://localhost -D cn=admin,dc=lab,dc=example -W -f kasutajad.ldi
 > **K3.** Mis veateate said? Kust tuleb nõue, et atribuut on kohustuslik?
 
 ## 3. osa. Otsimine ja muutmine
+
+*Ajakulu: umbes 40 min*
 
 **3.1** Kirjuta ja käivita otsingud, mis leiavad:
 
@@ -100,6 +108,8 @@ ldappasswd -x -H ldap://localhost -D uid=mari,ou=People,dc=lab,dc=example -W -S
 
 ## 4. osa. TLS
 
+*Ajakulu: umbes 35 min*
+
 **4.1** Loo `debian1`-le sertifikaat oma CA-ga (moodul 17, punkt 17.3), SAN = `debian1.lab.example`. Paigalda failid kataloogi `/etc/ldap/tls` õigete õigustega ja rakenda `tls.ldif` (teooria punkt 27.5).
 
 **4.2** Seadista `/etc/ldap/ldap.conf` ja testi:
@@ -124,6 +134,8 @@ sudo kill %1
 
 ## 5. osa. LDAP Account Manager
 
+*Ajakulu: umbes 10 min*
+
 **5.1** Paigalda LAM ja seadista serveri profiil (teooria punkt 27.6). **Muuda LAM-i seadistuse peaparool.**
 
 **5.2** Loo LAM-iga uus kasutaja `ain` (õpetaja) ja lisa ta gruppi `opetajad`. Vaata `ldapsearch`-iga, milline kirje tekkis.
@@ -133,6 +145,8 @@ sudo kill %1
 **5.3** (Valikuline) Impordi LAM-iga CSV-failist veel 5 õppijat (*Tools* → *File upload*).
 
 ## 6. osa. Linuxi kliendid (SSSD)
+
+*Ajakulu: umbes 60 min*
 
 **6.1** **Ubuntu** kliendis: paigalda paketid, kopeeri CA sertifikaat kataloogi `/etc/sssd/`, loo `/etc/sssd/sssd.conf` (teooria punkt 27.7) ja käivita SSSD. Luba kodukataloogi loomine.
 
@@ -179,6 +193,8 @@ sudo sss_cache -E
 
 ## 7. osa. Varundus ja taastamine
 
+*Ajakulu: umbes 10 min*
+
 **7.1** Varunda seadistus ja andmed (teooria punkt 27.8). Kontrolli failide sisu.
 
 **7.2** Kustuta kasutaja `kati` ja taasta kogu andmebaas varukoopiast.
@@ -186,6 +202,8 @@ sudo sss_cache -E
 > **K14.** Kas `kati` taastus? Miks on vaja eraldi varundada `cn=config` (`-n 0`) ja andmed (`-n 1`)?
 
 ## 8. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K15.** Joonista skeem: kuidas jõuab `ssh mari@ubuntuklient` sisselogimine LDAP-serverini (SSH → PAM → SSSD → TLS → slapd)?
 

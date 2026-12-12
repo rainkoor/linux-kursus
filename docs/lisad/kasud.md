@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Sõnastik](sonastik.md) · [Sisukord](../../README.md#sisukord)
+[← Sõnastik](sonastik.md) · [Sisukord](../../README.md#sisukord) · [Harjutusfailid →](harjutusfailid.md)
 <!-- /navigatsioon -->
 
 # Käskude loend
@@ -527,5 +527,5 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 <!-- navigatsioon -->
 ---
 
-[← Sõnastik](sonastik.md) · [Sisukord](../../README.md#sisukord)
+[← Sõnastik](sonastik.md) · [Sisukord](../../README.md#sisukord) · [Harjutusfailid →](harjutusfailid.md)
 <!-- /navigatsioon -->

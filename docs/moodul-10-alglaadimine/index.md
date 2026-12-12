@@ -4,7 +4,10 @@
 
 # Moodul 10. Alglaadimine ja süsteemi taastamine
 
-**Maht:** 7 tundi (6 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian (AlmaLinux lisaülesandes) · **Eeldused:** moodulid 1–9
+**Maht:** 7 tundi (6 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian (AlmaLinux lisaülesandes) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[9](../moodul-09-varundus/index.md)
+
+> [!NOTE]
+> **Päriselust:** Pärast kerneli uuendust ja taaskäivitust ei tule server enam üles: ekraanil on GRUB-i viip või hädaolukorra režiim. Kui tead, mis alglaadimisel samm-sammult toimub, leiad vigase koha ja parandad selle ilma uuesti paigaldamata.
 
 ## Õpiväljundid
 
@@ -17,7 +20,7 @@ Mooduli läbinud õppija:
 - taastab süsteemi, mis ei käivitu, parandab GRUB-i taastemeedialt ja lähtestab juurkasutaja parooli.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -39,6 +42,8 @@ flowchart LR
     C --> D["systemd<br>(PID 1)<br>teenused,<br>haakimised"]
     D --> E["Sisselogimine<br>getty, sshd,<br>graafika"]
 ```
+
+*Joonise kirjeldus:* Alglaadimise etapid: püsivara testib riistvara ja leiab alglaadija, GRUB valib kerneli, kernel koos initramfs-iga leiab juurfailisüsteemi, systemd käivitab teenused ja lõpuks saab sisse logida.
 
 | Etapp | Mis toimub | Probleemi tunnus |
 |---|---|---|
@@ -178,6 +183,8 @@ flowchart LR
     A["kernel käivitub"] --> B["laadib initramfs-i mällu"] --> C["initramfs laadib draiverid"]
     C --> D["haagib päris juurfailisüsteemi"] --> E["käivitab sealt systemd (PID 1)"]
 ```
+
+*Joonise kirjeldus:* initramfs: kernel laadib initramfs-i mällu, see laadib vajalikud draiverid, haagib päris juurfailisüsteemi ja käivitab sealt systemd.
 
 initramfs genereeritakse kerneli paigaldamisel automaatselt. Käsitsi on seda vaja uuendada näiteks pärast kettakontrolleri või krüpteeringu seadistuse muutmist:
 
@@ -399,6 +406,25 @@ sudo grubby --info=DEFAULT
 | *Rescue mode*, `mount --rbind`, `chroot`, `grub-install`, `update-grub` | GRUB-i parandamine taastemeedialt |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.11 Riistvara, paigaldus ja litsentsid](../moodul-01-sissejuhatus/index.md#111-riistvara-paigaldus-ja-litsentsid) - püsivara (BIOS, UEFI) ja riistvara
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - systemd teenused ja eesmärgid
+- [8.2 Partitsioonitabelid](../moodul-08-kettad-lvm/index.md#82-partitsioonitabelid) - partitsioonid ja ESP
+- [8.5 Püsiv haakimine: /etc/fstab](../moodul-08-kettad-lvm/index.md#85-püsiv-haakimine-etcfstab) - `/etc/fstab` - sagedane alglaadimisvigade põhjus
+
+**Kasutatakse edasi:**
+
+- [11.4 Kernelite haldus ja kompileerimine](../moodul-11-kernel-systemd/index.md#114-kernelite-haldus-ja-kompileerimine) - kernelite haldus ja vaikimisi kerneli valik GRUB-is
+- [11.5 systemd süvitsi](../moodul-11-kernel-systemd/index.md#115-systemd-süvitsi) - systemd süvitsi: sõltuvused ja järjekord
+- [12.1 RAID ja mdadm](../moodul-12-raid-zfs/index.md#121-raid-ja-mdadm) - RAID-ilt alglaadimine ja initramfs
+- [22.1 PXE - alglaadimine üle võrgu](../moodul-22-pxe-iscsi/index.md#221-pxe---alglaadimine-üle-võrgu) - PXE: alglaadimine üle võrgu
+- [32.9 ZFS ja alglaadimiskeskkonnad](../moodul-32-freebsd/index.md#329-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD alglaadimiskeskkonnad (ZFS)
+<!-- /seosed -->
 
 ## Lisamaterjal
 

@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="WSL-is pole päris võrguseadistust, ketaste haldust ega alglaadimist." markdown>
+
+**1.** Milleks on WSL 2 hea ja milleks mitte?
+
+- Sobib käsurea ja skriptide õppimiseks, mitte serverihalduseks, mis vajab päris masinat (võrk, kettad, alglaadimine)
+- Sobib kõigeks, mis kursusel on
+- Sobib ainult mängudeks
+- Ei sobi millekski
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Windowsi mängude ühilduvuskiht on Proton." markdown>
+
+**2.** Mida tähendab **Flatpak**?
+
+- Distrost sõltumatu liivakastis rakenduspakett
+- Ubuntu uus pakihaldur serveritele
+- Kerneli moodul
+- Windowsi mängude ühilduvuskiht
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Loata testimine on seadusevastane." markdown>
+
+**3.** Mille vastu tohib Kali Linuxi tööriistu kasutada?
+
+- Kõigi avalike serverite vastu
+- Ainult isoleeritud laborivõrgus süsteemide vastu, mille testimiseks on luba
+- Kooli võrgu vastu, kui keegi ei näe
+- Ainult Windowsi masinate vastu
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Too kolm põhjust, miks töölaua Linux on viimastel aastatel populaarsust kogunud.

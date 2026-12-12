@@ -6,6 +6,56 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="Fail `minu fail.txt` ilma jutumärkideta muutuks kaheks argumendiks `minu` ja `fail.txt`." markdown>
+
+**1.** Miks kirjutada muutuja jutumärkidesse: `rm "$fail"`?
+
+- Muidu jagatakse tühikutega nimi mitmeks argumendiks
+- Jutumärgid teevad skripti kiiremaks
+- Ilma jutumärkideta muutujat ei asendata
+- Jutumärgid takistavad faili kustutamist
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="0 tähendab õnnestumist, muu arv viga. Argumentide arv on `$#`, kõik argumendid `&quot;$@&quot;`." markdown>
+
+**2.** Mida tähendab `$?`?
+
+- Skripti argumentide arv
+- Viimase käsu väljumiskood
+- Skripti protsessi number
+- Kõik argumendid
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Iga käsu näitamine on `bash -x`. `set -euo pipefail` muudab skripti töökindlamaks: viga ei jää märkamata." markdown>
+
+**3.** Mida teeb skripti alguses rida `set -euo pipefail`?
+
+- Lülitab välja veateated
+- Peatab skripti vea, defineerimata muutuja või torus ebaõnnestunud käsu korral
+- Käivitab skripti juurkasutajana
+- Näitab iga käsku enne käivitamist
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Serverisse saatmine on `git push`, muudatuste vaatamine `git diff`, hoidla loomine `git init`." markdown>
+
+**4.** Mida teeb `git commit -m "..."`?
+
+- Saadab muudatused serverisse
+- Salvestab ettevalmistatud muudatused hoidla ajalukku koos sõnumiga
+- Näitab muudatusi pärast viimast salvestust
+- Loob uue hoidla
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on shebang ja miks see vajalik on?

@@ -1,30 +1,64 @@
 site_name: Linuxi ja BSD kursus
 site_description: Eestikeelne Linuxi ja BSD kursus nullist süsteemihalduseni
 docs_dir: docs
+site_url: https://rainkoor.github.io/linux-kursus/
+repo_url: https://github.com/rainkoor/linux-kursus
+repo_name: rainkoor/linux-kursus
+edit_uri: edit/main/docs/
+# Võrguta versioon (ZIP): OFFLINE=true KATALOOGI_URLID=false mkdocs build
+use_directory_urls: !ENV [KATALOOGI_URLID, true]
+# Aruandemallid (tools/laborid.py) on allalaaditavad failid, mitte lehed - hook kopeerib need
+exclude_docs: |
+  aruandemallid/*.md
 copyright: "© 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0"
 
 theme:
   name: material
+  custom_dir: overrides
   language: et
+  icon:
+    repo: fontawesome/brands/github
   features:
-    - navigation.sections
+    - navigation.tabs
+    - navigation.prune
+    - navigation.path
+    - navigation.top
     - navigation.footer
     - content.code.copy
+    - content.action.view
+    - content.tooltips
     - search.highlight
+    - search.suggest
+    - search.share
   palette:
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Süsteemi järgi (vaheta heledaks)
     - media: "(prefers-color-scheme: light)"
       scheme: default
       toggle:
-        icon: material/weather-night
-        name: Tume režiim
+        icon: material/weather-sunny
+        name: Hele (vaheta tumedaks)
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle:
-        icon: material/weather-sunny
-        name: Hele režiim
+        icon: material/weather-night
+        name: Tume (vaheta süsteemi järgi)
+
+plugins:
+  - search:
+      # lunr-is eesti keelt ei ole. Inglise tüvendaja (stemmer) ja stoppsõnad
+      # moonutaksid eestikeelseid sõnu, seepärast on torus ainult trimmer.
+      lang: en
+      pipeline: [trimmer]
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
+  - offline:
+      enabled: !ENV [OFFLINE, false]
 
 hooks:
   - hooks/callouts.py
+  - hooks/veebileht.py
 
 extra_css:
   - stylesheets/kursus.css
@@ -32,10 +66,18 @@ extra_css:
 extra_javascript:
   - javascripts/sorditav.js
   - javascripts/vidinad.js
+  - javascripts/kopeeri.js
+  - javascripts/kiirtest.js
+  - javascripts/prindi.js
 
 markdown_extensions:
   - tables
+  - abbr
   - admonition
+  - pymdownx.keys
+  - pymdownx.snippets:
+      base_path: [includes]
+      auto_append: [sonastik-vihjed.md]
   - pymdownx.details
   - attr_list
   - md_in_html
@@ -47,7 +89,9 @@ markdown_extensions:
       slugify: !!python/object/apply:pymdownx.slugs.slugify
         kwds:
           case: lower
-  - pymdownx.highlight
+  - pymdownx.highlight:
+      # keel HTML-i klassiks (language-bash, language-console ...): ekraanilugeja ja kopeeri.js
+      pygments_lang_class: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -203,3 +247,5 @@ nav:
       - UNIX-i ja Linuxi ajalugu: lisad/ajalugu.md
       - Sõnastik: lisad/sonastik.md
       - Käskude loend: lisad/kasud.md
+      - Harjutusfailid: lisad/harjutusfailid.md
+      - Muudatuste logi: muudatused.md

@@ -4,10 +4,13 @@
 
 # Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
 
-**Maht:** 12 tundi · **Laboritöö:** Debian (KVM), Proxmox VE, XCP-ng · **Eeldused:** moodulid 1–11, 16 · **Valikmoodul**
+**Maht:** 12 tundi · **Laboritöö:** Debian (KVM), Proxmox VE, XCP-ng · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[11](../moodul-11-kernel-systemd/index.md), [16](../moodul-16-konteinerid/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **HKHK õppijale:** hüperviisorite paigaldust ja riistvara käsitletakse põhjalikumalt aines „Majutuskeskkonna riistvara“. See moodul vaatab virtualiseerimist **Linuxi administraatori pilgu läbi**: mis toimub kapoti all, kuidas hüperviisorit käsurealt hallata ja kuidas see seostub kursuse teiste teemadega (võrk, kettad, ZFS, konteinerid, varundus).
+
+> [!NOTE]
+> **Päriselust:** Kooli serverisaalis on üks võimas füüsiline server, kuid vaja on kümmet erinevat masinat: tulemüür, domeenikontroller, veebiserver, laborimasinad. Virtualiseerimine teeb ühest masinast mitu.
 
 ## Õpiväljundid
 
@@ -22,7 +25,7 @@ Mooduli läbinud õppija:
 - paigaldab XCP-ng ja Xen Orchestra ning võrdleb seda Proxmoxiga.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -99,6 +102,8 @@ flowchart TB
     E["Linuxi kernel"]
     A --- B --- C --- D --- E
 ```
+
+*Joonise kirjeldus:* Virtualiseerimise kihid: haldusliidesed (virt-manager, virsh, Cockpit, Proxmox) kasutavad libvirt-i või Proxmoxi tööriistu; QEMU emuleerib seadmeid ja KVM (kerneli moodul) kasutab protsessori virtualiseerimistuge.
 
 ```bash
 sudo apt install qemu-system-x86 qemu-utils libvirt-daemon-system virtinst libguestfs-tools
@@ -507,6 +512,8 @@ flowchart TB
     Domeenid --- X --- R
 ```
 
+*Joonise kirjeldus:* Xen: hüperviisor töötab otse riistvaral; selle peal on haldusdomeen dom0 (Linux, XAPI, `xe`) ja virtuaalmasinad (domU).
+
 Erinevalt KVM-ist ei ole Xen Linuxi kerneli osa: hüperviisor käivitub esimesena ja haldus-Linux (**dom0**) on ise privileegidega virtuaalmasin. Külalismasinad on **domU**.
 
 ### Paigaldus
@@ -626,6 +633,22 @@ Mõlemad on vabad ja tootmiskõlbulikud. Valiku määravad olemasolevad oskused,
 | XCP-ng | `xsconsole`, `xe vm-list/sr-list/sr-create`, Xen Orchestra |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [8.7 LVM](../moodul-08-kettad-lvm/index.md#87-lvm) - LVM
+- [12.2 ZFS](../moodul-12-raid-zfs/index.md#122-zfs) - ZFS
+- [15.2 Sild (bridge)](../moodul-15-vorgu-suvendus/index.md#152-sild-bridge) - sild
+- [15.3 VLAN](../moodul-15-vorgu-suvendus/index.md#153-vlan) - VLAN
+- [22.2 iSCSI](../moodul-22-pxe-iscsi/index.md#222-iscsi) - iSCSI
+
+**Kasutatakse edasi:**
+
+- [31.4 k3s klastri paigaldus](../moodul-31-kubernetes/index.md#314-k3s-klastri-paigaldus) - k3s klaster virtuaalmasinatel
+<!-- /seosed -->
 
 ## Lisamaterjal
 

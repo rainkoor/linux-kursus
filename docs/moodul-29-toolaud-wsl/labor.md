@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Graafiline Ubuntu VM (2 vCPU, 4 GiB RAM, *Display*: SPICE või VirtIO-GPU), Kali VM isoleeritud laborivõrgus, Windows 11 arvuti või VM pesastatud virtualiseerimisega (6. osa). Oma arvutisse SPICE-i jaoks `virt-viewer` (valikuline) |
 | **Eesmärk** | Tutvuda töölaua Linuxi ülesehituse ja haldusega, kasutada Kalit vastutustundlikult ja töötada Linuxiga Windowsi sees |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-29.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-29.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. Graafiline süsteem
+
+*Ajakulu: umbes 25 min*
 
 **1.1** Logi Ubuntu töölauale sisse Proxmoxi konsooli kaudu (noVNC või SPICE). Ava terminal (**Ctrl+Alt+T**) ja uuri:
 
@@ -46,6 +50,8 @@ sudo systemctl enable --now qemu-guest-agent
 
 ## 2. osa. Tarkvara: apt, Snap ja Flatpak
 
+*Ajakulu: umbes 30 min*
+
 **2.1** Vaata, mis on juba paigaldatud:
 
 ```bash
@@ -72,6 +78,8 @@ du -sh /var/lib/flatpak
 
 ## 3. osa. Teine töölauakeskkond
 
+*Ajakulu: umbes 15 min*
+
 **3.1** Paigalda kerge töölaud Xfce:
 
 ```bash
@@ -90,6 +98,8 @@ free -h
 Logi tagasi GNOME-sse.
 
 ## 4. osa. Kaugtöölaud ja haldus
+
+*Ajakulu: umbes 50 min*
 
 **4.1** Luba Ubuntus RDP: *Settings* → *System* → *Remote Desktop* → *Remote Login* (määra kasutajanimi ja parool). Ava tulemüür, kui see on sees:
 
@@ -145,6 +155,8 @@ Ava DigiDoc4 ja Firefoxis lehe id.ee kontrolliteenus.
 
 ## 5. osa. Kali Linux
 
+*Ajakulu: umbes 30 min*
+
 > [!WARNING]
 > **Tee see osa ainult isoleeritud laborivõrgus ja ainult masinatega, mille õpetaja on lubanud.**
 
@@ -175,6 +187,8 @@ sudo nmap -sV -O SIHT_IP
 > **K10.** Kas skaneerimist oli serveri poolelt näha? Miks peab testimiseks alati olema luba?
 
 ## 6. osa. WSL
+
+*Ajakulu: umbes 90 min*
 
 Tee see osa oma Windows 11 arvutis või laboris Windowsi VM-is (vajab pesastatud virtualiseerimist, vt teooria punkt 29.9).
 
@@ -258,6 +272,8 @@ ssh kasutaja@SERVER_IP
 > **K14.** Milliseid kursuse mooduleid saaks WSL-is täielikult läbi teha ja milliseid mitte? Too kummastki vähemalt kaks näidet ja põhjenda.
 
 ## 7. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K15.** Joonista Ubuntu töölaua kihid riistvarast rakendusteni ja märgi, millised programmid sinu masinas igal kihil töötavad.
 

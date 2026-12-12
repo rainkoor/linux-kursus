@@ -43,7 +43,7 @@ Kursuse läbinud õppija:
 7. haldab kettaid, failisüsteeme ja LVM-i;
 8. selgitab Linuxi alglaadimise ja kerneli toimimise põhimõtteid;
 9. paigaldab, seadistab ja turvab levinud serveriteenuseid;
-10. kasutab konteinereid, Giti ja automatiseerimisvahendeid ning kirjeldab infrastruktuuri koodina;
+10. hoiab skripte ja seadistusi Gitis, ajastab korduvaid töid (cron, systemd taimerid) ja käitab teenuseid konteinerites;
 11. jälgib süsteemide jõudlust ja tervist ning seadistab seire;
 12. planeerib varunduse ja taastamise ning dokumenteerib süsteemi nii, et keegi teine saab selle üle võtta.
 
@@ -437,7 +437,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 | Tase | Eeldused | Maht | Näited |
 |---|---|---|---|
-| **Edasijõudnud** | süvendusosa (moodulid 12–23) | 16 h | veebirakenduse platvorm, Ansible'iga hallatav serveripark, labori infrastruktuuriteenused, konteinerplatvorm |
+| **Edasijõudnud** | süvendusosa (moodulid 12–23) | 16 h | veebirakenduse platvorm, Ansible'iga hallatav serveripark (eeldab valikmoodulit 25), labori infrastruktuuriteenused, konteinerplatvorm |
 | **Meister** | süvendusosa + valikmoodulid | 24–32 h | kõrge kättesaadavusega teenus, virtualiseerimisplatvorm koodina, kooli võrk ja kasutajahaldus, turvaseire, Kubernetese platvorm |
 
 Projektide juurde kuuluvad kirjalik dokumentatsioon (Git-hoidlas) ja esitlus.

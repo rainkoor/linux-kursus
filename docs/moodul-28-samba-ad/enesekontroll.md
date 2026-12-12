@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Enamik domeeniprobleeme on DNS, kellaaeg või SSSD vahemälu." markdown>
+
+**1.** Miks peavad domeenis kellad olema sünkroonis?
+
+- Logide ilu pärast
+- Kerberos lükkab tagasi piletid, kui kellad erinevad liiga palju
+- DNS ei tööta muidu
+- Rühmapoliitika nõuab seda
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`samba-tool domain provision` loob uue domeeni; `kinit` küsib Kerberose pileti." markdown>
+
+**2.** Millise käsuga liidetakse Linuxi masin domeeniga?
+
+- `samba-tool domain provision`
+- `realm join`
+- `kinit`
+- `net use`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Klient leiab domeenikontrolleri DNS-i SRV-kirjetest." markdown>
+
+**3.** Mida peab Windowsi klient kasutama DNS-serverina, et domeeniga liituda?
+
+- Avalikku DNS-i (nt 1.1.1.1)
+- Domeenikontrollerit
+- Ruuterit
+- DNS-i pole vaja
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Millised tehnoloogiad moodustavad Active Directory? Mis on igaühe roll?

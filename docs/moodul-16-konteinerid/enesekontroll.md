@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="Seepärast käivitub konteiner sekunditega, kuid ei saa käitada teise operatsioonisüsteemi kernelit." markdown>
+
+**1.** Mille poolest erineb konteiner virtuaalmasinast?
+
+- Konteiner jagab hosti kernelit, virtuaalmasinal on oma kernel
+- Konteiner on alati turvalisem
+- Konteiner vajab oma operatsioonisüsteemi paigaldust
+- Vahet ei ole
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Püsivad andmed hoia köites." markdown>
+
+**2.** Mis juhtub konteineris loodud andmetega, kui konteiner kustutatakse ja andmed pole köites (`-v`)?
+
+- Need salvestatakse pilti
+- Need kaovad
+- Need kopeeritakse koju
+- Need jäävad registrisse
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Kõigepealt hosti port, siis konteineri port." markdown>
+
+**3.** Mida teeb `-p 8080:80` käsus `podman run`?
+
+- Hosti port 8080 suunatakse konteineri pordile 80
+- Konteiner kuulab pordil 8080
+- Piirab konteineri 80 protsessiga
+- Konteineri port 8080 suunatakse hosti pordile 80
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on konteineril ja virtuaalmasinal?

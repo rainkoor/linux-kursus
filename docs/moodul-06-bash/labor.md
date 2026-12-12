@@ -10,6 +10,8 @@
 | **Kestus** | 5 × 90 minutit |
 | **Vajalik** | Debiani virtuaalmasin, `sudo` õigusega kasutaja. Laboritöö 2 logifail `~/labor02/juurdepaas.log` (kui seda pole, loo see uuesti laboritöö 2 punkti 1.2 järgi) |
 | **Eesmärk** | Kirjutada töökindlaid Bashi skripte tüüpiliste haldusülesannete jaoks |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-06.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-06.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Esitamine:** kõik skriptid kataloogis `~/bin` ning aruanne küsimuste **K1–K16** vastustega. Skriptid peavad olema ka 7. osas loodud Git-hoidlas. Iga skript peab läbima ShellCheck'i kontrolli ilma vigade ja hoiatusteta. Infotaseme märkused (*info*, nt SC2012) on lubatud, kui oskad selgitada, miks sa need teadlikult alles jätsid. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@
 ---
 
 ## 1. osa. Ettevalmistus
+
+*Ajakulu: umbes 55 min*
 
 **1.1** Paigalda ShellCheck ja loo skriptide kataloog:
 
@@ -71,7 +75,7 @@ echo "Kasutaja on $USER"
 
 ```bash
 alias ll='ls -lh'
-alias ports='sudo ss -tulpn'
+alias ports='sudo ss -tulpn'     # kuulavad pordid (ss õpid moodulis 7)
 alias jf='journalctl -f'
 mkcd() { mkdir -p "$1" && cd "$1"; }
 ```
@@ -82,6 +86,8 @@ Laadi see (`source ~/.bashrc`) ja proovi: `ll`, `type ll`, `mkcd ~/proov/a/b && 
 
 ## 2. osa. Argumendid ja tingimused
 
+*Ajakulu: umbes 50 min*
+
 ### Skript `tervita`
 
 Kirjuta skript `~/bin/tervita`, mis:
@@ -91,7 +97,7 @@ Kirjuta skript `~/bin/tervita`, mis:
 3. tervitab kellaajast sõltuvalt: enne kella 12 „Tere hommikust“, 12–18 „Tere päevast“, hiljem „Tere õhtust“;
 4. lisab tänase kuupäeva kujul `pp.kk.aaaa`.
 
-```text
+```console
 $ tervita Mari
 Tere päevast, Mari! Täna on 08.11.2026.
 $ tervita
@@ -100,7 +106,12 @@ $ echo $?
 1
 ```
 
-Vihje: `date +%H` annab tunni, `date +%d.%m.%Y` kuupäeva.
+<details>
+<summary>Vihje</summary>
+
+`date +%H` annab tunni, `date +%d.%m.%Y` kuupäeva.
+
+</details>
 
 > **K3.** Kuidas kontrollisid, kas argument on olemas? Miks on oluline, et veateade läheb standardveaväljundisse ja väljumiskood on 1?
 
@@ -111,7 +122,7 @@ Kirjuta skript `~/bin/failiinfo`, mis saab **ükskõik kui palju** teid argument
 - kas see on tavaline fail (koos suurusega baitides), kataloog (koos kirjete arvuga), muu fail või seda pole olemas (viimane veaväljundisse);
 - kas sinul on sellele lugemis-, kirjutus- ja käivitusõigus.
 
-```text
+```console
 $ failiinfo /etc/hostname /tmp /olematu
 /etc/hostname: tavaline fail, 7 baiti
   loetav
@@ -122,7 +133,12 @@ $ failiinfo /etc/hostname /tmp /olematu
 /olematu: ei ole olemas
 ```
 
-Vihjed: `for tee in "$@"`, `[ -f ]`, `[ -d ]`, `[ -e ]`, `[ -r ]`, `stat -c %s`, `ls -A | wc -l`.
+<details>
+<summary>Vihjed</summary>
+
+`for tee in "$@"`, `[ -f ]`, `[ -d ]`, `[ -e ]`, `[ -r ]`, `stat -c %s`, `ls -A | wc -l`.
+
+</details>
 
 > **K4.** Käivita `failiinfo /etc/shadow /usr/bin/passwd /dev/null`. Selgita tulemust.
 
@@ -130,9 +146,11 @@ Vihjed: `for tee in "$@"`, `[ -f ]`, `[ -d ]`, `[ -e ]`, `[ -r ]`, `stat -c %s`,
 
 ## 3. osa. Tsüklid ja failist lugemine: kasutajate loomine
 
+*Ajakulu: umbes 65 min*
+
 Kooli IT-tugi saab igal sügisel uute õppijate nimekirja. Kirjuta skript, mis loob kasutajad automaatselt.
 
-**3.1** Loo fail `~/kasutajad.csv`:
+**3.1** Loo fail `~/kasutajad.csv`. Kui lõid moodulis 2 harjutusfailid, on see fail olemas: `cp ~/harjutus/kasutajad.csv ~/`. Muidu loo see redaktoriga või *here document*'iga (moodul 2, punkt 2.3):
 
 ```text
 kasutajanimi,eesnimi,perenimi,grupp
@@ -152,7 +170,8 @@ kkask,Kati,Kask,turundus
 7. lõpus kirjutab, mitu kasutajat loodi ja mitu jäeti vahele;
 8. **toetab võtit `-n` (proovirežiim)**, mille korral käske ei käivitata, vaid ainult kuvatakse.
 
-Vihjed:
+<details>
+<summary>Vihjed</summary>
 
 ```bash
 while IFS=, read -r kasutaja eesnimi perenimi grupp; do
@@ -179,6 +198,8 @@ kaivita() {
 kaivita useradd -m ...
 ```
 
+</details>
+
 **3.3** Testi kõigepealt proovirežiimis, seejärel päriselt ja siis veel kord päriselt:
 
 ```bash
@@ -200,6 +221,8 @@ Kui `sudo` ei leia sinu skripti, kasuta täielikku teed: `sudo ~/bin/loo_kasutaj
 
 ## 4. osa. Funktsioonid: varundus koos rotatsiooniga
 
+*Ajakulu: umbes 50 min*
+
 Kirjuta skript `~/bin/varunda`, mis varundab kataloogi ja hoiab alles ainult viimased N varukoopiat.
 
 Nõuded:
@@ -212,19 +235,22 @@ Nõuded:
 6. kustutab vanimad varukoopiad nii, et alles jääb `ARV` uusimat;
 7. logib iga sammu.
 
-```text
+```console
 $ varunda ~/labor02 2
 2026-11-08 17:03:54 Varundan /home/mari/labor02 -> /home/mari/varukoopiad/labor02-2026-11-08-170354.tar.gz
 2026-11-08 17:03:54 Valmis, suurus 4.0K
 ```
 
-Vihjed:
+<details>
+<summary>Vihjed</summary>
 
 - `"${VARUNDUS_SIHT:-$HOME/varukoopiad}"`, `"${2:-5}"`;
 - täisarvu kontroll: `[[ "$arv" =~ ^[0-9]+$ ]]`;
 - `basename` ja `dirname` annavad tee viimase osa ja ülejäänu;
 - `tar -czf ARHIIV -C ÜLEMKATALOOG KATALOOGINIMI` - nii ei salvestata arhiivi absoluutset teed;
 - vanimate leidmine: `ls -1t` sorteerib uusimast vanimani, `tail -n +K` alustab K-ndast reast.
+
+</details>
 
 **4.1** Testi:
 
@@ -257,6 +283,8 @@ Kopeeri selleks skript kataloogi `/usr/local/bin` ja loo kataloog `/srv/varundus
 
 ## 5. osa. case: logianalüüsi tööriist
 
+*Ajakulu: umbes 35 min*
+
 Kirjuta skript `~/bin/logianalyys`, mis teeb laboritöö 2 analüüsid ühe tööriistaga:
 
 ```text
@@ -277,7 +305,7 @@ Nõuded:
 - kontrolli, et logifail on loetav;
 - käsk `kokku` kuvab päringute arvu, unikaalsete IP-de arvu, vigade arvu ja andmemahu.
 
-```text
+```console
 $ logianalyys kokku ~/labor02/juurdepaas.log
 Päringuid kokku:    20
 Unikaalseid IP-sid: 6
@@ -285,13 +313,20 @@ Vigu (4xx/5xx):     7
 Andmemaht (baiti):  191548
 ```
 
-Vihje: `awk '$9 >= 400' fail` valib read, kus 9. väli on vähemalt 400. Mitmerealise teksti väljastamiseks sobib *here document* (`cat <<EOF ... EOF`).
+<details>
+<summary>Vihje</summary>
+
+`awk '$9 >= 400' fail` valib read, kus 9. väli on vähemalt 400. Mitmerealise teksti väljastamiseks sobib *here document* (`cat <<EOF ... EOF`, moodul 2, punkt 2.3).
+
+</details>
 
 > **K10.** Miks on `case` siin parem kui `if`-`elif`-ahel?
 
 ---
 
 ## 6. osa. Vigade leidmine ja parandamine
+
+*Ajakulu: umbes 35 min*
 
 **6.1** Loo fail `~/vigane.sh`:
 
@@ -332,6 +367,8 @@ bash -x ~/vigane.sh "/tmp/minu varu"
 ---
 
 ## 7. osa. Skriptid Git-hoidlasse
+
+*Ajakulu: umbes 115 min*
 
 **7.1** Paigalda Git ja seadista see:
 

@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Klient laadib alglaadimisfaili alla ja käivitab selle." markdown>
+
+**1.** Mida ütleb DHCP-server PXE-kliendile?
+
+- Ainult IP-aadressi
+- TFTP-serveri ja alglaadimisfaili nime
+- Juurkasutaja parooli
+- iSCSI LUN-i numbri
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="iSCSI jagab plokkseadet; failisüsteem ei tea teisest kirjutajast." markdown>
+
+**2.** Kas sama iSCSI LUN-i võib kasutada kaks tavalise failisüsteemiga klienti korraga?
+
+- Jah, nagu NFS-i
+- Ei - kaks klienti, kes kirjutavad sama failisüsteemi korraga, rikuvad selle
+- Jah, kui mõlemad on Linuxid
+- Ainult lugemiseks ja kirjutamiseks korraga
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Koos PXE-ga saab paigaldada kümneid masinaid korraga." markdown>
+
+**3.** Milleks on paigalduse vastustefail (kickstart, preseed, autoinstall)?
+
+- Paigaldus vastab küsimustele ise - masin paigaldub ilma käsitsi tegevuseta
+- Võrgu kiirendamiseks
+- Varukoopia tegemiseks
+- TFTP-serveri asendamiseks
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Milliseid DHCP-valikuid vajab PXE?
@@ -103,7 +142,7 @@ Fail, mis vastab paigaldaja küsimustele ette, et paigaldus toimuks ilma inimese
 <details>
 <summary>Vastus</summary>
 
-Fail on loetav kõigile, kes pääsevad veebiserverisse (ja jääb sageli paigaldatud masinasse alles). Vastustefail paigaldab vajalikud paketid ja SSH-võtme; liitmise teeb pärast käivitust Ansible, mille parool on Vaultis (või kasutatakse ühekordset liitumisparooli).
+Fail on loetav kõigile, kes pääsevad veebiserverisse (ja jääb sageli paigaldatud masinasse alles). Vastustefail paigaldab vajalikud paketid ja SSH-võtme; domeeniga liidetakse masin alles pärast esimest käivitust eraldi sammuna (`realm join`), kus administraator sisestab parooli või kasutatakse ühekordset liitumisparooli. Suuremas mahus teeb seda automatiseerimisvahend, mille saladused hoitakse krüpteeritult (nt Ansible Vault, valikmoodul 25).
 
 </details>
 

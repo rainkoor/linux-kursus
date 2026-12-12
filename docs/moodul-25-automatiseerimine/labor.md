@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Laboritöö 16 AlmaLinuxi masin koos Git-hoidlaga `~/infra`, varasemate laboritööde Debiani ja Ubuntu masinad. 2. osa jaoks oma arvuti VirtualBoxi ja Vagrantiga |
 | **Eesmärk** | Seadistada mitu serverit korraga Ansible'iga, jagada kood rollideks, testida seda ja luua korratav laborikeskkond |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-25.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-25.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K11**. Esita ka oma Git-hoidla (`git log --oneline --graph` väljund). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@ Tähised: `DEBIAN_IP`, `UBUNTU_IP`, `ALMA_IP`, `kasutaja` - asenda oma väärtus
 ---
 
 ## 1. osa. Ansible
+
+*Ajakulu: umbes 225 min*
 
 Seadistad Ansible'iga korraga Debiani ja Ubuntu masina: lisad ühised tööriistad, sisselogimisteate ja nginx-i saidi pordil 8090.
 
@@ -219,6 +223,8 @@ git push
 
 ## 2. osa. Vagrant (valikuline, oma arvutis)
 
+*Ajakulu: umbes 15 min*
+
 **2.1** Paigalda oma arvutisse VirtualBox ja Vagrant ning loo teooria punkti 25.3 Vagrantfile'iga kolm masinat:
 
 ```bash
@@ -234,6 +240,8 @@ vagrant ssh debian -c "hostnamectl"
 ---
 
 ## 3. osa. Rollid ja testimine
+
+*Ajakulu: umbes 80 min*
 
 Teed 1. osa mänguraamatust rolli, viid muutujad õigetesse failidesse ja testid koodi (teooria punkt 25.4).
 
@@ -314,6 +322,8 @@ ja käivita idempotentsuse kontroll uuesti. Seejärel paranda ülesanne nii, et 
 ---
 
 ## 4. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K9.** Võrdle laboritöid 15–19 (käsitsi seadistatud server) ja selle laboritöö 1. osa (Ansible). Kui kaua kuluks kummalgi viisil 20 ühesuguse serveri seadistamiseks? Millised on automatiseerimise eelised ja puudused?
 

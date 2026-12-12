@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Laboritööde 17-19 server ja Ubuntu klient, oma arvuti Windowsi failihalduriga, varunduseks teine Debiani masin `debian2` (lisaülesanne) |
 | **Eesmärk** | Lisada serverile failijagamine Linuxile ja Windowsile, seadistada ühiskaust ja varundus ning dokumenteerida valmis server |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-21.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-21.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K15** ja esita 7. osas koostatud serveri dokumentatsioon. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@ Tähised on samad mis laboritöös 17 (`SERVER_IP`, `KLIENT_IP`, `VORK`, `lab.ex
 
 ## 0. osa. Ettevalmistus
 
+*Ajakulu: umbes 10 min*
+
 ```bash
 sudo apt install nfs-kernel-server samba restic acl
 ```
@@ -26,6 +30,8 @@ sudo apt install nfs-kernel-server samba restic acl
 ---
 
 ## 1. osa. NFS
+
+*Ajakulu: umbes 60 min*
 
 **1.1** Seadista serveris NFS-jagamine `/srv/nfs/jagatud` ainult oma laborivõrgule (lugemis- ja kirjutusõigusega). Pane sinna testfail.
 
@@ -74,6 +80,8 @@ nfsstat -m
 
 ## 2. osa. autofs
 
+*Ajakulu: umbes 25 min*
+
 **2.1** Eemalda Ubuntu kliendis 1. osas lisatud NFS-rida failist `/etc/fstab` (kommenteeri välja) ja haagi jagamine lahti (`sudo umount /mnt/nfs`).
 
 **2.2** Seadista autofs nii, et jagamine haagitakse kataloogi `/mnt/kool/jagatud` alles siis, kui seda kasutatakse, ja haagitakse lahti 60 sekundi tegevusetuse järel (teooria punkt 21.3):
@@ -94,6 +102,8 @@ sleep 70; findmnt /mnt/kool/jagatud
 ---
 
 ## 3. osa. Samba
+
+*Ajakulu: umbes 55 min*
 
 **3.1** Loo serveris Samba jagamine `jagatud` grupile `smbkasutajad` (vt teooria punkt 21.4). Lisa oma kasutaja gruppi ja määra Samba parool.
 
@@ -137,6 +147,8 @@ Vaata serveris faili omanikku: `ls -l /srv/samba/jagatud/linux-smb.txt`.
 
 ## 4. osa. Ühiskaust õpetajatele
 
+*Ajakulu: umbes 20 min*
+
 **4.1** Loo serveris grupid `opetajad` ja `juhtkond` ning kaks testkasutajat (nt `ain` ja `kati`) gruppi `opetajad`. Loo kataloog `/srv/jagatud/opetajad`, mille õigused on seadistatud teooria punkti 21.5 järgi: SGID, grupil `opetajad` täisõigused (ka vaikimisi ACL-iga), grupil `juhtkond` ainult lugemisõigus.
 
 **4.2** Jaga kataloog Sambaga nimega `opetajad` (`valid users = @opetajad @juhtkond`, `inherit acls = yes`, prügikast `vfs objects = recycle`). Määra testkasutajatele Samba paroolid.
@@ -154,6 +166,8 @@ ls -la /srv/jagatud/opetajad/.prugikast/
 ---
 
 ## 5. osa. Prindiserver
+
+*Ajakulu: umbes 65 min*
 
 Päris printerit laboris ei ole, seepärast kasutame virtuaalset PDF-printerit. Kõik muu (jagamine, kliendid, järjekord) on sama mis päris printeriga (teooria punkt 21.8).
 
@@ -204,6 +218,8 @@ sudo cupsenable PDF
 ---
 
 ## 6. osa. Kogu serveri varundus ja taastamine
+
+*Ajakulu: umbes 90 min*
 
 Kooli väikeserver on nüüd valmis: veebisait (laboritöö 17), andmebaas (18), DNS (19) ja failijagamised. Varunda kõik moodulis 9 õpitud viisil.
 
@@ -271,6 +287,8 @@ curl https://kool.lab.example/opilased.php
 
 ## 7. osa. Dokumentatsioon
 
+*Ajakulu: umbes 10 min*
+
 **7.1** Kirjuta serveri dokumentatsioon faili `/root/SERVER.md` Markdownis. Kasuta allolevat malli ja täida kõik osad.
 
 ```markdown
@@ -308,7 +326,7 @@ curl https://kool.lab.example/opilased.php
 
 > **K14.** Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
 
-> **K15.** Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 25.)
+> **K15.** Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus valikmoodulisse 25.)
 
 
 ---
@@ -351,7 +369,7 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 - **K12.** *(punkt 6.5)* Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)
 - **K13.** *(punkt 7.1)* Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?
 - **K14.** *(punkt 7.1)* Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
-- **K15.** *(punkt 7.1)* Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 25.)
+- **K15.** *(punkt 7.1)* Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus valikmoodulisse 25.)
 <!-- /kysimused -->
 
 ---

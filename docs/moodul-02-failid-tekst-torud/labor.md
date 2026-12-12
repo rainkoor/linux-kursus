@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Debiani virtuaalmasin (sama, mis laboritöös 1), ligipääs SSH kaudu |
 | **Eesmärk** | Harjutada redaktoreid, ümbersuunamist, torusid, tekstitöötlust, failide otsimist ja arhiveerimist |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-02.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-02.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kus küsitakse käsku, kirjuta üles kogu käsk. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@
 ---
 
 ## 1. osa. Ettevalmistus ja redaktorid
+
+*Ajakulu: umbes 60 min*
 
 **1.1** Loo töökataloog ja liigu sinna:
 
@@ -54,7 +58,7 @@ cat > juurdepaas.log <<'EOF'
 EOF
 ```
 
-Konstruktsioon `<<'EOF' ... EOF` (*here document*) suunab kõik read kuni sõnani `EOF` käsu sisendiks.
+Konstruktsioon `<<'EOF' ... EOF` (*here document*) suunab kõik read kuni sõnani `EOF` käsu sisendiks. Seda selgitab teooria punkt 2.3. Sama logifail on ka mooduli [harjutusfailides](index.md#harjutusfailid) (`~/harjutus/juurdepaas.log`); kui lõid need juba, piisab käsust `cp ~/harjutus/juurdepaas.log .`
 
 Iga logirea väljad (tühikuga eraldatult):
 
@@ -80,6 +84,8 @@ Kontrolli käsuga `cat markmed.txt`.
 ---
 
 ## 2. osa. Ümbersuunamine
+
+*Ajakulu: umbes 30 min*
 
 **2.1** Lisa märkmetesse praegune kuupäev ja kellaaeg:
 
@@ -117,6 +123,8 @@ cat vead.txt
 ---
 
 ## 3. osa. Logi analüüs
+
+*Ajakulu: umbes 40 min*
 
 Kasuta selles osas faili `juurdepaas.log`. Ehita ahelaid järk-järgult: lisa üks käsk korraga ja vaata tulemust.
 
@@ -189,6 +197,8 @@ Kasuta `echo` ja ümbersuunamisi `>` ning `>>`.
 
 ## 4. osa. Süsteemifailide uurimine
 
+*Ajakulu: umbes 10 min*
+
 **4.1** Kuva failist `/etc/passwd` ainult kasutajanimed ja nende kestad (väljad 1 ja 7).
 
 **4.2** Leia, millised kasutajad saavad sisse logida, st nende kest lõpeb sõnaga `bash`.
@@ -202,6 +212,8 @@ Kasuta `echo` ja ümbersuunamisi `>` ning `>>`.
 ---
 
 ## 5. osa. Failide otsimine ja viidad
+
+*Ajakulu: umbes 15 min*
 
 **5.1** Leia kataloogist `/etc` kõik failid, mille nimi lõpeb laiendiga `.conf`, ja loenda need.
 
@@ -226,6 +238,8 @@ Kirjuta faili `markmed-koopia.txt` lõppu uus rida ja vaata seejärel faili `mar
 ---
 
 ## 6. osa. Varundamine
+
+*Ajakulu: umbes 15 min*
 
 **6.1** Loo kataloogist `~/labor02` pakitud arhiiv `~/labor02-varu.tar.gz`.
 

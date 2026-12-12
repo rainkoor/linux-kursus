@@ -4,9 +4,12 @@
 
 # Moodul 21. Faili- ja prindiserverid
 
-**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu, Windows · **Eeldused:** moodulid 1–19 (eriti 3, 9 ja 12)
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu, Windows · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[19](../moodul-19-dns/index.md) (eriti [3](../moodul-03-kasutajad-oigused/index.md), [9](../moodul-09-varundus/index.md) ja [12](../moodul-12-raid-zfs/index.md))
 
 Failiserver on üks vanimaid ja levinumaid serveriülesandeid: ühised kaustad õpetajatele, kodukataloogid kesksel serveril, tarkvara paigaldusfailid, varukoopiate hoidla. Selles moodulis jagame faile Linuxile (NFS) ja Windowsile (Samba), haagime neid automaatselt, seadistame ühiskaustade õigused ja varunduse ning võrdleme isehallatavat serverit valmis NAS-lahendusega. Mooduli lõpus on kooli väikeserver valmis ja dokumenteerime selle.
+
+> [!NOTE]
+> **Päriselust:** Õpetajad tahavad ühist kausta, kuhu pääseb ligi nii Windowsi, Linuxi kui ka macOS-i arvutist, ning serveritel on vaja jagatud kataloogi. Samba ja NFS on selle jaoks kõige levinumad lahendused.
 
 ## Õpiväljundid
 
@@ -22,7 +25,7 @@ Mooduli läbinud õppija:
 - dokumenteerib serveri seadistuse ning koostab käsiraamatu (*runbook*) ja otsuste logi.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -58,6 +61,8 @@ flowchart LR
     end
     M <-- "NFSv4 üle TCP" --> N
 ```
+
+*Joonise kirjeldus:* NFS: server jagab kataloogi (failis `/etc/exports`), kerneli NFS-server kuulab portil 2049; klient haagib jagamise oma kataloogi ja programmid kasutavad seda nagu kohalikke faile.
 
 <details>
 <summary>Loe lähemalt: NFS-i versioonid</summary>
@@ -617,6 +622,23 @@ AlmaLinuxis tuleb lisaks arvestada SELinuxiga (moodul 14): Samba jagamised (`sam
 | Varundus | `apt install restic` | `RESTIC_REPOSITORY`, taimer | `restic snapshots`, taastamistest |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [3.10 Erilised õigused](../moodul-03-kasutajad-oigused/index.md#310-erilised-õigused) - SGID ühiskataloogis
+- [3.12 Täpsemad õigused: ACL](../moodul-03-kasutajad-oigused/index.md#312-täpsemad-õigused-acl) - ACL-id
+- [8.5 Püsiv haakimine: /etc/fstab](../moodul-08-kettad-lvm/index.md#85-püsiv-haakimine-etcfstab) - võrgukettad `/etc/fstab`-is
+- [9.9 restic: krüpteeritud ja deduplitseeriv varundus](../moodul-09-varundus/index.md#99-restic-krüpteeritud-ja-deduplitseeriv-varundus) - restic failiserveri varunduses
+- [14.2 SELinux (AlmaLinux)](../moodul-14-mac-audit/index.md#142-selinux-almalinux) - SELinux ja jagatud kataloogid
+
+**Kasutatakse edasi:**
+
+- [28.5 Domeeni haldus: samba-tool](../moodul-28-samba-ad/index.md#285-domeeni-haldus-samba-tool) (valikmoodul) - Samba AD domeenikontroller
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - NFS jagatud salvestusena Proxmoxis
+<!-- /seosed -->
 
 ## Lisamaterjal
 

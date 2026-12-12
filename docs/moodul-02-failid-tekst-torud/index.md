@@ -4,7 +4,10 @@
 
 # Moodul 2. Failid, tekst ja torud
 
-**Maht:** 9 tundi (8 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodul 1
+**Maht:** 9 tundi (8 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodul [1](../moodul-01-sissejuhatus/index.md)
+
+> [!NOTE]
+> **Päriselust:** Veebileht on öösel aeglane olnud ja juht küsib hommikul: „millised IP-aadressid tegid kõige rohkem päringuid?“. Logifailis on pool miljonit rida. Üks torust kokku pandud käsurida (`grep`, `cut`, `sort`, `uniq -c`) annab vastuse sekunditega.
 
 ## Õpiväljundid
 
@@ -21,7 +24,7 @@ Mooduli läbinud õppija:
 - võrdleb faile (`diff`), rakendab paiku (`patch`) ja edastab käskude väljundi argumentideks (`xargs`).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -97,6 +100,145 @@ Kui kirjutad skripti, mis peab töötama igal pool, kasuta ainult POSIX-võtmeid
 
 </details>
 
+### Harjutusfailid
+
+Selle mooduli näited kasutavad väikeseid harjutusfaile: väljamõeldud Haapsalu õppekooli nimesid, hindeid, logisid ja seadistusfaile. Samad failid tulevad tagasi ka hilisemates moodulites (kasutajate loomine moodulis 3, skriptid moodulis 6, varundus moodulis 9). Failide loetelu ja kasutuskohad on lisas [Harjutusfailid](../lisad/harjutusfailid.md).
+
+Loo failid kohe alguses: kopeeri kogu plokk ja kleebi terminali. Iga `cat > fail <<'EOF'` kirjutab järgnevad read kuni sõnani `EOF` faili - seda nimetatakse *here document*'iks ja selgitame seda punktis 2.3.
+
+<details>
+<summary>Harjutusfailide loomise plokk (10 faili, kopeeri tervikuna)</summary>
+
+<!-- harjutusfailid -->
+```bash
+mkdir -p ~/harjutus && cd ~/harjutus
+cat > nimed.txt <<'EOF'
+Mari
+Jaan
+Kati
+Mati
+Liis
+Jaan
+Toomas
+Mari
+Anna
+Kati
+Mari
+Peeter
+EOF
+cat > numbrid.txt <<'EOF'
+5
+10
+100
+2
+33
+7
+1000
+21
+EOF
+cat > hinded.csv <<'EOF'
+eesnimi,perenimi,ryhm,aine,hinne
+Mari,Maasikas,IT24,Linux,5
+Jaan,Tamm,IT24,Linux,4
+Kati,Kask,IT24,Linux,3
+Mati,Mets,IT25,Linux,5
+Liis,Lepp,IT25,Linux,2
+Mari,Maasikas,IT24,Võrgud,4
+Jaan,Tamm,IT24,Võrgud,5
+Kati,Kask,IT24,Võrgud,4
+Mati,Mets,IT25,Võrgud,3
+Liis,Lepp,IT25,Võrgud,5
+EOF
+cat > logi.txt <<'EOF'
+2026-11-03 08:00:01 INFO  teenus kaivitus
+2026-11-03 08:00:02 INFO  andmebaasiga uhendatud
+2026-11-03 08:15:44 WARNING ketas on 81% tais
+2026-11-03 09:02:10 ERROR ei saa kirjutada faili /var/lib/rakendus/puhver
+2026-11-03 09:02:11 INFO  proovin uuesti
+2026-11-03 09:02:12 error kirjutamine ebaonnestus teist korda
+2026-11-03 10:30:00 INFO  varundus algas
+2026-11-03 10:31:27 INFO  varundus lopetatud
+2026-11-03 12:45:03 WARNING aeglane paring: 2,4 s
+2026-11-03 13:00:00 INFO  login fail: kasutaja jtamm, vale parool
+2026-11-03 13:00:05 INFO  kasutaja jtamm logis sisse
+2026-11-03 16:59:59 ERROR uhendus andmebaasiga katkes
+EOF
+cat > tekst.txt <<'EOF'
+# Haapsalu õppekooli serverite märkmed
+# Read, mis algavad trellidega, on kommentaarid
+server1    vana    Debian     12
+server2    uus     Ubuntu     24.04
+server3    vana    AlmaLinux  9
+# NB! vana tähendab, et server ootab uuendust
+server4    uus     Debian     13
+server5    uus     AlmaLinux  10
+Kontakt: it@oppekool.example, telefon 4471234
+Paigaldatud 2023 ja 2025, järgmine uuendus 2027
+Vana server viiakse üle uuele riistvarale
+EOF
+cat > juurdepaas.log <<'EOF'
+10.0.83.121 - - [03/Nov/2026:08:12:01 +0200] "GET /index.html HTTP/1.1" 200 5120
+10.0.83.134 - - [03/Nov/2026:08:12:45 +0200] "GET /tunniplaan.html HTTP/1.1" 200 8340
+10.0.0.7 - - [03/Nov/2026:08:13:02 +0200] "GET /admin HTTP/1.1" 403 512
+10.0.83.121 - - [03/Nov/2026:08:14:10 +0200] "GET /pildid/logo.png HTTP/1.1" 200 20480
+10.0.83.155 - - [03/Nov/2026:08:15:33 +0200] "GET /kontakt.html HTTP/1.1" 200 3072
+10.0.0.7 - - [03/Nov/2026:08:16:01 +0200] "GET /wp-login.php HTTP/1.1" 404 256
+10.0.0.7 - - [03/Nov/2026:08:16:02 +0200] "GET /phpmyadmin HTTP/1.1" 404 256
+10.0.0.7 - - [03/Nov/2026:08:16:03 +0200] "GET /.env HTTP/1.1" 404 256
+10.0.83.134 - - [03/Nov/2026:08:20:17 +0200] "GET /index.html HTTP/1.1" 200 5120
+10.0.83.188 - - [03/Nov/2026:09:01:44 +0200] "POST /login HTTP/1.1" 302 128
+10.0.83.188 - - [03/Nov/2026:09:01:45 +0200] "GET /oppija/hinded HTTP/1.1" 200 9216
+10.0.83.121 - - [03/Nov/2026:09:30:00 +0200] "GET /tunniplaan.html HTTP/1.1" 200 8340
+172.16.5.2 - - [03/Nov/2026:10:05:12 +0200] "GET /index.html HTTP/1.1" 200 5120
+172.16.5.2 - - [03/Nov/2026:10:05:13 +0200] "GET /uudised HTTP/1.1" 500 1024
+10.0.83.155 - - [03/Nov/2026:10:44:51 +0200] "GET /tunniplaan.html HTTP/1.1" 200 8340
+10.0.0.7 - - [03/Nov/2026:11:00:00 +0200] "GET /admin/config.php HTTP/1.1" 404 256
+10.0.83.134 - - [03/Nov/2026:11:15:22 +0200] "GET /pildid/kool.jpg HTTP/1.1" 200 102400
+10.0.83.188 - - [03/Nov/2026:12:02:09 +0200] "GET /oppija/tunniplaan HTTP/1.1" 200 7168
+172.16.5.2 - - [03/Nov/2026:12:30:41 +0200] "GET /uudised HTTP/1.1" 500 1024
+10.0.83.121 - - [03/Nov/2026:13:10:05 +0200] "GET /index.html HTTP/1.1" 200 5120
+EOF
+cat > serverid.txt <<'EOF'
+localhost
+127.0.0.1
+EOF
+cat > vana.conf <<'EOF'
+# Veebirakenduse seadistus
+port = 8080
+logitase = info
+andmebaas = /var/lib/rakendus/andmed.db
+max_uhendusi = 50
+EOF
+cat > uus.conf <<'EOF'
+# Veebirakenduse seadistus
+port = 8443
+logitase = info
+andmebaas = /var/lib/rakendus/andmed.db
+max_uhendusi = 200
+tls = sees
+EOF
+cat > kasutajad.csv <<'EOF'
+kasutajanimi,eesnimi,perenimi,grupp
+mmaasikas,Mari,Maasikas,tarkvara
+jtamm,Jaan,Tamm,tarkvara
+kkask,Kati,Kask,turundus
+EOF
+ls -l
+```
+<!-- /harjutusfailid -->
+
+</details>
+
+Kui midagi läks sassi (nt `sed -i` muutis faili), käivita plokk uuesti - failid luuakse algsel kujul. Ploki kopeerimise asemel võid kasutada allalaaditavat skripti [loo-harjutusfailid.sh](../harjutused/loo-harjutusfailid.sh), mis teeb sama:
+
+```bash
+curl -fsSLO https://rainkoor.github.io/linux-kursus/harjutused/loo-harjutusfailid.sh
+less loo-harjutusfailid.sh        # loe enne käivitamist läbi, mida skript teeb!
+bash loo-harjutusfailid.sh
+```
+
+Edaspidi eeldavad selle mooduli näited, et oled kataloogis `~/harjutus` (`cd ~/harjutus`). Näited, mis kasutavad süsteemi faile (`/etc/passwd`, `/etc`), töötavad igas kataloogis.
+
 ## 2.2 Tekstiredaktorid
 
 > [!TIP]
@@ -112,7 +254,7 @@ Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta t
 nano fail.txt
 ```
 
-<!-- PILT: ../pildid/m02-nano.png | nano, avatud fail `/etc/hosts`, allservas otseteed (^O, ^X, ^W) -->
+![nano, avatud fail `/etc/hosts`, allservas otseteed (^O, ^X, ^W)](../pildid/m02-nano.png)
 
 | Klahv | Tegevus |
 |---|---|
@@ -126,7 +268,7 @@ nano fail.txt
 
 ### vim
 
-<!-- PILT: ../pildid/m02-vim-reziimid.png | vim sisestusrežiimis: allservas `-- INSERT --`, failis paar muudetud rida -->
+![vim sisestusrežiimis: allservas `-- INSERT --`, failis paar muudetud rida](../pildid/m02-vim-reziimid.png)
 
 **vi** on olemas peaaegu igas UNIX-i süsteemis, ka siis, kui midagi muud pole paigaldatud. **vim** on selle täiustatud versioon. vim on võimas, kuid harjumatu, sest sellel on mitu **režiimi**:
 
@@ -168,7 +310,7 @@ Vim-i õppimiseks sobivad:
 ## 2.3 Standardvood ja ümbersuunamine
 
 > [!TIP]
-> **Lühidalt:** Igal programmil on sisend (0), väljund (1) ja veateated (2). `>` kirjutab väljundi faili üle, `>>` lisab lõppu, `2>` suunab veateated.
+> **Lühidalt:** Igal programmil on sisend (0), väljund (1) ja veateated (2). `>` kirjutab väljundi faili üle, `>>` lisab lõppu, `2>` suunab veateated. `<<'EOF'` annab käsule sisendiks mitu rida otse terminalist või skriptist.
 
 Igal programmil on kolm **standardvoogu**:
 
@@ -185,6 +327,8 @@ flowchart LR
     P -- "2 stderr" --> E["🖥️ ekraan<br>või fail (2> fail)"]
 ```
 
+*Joonise kirjeldus:* Programmil on kolm voogu: sisend 0 (klaviatuur või `< fail`), väljund 1 (ekraan või `> fail`) ja veateated 2 (ekraan või `2> fail`).
+
 Väljundit ja veateateid näed ekraanil koos, kuid need on kaks erinevat voogu. Neid saab **ümber suunata**:
 
 | Tähis | Tegevus |
@@ -195,18 +339,33 @@ Väljundit ja veateateid näed ekraanil koos, kuid need on kaks erinevat voogu. 
 | `käsk > fail 2>&1` | Suuna väljund ja veateated samasse faili |
 | `käsk &> fail` | Sama, Bashi lühikuju |
 | `käsk < fail` | Loe sisend failist |
+| `käsk <<'EOF'` … `EOF` | Loe sisend järgmistelt ridadelt kuni sõnani `EOF` (*here document*) |
 
 Näited:
 
 ```bash
 ls -l /etc > failid.txt              # salvesta väljund faili
-date >> logi.txt                     # lisa kuupäev logi lõppu
+date >> kuupaevad.txt                # lisa kuupäev faili lõppu
 echo "Tere" > tervitus.txt           # kirjuta tekst faili
 ls /olematu 2> vead.txt              # salvesta veateade
 find / -name "*.conf" 2> /dev/null   # peida veateated
 ```
 
 **`/dev/null`** on eriline fail, mis neelab kõik sinna kirjutatu. Seda kasutatakse soovimatu väljundi kõrvaldamiseks.
+
+### Mitu rida korraga: here document
+
+Mitmerealise faili loomiseks ilma redaktorita annab kest käsule sisendiks järgmised read kuni lõpusõnani:
+
+```bash
+cat > ostud.txt <<'EOF'
+leib
+piim
+juust
+EOF
+```
+
+`cat` loeb sisendit ja `>` kirjutab selle faili `ostud.txt`. Lõpusõna `EOF` (*end of file*) on kokkulepe - võib kasutada ka muud sõna, peaasi, et see on oma real üksinda. Ülakomad (`'EOF'`) tähendavad, et kest ei asenda tekstis muutujaid ega erimärke: tekst läheb faili täpselt nii, nagu see on kirjutatud. Seda kasutame kursusel palju - harjutusfailide (punkt 2.1), seadistusfailide ja skriptide loomiseks. Juurkasutajale kuuluvasse faili kirjutamiseks vt `sudo tee` (punkt 2.4).
 
 > [!WARNING]
 > **Hoiatus:** `>` kirjutab faili üle ilma küsimata. `ls > tähtis.txt` kustutab faili `tähtis.txt` varasema sisu. Kui tahad lisada, kasuta `>>`.
@@ -237,6 +396,8 @@ flowchart LR
     E --> F["🖥️ ekraan"]
 ```
 
+*Joonise kirjeldus:* Toru ahel: `cat` annab kõik logiread, `cut` jätab alles IP-aadressid, `sort` sorteerib, `uniq -c` loendab ja `sort -rn` paneb sagedasemad ette.
+
 Näited:
 
 ```bash
@@ -254,6 +415,8 @@ ls -l /etc | tee failid.txt | wc -l
 ```
 
 Käsk `tee` kirjutab sisendi faili ja annab selle ka edasi. Võti `-a` lisab faili lõppu.
+
+`tee` aitab ka siis, kui fail kuulub juurkasutajale: `echo "rida" | sudo tee -a /etc/fail`. Lihtsalt `sudo echo "rida" >> /etc/fail` ei tööta, sest ümbersuunamise teeb sinu enda kest, mitte `sudo`. `sudo`-st on lähemalt juttu moodulis 3, punkt 3.4.
 
 ## 2.5 Teksti töötlemine
 
@@ -280,7 +443,7 @@ grep -n bash /etc/passwd             # näita reanumbreid
 grep -c bash /etc/passwd             # loe vastete arv
 grep -r "Listen" /etc/ 2>/dev/null   # otsi kõigist failidest rekursiivselt
 grep -w root /etc/passwd             # ainult terve sõna
-grep -o "[0-9]*" fail.txt            # näita ainult vastet, mitte tervet rida
+grep -o "[0-9]*" tekst.txt           # näita ainult vastet, mitte tervet rida
 ```
 
 ### sort ja uniq - sorteerimine ja kordused
@@ -301,6 +464,25 @@ sort nimed.txt | uniq -c             # loenda iga rea esinemised
 sort nimed.txt | uniq -d             # ainult korduvad read
 ```
 
+Proovi harjutusfailidega - miks annavad `sort` ja `sort -n` erineva järjekorra?
+
+```console
+$ sort nimed.txt | uniq -c | sort -rn | head -3
+      3 Mari
+      2 Kati
+      2 Jaan
+$ sort numbrid.txt | head -4          # tähestiku järgi: „100“ < „2“, sest „1“ < „2“
+10
+100
+1000
+2
+$ sort -n numbrid.txt | head -4       # arvude järgi
+2
+5
+7
+10
+```
+
 Väga levinud muster on „mis esineb kõige sagedamini“:
 
 ```bash
@@ -310,8 +492,8 @@ sort | uniq -c | sort -rn | head
 ### wc - loendamine
 
 ```bash
-wc fail.txt                          # read, sõnad, baidid
-wc -l fail.txt                       # ainult read
+wc nimed.txt                         # read, sõnad, baidid: 12 12 64 nimed.txt
+wc -l logi.txt                       # ainult read
 ls /etc | wc -l                      # mitu faili on kataloogis /etc
 ```
 
@@ -320,7 +502,8 @@ ls /etc | wc -l                      # mitu faili on kataloogis /etc
 ```bash
 cut -d: -f1 /etc/passwd              # 1. väli (kasutajanimed)
 cut -d: -f1,7 /etc/passwd            # 1. ja 7. väli
-cut -c1-10 fail.txt                  # märgid 1–10
+cut -d, -f1,5 hinded.csv             # CSV-failist eesnimi ja hinne
+cut -c1-10 logi.txt                  # märgid 1–10 (logi kuupäev)
 ```
 
 Võti `-d` määrab eraldaja ja `-f` välja numbri. `cut` sobib, kui eraldaja on üks kindel märk. Tühikutega joondatud väljundi jaoks sobib paremini `awk` (vt allpool).
@@ -331,7 +514,7 @@ Võti `-d` määrab eraldaja ja `-f` välja numbri. `cut` sobib, kui eraldaja on
 echo "tere" | tr 'a-z' 'A-Z'         # TERE
 echo "a:b:c" | tr ':' '\n'           # iga väli eraldi reale
 tr -d '\r' < windows.txt > linux.txt # eemalda Windowsi reavahetuse märgid
-tr -s ' ' < fail.txt                 # asenda mitu tühikut üheks
+tr -s ' ' < tekst.txt                # asenda mitu tühikut üheks
 ```
 
 ### awk - väike sissejuhatus
@@ -344,9 +527,28 @@ awk -F: '{print $1}' /etc/passwd     # sama mis cut -d: -f1
 awk -F: '$3 >= 1000 {print $1}' /etc/passwd   # kasutajad, kelle UID >= 1000
 ```
 
-`$1`, `$2` jne on väljad, `-F` määrab eraldaja (vaikimisi tühikud).
+`$1`, `$2` jne on väljad, `-F` määrab eraldaja (vaikimisi tühikud). Tingimus enne loogelisi sulge valib read, mida töödeldakse:
+
+```console
+$ awk -F, '$5 == 5 {print $1, $2, $4}' hinded.csv     # kes said viie ja millises aines?
+Mari Maasikas Linux
+Mati Mets Linux
+Jaan Tamm Võrgud
+Liis Lepp Võrgud
+```
 
 ### Näide: tööriistade kombineerimine
+
+Kellelt tuli veebiserverisse kõige rohkem päringuid (sama ahel nagu punkti 2.4 joonisel)?
+
+```console
+$ awk '{print $1}' juurdepaas.log | sort | uniq -c | sort -rn | head -3
+      5 10.0.0.7
+      4 10.0.83.121
+      3 172.16.5.2
+```
+
+Aadress `10.0.0.7` küsis lehti nagu `/wp-login.php`, `/phpmyadmin` ja `/.env` - nii näeb välja automaatne turvaaukude otsimine. Päris veebiserveri logis (`/var/log/nginx/access.log`, moodul 17) leiad samade käskudega samasuguseid ridu ja moodul 13 näitab, kuidas `fail2ban` selliseid aadresse automaatselt blokeerib.
 
 Millised kested on süsteemis kasutusel ja kui paljudel kasutajatel?
 
@@ -399,7 +601,7 @@ Näited:
 grep '^#' /etc/ssh/sshd_config               # kommentaariread
 grep -v '^#' /etc/ssh/sshd_config | grep -v '^$'   # ilma kommentaaride ja tühjade ridadeta
 grep -E 'error|fail' logi.txt                 # error või fail
-grep -E '^[0-9]{1,3}\.[0-9]{1,3}\.' logi.txt  # read, mis algavad IP-aadressi moodi
+grep -E '^[0-9]{1,3}\.[0-9]{1,3}\.' juurdepaas.log  # read, mis algavad IP-aadressi moodi
 ```
 
 > [!NOTE]
@@ -410,15 +612,17 @@ grep -E '^[0-9]{1,3}\.[0-9]{1,3}\.' logi.txt  # read, mis algavad IP-aadressi mo
 `sed` muudab teksti voos. Kõige levinum on asendamine:
 
 ```bash
-sed 's/vana/uus/' fail.txt           # asenda igal real esimene vaste
-sed 's/vana/uus/g' fail.txt          # asenda kõik vasted
-sed -i 's/vana/uus/g' fail.txt       # muuda faili otse
-sed -n '5,10p' fail.txt              # näita ridu 5–10
-sed '/^#/d' fail.txt                 # kustuta kommentaariread
+sed 's/vana/uus/' tekst.txt          # asenda igal real esimene vaste
+sed 's/vana/uus/g' tekst.txt         # asenda kõik vasted
+sed -i 's/vana/uus/g' tekst.txt      # muuda faili otse
+sed -n '5,10p' tekst.txt             # näita ridu 5–10
+sed '/^#/d' tekst.txt                # kustuta kommentaariread
 ```
 
 > [!WARNING]
-> **Hoiatus:** `sed -i` muudab faili kohe. Proovi muster enne ilma võtmeta `-i` läbi ja tee olulisest failist koopia.
+> **Hoiatus:** `sed -i` muudab faili kohe. Proovi muster enne ilma võtmeta `-i` läbi ja tee olulisest failist koopia (`sed -i.bak …` teeb selle ise: algne fail jääb nimega `tekst.txt.bak`).
+
+Pane tähele: `sed 's/vana/uus/' tekst.txt` ei muuda viimase rea sõna „Vana“ - regulaaravaldised on tõstutundlikud. Tõstutundetu asendus on GNU `sed`-is `s/vana/uus/I`.
 
 ## 2.7 Failide otsimine
 
@@ -535,10 +739,11 @@ tar -cJf varu.tar.xz kataloog/       # xz-pakkimine (väiksem, aeglasem)
 ### gzip ja muud
 
 ```bash
-gzip fail.log                        # pakib, tulemuseks fail.log.gz (algne kaob)
-gunzip fail.log.gz                   # pakib lahti
-zcat fail.log.gz                     # näita pakitud faili sisu
-zgrep error fail.log.gz              # otsi pakitud failist
+cp logi.txt vana.log                 # harjutamiseks koopia
+gzip vana.log                        # pakib, tulemuseks vana.log.gz (algne kaob)
+zcat vana.log.gz                     # näita pakitud faili sisu
+zgrep -i error vana.log.gz           # otsi pakitud failist
+gunzip vana.log.gz                   # pakib lahti
 ```
 
 Vanemad logifailid on sageli pakitud (`syslog.2.gz`), seetõttu on `zcat` ja `zgrep` väga kasulikud.
@@ -564,6 +769,25 @@ diff <(ssh debian1 cat /etc/hosts) /etc/hosts       # võrdle teise masinaga
 ```
 
 Ühtses vormingus tähendab `-` eemaldatud rida ja `+` lisatud rida (sama vorming on Gitis, moodul 6).
+
+Harjutusfailidega:
+
+```console
+$ diff -u vana.conf uus.conf
+--- vana.conf
++++ uus.conf
+@@ -1,5 +1,6 @@
+ # Veebirakenduse seadistus
+-port = 8080
++port = 8443
+ logitase = info
+ andmebaas = /var/lib/rakendus/andmed.db
+-max_uhendusi = 50
++max_uhendusi = 200
++tls = sees
+```
+
+Rida `@@ -1,5 +1,6 @@` ütleb, et vana faili read 1-5 vastavad uue faili ridadele 1-6. Tühikuga algavad read on muutumata kontekst. (Päriselt on `---` ja `+++` ridadel ka failide muutmise aeg.)
 
 ### patch - muudatuse rakendamine
 
@@ -688,6 +912,24 @@ Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldise
 | `mc`, `mcedit` | Failihaldur Midnight Commander ja selle redaktor |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.8 Liikumine failisüsteemis](../moodul-01-sissejuhatus/index.md#18-liikumine-failisüsteemis) - liikumine failisüsteemis ja failiteed
+- [1.9 Failid ja kataloogid](../moodul-01-sissejuhatus/index.md#19-failid-ja-kataloogid) - failide ja kataloogide loomine, kopeerimine ja kustutamine
+
+**Kasutatakse edasi:**
+
+- [5.7 Logid: journalctl](../moodul-05-protsessid-teenused/index.md#57-logid-journalctl) - `journalctl` väljundi filtreerimine `grep`-iga
+- [6.7 Tsüklid](../moodul-06-bash/index.md#67-tsüklid) - skriptid loevad harjutusfaile rea kaupa ja kasutavad samu torusid
+- [6.14 Git](../moodul-06-bash/index.md#614-git) - `diff -u` vorming on ka Giti muudatuste vorming
+- [9.6 tar: arhiiv varukoopiana](../moodul-09-varundus/index.md#96-tar-arhiiv-varukoopiana) - `tar` varundusvahendina koos õiguste ja juurdekasvuga
+- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - logifailid ja journald, mida filtreerid samade käskudega
+- [17.2 Veebiserver nginx](../moodul-17-veebiserverid/index.md#172-veebiserver-nginx) - nginx-i juurdepääsulogi on sama vorminguga nagu harjutusfail `juurdepaas.log`
+<!-- /seosed -->
 
 ## Lisamaterjal
 

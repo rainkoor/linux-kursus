@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Ubuntu virtuaalmasin, ligipääs SSH kaudu kasutajana, kellel on `sudo` õigus |
 | **Eesmärk** | Harjutada kasutajate ja gruppide haldust, õigusi, jagatud katalooge ja `sudo` reegleid |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-03.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-03.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kus küsitakse käsku, kirjuta üles kogu käsk. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -28,6 +30,8 @@
 ---
 
 ## 1. osa. Tutvumine
+
+*Ajakulu: umbes 25 min*
 
 **1.1** Uuri oma kasutajat:
 
@@ -68,6 +72,8 @@ sudo passwd -S root
 ---
 
 ## 2. osa. Gruppide ja kasutajate loomine
+
+*Ajakulu: umbes 35 min*
 
 **2.1** Loo grupid `tarkvara` ja `turundus`.
 
@@ -119,6 +125,8 @@ ls -l /home
 
 ## 3. osa. Õigused kodukataloogis
 
+*Ajakulu: umbes 10 min*
+
 **3.1** Proovi, kas `kati` näeb kasutaja `mari` kodukataloogi sisu:
 
 ```bash
@@ -142,6 +150,8 @@ sudo -iu mari bash -c 'echo "Salajane plaan" > plaan.txt; ls -l plaan.txt; umask
 ---
 
 ## 4. osa. Osakondade kataloogid
+
+*Ajakulu: umbes 30 min*
 
 Loo järgmine struktuur:
 
@@ -190,6 +200,8 @@ ls -l /srv/firma
 
 ## 5. osa. Õiguste testimine
 
+*Ajakulu: umbes 20 min*
+
 Iga testi puhul **ennusta enne käivitamist**, kas see õnnestub, ja kirjuta ennustus ning tegelik tulemus aruandesse.
 
 | Nr | Test | Käsk |
@@ -214,6 +226,8 @@ ls -l /srv/firma/tarkvara/
 ---
 
 ## 6. osa. Piiratud sudo õigus
+
+*Ajakulu: umbes 30 min*
 
 Toomas peab saama süsteemi uuendada, kuid mitte midagi muud halduriõigustes teha.
 
@@ -260,6 +274,8 @@ sudo journalctl _COMM=sudo | tail -5
 ---
 
 ## 7. osa. Muudatused ja koristamine
+
+*Ajakulu: umbes 15 min*
 
 **7.1** Jaan läheb üle turundusse. Lisa ta gruppi `turundus` ja eemalda grupist `tarkvara`. Kontrolli käsuga `id jaan`.
 

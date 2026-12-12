@@ -4,7 +4,7 @@
 
 # Moodul 9. Varundus ja taastamine
 
-**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu · **Eeldused:** moodulid 1–8
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[8](../moodul-08-kettad-lvm/index.md)
 
 > [!WARNING]
 > **Varukoopia, mida ei ole proovitud taastada, ei ole varukoopia.**
@@ -12,6 +12,9 @@
 Iga süsteemihaldur kaotab kunagi andmeid: ketas rikneb, keegi kustutab vale kataloogi, uuendus rikub seadistuse või lunavara krüpteerib serveri. Vahe on selles, kas see on ebameeldiv pärastlõuna või asutuse katastroof. Selles moodulis paneme kokku varem õpitu - `tar` (moodul 2), `rsync` ja SSH (moodul 7), skriptid (moodul 6), taimerid (moodul 5) ja kettad (moodul 8) - ning ehitame töökindla varunduse, mida oskame ka **taastada**.
 
 Teenuste (veebisait, andmebaas, DNS, failiserver) eripärad on süvendusosa moodulites 17-21 - igaühes on oma alalõik varunduse kohta.
+
+> [!NOTE]
+> **Päriselust:** Õpetaja kustutas kogemata terve kursuse hindamistabeli kausta või lunavara krüpteeris failiserveri. Küsimus pole „kas“, vaid „millal“ - ja siis loeb ainult see, kas varukoopia on olemas ja kas taastamist on kunagi proovitud.
 
 ## Õpiväljundid
 
@@ -26,7 +29,7 @@ Mooduli läbinud õppija:
 - teeb taastamistesti ja dokumenteerib taastamise sammud.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -66,6 +69,8 @@ flowchart LR
     O --> K2[("Koopia 2<br>teises hoones või pilves,<br>muudetamatu")]
     K1 -. "2 eri andmekandjat" .- K2
 ```
+
+*Joonise kirjeldus:* 3-2-1: originaal serveris, esimene koopia teisel kettal või serveris samas kohas ja teine koopia teises hoones või pilves, eelistatult muudetamatuna.
 
 Lunavara vastu on oluline, et vähemalt üks koopia oleks **muudetamatu** või **võrgust eraldatud** - muidu krüpteerib ründaja ka varukoopiad.
 
@@ -144,6 +149,20 @@ sudo tar --acls --xattrs -czpf /varu/kodu-$(date +%F).tar.gz     --exclude='*/.c
 ```bash
 sudo tar --listed-incremental=/varu/kodu.snar -czpf /varu/kodu-0-taiel.tar.gz /home   # esimene: täis
 sudo tar --listed-incremental=/varu/kodu.snar -czpf /varu/kodu-1.tar.gz /home         # järgmised: ainult muutused
+```
+
+Proovi juurdekasvu ohutult mooduli 2 [harjutusfailidega](../moodul-02-failid-tekst-torud/index.md#harjutusfailid) (`~/harjutus`): muuda üht faili ja vaata, mis teise arhiivi läheb.
+
+```console
+$ cd ~ && mkdir -p varu
+$ tar --listed-incremental=varu/h.snar -czf varu/h-0.tar.gz harjutus
+$ echo "Tõnis" >> harjutus/nimed.txt
+$ tar --listed-incremental=varu/h.snar -czf varu/h-1.tar.gz harjutus
+$ tar -tzf varu/h-0.tar.gz | wc -l       # täisvarundus: kataloog ja 10 faili
+11
+$ tar -tzf varu/h-1.tar.gz               # juurdekasv: ainult muutunud fail
+harjutus/
+harjutus/nimed.txt
 ```
 
 ## 9.7 rsync: koopia teise masinasse
@@ -371,6 +390,28 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 | Taastamistest | Varunduse ainus tõeline kontroll |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.9 Arhiveerimine ja pakkimine](../moodul-02-failid-tekst-torud/index.md#29-arhiveerimine-ja-pakkimine) - `tar` arhiivid
+- [3.12 Täpsemad õigused: ACL](../moodul-03-kasutajad-oigused/index.md#312-täpsemad-õigused-acl) - õiguste ja ACL-ide säilitamine
+- [5.8 Ülesannete ajastamine](../moodul-05-protsessid-teenused/index.md#58-ülesannete-ajastamine) - ajastamine systemd taimeriga
+- [6.11 Töökindlad skriptid](../moodul-06-bash/index.md#611-töökindlad-skriptid) - töökindel skript (`set -euo pipefail`, lukk, logi)
+- [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-võtmed varukoopia saatmiseks teise masinasse
+- [8.7 LVM](../moodul-08-kettad-lvm/index.md#87-lvm) - LVM-i hetktõmmised
+
+**Kasutatakse edasi:**
+
+- [12.2 ZFS](../moodul-12-raid-zfs/index.md#122-zfs) - ZFS-i hetktõmmised ja replikatsioon
+- [17.9 Veebiserveri varundus](../moodul-17-veebiserverid/index.md#179-veebiserveri-varundus) - veebiserveri varundus
+- [18.7 Andmebaaside turvalisus ja varundus](../moodul-18-andmebaasid/index.md#187-andmebaaside-turvalisus-ja-varundus) - andmebaaside varundus (`mysqldump`, `pg_dump`)
+- [19.9 DNS-i seadistuse varundus](../moodul-19-dns/index.md#199-dns-i-seadistuse-varundus) - DNS-i seadistuse varundus
+- [21.9 Failiserveri varundus](../moodul-21-failiserverid/index.md#219-failiserveri-varundus) - failiserveri varundus restic'uga
+- [33.8 Turvalisus, varundus ja rikked](../moodul-33-sertifikaadikeskus/index.md#338-turvalisus-varundus-ja-rikked) (valikmoodul) - CA võtmete varundus
+<!-- /seosed -->
 
 ## Lisamaterjal
 

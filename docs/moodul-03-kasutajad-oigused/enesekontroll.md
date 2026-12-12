@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="6 = 4+2 = rw, 4 = r, 0 = mitte midagi. Järjekord on omanik, grupp, teised." markdown>
+
+**1.** Mida tähendab `chmod 640 fail`?
+
+- Omanik loeb ja kirjutab, grupp loeb, teised mitte midagi
+- Omanik loeb, kirjutab ja käivitab, grupp loeb, teised loevad
+- Kõik võivad lugeda, ainult omanik kirjutab
+- Omanik loeb, grupp kirjutab, teised mitte midagi
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`-G` ilma `-a`-ta asendab kõik lisagrupid. Lisamiseks kasuta alati `usermod -aG`." markdown>
+
+**2.** Mis juhtub, kui käivitad `usermod -G tarkvara mari` **ilma** võtmeta `-a`?
+
+- Mari lisatakse gruppi tarkvara, muu jääb samaks
+- Mari lisagrupid asendatakse - ta võib kaotada nt grupi `sudo`
+- Käsk annab vea, sest `-a` on kohustuslik
+- Grupp tarkvara luuakse ja Mari saab selle omanikuks
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="SGID kataloogil pärandab grupi. Ainult enda failide kustutamine on sticky bit; omaniku õigustega käivitamine on SUID." markdown>
+
+**3.** Mida teeb SGID-bitt **kataloogil** (nt `chmod 2770 /srv/yhine`)?
+
+- Kataloogi saavad kasutada ainult juurkasutajad
+- Igaüks võib kustutada ainult enda faile
+- Uued failid saavad kataloogi grupi, mitte looja põhigrupi
+- Kataloogis olevad programmid käivituvad omaniku õigustega
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on vähima õiguse põhimõte? Too näide.

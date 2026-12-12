@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="Kubernetes on mõeldud mitme serveri jaoks." markdown>
+
+**1.** Millal piisab Kubernetese asemel Compose'ist või Quadletist?
+
+- Kui teenuseid on vähe ja need töötavad ühes serveris
+- Mitte kunagi
+- Kui rakendus vajab mitut serverit ja automaatset taastumist
+- Kui on vaja Ingressi
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kaitse tuleb õigustest ja andmebaasi krüpteerimisest." markdown>
+
+**2.** Kas Kubernetese Secret on vaikimisi krüpteeritud?
+
+- Jah, alati
+- Ei - see on ainult base64-kodeeritud
+- Ainult k3s-is
+- Ainult Helmi korral
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Podide arvu muudab `kubectl scale`, sõlme tühjendab `kubectl drain`." markdown>
+
+**3.** Mida teeb `kubectl rollout undo`?
+
+- Kustutab Deploymenti
+- Võtab viimase uuenduse tagasi
+- Suurendab podide arvu
+- Tühjendab sõlme
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Milliseid probleeme lahendab konteinerite orkestreerimine võrreldes Quadleti või Compose'iga ühes masinas? Millal Kubernetest ei tasu kasutada?

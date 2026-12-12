@@ -4,7 +4,7 @@
 
 # Moodul 26. E-posti server
 
-**Maht:** 10 tundi · **Laboritöö:** Ubuntu (server), Debian (DNS), Ubuntu töölaud (klient, valikuline) · **Eeldused:** moodulid 1–23 (eriti 13, 17, 19 ja 23) · **Valikmoodul**
+**Maht:** 10 tundi · **Laboritöö:** Ubuntu (server), Debian (DNS), Ubuntu töölaud (klient, valikuline) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[23](../moodul-23-seire/index.md) (eriti [13](../moodul-13-turvalisus/index.md), [17](../moodul-17-veebiserverid/index.md), [19](../moodul-19-dns/index.md) ja [23](../moodul-23-seire/index.md)) · **Valikmoodul**
 
 > [!NOTE]
 > **Süsteemihalduri vaade e-postile.** See moodul näitab, kuidas e-posti server Linuxis kokku pannakse ja kuidas see DNS-i, TLS-i ja turvalisusega seotud on. Eesmärk on töötav laboriserver ja e-posti toimimise mõistmine - mitte suure e-posti teenuse täielik valdamine.
@@ -15,6 +15,9 @@ E-post on üks vanimaid ja kõige laiemalt kasutatud internetiteenuseid. Paljud 
 
 > [!NOTE]
 > **Oma e-posti server internetis** nõuab püsivat avalikku IP-aadressi koos pöördkirjega, puhast mainet (aadress ei tohi olla mustas nimekirjas), korrektseid DNS-kirjeid ja pidevat hooldust. Paljud teenusepakkujad blokeerivad koduühendustes pordi 25. Laboris töötame sisevõrgu domeeniga `lab.example`, kus neid piiranguid pole.
+
+> [!NOTE]
+> **Päriselust:** Serverid peavad saatma hoiatusi ja aruandeid e-postiga ning väikeettevõte võib vajada oma postiserverit. Kui SPF, DKIM ja DMARC on valesti seadistatud, maanduvad kirjad rämpsposti kaustas või ei jõua üldse kohale.
 
 ## Õpiväljundid
 
@@ -30,7 +33,7 @@ Mooduli läbinud õppija:
 - varundab e-posti serveri.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -49,6 +52,8 @@ flowchart LR
     C -- "LMTP / kohalik" --> E["MDA: Dovecot<br>postkast Maildir"]
     F["Jaan<br>MUA: telefon"] -- "IMAP 993<br>TLS" --> E
 ```
+
+*Joonise kirjeldus:* Kirja teekond: Mari postiklient saadab kirja oma serverisse (port 587, autentimine ja TLS); server leiab DNS-i MX-kirjest saaja serveri ja saadab kirja sinna (port 25); Dovecot paneb kirja postkasti ja Jaan loeb seda IMAP-iga (port 993).
 
 | Lühend | Nimi | Ülesanne | Näited |
 |---|---|---|---|
@@ -81,7 +86,7 @@ Need võivad erineda (nt postiloendid, Bcc). Rämpspostitajad võltsivad sageli 
 
 SMTP on tekstiprotokoll, mida saab ka käsitsi „rääkida“:
 
-```text
+```console
 $ nc mail.lab.example 25
 220 mail.lab.example ESMTP Postfix (Ubuntu)
 EHLO klient.lab.example
@@ -131,6 +136,8 @@ flowchart TB
     M -- "jah" --> OK["postkasti"]
     M -- "ei" --> P["DMARC-poliitika:<br>none / quarantine / reject"]
 ```
+
+*Joonise kirjeldus:* Saaja kontroll: SPF vaatab, kas saatja IP on lubatud, DKIM kontrollib allkirja, DMARC nõuab, et vähemalt üks läbiks ja domeen klapiks; kui ei klapi, otsustab DMARC-poliitika (none, quarantine või reject).
 
 - **SPF** (`v=spf1 mx -all`): kirju võivad saata domeeni MX-serverid; `-all` - kõik teised mitte (`~all` - pehme keeld).
 - **DKIM**: saatev server allkirjastab päised ja sisu privaatvõtmega; avalik võti on DNS-is valija (*selector*) nime all.
@@ -406,6 +413,19 @@ Maildiri vorming (üks fail kirja kohta) on varundamiseks mugav: muutunud on ain
 | `swaks`, `openssl s_client -starttls smtp`, `curl imaps://` | Testimine |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [13.4 fail2ban](../moodul-13-turvalisus/index.md#134-fail2ban) - fail2ban
+- [17.3 TLS ja HTTPS](../moodul-17-veebiserverid/index.md#173-tls-ja-https) - TLS-sertifikaadid
+- [19.3 Kirjete tüübid](../moodul-19-dns/index.md#193-kirjete-tüübid) - MX-, TXT- ja PTR-kirjed
+- [23.8 Teavitused e-postiga: Postfix relee](../moodul-23-seire/index.md#238-teavitused-e-postiga-postfix-relee) - Postfix releena teavitustele
+
+**Kasutatakse edasi:** see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.
+<!-- /seosed -->
 
 ## Lisamaterjal
 

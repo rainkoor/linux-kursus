@@ -4,10 +4,13 @@
 
 # Moodul 27. Kataloogiteenused: OpenLDAP
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid 1–7, 13–21 · **Valikmoodul**
+**Maht:** 8 tundi · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[7](../moodul-07-vork-ssh/index.md), [13](../moodul-13-turvalisus/index.md)–[21](../moodul-21-failiserverid/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **HKHK õppijale:** Kataloogiteenuseid ja LDAP-i käsitletakse HKHK-s teistes ainetes või eriprojektides, mis seovad õpitud ained tervikuks. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.
+
+> [!NOTE]
+> **Päriselust:** Viie serveri peal on igaühel oma kasutajad ja paroolid. Kui töötaja lahkub, tuleb ta kõigist eraldi eemaldada. Keskne kataloogiteenus (LDAP) annab ühe kasutajakonto kõigile masinatele.
 
 ## Õpiväljundid
 
@@ -23,7 +26,7 @@ Mooduli läbinud õppija:
 - varundab ja taastab LDAP-kataloogi.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -345,6 +348,8 @@ flowchart LR
     SSSD --> L["LDAP-server"]
 ```
 
+*Joonise kirjeldus:* SSSD: sisselogimine (`login`, `ssh`) käib PAM-i kaudu ja kasutajainfo päringud (`id`, `ls -l`) NSS-i kaudu SSSD-ni, mis küsib andmed LDAP-serverilt.
+
 - **NSS** (*Name Service Switch*) - „kes on kasutaja 10001?“ (`/etc/nsswitch.conf`: `passwd: files sss`);
 - **PAM** (*Pluggable Authentication Modules*) - „kas parool on õige?“, „loo kodukataloog“.
 
@@ -465,6 +470,21 @@ Seepärast paigaldatakse selles moodulis OpenLDAP-server Debiani ja AlmaLinux on
 | Varundus | `slapcat -n 0`, `slapcat -n 1`, `slapadd` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.1 Harjutusfailid](../moodul-02-failid-tekst-torud/index.md#harjutusfailid) - CSV-failid: LAM impordib kasutajaid CSV-st (vrd harjutusfail `kasutajad.csv`)
+- [3.2 Kasutajad](../moodul-03-kasutajad-oigused/index.md#32-kasutajad) - kasutajad ja grupid Linuxis
+- [17.3 TLS ja HTTPS](../moodul-17-veebiserverid/index.md#173-tls-ja-https) - TLS
+- [24.2 Võrgu ülesehitus](../moodul-24-opnsense/index.md#242-võrgu-ülesehitus) - laborivõrk
+
+**Kasutatakse edasi:**
+
+- [28.1 Mis on Active Directory?](../moodul-28-samba-ad/index.md#281-mis-on-active-directory) - Active Directory
+<!-- /seosed -->
 
 ## Lisamaterjal
 

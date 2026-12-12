@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Debiani ja Ubuntu virtuaalmasin samas võrgus (laboritöö 7), SSH-võtmed Debianist Ubuntusse, laboritöö 6 skript `varunda` |
 | **Eesmärk** | Varundada ja taastada `tar`-i, `rsync`-i ja restic'uga, automatiseerida varundus ning teha taastamistest |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-09.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-09.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K12** ja lisa 7. osas koostatud varundusplaan. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -23,6 +25,8 @@ Laboris kasutatavad tähised:
 ---
 
 ## 0. osa. Ettevalmistus
+
+*Ajakulu: umbes 55 min*
 
 **0.1** Loo Debianis „asutuse andmed“, mida hakkad varundama:
 
@@ -75,6 +79,8 @@ Host varuserver
 
 ## 1. osa. tar: täisvarundus ja üksiku faili taastamine
 
+*Ajakulu: umbes 25 min*
+
 **1.1** Lisa ühele failile ACL (moodul 3) ja tee täisvarundus (teooria punkt 9.6):
 
 ```bash
@@ -103,6 +109,8 @@ sudo cp -a /tmp/taaste/srv/andmed/raamatupidamine/eelarve.txt /srv/andmed/raamat
 
 ## 2. osa. Juurdekasvuga varundus
 
+*Ajakulu: umbes 15 min*
+
 **2.1** Tee tar-iga juurdekasvu ahel (teooria punkt 9.6):
 
 ```bash
@@ -120,6 +128,8 @@ sudo tar -tzvf /varu/inc-1.tar.gz
 ---
 
 ## 3. osa. rsync teise masinasse
+
+*Ajakulu: umbes 35 min*
 
 **3.1** Kopeeri andmed varuserverisse (teooria punkt 9.7):
 
@@ -159,6 +169,8 @@ ls -li /varu/aeg/1/pildid/suur.bin /varu/aeg/2/pildid/suur.bin
 ---
 
 ## 4. osa. Varundusskript ja taimer
+
+*Ajakulu: umbes 50 min*
 
 **4.1** Loo skript `/usr/local/sbin/varunda-andmed` teooria punkti 9.8 eeskujul: varundab `/etc`, `/home` ja `/srv/andmed` kataloogi `/varu/igaoine`, kontrollib arhiivi, kustutab üle 7 päeva vanad koopiad ja logib `logger -t varundus` abil. Lisa skripti lõppu koopia saatmine varuserverisse:
 
@@ -213,6 +225,8 @@ cat /var/log/varundus-VIGA
 
 ## 5. osa. restic
 
+*Ajakulu: umbes 30 min*
+
 **5.1** Loo kohalik restic'u hoidla ja tee kaks varundust (teooria punkt 9.9):
 
 ```bash
@@ -246,6 +260,8 @@ sudo -E restic check
 
 ## 6. osa. Katastroof ja taastamistest
 
+*Ajakulu: umbes 25 min*
+
 **6.1** Märgi üles kellaaeg. Simuleeri katastroofi Debianis:
 
 ```bash
@@ -273,6 +289,8 @@ date
 ---
 
 ## 7. osa. Varundusplaan
+
+*Ajakulu: umbes 10 min*
 
 **7.1** Kirjuta oma Debiani masina varundusplaan (Markdown, 1 lk):
 

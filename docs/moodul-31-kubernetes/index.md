@@ -4,7 +4,7 @@
 
 # Moodul 31. Kubernetes: k3s
 
-**Maht:** 10 tundi · **Laboritöö:** Debian (kolm sõlme) · **Eeldused:** moodulid 1–17, soovitatavalt 22 ja 30 · **Valikmoodul**
+**Maht:** 10 tundi · **Laboritöö:** Debian (kolm sõlme) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[17](../moodul-17-veebiserverid/index.md), soovitatavalt [22](../moodul-22-pxe-iscsi/index.md) ja [30](../moodul-30-virtualiseerimine/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **Sissejuhatav moodul.** Kubernetes on selgelt edasijõudnute teema: lai ja keeruline valdkond, mille valdamine võtab aastaid. See moodul on mõeldud õppijale, kes **ei tea Kubernetesest veel midagi**, ja annab esimese sissevaate Linuxi administraatori vaatenurgast: miks orkestreerimist vaja on, kuidas klaster on üles ehitatud ning kuidas väikest k3s klastrit paigaldada, kasutada ja hooldada. Eesmärk on, et põhimõisted (pod, Deployment, Service, Ingress) oleksid tuttavad ja Kubernetes ei tunduks võõras - mitte Kubernetese, rakenduste arenduse ega pilveplatvormide valdamine.
@@ -12,6 +12,9 @@
 > **HKHK õppijale:** konteinerite orkestreerimist ja pilvetehnoloogiaid käsitletakse põhjalikult viimase õppeaasta erialaainetes. See valikmoodul ei asenda neid ega käsitle nende teemasid sügavuti; see aitab huvilisel enne neid aineid põhimõisted selgeks saada.
 
 Moodulis 16 käivitasid konteinereid ühes masinas Podmani, Compose'i ja Quadletiga. Kui konteinereid ja servereid on palju, on vaja süsteemi, mis otsustab, millises masinas konteiner töötab, taaskäivitab selle rikke korral teises masinas, jagab koormust ja uuendab rakendusi katkestuseta. Seda nimetatakse **orkestreerimiseks** ja selle valdkonna standard on **Kubernetes**. Moodulis kasutame kerget, kuid täisväärtuslikku Kubernetese distributsiooni **k3s**.
+
+> [!NOTE]
+> **Päriselust:** Rakendus kasvab ja ühest konteinerist ei piisa: vaja on mitut eksemplari, koormuse jaotust ja automaatset taastumist, kui mõni sõlm kokku kukub. Kubernetes on selle tänapäevane standard.
 
 ## Õpiväljundid
 
@@ -28,7 +31,7 @@ Mooduli läbinud õppija:
 - hooldab klastrit (sõlme tühjendamine, uuendamine, varundus) ning kirjeldab kõrge kättesaadavuse ja GitOps-i põhimõtteid.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -71,6 +74,8 @@ flowchart TB
         S3["sõlm k3s3<br>kubelet, containerd,<br>kube-proxy<br>pod"]
     end
 ```
+
+*Joonise kirjeldus:* Kubernetes: kubectl räägib API-serveriga; juhtkihis otsustab ajastaja, kuhu pod läheb, kontrollerid hoiavad soovitud olekut ja etcd salvestab klastri oleku. Sõlmedel käivitab kubelet podid.
 
 | Komponent | Ülesanne |
 |---|---|
@@ -425,6 +430,8 @@ flowchart LR
     S --> P3["pod"]
 ```
 
+*Joonise kirjeldus:* Ingress: klient ühendub mis tahes sõlme pordile 443; Ingress (Traefik) suunab nime ja tee järgi päringu teenusele, mis jagab selle podide vahel.
+
 TLS-i jaoks pane sertifikaat ja võti Secret'iks (labori CA-ga allkirjastatud sertifikaat, moodul 17):
 
 ```bash
@@ -625,6 +632,20 @@ Kontrolli enne paigaldust k3s-i dokumentatsioonist (docs.k3s.io → *Installatio
 | Eemaldus | `k3s-uninstall.sh`, `k3s-agent-uninstall.sh` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [16.1 Konteinerid](../moodul-16-konteinerid/index.md#161-konteinerid) - konteinerid
+- [17.3 TLS ja HTTPS](../moodul-17-veebiserverid/index.md#173-tls-ja-https) - TLS
+- [17.7 Pöördpuhvrid ja koormuse jaotus](../moodul-17-veebiserverid/index.md#177-pöördpuhvrid-ja-koormuse-jaotus) - pöördpuhver ja koormuse jaotus
+- [23.5 Prometheus, node_exporter ja Grafana](../moodul-23-seire/index.md#235-prometheus-node_exporter-ja-grafana) - Prometheus
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) - virtuaalmasinad klastri sõlmedeks
+
+**Kasutatakse edasi:** see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.
+<!-- /seosed -->
 
 ## Lisamaterjal
 

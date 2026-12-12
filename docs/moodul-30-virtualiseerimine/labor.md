@@ -10,6 +10,8 @@
 | **Kestus** | 5 × 90 minutit |
 | **Vajalik** | Kooli Proxmoxis pesastatud virtualiseerimisega VM-id (protsessori tüüp `host`): Debian (2 vCPU, 4 GiB RAM, 20 GiB), Proxmox VE (4 vCPU, 8 GiB RAM, 64 GiB), XCP-ng (2 vCPU, 4 GiB, 64 GiB) Debian Xen Orchestra jaoks (2 vCPU, 3 GiB) ja Proxmox Backup Server (2 vCPU, 4 GiB RAM, süsteemiketas 32 GiB + andmeketas 32 GiB, nt `10.0.83.165`). Füüsiline server (nt aines „Majutuskeskkonna riistvara“) sobib veel paremini |
 | **Eesmärk** | Mõista, kuidas Linux virtualiseerib, ning paigaldada ja hallata kahte avatud hüperviisorit |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-30.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-30.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K18**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. KVM ja libvirt (Debian)
+
+*Ajakulu: umbes 85 min*
 
 **1.1** Kontrolli riistvaralist tuge:
 
@@ -63,6 +67,8 @@ qemu-img info /var/lib/libvirt/images/test1.qcow2
 
 ## 2. osa. Proxmox VE paigaldus ja uuendused
 
+*Ajakulu: umbes 45 min*
+
 **2.1** Paigalda Proxmox VE VM-i (teooria punkt 30.3): ZFS RAID0 või ext4, **staatiline IP** oma võrguplaanist, FQDN hostinimi (nt `pve1.lab.example`), e-posti aadress, mis ei lõpe `.invalid`-iga.
 
 **2.2** Logi veebiliidesesse (`https://<IP>:8006`, *Linux PAM*) ja SSH-ga sisse. Seadista no-subscription hoidla, keela enterprise-hoidlad ja uuenda:
@@ -88,6 +94,8 @@ zpool status 2>/dev/null || lvs
 > **K5.** Millised on Proxmoxi põhiteenused? Mis on kataloog `/etc/pve` ja miks on see eriline? Milline sild (`vmbr0`) ühendab VM-e füüsilise võrguga?
 
 ## 3. osa. Virtuaalmasinad ja konteinerid Proxmoxis
+
+*Ajakulu: umbes 65 min*
 
 **3.1** Laadi ISO-fail (nt Alpine Linux või Debian netinst) salvestusse *Download from URL* abil. Loo veebiliideses VM 100 (512 MiB RAM, 4 GiB ketas, QEMU agent sees) ja paigalda OS.
 
@@ -121,6 +129,8 @@ Konteineris: `cat /etc/os-release; uname -r; ps aux`. Proxmoxis: `uname -r`.
 > **K7.** Mida tähendab `--unprivileged 1`? Mis on konteineri `root`-i UID hostis (vihje: `ps -o user,pid,cmd -C bash` hostis, kui konteineris töötab kest)?
 
 ## 4. osa. Varundus, mall, kloonid ja Proxmox Backup Server
+
+*Ajakulu: umbes 105 min*
 
 **4.1** Tee masinast 100 varukoopia ja taasta see uue masinana:
 
@@ -179,6 +189,8 @@ Vaata PBS-i veebiliideses andmehoidla *Summary* (deduplitseerimistegur) ja *Cont
 
 ## 5. osa. Proxmoxi võrk: sild ja NAT
 
+*Ajakulu: umbes 40 min*
+
 **5.1** Loo sild `vmbr10` võrguga `10.0.222.0/24` (Proxmox `10.0.222.1`) ja NAT (teooria punkt 30.3). Rakenda `ifreload -a`.
 
 **5.2** Ühenda konteiner 200 sillaga `vmbr10`, anna talle staatiline aadress `10.0.222.10/24`, vaikelüüs `10.0.222.1`, ja kontrolli internetiühendust:
@@ -201,6 +213,8 @@ sysctl net.ipv4.ip_forward
 
 ## 6. osa. Klaster (valikuline, kaks Proxmoxi VM-i)
 
+*Ajakulu: umbes 25 min*
+
 **6.1** Paigalda teine Proxmox (`pve2`). Loo `pve1`-s klaster ja liida `pve2`:
 
 ```bash
@@ -215,6 +229,8 @@ pvecm nodes
 > **K13.** Mitu häält (*votes*) klastris on ja kas pärast `pve2` väljalülitamist on kvoorum? Miks on HA jaoks vaja vähemalt kolme sõlme?
 
 ## 7. osa. XCP-ng ja Xen Orchestra
+
+*Ajakulu: umbes 30 min*
 
 **7.1** Paigalda XCP-ng VM-i (teooria punkt 30.4): staatiline IP, hostinimi, NTP `pool.ntp.org`. Uuri konsoolis `xsconsole`-i menüüd ning SSH-ga:
 
@@ -236,6 +252,8 @@ xl info | head        # Xeni enda tööriist
 > **K15.** Mida näitas XO enne ja pärast külalistööriistade paigaldust? Milline on Proxmoxis samaväärne komponent?
 
 ## 8. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K16.** Täida tabel Proxmox VE ja XCP-ng kohta: paigaldus, haldusliides, käsurida, konteinerid, varundus, mis meeldis, mis oli keeruline.
 

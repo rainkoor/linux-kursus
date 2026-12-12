@@ -10,12 +10,16 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | AlmaLinuxi virtuaalmasin, `sudo` õigusega kasutaja, internetiühendus. Soovitatavalt **kaks SSH-seanssi** korraga |
 | **Eesmärk** | Harjutada protsesside jälgimist, signaale, teenuste haldust, oma teenuse loomist, logide lugemist ja ajastamist |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-05.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-05.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
 ## 1. osa. Protsesside uurimine
+
+*Ajakulu: umbes 10 min*
 
 **1.1** Kuva protsesside puu ja leia protsess PID 1:
 
@@ -41,6 +45,8 @@ ps -eo pid,user,%mem,rss,cmd --sort=-%mem | head -6
 ---
 
 ## 2. osa. Signaalid ja taustatööd
+
+*Ajakulu: umbes 20 min*
 
 **2.1** Käivita kolm taustatööd ja vaata neid:
 
@@ -94,6 +100,8 @@ top
 ---
 
 ## 3. osa. Teenuste haldus
+
+*Ajakulu: umbes 25 min*
 
 **3.1** Vaata SSH teenuse olekut:
 
@@ -151,6 +159,8 @@ systemctl --failed
 
 ## 4. osa. Logid
 
+*Ajakulu: umbes 15 min*
+
 **4.1** Vaata `httpd` logisid:
 
 ```bash
@@ -181,6 +191,8 @@ ls -d /var/log/journal /run/log/journal 2>/dev/null
 ---
 
 ## 5. osa. Oma teenus
+
+*Ajakulu: umbes 50 min*
 
 Lood teenuse, mis kontrollib iga 10 sekundi järel juurfailisüsteemi täituvust ja hoiatab, kui see ületab piiri.
 
@@ -283,6 +295,8 @@ Restart=always
 ---
 
 ## 6. osa. Ajastamine
+
+*Ajakulu: umbes 45 min*
 
 ### cron
 

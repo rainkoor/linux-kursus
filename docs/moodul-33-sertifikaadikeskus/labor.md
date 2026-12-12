@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Laboritööde 17 ja 19 server `debian1` (nginx ja BIND9 tsooniga `lab.example`), `debian2`, Ubuntu klient, AlmaLinuxi masin, Windowsi arvuti või VM; 7. osa domeeni osa jaoks valikmooduli 28 Samba AD domeen ja domeeniga liidetud Windows |
 | **Eesmärk** | Ehitada sisevõrgule sertifikaadikeskus, mille sertifikaate serverid hangivad ja uuendavad automaatselt ning mida kõik kliendid usaldavad |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-33.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-33.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K12**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 0. osa. Ettevalmistus: DNS-nimi CA-le
+
+*Ajakulu: umbes 40 min*
 
 **0.1** Lisa `debian1` DNS-tsooni (laboritöö 19) kirje CA serverile, suurenda tsooni seerianumbrit ja laadi tsoon uuesti:
 
@@ -40,6 +44,8 @@ getent hosts ca.lab.example kool.lab.example
 ---
 
 ## 1. osa. step-ca paigaldus
+
+*Ajakulu: umbes 40 min*
 
 **1.1** Paigalda `debian2`-sse `step-cli` ja `step-ca` Smallstepi hoidlast (teooria punkt 33.2). Kontrolli `step version` ja `step-ca version`.
 
@@ -65,6 +71,8 @@ curl -k https://ca.lab.example/roots.pem | openssl x509 -noout -subject -fingerp
 ---
 
 ## 2. osa. Klient ja esimene sertifikaat
+
+*Ajakulu: umbes 60 min*
 
 **2.1** Seo Ubuntu klient CA-ga ja lisa juur-CA süsteemi usaldusloendisse (asenda sõrmejälg):
 
@@ -99,6 +107,8 @@ step ca renew test.crt test.key               # mis juhtub nüüd?
 ---
 
 ## 3. osa. ACME: veebiserver hangib sertifikaadi ise
+
+*Ajakulu: umbes 75 min*
 
 **3.1** Muuda `debian2`-s ACME väljastaja kehtivusajaks 90 päeva (teooria punkt 33.3, `claims`), kontrolli JSON-i süntaksi ja taaskäivita CA:
 
@@ -142,6 +152,8 @@ sudo certbot renew --dry-run
 
 ## 4. osa. Lühiajaline sertifikaat ja systemd taimer
 
+*Ajakulu: umbes 40 min*
+
 **4.1** Taotle Ubuntu kliendis sertifikaat masina enda nimele (`ubuntuklient.lab.example`), salvesta see kataloogi `/etc/step/certs/` nimedega `nginx.crt` ja `nginx.key`, paigalda nginx ja seadista see sertifikaat nginx-i vaikesaidile (moodul 17).
 
 ```bash
@@ -164,6 +176,8 @@ step certificate needs-renewal /etc/step/certs/nginx.crt; echo "kood: $?"
 
 ## 5. osa. Usaldamine Linuxis ja brauseris
 
+*Ajakulu: umbes 10 min*
+
 **5.1** Lisa juur-CA AlmaLinuxi usaldusloendisse (teooria punkt 33.6) ja kontrolli `curl https://kool.lab.example`.
 
 **5.2** Kui Ubuntu kliendil on töölaud (või kasuta oma arvutit): ava Firefoxis `https://kool.lab.example`. Seejärel lisa Firefoxi poliitikafail (teooria punkt 33.6), taaskäivita Firefox ja vaata `about:policies`.
@@ -174,6 +188,8 @@ step certificate needs-renewal /etc/step/certs/nginx.crt; echo "kood: $?"
 
 ## 6. osa. Usaldamine Windowsis käsitsi ja skriptiga
 
+*Ajakulu: umbes 10 min*
+
 **6.1** Kopeeri `root_ca.crt` Windowsi arvutisse (nt failijagamise kaudu, laboritöö 21) ja ava `https://kool.lab.example` Edge'is - milline hoiatus tuli?
 
 **6.2** Leia Linuxis juur-CA SHA-1 sõrmejälg (`openssl x509 -in root_ca.crt -noout -fingerprint -sha1`). Kirjuta teooria punkti 33.7 PowerShelli skript, mis impordib CA ainult siis, kui sõrmejälg klapib, ja käivita see administraatorina. Kontrolli `certlm.msc` ja ava sait uuesti.
@@ -183,6 +199,8 @@ step certificate needs-renewal /etc/step/certs/nginx.crt; echo "kood: $?"
 ---
 
 ## 7. osa. Automaatne usaldamine domeenis (GPO)
+
+*Ajakulu: umbes 35 min*
 
 See osa eeldab valikmooduli 28 Samba AD domeeni (`ad.lab.example`) ja domeeniga liidetud Windowsi arvutit, kuhu on paigaldatud RSAT. Kui domeeni ei ole, loe teooria punkt 33.7 läbi ja vasta küsimusele K10 teooria põhjal.
 
@@ -205,6 +223,8 @@ Ava `https://kool.lab.example` Edge'is.
 ---
 
 ## 8. osa. Varundus ja kokkuvõte
+
+*Ajakulu: umbes 20 min*
 
 **8.1** Varunda `debian2`-s CA (moodul 9) ja hoia parooli eraldi:
 

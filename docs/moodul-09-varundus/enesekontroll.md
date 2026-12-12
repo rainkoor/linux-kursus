@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Nii ei hävita üks rike, õnnetus ega lunavara kõiki koopiaid korraga." markdown>
+
+**1.** Mida tähendab varunduse 3-2-1 reegel?
+
+- 3 täisvarundust nädalas, 2 juurdekasvu päevas, 1 kuus
+- 3 koopiat, 2 eri andmekandjal, neist 1 teises kohas
+- 3 serverit, 2 ketast, 1 RAID
+- 3 kuud säilitust, 2 kontrolli, 1 taastamistest
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Peegel kordab algse olukorra - ka vead. Varukoopia peab võimaldama minna tagasi varasemasse olekusse." markdown>
+
+**2.** Miks ei ole `rsync --delete` peegel varukoopia?
+
+- See on liiga aeglane
+- See kopeerib ka kogemata kustutamised ja lunavara krüpteeritud failid
+- See ei säilita õigusi
+- See töötab ainult samas masinas
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="Ainult taastamine näitab, kas koopias on õiged andmed ja kas oskad neid kiiresti tagasi saada." markdown>
+
+**3.** Mis näitab tegelikult, et varundus töötab?
+
+- Varundusskripti väljumiskood 0
+- Varukoopia faili suurus
+- Taastamistest
+- Teade logis „backup complete“
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Selgita varunduse 3-2-1 reeglit. Miks on oluline taastamist testida?

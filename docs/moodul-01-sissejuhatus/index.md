@@ -6,6 +6,9 @@
 
 **Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian · **Eeldused:** puuduvad
 
+> [!NOTE]
+> **Päriselust:** Esimesel töönädalal annab vanem kolleeg sulle SSH-ligipääsu serverile, millel pole graafilist liidest. Ülesanne on lihtne: „vaata, mis versioon seal jookseb ja kui palju kettaruumi on alles“. Ilma käsureata ei saa sa sellega hakkama, käsureaga kulub minut.
+
 ## Õpiväljundid
 
 Mooduli läbinud õppija:
@@ -21,7 +24,7 @@ Mooduli läbinud õppija:
 - hindab, kas riistvara sobib valitud distrole ja ülesandele, ning nimetab paigaldusviise ja litsentsitüüpe.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 > [!IMPORTANT]
 > **HKHK õppijale: kõigepealt võrk.** HKHK Proxmoxi laborivõrgus ei ole alguses DHCP-serverit, seega uuel virtuaalmasinal pole võrguühendust ega saa SSH-ga ühenduda. Pärast kursuse sissejuhatust ja esimesi käske näitab ja selgitab õpetaja staatilise IP seadistamise ette; õppijad teevad juhendi järgi kaasa kolme esimese masina (Debian, Ubuntu, AlmaLinux) Proxmoxi konsoolis. Selle sammu eesmärk on saada masinad võrku, mitte veel võrgu seadistust süvitsi õppida. Seejärel algab moodul 1. Juhendid: [Debian](../moodul-07-vork-ssh/index.md#debian-staatiline-ip) · [Ubuntu](../moodul-07-vork-ssh/index.md#ubuntu-staatiline-ip) · [AlmaLinux](../moodul-07-vork-ssh/index.md#almalinux-nmtui) · [kontroll](../moodul-07-vork-ssh/index.md#kontrolli-tulemust). Aadressid leiad [paigalduslisa võrguplaanist](../lisad/paigaldus.md#2-võrguplaan). Moodulis 7 käsitleme võrgu põhimõtteid ja seadistamist põhjalikult. Kui õpid iseseisvalt (VirtualBox, koduruuter), saab masin aadressi enamasti DHCP-ga ja selle sammu võid vahele jätta.
@@ -42,6 +45,8 @@ flowchart TB
     S --> L["Linuxi kernel<br>protsessid, mälu, failisüsteemid, võrk, draiverid"]
     L --> H["Riistvara<br>protsessor, mälu, kettad, võrgukaart"]
 ```
+
+*Joonise kirjeldus:* Kihid alt üles: riistvara, Linuxi kernel (protsessid, mälu, failisüsteemid, võrk, draiverid), kest ja tööriistad ning rakendused. Kasutaja suhtleb rakenduste ja kestaga, kernel suhtleb riistvaraga.
 
 **Kus Linuxit kasutatakse?**
 
@@ -146,6 +151,8 @@ flowchart LR
     C -- "krüpteeritud ühendus, port 22" --> D
     P -. "väljund" .-> T
 ```
+
+*Joonise kirjeldus:* Sinu arvuti terminalis töötav SSH-klient loob krüpteeritud ühenduse (port 22) serveri SSH-teenusega `sshd`. Server käivitab sulle kesta `bash`, mis täidab sinu käske.
 
 ## 1.4 Ühendumine serveriga SSH kaudu
 
@@ -665,6 +672,22 @@ Halduriõigusi ja `sudo` käsku käsitleme lähemalt moodulis 3.
 | `cat /etc/os-release` | Näita distro versiooni |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- eelteadmisi pole vaja
+
+**Kasutatakse edasi:**
+
+- [2.1 Miks tekst?](../moodul-02-failid-tekst-torud/index.md#21-miks-tekst) - käsurea põhioskused jätkuvad tekstitöötlusega: failid, torud ja filtrid
+- [4.1 Kuidas Linuxis tarkvara paigaldatakse?](../moodul-04-pakihaldus/index.md#41-kuidas-linuxis-tarkvara-paigaldatakse) - distrode perekonnad (punkt 1.2) määravad paketihalduri: `apt` või `dnf`
+- [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-ühendus (punkt 1.4) saab võtmepõhiseks ja turvaliseks
+- [10.2 Püsivara: BIOS ja UEFI](../moodul-10-alglaadimine/index.md#102-püsivara-bios-ja-uefi) - riistvara ja püsivara (punkt 1.11) on alglaadimise alus
+- [32.1 BSD ja FreeBSD](../moodul-32-freebsd/index.md#321-bsd-ja-freebsd) (valikmoodul) - BSD ja Linuxi erinevused (punkt 1.2) saavad praktiliseks FreeBSD moodulis
+<!-- /seosed -->
 
 ## Lisamaterjal
 

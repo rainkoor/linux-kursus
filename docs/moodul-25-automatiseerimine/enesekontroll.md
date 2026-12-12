@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Teisel käivitusel peaks olema `changed=0`." markdown>
+
+**1.** Mida tähendab Ansible'is **idempotentsus**?
+
+- Mänguraamat töötab ainult üks kord
+- Korduval käivitusel ei muudeta midagi, kui olek on juba õige
+- Ansible vajab igas masinas agenti
+- Kõik masinad seadistatakse korraga
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Ainult süntaksi kontroll on `--syntax-check`." markdown>
+
+**2.** Mida teeb `ansible-playbook veebiserver.yml --check --diff`?
+
+- Paigaldab kõik
+- Näitab, mida muudetaks, kuid ei muuda midagi
+- Kustutab masinad
+- Kontrollib ainult YAML-i süntaksit
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Virtuaalmasinad loob koodi järgi OpenTofu." markdown>
+
+**3.** Mida teeb cloud-init?
+
+- Loob virtuaalmasinad
+- Seadistab uue VM-i esimesel alglaadimisel (hostinimi, kasutaja, SSH-võti)
+- Varundab pilve
+- Asendab Ansible'it
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on infrastruktuur koodina (IaC)?

@@ -6,6 +6,56 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="3" data-selgitus="`kill PID` saadab `TERM`-i ja palub viisakalt lõpetada. `kill -9` (KILL) lõpetab kohe - kasuta viimase võimalusena." markdown>
+
+**1.** Milline signaal lõpetab protsessi jõuga, ilma et protsess saaks ise koristada?
+
+- `TERM` (15)
+- `HUP` (1)
+- `KILL` (9)
+- `STOP` (19)
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Mõlemat korraga teeb `systemctl enable --now`." markdown>
+
+**2.** Mis vahe on käskudel `systemctl start` ja `systemctl enable`?
+
+- Vahet ei ole
+- `start` käivitab kohe, `enable` paneb teenuse alglaadimisel käivituma
+- `enable` käivitab kohe, `start` alglaadimisel
+- `start` töötab ainult juurkasutajal
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="`-u` valib teenuse ja `-f` jälgib reaalajas. `-p err` näitab kõigi teenuste vigu." markdown>
+
+**3.** Kuidas näed ainult teenuse `nginx` logi ja jälgid seda reaalajas?
+
+- `journalctl -u nginx -f`
+- `tail -f /etc/nginx`
+- `systemctl log nginx`
+- `journalctl -p err`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Taimeri töö väljund on journal&#x27;is ja `Persistent=true` käivitab masina väljalülituse ajal vahele jäänud töö." markdown>
+
+**4.** Mis eelis on systemd taimeril cron'i ees?
+
+- Taimer töötab ainult töölaual
+- Taimer logib journal'isse ja saab vahele jäänud töö hiljem käivitada
+- Cron ei oska töid kindlal kellaajal käivitada
+- Taimer ei vaja üksuse faile
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on protsess, PID ja PPID?

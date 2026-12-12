@@ -58,7 +58,7 @@ Paigalda avatud lähtekoodiga veebirakendus (nt WordPress, Nextcloud, Moodle, Gi
 Ehita vähemalt kolmest serverist koosnev keskkond, mis seadistatakse täielikult Ansible'iga (valikmoodul 25 - see teema eeldab selle läbimist).
 
 - **Põhinõuded:** vähemalt kaks eri distrot; ühine baasseadistus (kasutajad, SSH karastamine, tulemüür, automaatsed uuendused, ajavöönd, NTP); vähemalt kaks teenust (nt veeb ja andmebaas või DNS); mänguraamat on idempotentne; kõik Gitis.
-- **Lisanõuded:** rollid ja `group_vars` (moodul 25); Ansible Vault saladuste jaoks; node_exporter ja Prometheus Ansible'iga (moodul 23); mänguraamat ehitab tühjast masinast töötava serveri; testimine (`ansible-lint`, idempotentsuse test, Molecule, moodul 25).
+- **Lisanõuded:** rollid ja `group_vars` (valikmoodul 25); Ansible Vault saladuste jaoks; node_exporter ja Prometheus Ansible'iga (moodul 23); mänguraamat ehitab tühjast masinast töötava serveri; testimine (`ansible-lint`, idempotentsuse test, Molecule, moodul 25).
 
 **E3. Kooli labori infrastruktuuriteenused**
 

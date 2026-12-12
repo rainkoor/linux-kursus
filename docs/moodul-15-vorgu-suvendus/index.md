@@ -4,9 +4,12 @@
 
 # Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
 
-**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Ubuntu, AlmaLinux, Debian · **Eeldused:** moodulid 1–14 (eriti 7 ja 13)
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Ubuntu, AlmaLinux, Debian · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[14](../moodul-14-mac-audit/index.md) (eriti [7](../moodul-07-vork-ssh/index.md) ja [13](../moodul-13-turvalisus/index.md))
 
 Moodulis 7 seadistasid ühe võrguliidese, aadressi, nimelahenduse ja tulemüüri. Päris serveriruumis on aga sageli mitu võrgukaarti, mitu loogilist võrku samas kaablis, IPv6 kõrvuti IPv4-ga ning kaugühendused üle interneti. Selles moodulis vaatame neid tehnikaid Linuxi administraatori vaatest: kuidas need töötavad ja kuidas neid kolmes distros seadistada.
+
+> [!NOTE]
+> **Päriselust:** Kool saab teise internetiühenduse ja virtuaalmasinad tuleb jaotada VLAN-idesse. Lisaks tahavad kolleegid kodust turvaliselt sisevõrku pääseda. Sild, VLAN, NAT ja WireGuard on igapäevased tööriistad iga võrguga tegeleva administraatori jaoks.
 
 ## Õpiväljundid
 
@@ -21,7 +24,7 @@ Mooduli läbinud õppija:
 - analüüsib võrguliiklust `tcpdump`-iga.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -146,6 +149,8 @@ flowchart TB
     end
 ```
 
+*Joonise kirjeldus:* Sild ühendab füüsilise võrgukaardi, virtuaalmasinate liidesed ja konteinerite liidesed üheks võrguks; sillal on hosti IP-aadress.
+
 - **Proxmox** loob vaikimisi silla `vmbr0`, mille küljes on füüsiline kaart ja kõigi VM-ide virtuaalsed võrgukaardid (moodul 30).
 - **Podman ja Docker** loovad silla (`podman0`, `docker0`) ja ühendavad iga konteineri sellega **veth-paari** kaudu (moodul 16).
 - **libvirt** loob silla `virbr0` NAT-iga.
@@ -206,6 +211,8 @@ flowchart LR
     SW -- "access VLAN 10" --> A["õpetajate arvuti"]
     SW -- "access VLAN 20" --> B["õpilaste arvuti"]
 ```
+
+*Joonise kirjeldus:* Serveril on üks füüsiline liides kahe VLAN-liidesega (10 ja 20). Kommutaator viib VLAN-märgisega liikluse õpetajate (VLAN 10) ja õpilaste (VLAN 20) arvutini, mis on eri võrkudes.
 
 | Pordi tüüp | Mida edastab | Kellele |
 |---|---|---|
@@ -352,6 +359,10 @@ sudo nft list ruleset           # kontrolli reegleid
 sudo conntrack -L               # aktiivsed NAT-ühendused (pakett conntrack)
 ```
 
+![Animatsioon: Linux ruuterina](../pildid/animatsioonid/m15-nat-ruuter.svg)
+
+*Animatsioon: edastamine sisse, NAT-reegel laaditud ja `conntrack` näitab, et sisevõrgu masina pakett läks välja ruuteri aadressiga.*
+
 > [!NOTE]
 > Ruuteril peab lisaks NAT-ile tulemüür lubama edastatavat liiklust (ahel `forward`). firewalld ja ufw keelavad edastamise vaikimisi; ufw-s muuda `DEFAULT_FORWARD_POLICY` failis `/etc/default/ufw` või lisa `ufw route allow` reeglid.
 
@@ -369,6 +380,8 @@ flowchart LR
     S["sülearvuti<br>wg0: 10.99.0.2"] -- "krüpteeritud UDP 51820<br>üle interneti" --> V["VPN-server<br>wg0: 10.99.0.1"]
     V -- "edastamine + NAT" --> L["labori võrk<br>10.0.83.0/24"]
 ```
+
+*Joonise kirjeldus:* WireGuard: sülearvuti ja VPN-server on ühendatud krüpteeritud UDP-tunneliga (port 51820). Server edastab ja NAT-ib liikluse labori võrku.
 
 Võtmed (mõlemas masinas):
 
@@ -505,6 +518,24 @@ FreeBSD võrgupinu on tuntud jõudluse poolest. Selle peal töötavad OPNsense j
 | `tcpdump -i liides -n filter` | Pakettide püüdmine |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [7.1 Võrguliidesed ja aadressid](../moodul-07-vork-ssh/index.md#71-võrguliidesed-ja-aadressid) - IPv4 aadressid, alamvõrgud ja marsruudid
+- [7.2 Püsiv võrguseadistus](../moodul-07-vork-ssh/index.md#72-püsiv-võrguseadistus) - püsiv võrguseadistus kolmes distros
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - tulemüür ja nftables
+- [11.3 Kerneli parameetrid: sysctl](../moodul-11-kernel-systemd/index.md#113-kerneli-parameetrid-sysctl) - `sysctl` - edastamise lubamine
+
+**Kasutatakse edasi:**
+
+- [16.1 Konteinerid](../moodul-16-konteinerid/index.md#161-konteinerid) - konteinerite võrk põhineb sildadel ja NAT-il
+- [20.1 Kuidas DHCP töötab](../moodul-20-dhcp/index.md#201-kuidas-dhcp-töötab) - DHCP sisevõrgus
+- [24.2 Võrgu ülesehitus](../moodul-24-opnsense/index.md#242-võrgu-ülesehitus) (valikmoodul) - OPNsense: VLAN-id ja tulemüür ruuteris
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - Proxmoxi sillad ja VLAN-id virtuaalmasinatele
+<!-- /seosed -->
 
 ## Lisamaterjal
 

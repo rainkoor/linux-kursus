@@ -1,4 +1,6 @@
 # Ehitab MkDocsi veebilehe ja avaldab selle GitHub Pagesis (haru gh-pages).
+# Lisaks ehitatakse võrguta versioon (töötab ka failina ilma serverita) ja
+# pannakse see veebilehele allalaaditavaks: linux-kursus-vorguta.zip
 name: Veebileht
 
 on:
@@ -15,10 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0          # lehtede "Viimati uuendatud" kuupäevad tulevad Giti ajaloost
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: mkdocs build --strict
-      - run: mkdocs gh-deploy --force
+      - name: Veebileht
+        run: mkdocs build --strict
+      - name: Võrguta versioon (ZIP)
+        run: |
+          OFFLINE=true KATALOOGI_URLID=false mkdocs build -d vorguta/linux-kursus
+          (cd vorguta && zip -qr ../site/linux-kursus-vorguta.zip linux-kursus)
+      - name: Avalda GitHub Pagesis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          ghp-import --no-jekyll --push --force --message "Veebileht: ${GITHUB_SHA::7}" site

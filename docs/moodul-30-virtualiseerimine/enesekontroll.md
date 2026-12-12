@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="Serverites kasutatakse tüüp 1 hüperviisoreid." markdown>
+
+**1.** Mis vahe on tüüp 1 ja tüüp 2 hüperviisoril?
+
+- Tüüp 1 töötab otse riistvaral (Proxmox, XCP-ng), tüüp 2 tavalise OS-i peal (VirtualBox)
+- Tüüp 1 on tasuline, tüüp 2 tasuta
+- Tüüp 2 on alati kiirem
+- Vahet ei ole
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Seadmeid emuleerib QEMU, haldust lihtsustab libvirt." markdown>
+
+**2.** Mida teeb Linuxis KVM?
+
+- Emuleerib seadmeid
+- On kerneli moodul, mis kasutab protsessori virtualiseerimistuge
+- On veebiliides
+- Haldab konteinereid
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Käsureal on `xe`." markdown>
+
+**3.** Kuidas hallatakse XCP-ng-d veebis?
+
+- Proxmoxi liidesega
+- Xen Orchestraga
+- Cockpitiga
+- virt-manageriga
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on tüüp 1 ja tüüp 2 hüperviisoril? Too kummastki kaks näidet.

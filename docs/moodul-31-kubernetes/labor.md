@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Kolm Debiani VM-i (igaüks 2 vCPU, 2 GiB RAM, 20 GiB ketas; `k3s1`-le soovitatavalt 3 GiB). Kõige kiiremini saab need cloud-init mallist (moodul 30) või OpenTofuga (moodul 25). Laboritöö 17 labori CA (`debian1`, `/root/ca`). Ubuntu klient (`ubuntuklient`) |
 | **Eesmärk** | Ehitada mitmesõlmeline Kubernetese klaster, käivitada sellel rakendus koos TLS-i ja püsiandmetega ning harjutada uuendamist ja hooldust |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-31.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-31.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K14**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@ Tähised: `kasutaja` - sinu kasutajanimi. IP-aadressid on paigalduslisa plaanist
 ---
 
 ## 0. osa. Ettevalmistus
+
+*Ajakulu: umbes 30 min*
 
 **0.1** Loo kolm masinat ja anna neile nimed ning staatilised aadressid:
 
@@ -49,6 +53,8 @@ Tee kõigist masinatest **hetktõmmis** „enne k3s-i“.
 ---
 
 ## 1. osa. Server
+
+*Ajakulu: umbes 35 min*
 
 **1.1** `k3s1`-s loo seadistusfail ja paigalda k3s (teooria punkt 31.4):
 
@@ -85,6 +91,8 @@ kubectl get pods -A
 
 ## 2. osa. Agendid
 
+*Ajakulu: umbes 25 min*
+
 **2.1** `k3s1`-s vaata liitumisluba:
 
 ```bash
@@ -113,6 +121,8 @@ kubectl describe node k3s2 | grep -A6 -E "Capacity|Allocatable"
 ---
 
 ## 3. osa. Esimene rakendus
+
+*Ajakulu: umbes 25 min*
 
 **3.1** Loo kataloog `~/k8s` ja sinna teooria punkti 31.5 manifest `kool.yaml` (Namespace, Deployment 3 koopiaga, Service). Rakenda:
 
@@ -145,6 +155,8 @@ kubectl get events -n kool --sort-by=.lastTimestamp | tail -10
 ---
 
 ## 4. osa. Skaleerimine, uuendus ja tagasivõtt
+
+*Ajakulu: umbes 30 min*
 
 **4.1**
 
@@ -183,6 +195,8 @@ kubectl rollout status deployment/kool -n kool
 
 ## 5. osa. ConfigMap ja Secret
 
+*Ajakulu: umbes 15 min*
+
 **5.1** Lisa faili `kool.yaml` teooria punkti 31.7 ConfigMap `kool-leht` (oma kooli nimega) ja haagi see Deploymentis kataloogi `/usr/share/nginx/html`. Rakenda ja kontrolli punkti 3.2 käsuga.
 
 **5.2** Muuda ConfigMap'is lehe sisu, rakenda ja kontrolli mõne aja pärast uuesti (ilma podisid taaskäivitamata). Seejärel:
@@ -204,6 +218,8 @@ kubectl get secret db-parool -n kool -o jsonpath='{.data.parool}' | base64 -d; e
 ---
 
 ## 6. osa. Ingress ja TLS
+
+*Ajakulu: umbes 40 min*
 
 **6.1** Loo `debian1`-s labori CA-ga sertifikaat nimele `kool.k8s.lab.example` (moodul 17):
 
@@ -252,6 +268,8 @@ Oota vähemalt 6 minutit, seejärel käivita `k3s3` uuesti.
 ---
 
 ## 7. osa. Püsiandmed
+
+*Ajakulu: umbes 60 min*
 
 **7.1** Loo fail `andmed.yaml`: teooria punkti 31.9 PVC `andmed` ja Deployment `kirjutaja`, mis kirjutab iga 10 sekundi järel kellaaja püsikettale:
 
@@ -308,6 +326,8 @@ Leia andmed sõlmest, kus pod töötab: `sudo ls -R /var/lib/rancher/k3s/storage
 
 ## 8. osa. Helm
 
+*Ajakulu: umbes 30 min*
+
 **8.1** Paigalda `k3s1`-sse Helm (teooria punkt 31.10) ja podinfo:
 
 ```bash
@@ -337,6 +357,8 @@ helm list -A
 ---
 
 ## 9. osa. Hooldus ja varundus
+
+*Ajakulu: umbes 35 min*
 
 **9.1** Tühjenda sõlm hoolduseks:
 
@@ -375,6 +397,8 @@ ls -lh /root/k3s-varu-*.tar.gz
 ---
 
 ## 10. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K13.** Võrdle laboritöö 16 (Podman, Compose, Quadlet) ja selle laboritöö lahendust: mida Kubernetes juurde andis ja mis läks keerulisemaks? Millises olukorras soovitaksid kooli serverile Quadletti ja millises Kubernetest?
 

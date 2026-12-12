@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Proxmoxis isoleeritud sild või SDN VNet (küsi õpetajalt), OPNsense'i ISO, varasemate laboritööde Debiani, AlmaLinuxi ja Ubuntu masinad |
 | **Eesmärk** | Ehitada isoleeritud laborivõrk, mida kaitseb OPNsense, ja seadistada selle teenused |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-24.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-24.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K16** ja lisa oma võrguplaan (vt [paigalduslisa](../lisad/paigaldus.md), punkt 2). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -21,6 +23,8 @@ Tähised: `WAN_IP` - OPNsense'i WAN-aadress (saad kooli DHCP-st), `LAN_VORK` - s
 
 ## 1. osa. Võrguplaan ja virtuaalmasin
 
+*Ajakulu: umbes 10 min*
+
 **1.1** Koosta võrguplaan: sinu laborivõrk, ruuteri aadress (`.1`), DHCP vahemik ja kõigi masinate aadressid (vt paigalduslisa punkt 1).
 
 **1.2** Loo Proxmoxis OPNsense'i virtuaalmasin (teooria punkt 24.3): kaks VirtIO võrguliidest - `net0` kooli silda (WAN), `net1` isoleeritud silda/VNet-i (LAN).
@@ -28,6 +32,8 @@ Tähised: `WAN_IP` - OPNsense'i WAN-aadress (saad kooli DHCP-st), `LAN_VORK` - s
 > **K1.** Kirjuta aruandesse virtuaalmasina riistvara seaded ja selgita, miks vajab tulemüür kahte võrguliidest.
 
 ## 2. osa. Paigaldus
+
+*Ajakulu: umbes 10 min*
 
 **2.1** Paigalda OPNsense (teooria punkt 24.3): liidesed käsitsi (WAN `vtnet0`, LAN `vtnet1`), sisselogimine `installer`/`opnsense`, UFS või ZFS, uus juurkasutaja parool.
 
@@ -38,6 +44,8 @@ Tähised: `WAN_IP` - OPNsense'i WAN-aadress (saad kooli DHCP-st), `LAN_VORK` - s
 > **K2.** Millise WAN-aadressi sai OPNsense? Milline liides on WAN ja milline LAN (konsooli kokkuvõte)?
 
 ## 3. osa. Kliendid laborivõrku
+
+*Ajakulu: umbes 85 min*
 
 **3.1** Muuda **Ubuntu** masina võrguliides Proxmoxis isoleeritud silda/VNet-i (*Hardware* → *Network Device* → *Bridge*). Masin peab saama aadressi OPNsense'ilt:
 
@@ -92,6 +100,8 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 
 ## 4. osa. Veebiliides ja seadistusviisard
 
+*Ajakulu: umbes 10 min*
+
 **4.1** Ava veebiliides `https://10.0.83.1` (sinu LAN-aadress), aktsepteeri iseallkirjastatud sertifikaat ja logi sisse kasutajaga `root`.
 
 **4.2** Läbi seadistusviisard (teooria punkt 24.3): hostinimi `fw`, domeen `lab.example`, ajavöönd `Europe/Tallinn`, WAN DHCP, **lülita välja „Block private networks from entering via WAN“**.
@@ -101,6 +111,8 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 **4.3** Paigalda pistikprogramm `os-qemu-guest-agent` (*System* → *Firmware* → *Plugins*) ja kontrolli Proxmoxis, et OPNsense'i IP-aadressid on *Summary* lehel näha.
 
 ## 5. osa. DHCP ja DNS
+
+*Ajakulu: umbes 25 min*
 
 **5.1** Ava DHCP-teenuse seaded (vaikimisi *Services* → *Dnsmasq DNS & DHCP*) ja kontrolli vahemikku. Leia antud rendid.
 
@@ -124,6 +136,8 @@ ping -c1 ubuntuklient
 > **K6.** Kas DHCP-kliendi nimi (`ubuntuklient`) lahenes? Kes vastas DNS-päringutele?
 
 ## 6. osa. Tulemüür, aliased ja pordisuunamine
+
+*Ajakulu: umbes 50 min*
 
 **6.1** Loo aliased (*Firewall* → *Aliases*):
 
@@ -165,6 +179,8 @@ Taasta õige järjekord.
 
 ## 7. osa. FreeBSD käsurida
 
+*Ajakulu: umbes 45 min*
+
 **7.1** Ava konsoolis kest (punkt **8**) või luba SSH (*System* → *Settings* → *Administration* → *Secure Shell*, ainult LAN!) ja uuri süsteemi:
 
 ```sh
@@ -196,6 +212,8 @@ tcpdump -ni vtnet1 icmp
 
 ## 8. osa. Varundus ja taastamine
 
+*Ajakulu: umbes 10 min*
+
 **8.1** Laadi alla seadistuse varukoopia (*System* → *Configuration* → *Backups*). Ava fail tekstiredaktoriga ja leia sealt oma alias `serverid`.
 
 > **K12.** Mis vormingus on seadistusfail? Miks peab seda hoidma turvaliselt (vihje: mis seal veel on)?
@@ -207,6 +225,8 @@ tcpdump -ni vtnet1 icmp
 > **K13.** Mis vahe on OPNsense'i seadistuse varukoopial ja virtuaalmasina hetktõmmisel? Millal kumbagi kasutada?
 
 ## 9. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K14.** Joonista oma laborivõrgu skeem: OPNsense (WAN- ja LAN-aadress), kõik masinad koos aadressidega, pordisuunamine.
 

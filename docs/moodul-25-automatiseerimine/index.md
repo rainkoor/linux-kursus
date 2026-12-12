@@ -4,12 +4,15 @@
 
 # Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
 
-**Maht:** 10 tundi · **Laboritöö:** AlmaLinux (juhtmasin), Debian ja Ubuntu (hallatavad) · **Eeldused:** moodulid 1–21 · **Valikmoodul**
+**Maht:** 10 tundi · **Laboritöö:** AlmaLinux (juhtmasin), Debian ja Ubuntu (hallatavad) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[21](../moodul-21-failiserverid/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **Sissejuhatav moodul.** See moodul annab automatiseerimisest **ülevaate ja alused**: alates lihtsatest vahenditest (Bashi skriptid, cron ja systemd taimerid) kuni infrastruktuurini koodina, ning kuidas Ansible, Vagrant, cloud-init ja OpenTofu omavahel sobituvad. Eesmärk on, et oskaksid kursuse servereid korratavalt seadistada ja tunneksid vahendeid ära - mitte veel nende täielik valdamine.
 >
 > **HKHK õppijale:** automatiseerimist käsitletakse põhjalikult eraldi aines „IT-süsteemide automatiseerimine“, mis läbitakse pärast Linuxi ja BSD halduse ainet. See valikmoodul sobib selleks ettevalmistuseks või iseseisvaks süvenemiseks.
+
+> [!NOTE]
+> **Päriselust:** Kümme serverit vajavad sama seadistust: kasutajad, SSH võtmed, tulemüür, nginx. Käsitsi tehes läheb igaühega pool tundi ja kuskil jääb samm vahele. Ansible'iga kirjeldad soovitud oleku üks kord ja rakendad selle kõigile korraga.
 
 ## Õpiväljundid
 
@@ -25,7 +28,7 @@ Mooduli läbinud õppija:
 - loob virtuaalmasinaid koodina (cloud-init, OpenTofu) ja seadistab need Ansible'iga.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -170,6 +173,10 @@ ansible-playbook veebiserver.yml -K
 ```
 
 Väljundi lõpus on kokkuvõte iga serveri kohta: `ok` (juba õiges olekus), `changed` (muudeti), `failed` (viga). Teisel käivitusel peaks `changed=0` olema.
+
+![Animatsioon: Ansible ping ja mänguraamat](../pildid/animatsioonid/m25-ansible.svg)
+
+*Animatsioon: esimene käivitus muudab (`changed=4`), teine ei muuda midagi (`changed=0`) - see ongi idempotentsus.*
 
 ### Sagedasemad moodulid
 
@@ -390,6 +397,8 @@ flowchart LR
     A["create<br>loo masin"] --> B["converge<br>rakenda roll"] --> C["idempotence<br>rakenda uuesti,<br>changed=0?"] --> D["verify<br>kontrolli tulemust"] --> E["destroy<br>kustuta masin"]
 ```
 
+*Joonise kirjeldus:* Molecule'i test: loo masin, rakenda roll, rakenda uuesti ja kontrolli, et midagi ei muutunud (idempotentsus), kontrolli tulemust ja kustuta masin.
+
 - `molecule.yml` kirjeldab, kus testitakse (nt Podmani konteiner pildist `almalinux:10` või `debian:13`);
 - `converge.yml` on lühike mänguraamat, mis rakendab rolli;
 - `verify.yml` kontrollib tulemust (nt `ansible.builtin.uri` - kas veebileht vastab).
@@ -534,6 +543,22 @@ OpenTofu peab **olekufaili** `terraform.tfstate`, kus on kirjas, mida ta on loon
 | `tofu init`, `plan`, `apply`, `destroy` | Virtuaalmasinad koodina (OpenTofu) |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [6.1 Mis on skript?](../moodul-06-bash/index.md#61-mis-on-skript) - Bashi skriptid - automatiseerimise esimene aste
+- [6.14 Git](../moodul-06-bash/index.md#614-git) - Git
+- [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-võtmed, millega Ansible masinatesse pääseb
+- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - konteinerid ja Compose
+- [17.2 Veebiserver nginx](../moodul-17-veebiserverid/index.md#172-veebiserver-nginx) - nginx, mida mänguraamat paigaldab
+
+**Kasutatakse edasi:**
+
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) - virtuaalmasinad koodina Proxmoxis
+<!-- /seosed -->
 
 ## Lisamaterjal
 

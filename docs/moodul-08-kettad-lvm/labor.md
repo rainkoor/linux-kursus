@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | AlmaLinuxi virtuaalmasin `sudo` õigusega kasutajaga, **kaks lisaketast** (soovitatavalt 5 GiB ja 3 GiB), ligipääs masina konsoolile |
 | **Eesmärk** | Harjutada partitsioneerimist, failisüsteeme, püsivat haakimist, saaleala ja LVM-i; mõõta ketta kiirust, jälgida ketta tervist ja taastada partitsioonitabel |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-08.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-08.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K23**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -23,6 +25,8 @@ Selles juhendis on lisakettad **`/dev/sdb`** (5 GiB) ja **`/dev/sdc`** (3 GiB). 
 
 ---
 ## 1. osa. Olemasoleva süsteemi uurimine
+
+*Ajakulu: umbes 15 min*
 
 **1.1** Uuri plokkseadmeid ja failisüsteeme:
 
@@ -57,6 +61,8 @@ sudo fdisk -l /dev/sdb /dev/sdc
 
 ---
 ## 2. osa. Partitsioonid ja failisüsteemid
+
+*Ajakulu: umbes 35 min*
 
 Jaga ketas `/dev/sdb` kaheks partitsiooniks: 2 GiB ext4 ja ülejäänu XFS.
 
@@ -121,6 +127,8 @@ sudo umount /srv/arhiiv
 ---
 ## 3. osa. Püsiv haakimine
 
+*Ajakulu: umbes 25 min*
+
 **3.1** Leia partitsioonide UUID-d:
 
 ```bash
@@ -170,6 +178,8 @@ Paranda viga ja kontrolli uuesti käsuga `findmnt --verify`.
 ---
 ## 4. osa. Saaleala
 
+*Ajakulu: umbes 15 min*
+
 **4.1** Loo 512 MiB saalefail:
 
 ```bash
@@ -197,6 +207,8 @@ swapon --show
 
 ---
 ## 5. osa. LVM
+
+*Ajakulu: umbes 65 min*
 
 Loo teisele kettale köitegrupp ja loogilised köited.
 
@@ -320,6 +332,8 @@ sudo lvremove -y /dev/vg_andmed/lv_db_snap
 ---
 ## 6. osa. Kettakasutuse analüüs
 
+*Ajakulu: umbes 15 min*
+
 **6.1** Leia, mis süsteemis ruumi võtab:
 
 ```bash
@@ -349,6 +363,8 @@ df -h /srv/veeb
 
 ---
 ## 7. osa. Krüpteeritud köide LUKS-iga
+
+*Ajakulu: umbes 25 min*
 
 Harjutame faili peal, et lisakettaid mitte puutuda.
 
@@ -399,6 +415,8 @@ rm /var/tmp/salajane.img
 
 ## 8. osa. Ketta kiirus
 
+*Ajakulu: umbes 10 min*
+
 **8.1** Mõõda `dd`-ga köite `lv_veeb` (haagitud `/srv/veeb`) kirjutamise kiirust kahel viisil ja seejärel lugemiskiirust (teooria punkt 8.11):
 
 ```bash
@@ -422,6 +440,8 @@ Kustuta testfail: `sudo rm /srv/veeb/fio.test`.
 
 ## 9. osa. Ketta tervis
 
+*Ajakulu: umbes 10 min*
+
 **9.1** Paigalda `smartmontools` ja uuri virtuaalset ketast:
 
 ```bash
@@ -435,6 +455,8 @@ sudo smartctl -H /dev/sda
 ---
 
 ## 10. osa. Partitsioonitabeli taastamine TestDiskiga
+
+*Ajakulu: umbes 30 min*
 
 Harjutame tõmmisfailiga, et päris kettaid mitte ohustada.
 

@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Laboritöö 20 töötav Kea DHCP-server oma laborivõrgus, võrguplaan, `debian2`-le lisaketas 10 GiB (valikuline), üks tühi virtuaalmasin PXE testimiseks |
 | **Eesmärk** | Seadistada laborivõrgus PXE alglaadimine ja iSCSI salvestus |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-22.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-22.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K9**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -21,6 +23,8 @@ Tähised võrguplaani näite järgi: võrk `10.0.83.0/24`, vaikelüüs `10.0.83.
 ---
 
 ## 1. osa. PXE alglaadimine (netboot.xyz)
+
+*Ajakulu: umbes 35 min*
 
 **1.1** Paigalda `debian1`-sse TFTP-server ja laadi alla netboot.xyz alglaadimisfail (BIOS-klientidele):
 
@@ -50,6 +54,8 @@ tftp 10.0.83.152 -c get netboot.xyz.kpxe && ls -l netboot.xyz.kpxe
 
 ## 2. osa. iSCSI sihtmärk
 
+*Ajakulu: umbes 40 min*
+
 **2.1** `debian2`-s: kasuta lisaketast (`/dev/sdb`) LVM-iga või failipõhist tausta. Lihtsam variant (fail):
 
 ```bash
@@ -77,6 +83,8 @@ sudo ufw allow 3260/tcp
 **2.2** Taaskäivita `debian2` ja kontrolli, kas sihtmärk taastus (`sudo targetcli ls`).
 
 ## 3. osa. iSCSI initsiaator (AlmaLinux)
+
+*Ajakulu: umbes 75 min*
 
 **3.1** Paigalda initsiaator ja määra IQN, mis vastab ACL-ile:
 
@@ -131,6 +139,8 @@ Pärast taaskäivitust: `df -h /mnt/iscsi && cat /mnt/iscsi/test.txt`.
 > **K7.** Miks ei tohi sama LUN-i ühendada korraga AlmaLinuxi ja Windowsiga?
 
 ## 4. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K8.** Täienda oma võrguplaani: millises masinas töötab TFTP ja iSCSI sihtmärk, millised pordid on avatud.
 

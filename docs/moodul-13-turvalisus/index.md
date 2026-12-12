@@ -4,7 +4,10 @@
 
 # Moodul 13. Turvalisus ja logid
 
-**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–12
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[12](../moodul-12-raid-zfs/index.md)
+
+> [!NOTE]
+> **Päriselust:** Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki ja hoolitseda, et turvaparandused jõuaksid serverisse ka siis, kui sa puhkusel oled.
 
 ## Õpiväljundid
 
@@ -18,7 +21,7 @@ Mooduli läbinud õppija:
 - kontrollib allalaaditud failide terviklust ja päritolu kontrollsummade ning GnuPG allkirjadega.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -158,6 +161,8 @@ flowchart LR
     R -. "olulistes keskkondades" .-> S[("logiserver<br>/ SIEM")]
 ```
 
+*Joonise kirjeldus:* Logide teekond: programmid ja kernel saadavad logid journald-ile (`journalctl`); rsyslog kirjutab need tekstifailidesse kataloogis `/var/log`, mida `logrotate` pöörab, ning saab need saata logiserverisse või SIEM-i.
+
 ### Olulisemad logid
 
 | Logi | Debian | Ubuntu | AlmaLinux |
@@ -290,6 +295,10 @@ sudo fail2ban-client status sshd                  # blokeeritud aadressid
 sudo fail2ban-client set sshd unbanip 203.0.113.7 # vabasta aadress
 ```
 
+![Animatsioon: avatud pordid ja fail2ban](../pildid/animatsioonid/m13-avatud-pordid.svg)
+
+*Animatsioon: `ss -tulpn` näitab, mis teenus millisel pordil kuulab (vt kontrollnimekirja punktis 13.1); fail2ban näitab blokeeritud aadresse.*
+
 <details>
 <summary>Loe lähemalt: Kas fail2ban on vajalik?</summary>
 
@@ -305,7 +314,6 @@ Pärast `PasswordAuthentication no` seadmist ei saa SSH-sse parooliga sisse murd
 **OpenSSH 9.8** ja uuemad oskavad ka ise: seade `PerSourcePenalties` paneb liiga palju vigaseid ühendusi tegevale aadressile ajutise keelu ilma lisatarkvarata. Kontrolli, kas sinu versioonis see on olemas ja sees: `ssh -V` ja `sudo sshd -T | grep -i persourcepenalties`. (Ubuntu 24.04 OpenSSH 9.6 seda veel ei toeta.)
 
 Kokkuvõttes: fail2ban ei asenda võtmepõhist autentimist ega tulemüüri, kuid on lihtne ja levinud vahend paroolidega kaitstud teenuste jaoks - seepärast tasub seda osata.
-> **Kas fail2ban on vajalik, kui paroolid on keelatud?** Pärast `PasswordAuthentication no` seadmist ei saa parooliga sisse murda. `fail2ban` vähendab siiski logide müra ja koormust ning kaitseb ka teisi teenuseid (veebiserveri sisselogimine, e-post), mille jaoks saab samuti vanglaid seadistada.
 
 </details>
 
@@ -428,6 +436,26 @@ OpenBSD programmid piiravad ise oma õigusi süsteemikutsetega `pledge` (mida pr
 | `sha256sum -c`, `gpg --verify` | Failide terviklus ja allkirjad |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - logide analüüs `grep`-i, `awk`-i ja `sort | uniq -c`-ga
+- [4.9 Uuenduste hea tava](../moodul-04-pakihaldus/index.md#49-uuenduste-hea-tava) - uuenduste hea tava
+- [5.7 Logid: journalctl](../moodul-05-protsessid-teenused/index.md#57-logid-journalctl) - `journalctl`
+- [7.7 SSH-serveri karastamine](../moodul-07-vork-ssh/index.md#77-ssh-serveri-karastamine) - SSH karastamine
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - tulemüür, millega fail2ban blokeerib
+
+**Kasutatakse edasi:**
+
+- [14.1 Kohustuslik juurdepääsukontroll](../moodul-14-mac-audit/index.md#141-kohustuslik-juurdepääsukontroll) - kohustuslik juurdepääsukontroll ja audit
+- [14.5 Turvasündmuste haldus: Wazuh](../moodul-14-mac-audit/index.md#145-turvasündmuste-haldus-wazuh) - Wazuh: tsentraalne logianalüüs ja reageerimine
+- [23.1 Miks seirata?](../moodul-23-seire/index.md#231-miks-seirata) - seire ja teavitused
+- [26.6 Rämpspost, DKIM ja turvalisus](../moodul-26-e-post/index.md#266-rämpspost-dkim-ja-turvalisus) (valikmoodul) - e-posti serveri kaitse (fail2ban, rämpspost)
+- [33.8 Turvalisus, varundus ja rikked](../moodul-33-sertifikaadikeskus/index.md#338-turvalisus-varundus-ja-rikked) (valikmoodul) - CA turvalisus
+<!-- /seosed -->
 
 ## Lisamaterjal
 

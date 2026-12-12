@@ -4,12 +4,15 @@
 
 # Moodul 32. FreeBSD server
 
-**Maht:** 10 tundi · **Laboritöö:** FreeBSD 15 · **Eeldused:** moodulid 1–11, soovitatavalt 12 (ZFS) ja 24 · **Valikmoodul**
+**Maht:** 10 tundi · **Laboritöö:** FreeBSD 15 · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[11](../moodul-11-kernel-systemd/index.md), soovitatavalt [12](../moodul-12-raid-zfs/index.md) (ZFS) ja [24](../moodul-24-opnsense/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **HKHK õppijale:** BSD-d näeb põhi- ja süvendusosas igas põhiteemas võrdlusplokkides „Kuidas on see FreeBSD-s?“. Põhjalikumalt käsitletakse BSD-d HKHK-s teistes ainetes või eriprojektides. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.
 
 Kogu kursus on seni olnud Linuxi keskne. Moodulis 24 kasutasid FreeBSD-d OPNsense'i sees, kus seda hallatakse veebiliidesest. Selles moodulis haldad **puhast FreeBSD serverit** käsurealt: paigaldus, paketid ja uuendused, teenused, kasutajad, võrk, ZFS ja alglaadimiskeskkonnad, tulemüür pf ning jailid. Moodul näitab, millised oskused on kõigis UNIX-i laadsetes süsteemides ühised ja mis on Linuxi omapära.
+
+> [!NOTE]
+> **Päriselust:** Paljud tulemüürid (OPNsense, pfSense), salvestussüsteemid (TrueNAS) ja suured teenusepakkujad (Netflixi sisuedastus) töötavad FreeBSD peal. Kui oskad Linuxit, siis FreeBSD erinevuste mõistmine võtab päeva, mitte kuid.
 
 ## Õpiväljundid
 
@@ -27,7 +30,7 @@ Mooduli läbinud õppija:
 - võrdleb FreeBSD ja Linuxi haldust.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -340,6 +343,8 @@ flowchart TB
     H --- Z[("ZFS<br>zroot/jails/www<br>zroot/jails/db")]
 ```
 
+*Joonise kirjeldus:* Jailid: ühel FreeBSD kernelil töötavad host (sshd, pf) ja eraldatud jailid oma IP-aadresside ja teenustega (nginx, PostgreSQL); iga jaili failid on oma ZFS-i andmekogumis.
+
 | | Linuxi konteiner (moodul 16) | FreeBSD jail |
 |---|---|---|
 | Alus | nimeruumid ja cgroups | jail kerneli alamsüsteem |
@@ -427,6 +432,20 @@ Moodulis on üks süsteem - FreeBSD. Linuxi distrodega võrdlus on punktis 32.12
 | Logid | `/var/log/messages`, `/var/log/auth.log`, `/var/mail/root` (periodic) |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.2 Distributsioonid](../moodul-01-sissejuhatus/index.md#12-distributsioonid) - BSD ja Linux
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - tulemüür
+- [12.2 ZFS](../moodul-12-raid-zfs/index.md#122-zfs) - ZFS
+- [16.1 Konteinerid](../moodul-16-konteinerid/index.md#161-konteinerid) - konteinerid ja jailid
+- [24.7 FreeBSD käsurida](../moodul-24-opnsense/index.md#247-freebsd-käsurida) - FreeBSD käsurida OPNsense'is
+
+**Kasutatakse edasi:** see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.
+<!-- /seosed -->
 
 ## Lisamaterjal
 

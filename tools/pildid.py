@@ -69,7 +69,10 @@ def main():
     kasutusel = set()
     for md in DOCS.rglob("*.md"):
         kasutusel.update(Path(p).name for p in re.findall(r"pildid/[\w./-]+", md.read_text(encoding="utf-8")))
-    yleliigsed = [p.name for p in sorted(list((DOCS / "pildid").glob("*.png")) + list((DOCS / "pildid" / "logod").glob("*"))) if p.name not in kasutusel]
+    # og-kaart.png on jagamise eelvaate pilt (overrides/main.html), mitte sisu pilt
+    eranda = {"og-kaart.png"}
+    yleliigsed = [p.name for p in sorted(list((DOCS / "pildid").glob("*.png")) + list((DOCS / "pildid" / "logod").glob("*")))
+                  if p.name not in kasutusel and p.name not in eranda and not p.name.startswith(".")]
     if yleliigsed:
         print("Kasutamata pildifailid (kontrolli failinime):")
         for n in yleliigsed:

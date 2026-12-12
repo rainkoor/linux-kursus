@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Allkirjastamine on DKIM, saatja kontroll SPF." markdown>
+
+**1.** Milleks on DNS-is **MX**-kirje?
+
+- Kirjade allkirjastamiseks
+- Et saatev server leiaks domeeni postiserveri
+- Rämpsposti blokeerimiseks
+- IMAP-i jaoks
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Port 25 on serverite vaheline SMTP, 587 kasutajate *submission* TLS-i ja autentimisega, 993 IMAPS." markdown>
+
+**2.** Mis pordile saadab kasutaja postiklient kirju?
+
+- 25
+- 587
+- 993
+- 110
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Logis on iga kirja teekond ja veateade." markdown>
+
+**3.** Kust leiad e-posti probleemi põhjuse kõige tõenäolisemalt?
+
+- `journalctl -u postfix` või meililogist
+- `/etc/hosts`
+- `df -h`
+- `ip r`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Selgita MUA, MSA, MTA ja MDA rolle ning nimeta kummagi kohta üks programm.

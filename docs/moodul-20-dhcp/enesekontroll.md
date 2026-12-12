@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="DORA: klient otsib (Discover), server pakub (Offer), klient küsib (Request), server kinnitab (Ack)." markdown>
+
+**1.** Mis on DHCP nelja sõnumi õige järjekord?
+
+- Request, Offer, Discover, Ack
+- Discover, Offer, Request, Ack
+- Offer, Discover, Ack, Request
+- Discover, Request, Offer, Ack
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="ISC DHCP arendus on lõppenud. `dhclient` on klient, mitte server." markdown>
+
+**2.** Millist DHCP-serverit kasutada uues süsteemis?
+
+- ISC DHCP (`dhcpd`)
+- Kea
+- `dhclient`
+- `resolvectl`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="DHCP server kuulab UDP porti 67. Port 53 on DNS, 123 NTP." markdown>
+
+**3.** Klient ei saa aadressi. Milline UDP-port peab serveri tulemüüris lahti olema?
+
+- 53
+- 67
+- 123
+- 443
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mida tähendab DORA? Miks on DHCPDISCOVER leviedastus?

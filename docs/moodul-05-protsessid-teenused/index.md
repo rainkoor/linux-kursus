@@ -4,7 +4,10 @@
 
 # Moodul 5. Protsessid, teenused ja systemd
 
-**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–4
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[4](../moodul-04-pakihaldus/index.md)
+
+> [!NOTE]
+> **Päriselust:** Kasutajad helistavad: „server on aeglane“. Sul on vaja leida, kas mõni protsess sööb protsessorit või mälu, kas teenus on kokku jooksnud ja miks see pärast taaskäivitust ise üles ei tulnud.
 
 ## Õpiväljundid
 
@@ -22,7 +25,7 @@ Mooduli läbinud õppija:
 - piirab kasutajate (`ulimit`, `limits.conf`) ja teenuste (`MemoryMax=`, `CPUQuota=`) ressursikasutust.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -73,6 +76,8 @@ stateDiagram-v2
     R --> Z: lõpetas töö
     Z --> [*]: vanem luges tulemuse
 ```
+
+*Joonise kirjeldus:* Protsessi olekud: R (töötab või ootab protsessorit), S (ootab sündmust), D (ootab ketast), T (peatatud Ctrl+Z või SIGSTOP-iga, jätkub `fg`/`bg` või SIGCONT-iga) ja Z (zombie: töö on lõppenud, kuni vanemprotsess loeb tulemuse).
 
 </details>
 
@@ -216,6 +221,8 @@ stateDiagram-v2
     Taust --> [*]: lõpetab / kill
 ```
 
+*Joonise kirjeldus:* Töö olekud: käsk käivitub esiplaanil, `&`-ga taustal. Esiplaanil töö peatub klahviga Ctrl+Z; peatatud töö jätkub taustal (`bg`) või esiplaanil (`fg`). Esiplaanil töö lõpeb ise või Ctrl+C-ga, taustal töö ise või `kill`-iga.
+
 | Käsk | Tegevus |
 |---|---|
 | `käsk &` | Käivita taustal |
@@ -250,7 +257,7 @@ tmux ls                        # töötavad seansid
 tmux attach -t uuendus         # ühenda tagasi (ka teisest arvutist)
 ```
 
-<!-- PILT: ../pildid/m05-tmux-aknad.png | tmux jagatud ekraaniga: vasakul top, paremal journalctl -f, allservas olekuriba seansi nime ja akendega -->
+![tmux jagatud ekraaniga: vasakul top, paremal tail -f logifailiga, allservas olekuriba seansi nime ja akendega](../pildid/m05-tmux-aknad.png)
 
 tmux-i käsud algavad **eesliitega Ctrl+B** (vajuta, lase lahti, siis vajuta järgmist klahvi):
 
@@ -336,6 +343,8 @@ stateDiagram-v2
     end note
 ```
 
+*Joonise kirjeldus:* Teenuse olekud: `start` viib teenuse olekusse active, `stop` tagasi inactive; kui teenus jookseb kokku, on olek failed. `enable` ja `disable` ei muuda praegust olekut, vaid seda, kas teenus käivitub alglaadimisel.
+
 `systemctl status` väljund:
 
 ```text
@@ -397,6 +406,8 @@ while true; do
     sleep 10
 done
 ```
+
+Skriptimist õpime põhjalikult moodulis 6; siin piisab teadmisest, et esimene rida `#!/bin/bash` ütleb, millise programmiga faili käivitada, `while true; do ... done` kordab lõputult ja `sleep 10` ootab 10 sekundit. Käivitusõigus (`chmod 755`) on moodulist 3, punkt 3.7.
 
 ```bash
 sudo chmod 755 /usr/local/bin/minuteenus.sh
@@ -552,6 +563,8 @@ flowchart LR
     C["⏰ cron või<br>systemd taimer"] -- "kindlal ajal" --> S["teenus või käsk"] --> SK["skript<br>/usr/local/bin/varunda.sh"]
     SK --> J["väljund ja vead<br>journal / e-kiri"]
 ```
+
+*Joonise kirjeldus:* cron või systemd taimer käivitab kindlal ajal teenuse või käsu, mis käivitab skripti; väljund ja vead lähevad journal'isse või e-kirjaga administraatorile.
 
 ### systemd taimerid
 
@@ -732,6 +745,25 @@ systemd teeb rohkem (sõltuvused, paralleelne käivitamine, cgroups, journal). r
 | `systemctl set-property`, `MemoryMax=`, `CPUQuota=`, `systemd-cgtop` | Teenuste ressursipiirangud |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.4 Torud](../moodul-02-failid-tekst-torud/index.md#24-torud) - `ps aux | grep`, `journalctl | grep` ja teised torud
+- [3.4 Juurkasutaja ja sudo](../moodul-03-kasutajad-oigused/index.md#34-juurkasutaja-ja-sudo) - teenuste haldus nõuab `sudo`-t
+- [4.2 apt - Debian ja Ubuntu](../moodul-04-pakihaldus/index.md#42-apt---debian-ja-ubuntu) - teenused tulevad pakettidega (nt nginx, chrony)
+
+**Kasutatakse edasi:**
+
+- [6.13 Skriptide ajastamine](../moodul-06-bash/index.md#613-skriptide-ajastamine) - skriptide ajastamine cron'i ja systemd taimeritega
+- [9.8 Varundusskript ja ajastamine](../moodul-09-varundus/index.md#98-varundusskript-ja-ajastamine) - igaöine varundus systemd taimeriga
+- [11.5 systemd süvitsi](../moodul-11-kernel-systemd/index.md#115-systemd-süvitsi) - systemd süvitsi: sõltuvused, mallid, pesad, karastamine
+- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - journald-i seadistus ja logide rotatsioon
+- [16.5 Konteiner systemd teenusena: Quadlet](../moodul-16-konteinerid/index.md#165-konteiner-systemd-teenusena-quadlet) - konteiner systemd teenusena (Quadlet)
+- [23.2 Jõudluse tööriistad](../moodul-23-seire/index.md#232-jõudluse-tööriistad) - jõudluse tööriistad: `top`-ist edasi
+<!-- /seosed -->
 
 ## Lisamaterjal
 

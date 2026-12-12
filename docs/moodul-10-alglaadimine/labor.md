@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Debiani virtuaalmasin `sudo` õigusega kasutajaga ja **ligipääs masina konsoolile** (nt Proxmoxi veebiliides). Enne alustamist tee masinast **hetktõmmis** (*snapshot*) |
 | **Eesmärk** | Uurida alglaadimist, muuta GRUB-i seadistust ning taastada mittekäivituv süsteem |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-10.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-10.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K12**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. Kernel ja püsivara
+
+*Ajakulu: umbes 15 min*
 
 **1.1** Uuri kernelit:
 
@@ -42,6 +46,8 @@ lsblk -f
 ---
 
 ## 2. osa. Alglaadimise analüüs
+
+*Ajakulu: umbes 15 min*
 
 **2.1** Analüüsi alglaadimise kiirust:
 
@@ -70,6 +76,8 @@ sudo dmesg -T --level=err,warn
 ---
 
 ## 3. osa. GRUB (konsoolis)
+
+*Ajakulu: umbes 25 min*
 
 **3.1** Uuri GRUB-i seadistust:
 
@@ -106,6 +114,8 @@ sudo update-grub
 ---
 
 ## 4. osa. Taastamis- ja hädaolukorra režiim (konsoolis)
+
+*Ajakulu: umbes 35 min*
 
 **4.1** Taastamisrežiimi sisenemiseks peab juurkasutajal olema parool. Kontrolli ja vajadusel määra:
 
@@ -153,6 +163,8 @@ systemctl default
 
 ## 5. osa. Juurkasutaja parooli lähtestamine (konsoolis)
 
+*Ajakulu: umbes 20 min*
+
 Kujutle, et oled unustanud nii juurkasutaja kui ka oma kasutaja parooli.
 
 **5.1** Taaskäivita, vajuta GRUB-i menüüs **e**, lisa rea `linux` lõppu `init=/bin/bash` ja vajuta **Ctrl+X**.
@@ -179,6 +191,8 @@ exec /sbin/init
 ---
 
 ## 6. osa. GRUB-i parandamine (konsoolis)
+
+*Ajakulu: umbes 40 min*
 
 > [!WARNING]
 > **Tee enne seda osa uus hetktõmmis!** Selles osas muudad masina käivitumatuks ja parandad selle paigaldusmeedialt.
@@ -237,6 +251,8 @@ Kui sinu Debianil on eraldi `/boot` või `/var` partitsioon, haagi need enne `ch
 ---
 
 ## 7. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K12.** Täida tabel: millises alglaadimise etapis tekib probleem ja millise tööriista või meetodiga seda uurida/lahendada?
 

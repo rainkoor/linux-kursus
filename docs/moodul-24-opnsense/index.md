@@ -4,7 +4,10 @@
 
 # Moodul 24. BSD praktikas: OPNsense tulemüür
 
-**Maht:** 8 tundi · **Laboritöö:** OPNsense (FreeBSD), kliendid Debian ja Ubuntu · **Eeldused:** moodulid 1–7 · **Valikmoodul**
+**Maht:** 8 tundi · **Laboritöö:** OPNsense (FreeBSD), kliendid Debian ja Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[7](../moodul-07-vork-ssh/index.md) · **Valikmoodul**
+
+> [!NOTE]
+> **Päriselust:** Kooli või väikeettevõtte võrgu servas on tulemüür, mis jagab võrgu tsoonideks, juhib liiklust ja pakub VPN-i. OPNsense on vabavaraline lahendus, mida kasutavad nii koolid kui ka paljud ettevõtted.
 
 ## Õpiväljundid
 
@@ -19,7 +22,7 @@ Mooduli läbinud õppija:
 - kasutab FreeBSD käsurida ja võrdleb seda Linuxiga.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -67,6 +70,8 @@ flowchart TD
     S --- A["alma<br>10.0.83.155"]
     S --- U["ubuntuklient<br>DHCP"]
 ```
+
+*Joonise kirjeldus:* Laborivõrk: OPNsense'i WAN-liides on kooli võrgus, LAN-liides isoleeritud laborivõrgus. Laborimasinad (`debian1`, `debian2`, `alma`, kliendid) pääsevad internetti OPNsense'i kaudu (NAT).
 
 - **WAN** (*Wide Area Network*) - „väline“ pool, kust tuleb internet;
 - **LAN** (*Local Area Network*) - sisevõrk, mida OPNsense kaitseb;
@@ -333,6 +338,23 @@ Näed, et põhitööriistad (`ls`, `cd`, `grep`, `ps`, `top`, `tcpdump`, `ssh`) 
 | FreeBSD | `ifconfig`, `netstat -rn`, `sockstat -4l`, `pfctl -sr` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. FreeBSD-d käsurealt serverina haldad valikmoodulis [25. FreeBSD server](../moodul-32-freebsd/index.md).
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - tulemüüri põhimõtted
+- [15.3 VLAN](../moodul-15-vorgu-suvendus/index.md#153-vlan) - VLAN-id
+- [15.6 VPN: WireGuard](../moodul-15-vorgu-suvendus/index.md#156-vpn-wireguard) - WireGuard VPN
+- [19.1 Nimelahendus Linuxis](../moodul-19-dns/index.md#191-nimelahendus-linuxis) - DNS
+- [20.1 Kuidas DHCP töötab](../moodul-20-dhcp/index.md#201-kuidas-dhcp-töötab) - DHCP
+
+**Kasutatakse edasi:**
+
+- [27.1 Miks tsentraalne autentimine?](../moodul-27-openldap/index.md#271-miks-tsentraalne-autentimine) - LDAP laborivõrgus
+- [32.10 Tulemüür pf](../moodul-32-freebsd/index.md#3210-tulemüür-pf) - FreeBSD `pf` tulemüür
+<!-- /seosed -->
 
 ## Lisamaterjal
 

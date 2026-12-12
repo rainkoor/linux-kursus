@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Kolm virtuaalmasinat (Debian, Ubuntu, AlmaLinux), igaühes `sudo` õigusega kasutaja ja internetiühendus; 6. osa jaoks eraldi Debian 12 virtuaalmasin |
 | **Eesmärk** | Harjutada pakihaldust kahe perekonna distrodel ja võrrelda nende erinevusi |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-04.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-04.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** täida võrdlustabel (1. osa lõpus) ja vasta küsimustele **K1–K22**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -22,6 +24,8 @@
 ---
 
 ## 1. osa. Samad toimingud kolmel distrol
+
+*Ajakulu: umbes 60 min*
 
 Tee iga sammu kõigis kolmes masinas. Kirjuta kasutatud käsud ja tulemused võrdlustabelisse.
 
@@ -100,6 +104,8 @@ Täida tabel aruandes.
 
 ## 2. osa. AlmaLinux: EPEL ja toimingute tagasivõtmine
 
+*Ajakulu: umbes 35 min*
+
 **2.1** Otsi paketti `ncdu` (kettakasutuse analüüsi tööriist):
 
 ```bash
@@ -149,6 +155,8 @@ dnf provides '*/bin/dig'
 
 ## 3. osa. Ubuntu: universe ja Snap
 
+*Ajakulu: umbes 25 min*
+
 **3.1** Kuva paketi `ncdu` info ja leia, millisest hoidla osast see pärineb:
 
 ```bash
@@ -179,6 +187,8 @@ sudo snap remove hello-world
 ---
 
 ## 4. osa. Debian: kompileerimine lähtekoodist
+
+*Ajakulu: umbes 55 min*
 
 Selles osas kompileerid GNU projekti näidisprogrammi `hello` ja võrdled seda sama programmi paketiga.
 
@@ -247,6 +257,8 @@ which -a hello
 
 ## 5. osa. Muudatuse mõju ja tagasipööramine
 
+*Ajakulu: umbes 30 min*
+
 Selles osas teed uuenduse nii, nagu seda tehakse päris serveris: salvestad oleku enne, teed muudatuse, võrdled ja oskad selle tagasi võtta (teooria punkt 4.9).
 
 **5.1** AlmaLinuxis: paigalda veebiserver, et masinas oleks teenus, mille tööd jälgida:
@@ -286,6 +298,8 @@ curl -sI http://localhost | head -1
 > **K17.** Kirjuta selle muudatuse kohta muudatuste logi kirje: mis, millal, miks, tulemus ja kuidas tagasi võtta.
 
 ## 6. osa. Väljalaske uuendus: Debian 12 → 13
+
+*Ajakulu: umbes 30 min*
 
 Versioonide üleminek on kõige suurem muudatus, mida pakihalduriga teha saab. Tee seda **eraldi masinas**, mitte oma põhilises Debianis.
 
@@ -329,6 +343,8 @@ cat /etc/apt/sources.list.d/debian.sources
 ---
 
 ## 7. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K21.** Kujutle, et pead paigaldama serverisse tarkvara, mida distro ametlikus hoidlas ei ole. Järjesta järgmised võimalused alates kõige eelistatumast ja põhjenda: tootja ametlik hoidla, juhusliku inimese PPA või kolmanda osapoole hoidla, lähtekoodist kompileerimine, veebist leitud skript `curl ... | sudo bash`, EPEL (AlmaLinuxis).
 

@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Debiani server `debian1`, AlmaLinux `alma` ja Ubuntu `ubuntusrv` (või laboritöö 7 Ubuntu masin kliendina), oma arvuti brauseriga |
 | **Eesmärk** | Paigaldada ja seadistada terviklik serveriteenuste komplekt, varundada see ja testida taastamist |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-17.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-17.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K14**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -27,6 +29,8 @@ Laboris kasutatavad tähised:
 ---
 
 ## 0. osa. Ettevalmistus
+
+*Ajakulu: umbes 15 min*
 
 **0.1** Anna serverile nimi ja kontrolli aadressi:
 
@@ -51,6 +55,8 @@ sudo apt install nginx curl
 ---
 
 ## 1. osa. Veebiserver ja virtuaalhostid
+
+*Ajakulu: umbes 35 min*
 
 Loo kaks saiti: `kool.lab.example` (kooli sait) ja `info.lab.example` (infotahvel).
 
@@ -94,6 +100,8 @@ curl -H "Host: midagi.muud" http://localhost
 
 ## 2. osa. Nimed klientides
 
+*Ajakulu: umbes 15 min*
+
 DNS-serveri seadistame moodulis 19. Seni lisa saitide nimed **kõigi masinate** (Ubuntu klient, `alma`, `ubuntusrv`) faili `/etc/hosts`:
 
 ```text
@@ -111,6 +119,8 @@ curl http://info.lab.example
 ---
 
 ## 3. osa. HTTPS oma sertifitseerimiskeskusega
+
+*Ajakulu: umbes 55 min*
 
 Tee punktid 3.1–3.3 **juurkasutaja kestas**, sest CA failid on kataloogis `/root/ca`, kuhu tavakasutaja ei pääse:
 
@@ -174,6 +184,8 @@ openssl s_client -connect kool.lab.example:443 -servername kool.lab.example </de
 ---
 
 ## 4. osa. Apache AlmaLinuxis
+
+*Ajakulu: umbes 60 min*
 
 **4.1** Paigalda `alma`-sse Apache, ava tulemüür ja kontrolli:
 
@@ -239,6 +251,8 @@ curl --resolve kool.lab.example:443:10.0.83.155 https://kool.lab.example/     # 
 
 ## 5. osa. Caddy ja automaatne HTTPS
 
+*Ajakulu: umbes 20 min*
+
 **5.1** Paigalda `ubuntusrv`-sse Caddy ja käivita testrakendus:
 
 ```bash
@@ -265,6 +279,8 @@ curl -vk https://caddy.lab.example 2>&1 | grep -E "issuer|HTTP/"
 
 ## 6. osa. Koormuse jaotus HAProxyga
 
+*Ajakulu: umbes 15 min*
+
 **6.1** Veendu, et `debian1` (nginx) ja `alma` (Apache) vastavad mõlemad nimele `kool.lab.example` ja et avalehel on serveri nimi (`Server debian1` / `Server alma`).
 
 **6.2** Paigalda `ubuntusrv`-sse HAProxy ja seadista see pordile 8080 (Caddy kasutab porte 80 ja 443): teooria punkti 17.7 seadistuses muuda `bind *:80` → `bind *:8080`. Kontrolli ja rakenda:
@@ -289,6 +305,8 @@ for i in $(seq 6); do curl -s -H "Host: kool.lab.example" http://localhost:8080/
 ---
 
 ## 7. osa. Päris sertifikaadid
+
+*Ajakulu: umbes 20 min*
 
 Laboris kasutasid oma CA-d ja Caddy CA-d. Selles osas uurid, kuidas näevad välja **avalikud** sertifikaadid (teooria punkt 17.3, plokk „Loe lähemalt: Avaliku sertifikaadi hankimine“). Internetiühendusega masinast:
 
@@ -317,6 +335,8 @@ Ava brauseris `https://crt.sh/?q=debian.org` (või oma kooli domeen).
 ---
 
 ## 8. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K14.** Täida tabel: nginx, Apache, Caddy, HAProxy - milleks kasutasid, seadistusfail, süntaksi kontrolli käsk, logide asukoht. Millise valiksid kooli uuele veebisaidile ja millise mõne konteineris töötava haldusliidese ette?
 

@@ -4,7 +4,10 @@
 
 # Moodul 12. Salvestuse süvendus: RAID ja ZFS
 
-**Maht:** 4 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux (RAID) ja Ubuntu (ZFS) · **Eeldused:** moodulid 1–11
+**Maht:** 4 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux (RAID) ja Ubuntu (ZFS) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[11](../moodul-11-kernel-systemd/index.md)
+
+> [!NOTE]
+> **Päriselust:** Failiserveri ühe ketta SMART-hoiatus annab teada, et ketas hakkab ära ütlema. RAID-iga vahetad ketta töö käigus ja kasutajad ei märka midagi. ZFS-i hetktõmmisega saab kogemata kustutatud faili tagasi sekunditega.
 
 ## Õpiväljundid
 
@@ -15,7 +18,7 @@ Mooduli läbinud õppija:
 - selgitab ZFS-i põhimõtteid (pool, vdev, dataset, hetktõmmis) ja kasutab selle põhikäske.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -61,6 +64,10 @@ sudo mdadm /dev/md0 --remove /dev/sdc
 sudo mdadm /dev/md0 --add /dev/sdd         # uus ketas, algab taastamine (rebuild)
 ```
 
+![Animatsioon: RAID 1 ketta rike ja vahetus](../pildid/animatsioonid/m12-raid-rike.svg)
+
+*Animatsioon: `[UU]` tähendab, et mõlemad kettad töötavad; `[U_]` - üks puudub. Pärast uue ketta lisamist näitab `/proc/mdstat` taastamise edenemist.*
+
 Massiivi saab kasutada otse failisüsteemina või LVM-i PV-na (moodul 8). Debianis ja Ubuntus uuenda pärast `mdadm.conf` muutmist initramfs: `sudo update-initramfs -u`.
 
 > [!WARNING]
@@ -93,6 +100,8 @@ flowchart TD
     P --> Z["zvol tank/vm-101-disk-0<br>plokkseade, nt VM-i ketas"]
     N1["töökindlus tuleb vdev-i sees;<br>mitu vdev-i = andmed jaotatakse nende vahel"] -.- V2
 ```
+
+*Joonise kirjeldus:* ZFS-i ülesehitus: kogum `tank` koosneb kahest peegel-vdev-ist; kogumist luuakse andmekogumid (failisüsteemid) ja zvol (plokkseade, nt VM-i ketas). Töökindlus tuleb vdev-i sees, andmed jaotatakse vdev-ide vahel.
 
 | Mõiste | Tähendus | LVM-i vaste |
 |---|---|---|
@@ -187,6 +196,23 @@ FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogu
 | `zpool create/status/scrub`, `zfs create/set/snapshot/rollback/send` | ZFS |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [8.1 Plokkseadmed](../moodul-08-kettad-lvm/index.md#81-plokkseadmed) - plokkseadmed ja `lsblk`
+- [8.7 LVM](../moodul-08-kettad-lvm/index.md#87-lvm) - LVM - RAID-massiiv võib olla LVM-i füüsiline köide
+- [9.1 Miks varundada ja mis ei ole varukoopia?](../moodul-09-varundus/index.md#91-miks-varundada-ja-mis-ei-ole-varukoopia) - RAID ei ole varukoopia
+- [10.4 Kernel ja initramfs](../moodul-10-alglaadimine/index.md#104-kernel-ja-initramfs) - initramfs ja RAID alglaadimisel
+
+**Kasutatakse edasi:**
+
+- [21.7 Valmis NAS-lahendused: TrueNAS](../moodul-21-failiserverid/index.md#217-valmis-nas-lahendused-truenas) - TrueNAS on ZFS-il põhinev NAS
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - Proxmox VE salvestus ZFS-il
+- [32.9 ZFS ja alglaadimiskeskkonnad](../moodul-32-freebsd/index.md#329-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD ja ZFS alglaadimiskeskkonnad
+<!-- /seosed -->
 
 ## Lisamaterjal
 

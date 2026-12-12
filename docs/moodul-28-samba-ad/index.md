@@ -4,10 +4,13 @@
 
 # Moodul 28. Active Directory Linuxis: Samba AD DC
 
-**Maht:** 10 tundi · **Laboritöö:** Debian (domeenikontroller), Ubuntu ja AlmaLinux (domeeni liikmed), Windows (klient) · **Eeldused:** moodulid 1–7, 19, 24; soovitatavalt 20 · **Valikmoodul**
+**Maht:** 10 tundi · **Laboritöö:** Debian (domeenikontroller), Ubuntu ja AlmaLinux (domeeni liikmed), Windows (klient) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[7](../moodul-07-vork-ssh/index.md), [19](../moodul-19-dns/index.md), [24](../moodul-24-opnsense/index.md); soovitatavalt [20](../moodul-20-dhcp/index.md) · **Valikmoodul**
 
 > [!NOTE]
 > **HKHK õppijale:** Kataloogiteenuseid ja Active Directoryt käsitletakse HKHK-s teistes ainetes või eriprojektides, mis seovad õpitud ained tervikuks. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.
+
+> [!NOTE]
+> **Päriselust:** Kool tahab Windowsi tööjaamu hallata domeeniga, kuid ei taha maksta Windows Serveri litsentside eest. Samba AD domeenikontroller Linuxi peal teeb sama: kasutajad, grupid, rühmapoliitikad.
 
 ## Õpiväljundid
 
@@ -22,7 +25,7 @@ Mooduli läbinud õppija:
 - lahendab tüüpilisi probleeme (DNS, kellaaeg, Kerberos).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -102,6 +105,8 @@ sequenceDiagram
     K->>T: 3. teenusepilet
     T->>K: ✅ ligipääs - parooli üle võrgu ei saadetud
 ```
+
+*Joonise kirjeldus:* Kerberos: kasutaja tõestab end domeenikontrollerile ja saab pileti (TGT); sellega küsib ta teenuse pileti ja esitab selle teenusele. Parool üle võrgu ei liigu.
 
 Kerberose eeldused, mida laboris tihti unustatakse:
 
@@ -578,6 +583,21 @@ Seepärast on selles moodulis domeenikontroller Debian ning Ubuntu ja AlmaLinux 
 | Windowsi liitmine | `Add-Computer -DomainName ad.lab.example -Restart` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [7.9 Kellaaeg ja ajasünkroonimine (NTP)](../moodul-07-vork-ssh/index.md#79-kellaaeg-ja-ajasünkroonimine-ntp) - ajasünkroonimine (Kerberos vajab õiget kella)
+- [19.4 BIND9: autoriteetne server](../moodul-19-dns/index.md#194-bind9-autoriteetne-server) - DNS-tsoon ja kirjed
+- [21.4 Samba: failide jagamine Windowsile ja Linuxile](../moodul-21-failiserverid/index.md#214-samba-failide-jagamine-windowsile-ja-linuxile) - Samba
+- [27.2 LDAP-i põhimõisted](../moodul-27-openldap/index.md#272-ldap-i-põhimõisted) - LDAP-i põhimõisted
+
+**Kasutatakse edasi:**
+
+- [33.7 CA usaldamine Windowsis](../moodul-33-sertifikaadikeskus/index.md#337-ca-usaldamine-windowsis) - CA usaldamine Windowsis rühmapoliitikaga
+<!-- /seosed -->
 
 ## Lisamaterjal
 

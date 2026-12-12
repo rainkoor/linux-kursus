@@ -4,7 +4,10 @@
 
 # Moodul 7. Võrk ja SSH
 
-**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–6, võrgu alused (IP-aadress, alamvõrk, vaikelüüs)
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[6](../moodul-06-bash/index.md), võrgu alused (IP-aadress, alamvõrk, vaikelüüs)
+
+> [!NOTE]
+> **Päriselust:** Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajatele avatud.
 
 ## Õpiväljundid
 
@@ -23,7 +26,7 @@ Mooduli läbinud õppija:
 - kasutab SSH hüppeserverit (`ProxyJump`).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 > [!NOTE]
 > **HKHK õppijale: osa sellest on juba tehtud.** Kohe pärast kursuse sissejuhatust ja esimesi käske näitas õpetaja staatilise IP seadistamise ette ning seadistasite juhendi järgi kaasa kolm esimest masinat (Debian, Ubuntu, AlmaLinux). See oli vajalik, sest laborivõrgus pole alguses DHCP-serverit ja ilma staatilise aadressita poleks masinatel võrku olnud. Esimesel korral oli eesmärk ühenduvus tööle saada; nüüd õpime süvitsi, mida iga seadistusrida tähendab, kuidas võrk Linuxis töötab ja kuidas vigu leida. Kiirjuhendid leiad punktist 7.2: [Debian](#debian-staatiline-ip) · [Ubuntu](#ubuntu-staatiline-ip) · [AlmaLinux](#almalinux-networkmanager) · [Kontrolli tulemust](#kontrolli-tulemust). Iseõppija, kelle masinad said aadressi DHCP-ga, seadistab staatilise aadressi siin esimest korda.
@@ -422,6 +425,8 @@ flowchart TD
     E --> IP
 ```
 
+*Joonise kirjeldus:* Nime lahendamine: kõigepealt vaadatakse faili `/etc/hosts`. Kui nime seal pole, küsitakse kohalikult resolverilt, mis vastab vahemälust või küsib DNS-serverilt; see leiab vastuse juurest alustades kuni domeeni autoriteetse serverini.
+
 ### /etc/hosts
 
 ```text
@@ -543,6 +548,8 @@ flowchart TD
     S6 -- viga --> V6["teenus, tulemüür, port"]
 ```
 
+*Joonise kirjeldus:* Võrguviga otsitakse kihtide kaupa alt üles: liides ja aadress, vaikelüüs, lüüsi ping, interneti ping, DNS ja lõpuks teenus ja port. Iga sammu kõrval on tõenäoline põhjus, kui see samm ebaõnnestub.
+
 ![Animatsioon: võrgu diagnoosimine kihtide kaupa](../pildid/animatsioonid/m07-vorgu-diagnoos.svg)
 
 *Animatsioon: sama töövoog terminalis - siin oli viga nimelahenduses.*
@@ -589,6 +596,8 @@ sequenceDiagram
     S->>K: ✅ Sisse lubatud
     Note over K,S: Privaatvõti ei lahku kunagi kliendi arvutist
 ```
+
+*Joonise kirjeldus:* Võtmega sisselogimine: klient teatab kasutaja ja võtme; server kontrollib, kas võti on failis `authorized_keys`, ja saadab väljakutse; klient allkirjastab selle privaatvõtmega ja server kontrollib allkirja avaliku võtmega. Privaatvõti ei lahku kliendi arvutist.
 
 **1. Loo võtmepaar** (oma arvutis):
 
@@ -880,6 +889,8 @@ flowchart LR
     R -- ei --> X["⛔ keelatud<br>(default deny)"]
 ```
 
+*Joonise kirjeldus:* Tulemüür kontrollib sissetulevat paketti: kui see kuulub juba lubatud ühendusse, lastakse läbi; kui mõni reegel lubab selle pordi ja aadressi, lastakse läbi; muidu keelatakse (vaikimisi keeld).
+
 ### ufw (Ubuntu)
 
 ```bash
@@ -1119,6 +1130,26 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 | `ssh -J`, `ProxyJump` | Hüppeserver |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 15; lokaat ja klaviatuur moodulis 3.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.4 Ühendumine serveriga SSH kaudu](../moodul-01-sissejuhatus/index.md#14-ühendumine-serveriga-ssh-kaudu) - esimene SSH-ühendus serverisse
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - `ip` ja `ss` väljundi filtreerimine
+- [3.4 Juurkasutaja ja sudo](../moodul-03-kasutajad-oigused/index.md#34-juurkasutaja-ja-sudo) - võrguseadistuse muutmine nõuab `sudo`-t
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - `sshd`, `chrony` ja tulemüür on systemd teenused
+
+**Kasutatakse edasi:**
+
+- [9.7 rsync: koopia teise masinasse](../moodul-09-varundus/index.md#97-rsync-koopia-teise-masinasse) - `rsync` üle SSH varukoopia teise masinasse
+- [13.4 fail2ban](../moodul-13-turvalisus/index.md#134-fail2ban) - fail2ban blokeerib SSH paroolirünnakuid
+- [15.1 IPv6](../moodul-15-vorgu-suvendus/index.md#151-ipv6) - võrgu süvendus: IPv6, sild, VLAN, VPN
+- [17.1 Serveriteenuste ülevaade](../moodul-17-veebiserverid/index.md#171-serveriteenuste-ülevaade) - serveriteenused kuulavad porte, mida tulemüür lubab
+- [19.1 Nimelahendus Linuxis](../moodul-19-dns/index.md#191-nimelahendus-linuxis) - nimelahendus Linuxis ja oma DNS-server
+- [20.4 Klient ja rendid](../moodul-20-dhcp/index.md#204-klient-ja-rendid) - staatilise aadressi asemel DHCP klient
+<!-- /seosed -->
 
 ## Lisamaterjal
 

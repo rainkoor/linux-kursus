@@ -1,0 +1,11 @@
+# Haapsalu õppekooli serverite märkmed
+# Read, mis algavad trellidega, on kommentaarid
+server1    vana    Debian     12
+server2    uus     Ubuntu     24.04
+server3    vana    AlmaLinux  9
+# NB! vana tähendab, et server ootab uuendust
+server4    uus     Debian     13
+server5    uus     AlmaLinux  10
+Kontakt: it@oppekool.example, telefon 4471234
+Paigaldatud 2023 ja 2025, järgmine uuendus 2027
+Vana server viiakse üle uuele riistvarale

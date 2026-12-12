@@ -4,11 +4,14 @@
 
 # Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (CA ja veebiserver), Ubuntu ja AlmaLinux (kliendid), Windows · **Eeldused:** moodulid 1–21 (eriti 17 ja 19); Windowsi rühmapoliitika osa jaoks valikmoodul 28 · **Valikmoodul**
+**Maht:** 8 tundi · **Laboritöö:** Debian (CA ja veebiserver), Ubuntu ja AlmaLinux (kliendid), Windows · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[21](../moodul-21-failiserverid/index.md) (eriti [17](../moodul-17-veebiserverid/index.md) ja [19](../moodul-19-dns/index.md)); Windowsi rühmapoliitika osa jaoks valikmoodul [28](../moodul-28-samba-ad/index.md) · **Valikmoodul**
 
 > **HKHK õppijale:** sertifikaate ja avaliku võtme taristut käsitletakse ka küberturvalisuse ja majutuskeskkonna ainetes. See valikmoodul sobib huvilisele süvendamiseks, eriprojektiks või lõpuprojekti ettevalmistuseks.
 
 Moodulis 17 tegid OpenSSL-iga käsitsi oma sertifitseerimiskeskuse (CA) ja allkirjastasid sellega veebiserveri sertifikaadi. See töötab, kuid ei skaleeru: iga sertifikaat tuleb käsitsi taotleda, allkirjastada, kopeerida ja enne aegumist uuendada, ning CA tuleb igasse klientarvutisse eraldi usaldama panna. Selles moodulis ehitame **sisevõrgu CA, mis töötab nagu Let's Encrypt**: serverid hangivad ja uuendavad sertifikaate ise ACME protokolliga ning kliendid usaldavad CA-d automaatselt - ka Windowsi arvutid domeeni rühmapoliitika kaudu.
+
+> [!NOTE]
+> **Päriselust:** Sisevõrgu teenustel (Proxmox, printerid, sisevõrgu veebilehed) on iseallkirjastatud sertifikaadid ja brauser hoiatab iga kord. Kasutajad õpivad hoiatusi ignoreerima, mis on ohtlik harjumus. Oma sertifikaadikeskus annab kõigile teenustele usaldatud sertifikaadid ja uuendab neid ise.
 
 ## Õpiväljundid
 
@@ -23,7 +26,7 @@ Mooduli läbinud õppija:
 - kaitseb ja varundab CA võtmed ning selgitab, mida teha CA kompromiteerimise korral.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -40,6 +43,8 @@ flowchart LR
     I -->|allkirjastab| L["Lõppsertifikaat<br>kool.lab.example<br>päevad kuni kuud"]
     T["Kliendi usaldusloend<br>(trust store)"] -.->|sisaldab| R
 ```
+
+*Joonise kirjeldus:* CA ahel: juur-CA (pikk kehtivus, võti varjul) allkirjastab vahe-CA, vahe-CA allkirjastab igapäevaselt lühiajalised lõppsertifikaadid. Klient usaldab, sest tema usaldusloendis on juur-CA.
 
 | Mõiste | Tähendus |
 |---|---|
@@ -453,6 +458,20 @@ GPO lisab sertifikaadi ka **hiljem domeeniga liituvatele** arvutitele - see ongi
 | GPO → *Public Key Policies* → *Trusted Root Certification Authorities* | CA usaldamine kõigis domeeni arvutites |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [5.8 Ülesannete ajastamine](../moodul-05-protsessid-teenused/index.md#58-ülesannete-ajastamine) - systemd taimerid
+- [9.1 Miks varundada ja mis ei ole varukoopia?](../moodul-09-varundus/index.md#91-miks-varundada-ja-mis-ei-ole-varukoopia) - varundus
+- [17.3 TLS ja HTTPS](../moodul-17-veebiserverid/index.md#173-tls-ja-https) - TLS, sertifikaadid ja oma CA põhimõte
+- [19.4 BIND9: autoriteetne server](../moodul-19-dns/index.md#194-bind9-autoriteetne-server) - DNS-nimed sertifikaatides
+- [28.5 Domeeni haldus: samba-tool](../moodul-28-samba-ad/index.md#285-domeeni-haldus-samba-tool) - rühmapoliitika domeenis
+
+**Kasutatakse edasi:** see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.
+<!-- /seosed -->
 
 ## Lisamaterjal
 

@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Turvauuendused paigaldab `unattended-upgrades` / `dnf-automatic`; seadistus käib faili `jail.local`." markdown>
+
+**1.** Mida teeb `fail2ban`?
+
+- Krüpteerib logifailid
+- Loeb logisid ja blokeerib tulemüüris aadressid, millelt tuleb palju valesid sisselogimiskatseid
+- Paigaldab turvauuendused
+- Kontrollib failide kontrollsummasid
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Journal&#x27;i mahtu piirab `journald.conf`, tekstilogisid kataloogis `/var/log` pöörab `logrotate`." markdown>
+
+**2.** Mis on `logrotate`-i ülesanne?
+
+- Logide saatmine teise serverisse
+- Tekstilogide pööramine: vana logi pakitakse ja kustutatakse hiljem, et ketas ei täituks
+- Journal'i lugemine
+- Logide krüpteerimine
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kontrollsumma näitab, et fail pole muutunud; allkiri tõendab ka avaldaja." markdown>
+
+**3.** Mida tõendab GnuPG allkiri lisaks kontrollsummale?
+
+- Et fail on väiksem
+- Kes faili avaldas
+- Et failis pole viirust
+- Et fail on krüpteeritud
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mida tähendab kihiline kaitse? Too näide kolmest kihist.

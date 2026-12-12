@@ -4,12 +4,15 @@
 
 # Moodul 18. Andmebaasid
 
-**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian (ja AlmaLinux kliendina) · **Eeldused:** moodul 17
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian (ja AlmaLinux kliendina) · **Eeldused:** moodul [17](../moodul-17-veebiserverid/index.md)
 
 > [!NOTE]
 > **Süsteemihalduri vaade andmebaasidele.** See moodul õpetab andmebaasiserverit paigaldama ja hoidma: kasutajad ja õigused, turvaline ligipääs, varundus ja taastamine ning replikatsiooni põhimõte. Eesmärk on, et oskaksid rakendusele andmebaasi valmis seada ja seda hallata - mitte SQL-i ega andmebaaside disaini põhjalik õppimine.
 >
 > **HKHK õppijale:** andmebaasiservereid, SQL-i ja andmemudeleid käsitletakse põhjalikumalt eraldi moodulis „Rakendusserverid ja -teenused“. See moodul annab andmebaasiserveri paigaldamiseks ja haldamiseks vajaliku aluse.
+
+> [!NOTE]
+> **Päriselust:** E-poe andmebaas aeglustub ja kord kuus tuleb raamatupidamisele aruanne teha. Sa ei pea olema andmebaasiprogrammeerija, kuid peaksid oskama andmebaasi paigaldada, kasutajaid ja õigusi hallata, varundada ja taastada.
 
 ## Õpiväljundid
 
@@ -24,7 +27,7 @@ Mooduli läbinud õppija:
 - kirjeldab replikatsiooni põhimõtet ning viib rikke korral koopia põhiserveriks (ülevõtt; lisaväljakutse).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -351,6 +354,8 @@ flowchart LR
     P --> M["MariaDB<br>(andmed)"]
 ```
 
+*Joonise kirjeldus:* Dünaamiline sait: brauser küsib nginx-ilt; staatilised failid annab nginx ise, `.php` päringud saadab PHP-FPM-ile, mis loeb andmeid MariaDB-st.
+
 **PHP-FPM** on eraldi teenus, mis käivitab PHP-koodi. nginx saadab `.php` päringud sellele Unixi pesa (*socket*) kaudu:
 
 ```bash
@@ -436,6 +441,21 @@ Igaöine dump tähendab RPO-d kuni 24 tundi. Väiksema andmekao jaoks kasutataks
 | PHP | `apt install php-fpm php-mysql` | `fastcgi_pass` | - |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [3.5 Kasutajate ja gruppide haldus](../moodul-03-kasutajad-oigused/index.md#35-kasutajate-ja-gruppide-haldus) - teenusekasutajad ja õigused
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - andmebaasiserver systemd teenusena
+- [9.3 Taastamise eesmärgid: RPO ja RTO](../moodul-09-varundus/index.md#93-taastamise-eesmärgid-rpo-ja-rto) - RPO ja RTO andmebaasi varunduses
+- [17.2 Veebiserver nginx](../moodul-17-veebiserverid/index.md#172-veebiserver-nginx) - veebiserver rakenduse ees
+
+**Kasutatakse edasi:**
+
+- [31.9 Püsiandmed: PersistentVolumeClaim](../moodul-31-kubernetes/index.md#319-püsiandmed-persistentvolumeclaim) (valikmoodul) - andmebaas Kubernetese püsiandmetega
+<!-- /seosed -->
 
 ## Lisamaterjal
 

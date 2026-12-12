@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | FreeBSD VM `fbsd` (2 vCPU, 2 GiB RAM, 20 GiB ketas, VirtIO võrk), aadressid `10.0.83.166` (host) ja `10.0.83.167` (jail). Linuxi klient testimiseks (nt `ubuntuklient`) |
 | **Eesmärk** | Paigaldada ja hallata FreeBSD serverit: paketid ja uuendused, teenused, kasutajad, võrk, ZFS-i alglaadimiskeskkonnad, pf ja jail |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-32.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-32.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K12**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. Paigaldus
+
+*Ajakulu: umbes 15 min*
 
 **1.1** Loo Proxmoxis VM (tüüp *Other*, VirtIO SCSI ketas, VirtIO võrk) ja paigalda FreeBSD teooria punkti 32.2 järgi: hostinimi `fbsd.lab.example`, **Auto (ZFS)**, DHCP, ajavöönd Estonia, teenused `sshd` ja `ntpd`, tavakasutaja lisagrupiga `wheel`.
 
@@ -34,6 +38,8 @@ su -
 ---
 
 ## 2. osa. Süsteemiga tutvumine
+
+*Ajakulu: umbes 40 min*
 
 **2.1**
 
@@ -66,6 +72,8 @@ man sed             # otsi -i kirjeldus
 
 ## 3. osa. Paketid ja uuendused
 
+*Ajakulu: umbes 25 min*
+
 **3.1** Uuenda baassüsteem ja paigalda paketid:
 
 ```sh
@@ -86,6 +94,8 @@ which bash
 ---
 
 ## 4. osa. Kasutajad ja halduriõigused
+
+*Ajakulu: umbes 30 min*
 
 **4.1** Loo grupp ja kasutajad:
 
@@ -113,6 +123,8 @@ Logi teises terminalis sisse kasutajana `anna` ja proovi `doas pkg info nginx` n
 ---
 
 ## 5. osa. Teenused ja logid
+
+*Ajakulu: umbes 35 min*
 
 **5.1** Käivita nginx ja muuda avaleht:
 
@@ -142,6 +154,8 @@ less /var/mail/root
 
 ## 6. osa. Staatiline aadress
 
+*Ajakulu: umbes 20 min*
+
 **6.1** **Proxmoxi konsoolis** (mitte SSH-s):
 
 ```sh
@@ -161,6 +175,8 @@ host www.freebsd.org
 ---
 
 ## 7. osa. ZFS ja alglaadimiskeskkonnad
+
+*Ajakulu: umbes 50 min*
 
 **7.1** Hetktõmmis ja taastamine:
 
@@ -201,6 +217,8 @@ Vaata Proxmoxi konsoolis ka alglaadija menüüd (*Boot Environments*). Lõpuks a
 
 ## 8. osa. Tulemüür pf
 
+*Ajakulu: umbes 45 min*
+
 **8.1** Kirjuta `/etc/pf.conf` teooria punkti 32.10 näite järgi (haldusvõrk `10.0.83.0/24`). **Proxmoxi konsoolis:**
 
 ```sh
@@ -234,6 +252,8 @@ pfctl -t ryndajad -T delete <kliendi-IP>
 ---
 
 ## 9. osa. Jail
+
+*Ajakulu: umbes 55 min*
 
 **9.1** Hosti nginx kuulab praegu kõigil aadressidel, ka jailile antaval. Lase sel kuulata ainult hosti aadressil:
 
@@ -279,6 +299,8 @@ Linuxi kliendist: `curl http://10.0.83.167` ja `curl http://10.0.83.166`. Lisa v
 ---
 
 ## 10. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K11.** Täida tabel kümne toimingu kohta: kuidas seda tehakse Debianis ja kuidas FreeBSD-s (paketid, uuendus, teenus, kasutaja gruppi, staatiline IP, kuulavad pordid, tulemüür, logid, isoleeritud teenus, tagasivõtt pärast uuendust).
 

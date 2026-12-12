@@ -227,6 +227,8 @@ flowchart TD
     Distrod --> Uued["Ubuntu, AlmaLinux, Android ..."]
 ```
 
+*Joonise kirjeldus:* UNIX-ist (1969) said alguse BSD ja System V. BSD-st põlvnevad FreeBSD ja osaliselt macOS, System V-st kommertslikud UNIX-id. GNU tööriistad ja Linuxi kernel (1991) on UNIX-i eeskujul nullist kirjutatud; neist on tehtud Debian, Red Hat ja Arch ning nende järglased Ubuntu, AlmaLinux ja Android.
+
 ## Inimesed, keda tasub teada
 
 | Nimi | Panus |

@@ -10,6 +10,8 @@
 | **Kestus** | 2-3 × 90 minutit |
 | **Vajalik** | Debiani virtuaalmasin, millele on ligipääs SSH kaudu tavakasutajana. HKHK laboris seadistatakse kolme esimese masina (Debian, Ubuntu, AlmaLinux) võrk õpetaja ette näitamisel pärast sissejuhatust ja esimesi käske, enne mooduli 1 laboritöid ([paigalduslisa](../lisad/paigaldus.md#oma-võrgu-leidmine), [moodul 7: staatiline IP](../moodul-07-vork-ssh/index.md#debian-staatiline-ip)).
 | **Eesmärk** | Harjutada ühendumist, liikumist failisüsteemis ja põhitoiminguid failidega |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-01.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-01.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20** aruandes, mille vorm (paber, Moodle, tekstifail) määrab õpetaja. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)). Iga käsu järel vaata hoolega, mida see väljastas.
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. Ühendumine
+
+*Ajakulu: umbes 10 min*
 
 **1.1** Ava oma arvutis terminal (Windowsis nt Windows Terminal või PowerShell) ja ühendu virtuaalmasinaga. Asenda kasutajanimi ja aadress enda omadega:
 
@@ -37,6 +41,8 @@ Kinnita serveri võti (`yes`) ja sisesta parool.
 ---
 
 ## 2. osa. Süsteemiga tutvumine
+
+*Ajakulu: umbes 15 min*
 
 **2.1** Käivita järgmised käsud:
 
@@ -59,6 +65,8 @@ uptime
 ---
 
 ## 3. osa. Abi leidmine
+
+*Ajakulu: umbes 30 min*
 
 **3.1** Ava käsu `ls` kasutusjuhend:
 
@@ -96,6 +104,8 @@ Kumba kasutaksid, kui oled käsu võtme unustanud, ja kumba, kui tahad aru saada
 ---
 
 ## 4. osa. Failisüsteemis liikumine
+
+*Ajakulu: umbes 45 min*
 
 **4.1** Liigu järjest järgmistesse kataloogidesse ja vaata iga kataloogi sisu käsuga `ls`:
 
@@ -146,6 +156,8 @@ ls -la
 
 ## 5. osa. Failid ja kataloogid
 
+*Ajakulu: umbes 60 min*
+
 Selles osas ehitad väljamõeldud veebiprojekti kataloogistruktuuri.
 
 **5.1** Loo kodukataloogi järgmine struktuur **ühe käsuga**:
@@ -159,7 +171,14 @@ labor01/
 └── varukoopiad/
 ```
 
-Vihje: `mkdir -p` ja loogelised sulud. Kontrolli tulemust:
+<details>
+<summary>Vihje</summary>
+
+`mkdir -p` ja loogelised sulud (`{a,b}`).
+
+</details>
+
+Kontrolli tulemust:
 
 ```bash
 ls -R ~/labor01
@@ -206,6 +225,8 @@ file ~/labor01/veebileht/pildid/logo.png
 
 ## 6. osa. Kustutamine ja ajalugu
 
+*Ajakulu: umbes 15 min*
+
 **6.1** Kustuta kataloogist `varukoopiad` kõik `.jpg` failid nii, et iga faili puhul küsitakse kinnitust.
 
 **6.2** Proovi kustutada kataloogi `~/labor01/logid` käsuga `rmdir`.
@@ -226,6 +247,8 @@ Proovi klahvikombinatsiooni **Ctrl+R** ja kirjuta `mkdir` - kest leiab sinu viim
 
 ## 7. osa. Harjutusmäng: OverTheWire Bandit
 
+*Ajakulu: umbes 10 min*
+
 **OverTheWire Bandit** on tasuta harjutuskeskkond, kus iga taseme lahendusest saad järgmise taseme parooli. Ülesanded nõuavad just neid oskusi, mida selles moodulis õppisid.
 
 **7.1** Ühendu (oma arvutist või laborimasinast - kui laborivõrgust välja ei pääse, tee see osa kodus):
@@ -243,6 +266,8 @@ Parool on `bandit0`. Juhised: overthewire.org/wargames/bandit. Läbi vähemalt t
 ---
 
 ## 8. osa. Masina ressursid ja litsentsid
+
+*Ajakulu: umbes 20 min*
 
 **8.1** Vaata oma virtuaalmasina riistvara (teooria punkt 1.11):
 

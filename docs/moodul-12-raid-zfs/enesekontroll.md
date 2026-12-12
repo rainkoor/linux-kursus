@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="RAID 5 talub ühe ketta riket, RAID 6 kahe. RAID 0 ei talu ühtegi." markdown>
+
+**1.** Mitu ketast võib RAID 5 massiivis rikki minna ilma andmeid kaotamata?
+
+- Mitte ühtegi
+- Üks
+- Kaks
+- Pooled kettad
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kogemata kustutatud fail kustub kohe kõigilt peegelketastelt." markdown>
+
+**2.** Miks ei asenda RAID varukoopiat?
+
+- RAID on liiga aeglane
+- RAID kaitseb ketta rikke eest, mitte kustutamise, lunavara ega tulekahju eest
+- RAID töötab ainult ZFS-iga
+- RAID-i ei saa taastada
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`cat /proc/mdstat` näitab massiive; `[UU]` - kõik kettad töötavad, `[U_]` - üks puudub." markdown>
+
+**3.** Kus näed Linuxis tarkvaralise RAID-i olekut ja taastamise edenemist?
+
+- `/etc/fstab`
+- `/proc/mdstat`
+- `/var/log/raid.log`
+- `lsblk -f`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on RAID 0, 1, 5, 6 ja 10 tasemel? Mitu ketta riket igaüks talub?

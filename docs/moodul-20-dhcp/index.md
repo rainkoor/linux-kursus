@@ -4,7 +4,10 @@
 
 # Moodul 20. DHCP
 
-**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid 1–11, 15 ja 19
+**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[11](../moodul-11-kernel-systemd/index.md), [15](../moodul-15-vorgu-suvendus/index.md) ja [19](../moodul-19-dns/index.md)
+
+> [!NOTE]
+> **Päriselust:** Klassi tuleb 30 uut sülearvutit ja igaüks vajab IP-aadressi, lüüsi ja DNS-serverit. Käsitsi seadistamine pole mõeldav. DHCP-server jagab need automaatselt ja sina näed, milline seade millise aadressi sai.
 
 ## Õpiväljundid
 
@@ -19,7 +22,7 @@ Mooduli läbinud õppija:
 - varundab DHCP-serveri seadistuse ja hoiab võrguplaani ajakohasena.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 > [!WARNING]
 > **Ainult oma laborivõrgus!** DHCP-server mõjutab kõiki samas võrgus olevaid masinaid. Vale DHCP-server kooli või ettevõtte võrgus võib jätta kõik arvutid ilma internetita. Käivita DHCP-server ainult oma laborivõrgus (HKHK Proxmoxi laboris sinu enda sild või VNet, vt [paigalduslisa](../lisad/paigaldus.md)) ja kontrolli enne, et seal ei tööta juba teist DHCP-serverit.
@@ -46,6 +49,8 @@ sequenceDiagram
     K->>S: DHCPREQUEST (leviedastus): „Tahan 10.0.83.185“
     S->>K: DHCPACK: „Kinnitan, rent 24 h“
 ```
+
+*Joonise kirjeldus:* DHCP sõnumid: klient otsib serverit (Discover), server pakub aadressi (Offer), klient küsib seda (Request) ja server kinnitab rendi (Ack).
 
 Esimene sõnum on **leviedastus** (*broadcast*), sest kliendil pole veel aadressi ega teadmist serveri kohta. Seepärast töötab DHCP vaikimisi ainult ühe võrgusegmendi piires. Teistesse võrkudesse edastab päringud **DHCP relee** (*relay*, nt ruuteris).
 
@@ -314,6 +319,22 @@ Seadistusfail sobib hästi Gitisse (moodul 6): iga uus reserveering on üks comm
 | `tcpdump -ni ens18 port 67 or port 68` | DHCP-liikluse püüdmine |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Võrgu kaudu alglaadimist (PXE), mis kasutab DHCP-d, käsitleb moodul 22.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [7.1 Võrguliidesed ja aadressid](../moodul-07-vork-ssh/index.md#71-võrguliidesed-ja-aadressid) - IP-aadressid, võrgumask ja lüüs
+- [7.2 Püsiv võrguseadistus](../moodul-07-vork-ssh/index.md#72-püsiv-võrguseadistus) - kliendi võrguseadistus
+- [15.7 Liikluse analüüs: tcpdump](../moodul-15-vorgu-suvendus/index.md#157-liikluse-analüüs-tcpdump) - DHCP-liikluse vaatamine `tcpdump`-iga
+- [19.4 BIND9: autoriteetne server](../moodul-19-dns/index.md#194-bind9-autoriteetne-server) - DNS-serveri aadress, mida DHCP jagab
+
+**Kasutatakse edasi:**
+
+- [22.1 PXE - alglaadimine üle võrgu](../moodul-22-pxe-iscsi/index.md#221-pxe---alglaadimine-üle-võrgu) - PXE kasutab DHCP-d alglaadimisfaili leidmiseks
+- [24.4 DHCP ja DNS](../moodul-24-opnsense/index.md#244-dhcp-ja-dns) (valikmoodul) - OPNsense'i DHCP ja DNS
+<!-- /seosed -->
 
 ## Lisamaterjal
 

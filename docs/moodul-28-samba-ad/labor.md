@@ -10,6 +10,8 @@
 | **Kestus** | 4 × 90 minutit (25A - domeenikontroller ja Windows, 25B - Linuxi kliendid) |
 | **Vajalik** | Laboritöö 24 laborivõrk OPNsense'i taga, uus Debiani VM `dc1` (2 vCPU, 2 GiB RAM, 20 GiB ketas), Windowsi kliendi VM |
 | **Eesmärk** | Ehitada vaba tarkvaraga Active Directory domeen ja liita sellega Windowsi ning Linuxi masinad |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-28.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-28.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K18**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -23,6 +25,8 @@ Tähised võrguplaani näite järgi: võrk `10.0.83.0/24`, OPNsense `10.0.83.1`,
 # Laboritöö 28A. Domeenikontroller ja Windowsi klient (Debian, Windows)
 
 ## 1. osa. Ettevalmistus
+
+*Ajakulu: umbes 25 min*
 
 **1.1** Seadista `dc1` hostinimi ja `/etc/hosts` (teooria punkt 28.3–28.4). Kontrolli:
 
@@ -45,6 +49,8 @@ timedatectl
 
 ## 2. osa. Domeeni loomine
 
+*Ajakulu: umbes 20 min*
+
 **2.1** Paigalda paketid, peata `smbd`, `nmbd` ja `winbind`, tõsta vaikimisi `smb.conf` kõrvale.
 
 **2.2** Loo domeen (teooria punkt 28.4) - DNS-i edastajaks OPNsense. Pane administraatori parool kirja turvalisse kohta (mitte aruandesse!).
@@ -60,6 +66,8 @@ cat /etc/samba/smb.conf
 > **K3.** Milliseid porte Samba kuulab? Millist teenust iga port pakub? Mis on `smb.conf` failis jaotises `[global]` peale provisioning'ut?
 
 ## 3. osa. DNS ja Kerberos
+
+*Ajakulu: umbes 55 min*
 
 **3.1** Testi DNS-i:
 
@@ -101,6 +109,8 @@ host -t SRV _ldap._tcp.ad.lab.example
 
 ## 4. osa. Kasutajad, grupid ja OU-d
 
+*Ajakulu: umbes 50 min*
+
 **4.1** Loo `samba-tool` abil:
 
 | Objekt | Nimi | Liikmed |
@@ -133,6 +143,8 @@ host 10.0.83.156
 
 ## 5. osa. Windowsi klient
 
+*Ajakulu: umbes 45 min*
+
 **5.1** Seadista `winklient` DNS-iks `10.0.83.156`. Kontrolli PowerShellis:
 
 ```powershell
@@ -163,6 +175,8 @@ host winklient.ad.lab.example
 
 ## 6. osa. RSAT ja rühmapoliitika
 
+*Ajakulu: umbes 30 min*
+
 **6.1** Logi `winklient`-i sisse kui `AD\Administrator` ja paigalda RSAT-tööriistad (teooria punkt 28.6). Ava `dsa.msc` ja leia 4. osas loodud OU-d ja kasutajad. Loo `dsa.msc`-ga uus kasutaja `ain` OU-sse `Opetajad` ja kontrolli DC-s `samba-tool user list`.
 
 **6.2** Loo `gpmc.msc`-ga GPO, mis keelab OU `Opilased` kasutajatel juhtpaneeli, ja seo see OU-ga. Logi sisse kui `AD\jaan`:
@@ -187,6 +201,8 @@ sudo ls -R /var/lib/samba/sysvol/ad.lab.example/Policies/ | head -30
 # Laboritöö 28B. Linuxi kliendid (Ubuntu, AlmaLinux)
 
 ## 7. osa. Ubuntu liitmine domeeniga
+
+*Ajakulu: umbes 50 min*
 
 **7.1** Seadista `ubuntuklient` hostinimeks `ubuntuklient.ad.lab.example` ja DNS-iks `10.0.83.156` (Netplan, moodul 7) või OPNsense, kui Query Forwarding on tehtud. Kontrolli kella.
 
@@ -222,6 +238,8 @@ klist
 
 ## 8. osa. AlmaLinuxi liitmine domeeniga
 
+*Ajakulu: umbes 15 min*
+
 **8.1** Tee `alma`-s sama: hostinimi, DNS, paketid, `realm join`. Kontrolli, milline `authselect` profiil valiti:
 
 ```bash
@@ -234,6 +252,8 @@ id mari@ad.lab.example
 > **K15.** Kas Mari UID on AlmaLinuxis sama mis Ubuntus? Miks?
 
 ## 9. osa. Ligipääsu piiramine ja `sudo`
+
+*Ajakulu: umbes 15 min*
 
 **9.1** Mõlemas Linuxi kliendis luba sisse logida ainult gruppidel `opilased` ja `linuxadminid`. Proovi sisse logida kasutajana `administrator` ja `ain`.
 
@@ -249,6 +269,8 @@ sudo whoami
 **9.3** Keela DC-s Mari konto (`samba-tool user disable mari`), tühjenda kliendis vahemälu ja proovi Marina sisse logida. Seejärel luba konto uuesti.
 
 ## 10. osa. Veaotsing
+
+*Ajakulu: umbes 20 min*
 
 **10.1** Muuda `ubuntuklient`-is kella 10 minutit valeks (peata enne ajasünkroonimine):
 

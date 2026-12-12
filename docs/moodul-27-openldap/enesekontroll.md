@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="1" data-selgitus="Kirje tüübi ja väljad määravad objektiklassid ja atribuudid." markdown>
+
+**1.** Mis on LDAP-is **DN**?
+
+- Kirje täisnimi puus, nt `uid=mari,ou=People,dc=lab,dc=example`
+- Domeeni nimeserver
+- Kasutaja parool
+- LDAP-serveri port
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Sertifikaat tuleb oma CA-lt (moodul 17 või 33)." markdown>
+
+**2.** Miks lisada LDAP-serverile TLS?
+
+- Kiiruse pärast
+- Lihtne bind saadab parooli avatekstina
+- Ilma TLS-ita ei saa kirjeid lisada
+- SSSD ei tööta ilma TLS-ita kunagi
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Varundus on `slapcat`." markdown>
+
+**3.** Mida teeb SSSD Linuxi kliendis?
+
+- Loob LDAP-serveri
+- Toob kasutajad ja grupid kataloogist ning kontrollib parooli; vahemälu lubab sisse logida ka serveri lühikese katkestuse ajal
+- Varundab kataloogi
+- Haldab Samba jagamisi
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Milliseid probleeme lahendab tsentraalne kasutajate kataloog võrreldes kohalike kontodega?

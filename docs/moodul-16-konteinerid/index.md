@@ -4,7 +4,10 @@
 
 # Moodul 16. Konteinerid
 
-**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–14
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[14](../moodul-14-mac-audit/index.md)
+
+> [!NOTE]
+> **Päriselust:** Arendaja ütleb: „minu arvutis töötab“. Konteinerisse pakitud rakendus töötab ühtemoodi tema sülearvutis, testserveris ja tootmises, ning uue versiooni paigaldamine ja vajadusel tagasi pööramine võtab sekundeid.
 
 ## Õpiväljundid
 
@@ -17,7 +20,7 @@ Mooduli läbinud õppija:
 - käivitab konteineri systemd teenusena (Quadlet) ja seadistab pildi automaatse uuendamise.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -50,6 +53,8 @@ flowchart TB
     end
 ```
 
+*Joonise kirjeldus:* Võrdlus: virtuaalmasinas on igal rakendusel oma operatsioonisüsteem hüperviisori peal; konteinerid jagavad hosti kernelit ja konteinerimootor eraldab ainult rakenduse ja selle teegid.
+
 | | **Virtuaalmasin** | **Konteiner** |
 |---|---|---|
 | Kernel | Igal masinal oma | Jagatud hostiga |
@@ -80,6 +85,8 @@ flowchart LR
     D --> E["2013<br>Docker<br>pildid ja register"]
     E --> F["2018-<br>Podman, Kubernetes"]
 ```
+
+*Joonise kirjeldus:* Konteinerite ajalugu: chroot (1979), FreeBSD jail (2000), Linuxi nimeruumid ja cgroup'id (2002-2008), LXC (2008), Docker (2013) ning Podman ja Kubernetes (alates 2018).
 
 | | `chroot` | Konteiner |
 |---|---|---|
@@ -143,6 +150,8 @@ flowchart LR
     I -- "podman run" --> C2["Konteiner 2"]
     C1 -. "andmed" .-> V[("Köide<br>(volume)")]
 ```
+
+*Joonise kirjeldus:* Pildi elutsükkel: `Containerfile`-ist ehitatakse pilt, pilt lükatakse registrisse või tõmmatakse sealt ja sellest käivitatakse konteinerid; püsivad andmed on köites.
 
 </details>
 
@@ -397,6 +406,25 @@ sudo systemctl enable --now podman-auto-update.timer   # uuenda iga päev automa
 | `AutoUpdate=registry`, `podman auto-update`, `podman-auto-update.timer` | Automaatsed pildiuuendused |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Konteinerite käitamine mitme serveri klastris on valikmoodulis [24. Kubernetes: k3s](../moodul-31-kubernetes/index.md).
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - systemd teenused
+- [6.14 Git](../moodul-06-bash/index.md#614-git) - Compose-failid Gitis
+- [7.4 Pordid ja ühendused](../moodul-07-vork-ssh/index.md#74-pordid-ja-ühendused) - pordid ja `ss`
+- [11.1 /proc ja /sys](../moodul-11-kernel-systemd/index.md#111-proc-ja-sys) - kerneli nimeruumid ja cgroup'id
+- [15.2 Sild (bridge)](../moodul-15-vorgu-suvendus/index.md#152-sild-bridge) - sild ja NAT konteinerite võrgus
+
+**Kasutatakse edasi:**
+
+- [17.7 Pöördpuhvrid ja koormuse jaotus](../moodul-17-veebiserverid/index.md#177-pöördpuhvrid-ja-koormuse-jaotus) - pöördpuhver konteinerite ees
+- [19.6 Teised DNS-serverid](../moodul-19-dns/index.md#196-teised-dns-serverid) - DNS-server konteineris (CoreDNS)
+- [23.5 Prometheus, node_exporter ja Grafana](../moodul-23-seire/index.md#235-prometheus-node_exporter-ja-grafana) - Prometheus ja Grafana Compose'iga
+- [31.1 Miks orkestreerimine?](../moodul-31-kubernetes/index.md#311-miks-orkestreerimine) (valikmoodul) - konteinerite orkestreerimine Kubernetesega
+<!-- /seosed -->
 
 ## Lisamaterjal
 

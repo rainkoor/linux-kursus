@@ -4,7 +4,10 @@
 
 # Moodul 11. Kernel ja systemd süvitsi
 
-**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid 1–10
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[10](../moodul-10-alglaadimine/index.md)
+
+> [!NOTE]
+> **Päriselust:** Tarkvaratootja käivitusskript töötab käsitsi, kuid pärast taaskäivitust ei käivitu teenus ise. Oma systemd üksuse kirjutamine, õige sõltuvuste järjekord ja logist veakoodi lugemine lahendavad selle korra ja jäädavalt.
 
 ## Õpiväljundid
 
@@ -19,7 +22,7 @@ Mooduli läbinud õppija:
 - karastab teenuse systemd turvaseadetega ja lahendab teenuste käivitusvigu.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -571,6 +574,10 @@ sudo systemctl reset-failed teenus       # tühjenda `failed` olek ja käivitust
 | `Unit … not found` | vale nimi või puudub `daemon-reload` |
 | `Dependency failed for …` | sõltuvus (`Requires=`) ei käivitunud |
 
+![Animatsioon: teenuse tõrkeotsing](../pildid/animatsioonid/m11-teenuse-torkeotsing.svg)
+
+*Animatsioon: `systemctl status` näitab veakoodi, tabel ütleb põhjuse, parandus ja uus katse.*
+
 ---
 
 ## Distrode erinevused
@@ -599,6 +606,25 @@ sudo systemctl reset-failed teenus       # tühjenda `failed` olek ja käivitust
 | `journalctl -xeu`, `systemd-analyze verify`, `reset-failed` | Teenuste tõrkeotsing |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [4.7 Tarkvara kompileerimine lähtekoodist](../moodul-04-pakihaldus/index.md#47-tarkvara-kompileerimine-lähtekoodist) - kompileerimine lähtekoodist
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - teenuste haldus ja üksuse fail
+- [10.3 Alglaadija GRUB](../moodul-10-alglaadimine/index.md#103-alglaadija-grub) - GRUB ja kerneli valik
+- [10.4 Kernel ja initramfs](../moodul-10-alglaadimine/index.md#104-kernel-ja-initramfs) - kernel ja initramfs
+
+**Kasutatakse edasi:**
+
+- [14.1 Kohustuslik juurdepääsukontroll](../moodul-14-mac-audit/index.md#141-kohustuslik-juurdepääsukontroll) - kerneli turvamoodulid SELinux ja AppArmor
+- [15.5 Linux ruuterina: edastamine ja NAT](../moodul-15-vorgu-suvendus/index.md#155-linux-ruuterina-edastamine-ja-nat) - `sysctl` edastamine ruuteris
+- [16.1 Konteinerid](../moodul-16-konteinerid/index.md#161-konteinerid) - konteinerid põhinevad kerneli nimeruumidel ja cgroup'idel
+- [23.2 Jõudluse tööriistad](../moodul-23-seire/index.md#232-jõudluse-tööriistad) - jõudlus: `/proc`, `/sys` ja tööriistad
+- [33.5 Lühiajalised sertifikaadid ja automaatne uuendamine](../moodul-33-sertifikaadikeskus/index.md#335-lühiajalised-sertifikaadid-ja-automaatne-uuendamine) (valikmoodul) - oma systemd teenused ja taimerid (`cert-renewer@`)
+<!-- /seosed -->
 
 ## Lisamaterjal
 

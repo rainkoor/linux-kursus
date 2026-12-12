@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | AlmaLinuxi virtuaalmasin `sudo` õigusega kasutajaga ja internetiühendusega, laboritöö 13 Ubuntu masin |
 | **Eesmärk** | Mõista kohustuslikku juurdepääsukontrolli, lahendada tüüpilised SELinuxi probleemid, piirata programmi AppArmori profiiliga ja jälgida süsteemi auditiga |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-14.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-14.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K17** (valikulise lisaülesande küsimused **W1–W4**). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@
 ---
 
 ## 1. osa. SELinuxi olek ja kontekstid
+
+*Ajakulu: umbes 15 min*
 
 **1.1** Kontrolli SELinuxi olekut:
 
@@ -49,6 +53,8 @@ sudo dnf install httpd policycoreutils-python-utils setroubleshoot-server
 ---
 
 ## 2. osa. Veebiserver mittestandardses kataloogis
+
+*Ajakulu: umbes 50 min*
 
 **2.1** Käivita veebiserver ja kontrolli vaikelehte:
 
@@ -136,6 +142,8 @@ curl -s http://localhost/teine.html
 
 ## 3. osa. Mittestandardne port
 
+*Ajakulu: umbes 15 min*
+
 **3.1** Lisa Apache'ile port 8888:
 
 ```bash
@@ -170,6 +178,8 @@ sudo firewall-cmd --reload
 ---
 
 ## 4. osa. Tõeväärtused
+
+*Ajakulu: umbes 20 min*
 
 **4.1** Uuri veebiserveri tõeväärtusi:
 
@@ -209,6 +219,8 @@ curl -sI http://localhost/vana | head -1
 
 ## 5. osa. Audit (AlmaLinux)
 
+*Ajakulu: umbes 20 min*
+
 **5.1** Lisa auditireeglid oluliste failide jälgimiseks:
 
 ```bash
@@ -246,6 +258,8 @@ sudo auditctl -l
 ---
 
 ## 6. osa. AppArmor (Ubuntu)
+
+*Ajakulu: umbes 40 min*
 
 **6.1** Uuri AppArmori olekut:
 
@@ -315,6 +329,8 @@ sudo aa-enforce /usr/local/bin/loe-faili
 ---
 
 ## 7. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K16.** Täida tabel: SELinuxi probleem → tunnus → lahendus.
 

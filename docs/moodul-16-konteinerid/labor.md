@@ -10,12 +10,16 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | AlmaLinuxi virtuaalmasin (soovitatavalt 2 GiB mälu), internetiühendus, laboritöö 6 Git-hoidla |
 | **Eesmärk** | Käivitada ja hallata teenuseid konteinerites ning hoida nende kirjeldus Gitis |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-16.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-16.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K10**. Esita ka oma Git-hoidla (`git log --oneline --graph` väljund). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
 ## 1. osa. Ettevalmistus
+
+*Ajakulu: umbes 10 min*
 
 Too laboritöö 6 Git-hoidla AlmaLinuxi masinasse (klooni see Debianist SSH kaudu või GitHubist) või loo uus:
 
@@ -27,6 +31,8 @@ git clone kasutaja@DEBIAN_IP:hoidlad/infra.git ~/infra      # või: mkdir ~/infr
 ---
 
 ## 2. osa. Podman
+
+*Ajakulu: umbes 60 min*
 
 **2.1** Paigalda Podman ja käivita esimene konteiner:
 
@@ -108,6 +114,8 @@ ls -Z ~/sait
 
 ## 3. osa. Oma pilt
 
+*Ajakulu: umbes 35 min*
+
 **3.1** Loo pildi jaoks kataloog, sait ja `Containerfile`:
 
 ```bash
@@ -150,6 +158,8 @@ git commit -m "Lisa kooli saidi konteinerpilt"
 ---
 
 ## 4. osa. Compose: andmebaas ja haldusliides
+
+*Ajakulu: umbes 30 min*
 
 **4.1** Paigalda `podman-compose` (EPEL) ja loo rakendus:
 
@@ -196,6 +206,8 @@ Kontrolli Adminerist, kas tabel ja andmed on alles.
 
 ## 5. osa. Konteiner teenusena (Quadlet)
 
+*Ajakulu: umbes 30 min*
+
 **5.1** Loo süsteemne veebisisu ja Quadlet-fail:
 
 ```bash
@@ -236,6 +248,8 @@ Lisa Quadlet-fail oma Giti hoidlasse (`~/infra/konteinerid/quadlet/veeb.containe
 ---
 
 ## 6. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K9.** Võrdle konteinerit ja virtuaalmasinat: millal kasutaksid kumba? Too näide kooli Proxmoxi laborist.
 

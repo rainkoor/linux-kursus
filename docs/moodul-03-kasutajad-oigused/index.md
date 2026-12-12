@@ -4,7 +4,10 @@
 
 # Moodul 3. Kasutajad, grupid ja õigused
 
-**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–2
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[2](../moodul-02-failid-tekst-torud/index.md)
+
+> [!NOTE]
+> **Päriselust:** Praktikant lisab end kogemata gruppi, mis annab ligipääsu raamatupidamise kaustale, või vastupidi: uus töötaja ei saa oma meeskonna faile avada. Mõlemal juhul on sinu laual õiguste küsimus, mida tuleb lahendada kiiresti ja ilma kõigile `chmod 777` andmata.
 
 ## Õpiväljundid
 
@@ -22,7 +25,7 @@ Mooduli läbinud õppija:
 - seadistab süsteemi lokaadi ja klaviatuuripaigutuse.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -213,6 +216,18 @@ sudo adduser mari                      # loo kasutaja (küsib parooli ja andmeid
 sudo adduser mari tarkvara             # lisa olemasolev kasutaja gruppi
 ```
 
+**Palju kasutajaid korraga.** Kui uus rühm toob kolmkümmend õppijat, ei looda neid ükshaaval käsitsi. Nimekiri on tavaliselt tabelina (CSV) ja kasutajad luuakse skriptiga. Mooduli 2 [harjutusfailides](../moodul-02-failid-tekst-torud/index.md#harjutusfailid) on selline nimekiri olemas:
+
+```console
+$ cat ~/harjutus/kasutajad.csv
+kasutajanimi,eesnimi,perenimi,grupp
+mmaasikas,Mari,Maasikas,tarkvara
+jtamm,Jaan,Tamm,tarkvara
+kkask,Kati,Kask,turundus
+```
+
+Igast reast saab üks `useradd`-käsk (`-c "Mari Maasikas" -G tarkvara mmaasikas`). Skripti, mis seda faili rea kaupa loeb, kirjutad moodulis 6 (laboritöö 6, 3. osa).
+
 ### Paroolid ja aegumine
 
 ```bash
@@ -334,6 +349,8 @@ flowchart TD
     G -- jah --> UG["kehtivad grupi<br>õigused (g)"]
     G -- ei --> UM["kehtivad muude<br>õigused (o)"]
 ```
+
+*Joonise kirjeldus:* Õiguste kontroll: juurkasutajal on üldjuhul kõik lubatud. Muidu kehtivad omaniku õigused, kui kasutaja on faili omanik; grupi õigused, kui ta kuulub faili gruppi; muul juhul muude õigused.
 
 Juurkasutajale õiguste kontroll üldjuhul ei kehti.
 
@@ -570,6 +587,8 @@ flowchart LR
     A4 -.- M4["pam_mkhomedir<br>pam_limits"]
 ```
 
+*Joonise kirjeldus:* Programmid nagu `login`, `sshd` ja `sudo` küsivad PAM-ilt (`/etc/pam.d/`) nelja asja: kes sa oled (auth), kas tohid (account), parooli muutmine (password) ja seansi algus (session). Iga etapi teevad moodulid, nt `pam_unix`, `pam_faillock`, `pam_pwquality`.
+
 Näiteks moodulid: `pam_unix` (tavaline parool), `pam_pwquality` (parooli tugevus), `pam_faillock` (lukustamine valede katsete järel), `pam_limits` (ressursipiirangud, moodul 5), `pam_mkhomedir` (kodukataloog, moodulid 27–28), `pam_sss` (LDAP/AD).
 
 > **Hoiatus:** vigane PAM-i seadistus võib takistada **kõigil** sisselogimist, ka `sudo`-t. Hoia muutmise ajal teises aknas juurkasutaja kest lahti ja testi uues aknas. Debianis ja Ubuntus muuda PAM-i võimalusel käsuga `pam-auth-update`, AlmaLinuxis käsuga `authselect`, mitte faile käsitsi.
@@ -708,6 +727,25 @@ Lähemalt vt moodul 32, punkt 32.7.
 | `localectl`, `locale`, `dpkg-reconfigure locales` | Lokaat ja klaviatuur |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.9 Failid ja kataloogid](../moodul-01-sissejuhatus/index.md#19-failid-ja-kataloogid) - failid ja kataloogid, millele õigusi anname
+- [2.1 Harjutusfailid](../moodul-02-failid-tekst-torud/index.md#harjutusfailid) - kasutajate nimekiri `kasutajad.csv`
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - `/etc/passwd` ja `/etc/group` lugemine `cut`-i ja `grep`-iga
+
+**Kasutatakse edasi:**
+
+- [6.7 Tsüklid](../moodul-06-bash/index.md#67-tsüklid) - kasutajate loomine skriptiga CSV-failist (laboritöö 6)
+- [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-võtmete failide õigused (`chmod 600`, `~/.ssh` 700)
+- [9.6 tar: arhiiv varukoopiana](../moodul-09-varundus/index.md#96-tar-arhiiv-varukoopiana) - varundamisel tuleb säilitada õigused, omanikud ja ACL-id
+- [14.1 Kohustuslik juurdepääsukontroll](../moodul-14-mac-audit/index.md#141-kohustuslik-juurdepääsukontroll) - SELinux ja AppArmor lisavad tavaõigustele teise kaitsekihi
+- [21.5 Ühiskausta õigused: SGID ja ACL](../moodul-21-failiserverid/index.md#215-ühiskausta-õigused-sgid-ja-acl) - ühiskausta SGID ja ACL failiserveris
+- [27.1 Miks tsentraalne autentimine?](../moodul-27-openldap/index.md#271-miks-tsentraalne-autentimine) (valikmoodul) - kasutajad ja grupid kesksest kataloogist (LDAP)
+<!-- /seosed -->
 
 ## Lisamaterjal
 

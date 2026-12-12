@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Ubuntu virtuaalmasin (põhimasin), teise masinana **Debiani virtuaalmasin** varasematest laboritest (samas võrgus), oma arvuti SSH kliendiga. Ligipääs Ubuntu masina **konsoolile** (nt Proxmoxi veebiliides) |
 | **Eesmärk** | Harjutada võrgu diagnostikat ja seadistamist, SSH-võtmeid, SSH karastamist, failide sünkroniseerimist ja tulemüüri |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-07.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-07.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -28,6 +30,8 @@ Laboris kasutatavad tähised - asenda need oma väärtustega:
 ---
 
 ## 1. osa. Võrguseadistuse uurimine (Ubuntu)
+
+*Ajakulu: umbes 20 min*
 
 **1.1** Uuri liideseid, aadresse ja marsruute:
 
@@ -62,6 +66,8 @@ sudo cat /etc/netplan/*.yaml
 ---
 
 ## 2. osa. Ühenduvuse kontroll ja DNS
+
+*Ajakulu: umbes 30 min*
 
 **2.1** Kontrolli ühenduvust kihthaaval (teooria punkt 7.5). Kirjuta iga käsu tulemus aruandesse:
 
@@ -113,6 +119,8 @@ dig debian1
 
 ## 3. osa. Pordid ja teenused
 
+*Ajakulu: umbes 15 min*
+
 **3.1** Vaata, millised pordid kuulavad:
 
 ```bash
@@ -142,6 +150,8 @@ nc -zv UBUNTU_IP 3306
 ---
 
 ## 4. osa. Püsiv võrguseadistus Netplaniga
+
+*Ajakulu: umbes 30 min*
 
 Lisad Ubuntu masinale teise IP-aadressi, säilitades olemasoleva DHCP-seadistuse.
 
@@ -192,6 +202,8 @@ Kui ühendus säilis, vajuta Enter, et muudatus kinnitada. Kontrolli tulemust ja
 ---
 
 ## 5. osa. SSH-võtmed
+
+*Ajakulu: umbes 35 min*
 
 **5.1** Loo **oma arvutis** võtmepaar (kui sul seda veel pole):
 
@@ -246,6 +258,8 @@ ssh debian1 hostname
 
 ## 6. osa. Failide kopeerimine ja sünkroniseerimine
 
+*Ajakulu: umbes 25 min*
+
 Kõik käsud Ubuntu masinas.
 
 **6.1** Loo testandmed ja kopeeri need `scp`-ga Debiani masinasse:
@@ -288,6 +302,8 @@ ssh debian1 "ls ~/proov1 ~/proov2"
 ---
 
 ## 7. osa. SSH-serveri karastamine
+
+*Ajakulu: umbes 30 min*
 
 > [!NOTE]
 > **Hoia kogu selle osa jooksul üks SSH-seanss Ubuntu masinasse avatuna** ja testi muudatusi teises aknas.
@@ -333,6 +349,8 @@ ssh -o PubkeyAuthentication=no kasutaja@UBUNTU_IP
 ---
 
 ## 8. osa. Tulemüür ufw
+
+*Ajakulu: umbes 30 min*
 
 **8.1** Kontrolli olekut ja rakenduste profiile:
 
@@ -380,6 +398,8 @@ sudo ufw delete <Debiani reegli number>
 
 ## 9. osa. Tõrkeotsing
 
+*Ajakulu: umbes 10 min*
+
 Õpetaja tekitab sinu masinas (või paarilise masinas) ühe võrguvea. Iseõppija: palu kellelgi teisel valida üks vigadest allolevast loendist või vali ise juhuslikult ja unusta, kumma valisid.
 
 Võimalikud vead:
@@ -395,6 +415,8 @@ Võimalikud vead:
 ---
 
 ## 10. osa. Kellaaeg ja NTP
+
+*Ajakulu: umbes 25 min*
 
 **10.1** Uuri Ubuntu masina kellaaega ja ajasünkroonimist (teooria punkt 7.9):
 
@@ -443,7 +465,7 @@ Kui õpetaja ei ole teisiti öelnud, jäta seadistus alles. Iseõppija võib soo
 
 1. Loo SSH tunnel, mis teeb sinu arvutis aadressil `http://localhost:8080` kättesaadavaks Ubuntu nginx-i, kuigi ufw lubab ainult SSH-d. (Eemalda ajutiselt reegel "Nginx HTTP".)
 2. Debiani masinas: seadista `nftables` nii, et sissetulev on lubatud ainult SSH ja ICMP. Kontrolli Ubuntust, et `ping` töötab, kuid `nc -zv debian1 80` mitte.
-3. Paigalda `fail2ban` Ubuntu masinasse ja uuri, kuidas see SSH paroolirünnakuid blokeerib (`sudo fail2ban-client status sshd`). (Pärast punkti 7 on paroolirünnakud niikuinii võimatud - miks on `fail2ban` ikkagi kasulik?)
+3. Paigalda `fail2ban` (põhjalikumalt moodulis 13, punkt 13.4) Ubuntu masinasse ja uuri, kuidas see SSH paroolirünnakuid blokeerib (`sudo fail2ban-client status sshd`). (Pärast punkti 7 on paroolirünnakud niikuinii võimatud - miks on `fail2ban` ikkagi kasulik?)
 4. **ProxyJump:** seadista `~/.ssh/config`-is Debiani masinale ligipääs läbi Ubuntu masina (`ProxyJump`) ja kontrolli `ssh -v` väljundist, et ühendus läks läbi hüppeserveri.
 5. **SFTP chroot:** loo Ubuntu masinas grupp `sftp-kasutajad` ja kasutaja `partner`, kes saab ainult SFTP kaudu faile laadida kataloogi `/srv/sftp/partner/failid` (teooria punkt 7.7). Kontrolli Debianist: `sftp partner@ubuntusrv` töötab ja `ls /` näitab ainult `failid`, `ssh partner@ubuntusrv` ei anna käsurida. Muuda siis meelega `sudo chmod 775 /srv/sftp/partner`, proovi uuesti ühenduda ja leia põhjus logist (`journalctl -u ssh`).
 6. **TOTP:** seadista Ubuntu masinas oma kasutajale kaheastmeline autentimine (võti + kood telefonist, teooria punkt 7.7). Kontrolli uues aknas, et küsitakse koodi. Mis juhtub, kui Ubuntu kell on 2 minutit vale (`sudo timedatectl set-ntp false; sudo date -s '+2 min'`)? Taasta lõpuks `sudo timedatectl set-ntp true`.

@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Seerianumbri järgi saavad sekundaarserverid teada, et tsoon muutus." markdown>
+
+**1.** Mida pead tegema pärast BIND9 tsoonifaili muutmist?
+
+- Ainult taaskäivitama serveri
+- Suurendama seerianumbrit, kontrollima `named-checkzone`-ga ja tegema `reload`
+- Kustutama vahemälu klientides
+- Mitte midagi
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="`A` on nimi → IP, `CNAME` teine nimi, `PTR` IP → nimi." markdown>
+
+**2.** Milline kirje ütleb, milline server võtab domeeni e-posti vastu?
+
+- `A`
+- `CNAME`
+- `MX`
+- `PTR`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Järjekorra määrab `/etc/nsswitch.conf`." markdown>
+
+**3.** Mis vahe on käskudel `getent hosts nimi` ja `dig nimi`?
+
+- Vahet ei ole
+- `getent` lahendab nagu programmid (ka `/etc/hosts`), `dig` küsib ainult DNS-ilt
+- `dig` vaatab ainult faili `/etc/hosts`
+- `getent` töötab ainult IPv6-ga
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis vahe on autoriteetsel ja rekursiivsel DNS-serveril?

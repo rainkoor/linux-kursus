@@ -10,6 +10,8 @@
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Laboritöö 17 server (nginx ja HTTPS töötavad), `alma` kaugühenduse testiks |
 | **Eesmärk** | Paigaldada ja võrrelda MariaDB-d, PostgreSQL-i, SQLite'i ja Valkeyt, ühendada andmebaas veebirakendusega ning varundada ja taastada andmeid |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-18.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-18.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K14**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -18,6 +20,8 @@ Kõigis osades kasutame sama andmestikku: tabel `opilased` (nimi, eriala).
 ---
 
 ## 1. osa. MariaDB ja PHP-rakendus
+
+*Ajakulu: umbes 100 min*
 
 **1.0** Paigalda MariaDB ja PHP:
 
@@ -118,6 +122,8 @@ Lisa andmebaasi veel üks õpilane ja laadi leht uuesti.
 
 ## 2. osa. MariaDB varundus, kaugühendus ja parooli taastamine
 
+*Ajakulu: umbes 35 min*
+
 **2.1** Varunda andmebaas, „kustuta kogemata“ tabel ja taasta:
 
 ```bash
@@ -157,6 +163,8 @@ mariadb -h 10.0.83.152 -u aruanne -p -e "DELETE FROM kool.opilased;"
 ---
 
 ## 3. osa. PostgreSQL
+
+*Ajakulu: umbes 45 min*
 
 **3.1** Paigalda PostgreSQL ja loo sama andmebaas (teooria punkt 18.3):
 
@@ -206,6 +214,8 @@ sudo -u postgres psql -d kool -c "SELECT COUNT(*) FROM opilased;"
 
 ## 4. osa. SQLite
 
+*Ajakulu: umbes 30 min*
+
 **4.1** Loo sama tabel SQLite'is ja impordi andmed CSV-failist:
 
 ```bash
@@ -241,6 +251,8 @@ sudo find / -xdev \( -name "*.db" -o -name "*.sqlite" \) -size +1k 2>/dev/null |
 
 ## 5. osa. Valkey (Redis)
 
+*Ajakulu: umbes 30 min*
+
 **5.1** Paigalda Valkey (või Redis) ja kasuta seda (teooria punkt 18.5):
 
 ```bash
@@ -273,6 +285,8 @@ valkey-benchmark -q -n 20000 -t set,get
 ---
 
 ## 6. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K13.** Täida tabel MariaDB, PostgreSQL, SQLite ja Valkey kohta: tüüp, port, klient, kasutajad ja õigused, varundus, sobiv kasutus.
 

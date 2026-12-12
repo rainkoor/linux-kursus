@@ -4,12 +4,15 @@
 
 # Moodul 17. Veebiserverid
 
-**Maht:** 11 tundi (9 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, AlmaLinux, Ubuntu · **Eeldused:** moodulid 1–8, 13–16
+**Maht:** 11 tundi (9 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, AlmaLinux, Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[8](../moodul-08-kettad-lvm/index.md), [13](../moodul-13-turvalisus/index.md)–[16](../moodul-16-konteinerid/index.md)
 
 > [!NOTE]
 > **Süsteemihalduri vaade veebiserveritele.** See moodul õpetab veebiserverit paigaldama, seadistama ja hoidma nii, nagu Linuxi serveri haldur seda vajab: nginx ja Apache saidid, HTTPS ja sertifikaadid, koormuse jaotus ja varundus. Eesmärk on töötav ja turvaline veebiserver laboris - mitte veebirakenduste arendus ega suurte veebiplatvormide täielik valdamine.
 >
 > **HKHK õppijale:** rakendusservereid ja nende teenuseid käsitletakse põhjalikumalt eraldi moodulis „Rakendusserverid ja -teenused“. See moodul annab sellele Linuxi serveri poolt vaadates aluse.
+
+> [!NOTE]
+> **Päriselust:** Kool soovib oma sisevõrgu veebilehte, e-õppe keskkonda ja paari väiksemat rakendust ühele serverile, kõik HTTPS-iga. Ühe IP-aadressi taga töötavad mitu saiti, ning sertifikaadid uuenevad ise.
 
 ## Õpiväljundid
 
@@ -25,7 +28,7 @@ Mooduli läbinud õppija:
 - valib olukorrale sobiva veebiserveri.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -131,7 +134,24 @@ curl -H "Host: kool.lab.example" http://localhost
 > [!WARNING]
 > **Alati `nginx -t` enne `reload`-i!** Vigase seadistusega `restart` jätab saidi maha, `reload` vigase seadistusega jätab vana seadistuse tööle - kuid parem on viga enne leida.
 
+![Animatsioon: uue saidi lubamine nginx-is](../pildid/animatsioonid/m17-nginx-vhost.svg)
+
+*Animatsioon: `nginx -t` leiab vea enne, kui see saidi maha võtab; pärast parandust `reload` ja kontroll `curl`-iga.*
+
 Faili `default` saidi saab keelata: `sudo rm /etc/nginx/sites-enabled/default`.
+
+### Logi lugemine
+
+nginx-i juurdepääsulogi on samas vormingus nagu mooduli 2 harjutusfail `juurdepaas.log`, nii et samad torud töötavad ka siin:
+
+```bash
+sudo tail -f /var/log/nginx/access.log                             # jälgi päringuid reaalajas
+sudo awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head    # aktiivseimad aadressid (moodul 2, punkt 2.5)
+sudo awk '{print $9}' /var/log/nginx/access.log | sort | uniq -c   # vastuskoodid: 200, 404, 500 ...
+sudo grep ' 404 ' /var/log/nginx/access.log | awk '{print $7}' | sort | uniq -c | sort -rn | head   # puuduvad lehed
+```
+
+Palju 404-vastuseid lehtedele nagu `/wp-login.php` või `/.env` tähendab automaatset skannimist. 5xx-koodide puhul vaata `error.log`-i. Kui sama aadress proovib pidevalt sisse logida, aitab `fail2ban` (moodul 13, punkt 13.4).
 
 ### Pöördpuhverserver
 
@@ -173,6 +193,8 @@ TLS põhineb **sertifikaatidel**:
 flowchart LR
     CA["Juur-CA<br>(brauseris usaldatud)"] -- "allkirjastab" --> S["serveri sertifikaat<br>kool.lab.example"]
 ```
+
+*Joonise kirjeldus:* Usaldusahel: brauser usaldab juur-CA-d, juur-CA allkirjastab serveri sertifikaadi, seega usaldab brauser ka serverit.
 
 Sertifikaadis peab serveri nimi olema väljal **SAN** (*Subject Alternative Name*) - brauserid kontrollivad just seda.
 
@@ -488,6 +510,8 @@ flowchart LR
     H --> A["alma (Apache)<br>10.0.83.155"]
 ```
 
+*Joonise kirjeldus:* Koormuse jaotus: klient ühendub HAProxyga, mis jagab päringud kahe taustserveri (nginx ja Apache) vahel.
+
 ### nginx upstream
 
 ```nginx
@@ -559,6 +583,8 @@ flowchart LR
     M --> T["debian1, alma"]
     B --> T
 ```
+
+*Joonise kirjeldus:* Kõrge kättesaadavus: klient ühendub virtuaalse IP-ga. Tavaliselt on see aktiivsel jaoturil (MASTER); rikke korral võtab keepalived IP üle varujaoturile (BACKUP). Mõlemad jagavad päringud samadele taustserveritele.
 
 **VRRP** (*Virtual Router Redundancy Protocol*) on standardne protokoll (IP-protokoll 112), millega masinad lepivad kokku, kes VIP-i hoiab: põhimasin (**MASTER**) saadab iga sekundi järel teate, ja kui teated lakkavad, võtab varumasin (**BACKUP**) aadressi üle. Linuxis teeb seda **keepalived**.
 
@@ -640,7 +666,7 @@ Olulised read väljundis:
 Teised tööriistad: **`wrk`** (`apt install wrk`; kiirem, kestusepõhine: `wrk -t2 -c50 -d30s URL`) ja **k6** (testid kirjutatakse JavaScriptis, sobib keerukamate kasutajastsenaariumide jaoks).
 
 > [!WARNING]
-> **Testi ainult enda servereid.** Koormustest võõra saidi vastu on sisuliselt teenusetõkestusrünnak (DoS). Laboris jälgi testi ajal taustserverites `top`-i ja HAProxy statistikalehte (moodul 23): kas pudelikael on protsessor, võrk või rakendus?
+> **Testi ainult enda servereid.** Koormustest võõra saidi vastu on sisuliselt teenusetõkestusrünnak (DoS). Laboris jälgi testi ajal taustserverites `top`-i (moodul 5) ja HAProxy statistikalehte (vt HAProxy seadistus eespool): kas pudelikael on protsessor, võrk või rakendus?
 
 <details>
 <summary>Loe lähemalt: Traefik</summary>
@@ -745,6 +771,26 @@ AlmaLinuxis tuleb arvestada SELinuxiga (moodul 14): veebifailid mittestandardses
 | Koormustest | `apt install apache2-utils` | - | `ab -n … -c … URL`, `wrk` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Seejärel jätka moodulis 18 sama serveriga.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - logide analüüs torudega
+- [3.8 Omaniku muutmine: chown ja chgrp](../moodul-03-kasutajad-oigused/index.md#38-omaniku-muutmine-chown-ja-chgrp) - veebikataloogi omanik ja õigused
+- [5.6 systemd ja teenused](../moodul-05-protsessid-teenused/index.md#56-systemd-ja-teenused) - `systemctl reload` ja teenuse olek
+- [7.8 Tulemüür](../moodul-07-vork-ssh/index.md#78-tulemüür) - pordid 80 ja 443 tulemüüris
+- [14.2 SELinux (AlmaLinux)](../moodul-14-mac-audit/index.md#142-selinux-almalinux) - SELinux ja veebiserver AlmaLinuxis
+- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - rakendused konteinerites pöördpuhvri taga
+
+**Kasutatakse edasi:**
+
+- [18.6 Dünaamiline veebirakendus: nginx + PHP + MariaDB](../moodul-18-andmebaasid/index.md#186-dünaamiline-veebirakendus-nginx--php--mariadb) - dünaamiline veebirakendus: nginx + PHP + MariaDB
+- [23.6 Kättesaadavus: Uptime Kuma](../moodul-23-seire/index.md#236-kättesaadavus-uptime-kuma) - veebisaidi kättesaadavuse seire
+- [31.8 Väljast ligipääs: Ingress ja TLS](../moodul-31-kubernetes/index.md#318-väljast-ligipääs-ingress-ja-tls) (valikmoodul) - Ingress ja TLS Kubernetes'es
+- [33.4 ACME: sertifikaat automaatselt](../moodul-33-sertifikaadikeskus/index.md#334-acme-sertifikaat-automaatselt) (valikmoodul) - sertifikaadid oma CA-lt ACME kaudu
+<!-- /seosed -->
 
 ## Lisamaterjal
 

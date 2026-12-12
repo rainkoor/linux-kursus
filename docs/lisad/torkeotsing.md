@@ -21,6 +21,8 @@ flowchart TD
     F -- jah --> H["7. Dokumenteeri<br>põhjus ja lahendus"]
 ```
 
+*Joonise kirjeldus:* Tõrkeotsingu ring: kirjelda sümptom, selgita ulatus, vaata olekut ja logisid, sõnasta oletus, tee üks muudatus ja kontrolli. Kui ei aidanud, võta muudatus tagasi ja sõnasta uus oletus; kui aitas, dokumenteeri põhjus ja lahendus.
+
 ---
 
 ## 1. Kirjelda sümptom täpselt

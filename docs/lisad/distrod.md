@@ -36,6 +36,8 @@ flowchart LR
     Muud["Sõltumatud: Alpine, Gentoo,<br>Slackware, NixOS, Void"]
 ```
 
+*Joonise kirjeldus:* Distrod on perekondadena: Debianist tulevad Ubuntu, Linux Mint, Kali, Raspberry Pi OS ja Proxmox VE; Red Hati perekonnas on Fedora, CentOS Stream, RHEL ning AlmaLinux, Rocky ja Oracle Linux; eraldi on SUSE perekond ja Arch koos EndeavourOS-iga.
+
 ## Debiani perekond
 
 Pakihaldur `apt`, paketivorming `.deb`. Kõige suurem ja mitmekesisem perekond.
@@ -159,6 +161,8 @@ flowchart LR
     Linux["Linux, 1991<br>kirjutati nullist UNIX-i eeskujul,<br>ilma UNIX-i koodita"]
     UNIX -. eeskuju .-> Linux
 ```
+
+*Joonise kirjeldus:* UNIX tekkis Bell Labsis 1969. Sellest tulid BSD (1977) ja kommertslikud UNIX-id; BSD järglased on FreeBSD, OpenBSD, NetBSD ja DragonFly BSD. Linux (1991) kirjutati UNIX-i eeskujul, kuid ilma UNIX-i koodita.
 
 **BSD** (*Berkeley Software Distribution*) on otsene UNIX-i järeltulija, mis sai alguse California Ülikoolist Berkeleys. **Linux** ei põhine UNIX-i koodil: Linus Torvalds kirjutas kerneli nullist, järgides UNIX-i põhimõtteid ja POSIX-i standardit. Seetõttu nimetatakse mõlemat **UNIX-i-laadseks** süsteemiks.
 

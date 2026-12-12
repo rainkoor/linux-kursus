@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kes mida avatuna hoiab, näitab `lsof`." markdown>
+
+**1.** Mida näitab `strace`?
+
+- Võrguliiklust
+- Programmi süsteemikutseid - nt millist faili ta otsib
+- Kettakasutust
+- Kasutajate sisselogimisi
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Häired saadab Alertmanager." markdown>
+
+**2.** Milline on Prometheuse komponentide roll?
+
+- Grafana kogub mõõdikud, Prometheus joonistab
+- node_exporter annab mõõdikud, Prometheus kogub ja hoiab, Grafana joonistab
+- Prometheus saadab e-kirju
+- node_exporter on andmebaas
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="Uptime Kuma vaatab teenust kasutaja vaatenurgast." markdown>
+
+**3.** Mida kontrollib Uptime Kuma?
+
+- Väljastpoolt, kas sait või port vastab ja kaua sertifikaat kehtib
+- Protsessori temperatuuri
+- Ketaste SMART-näitajaid
+- Andmebaasi päringuid
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Millised on seire kolm alustala ja milleks igaüks on?

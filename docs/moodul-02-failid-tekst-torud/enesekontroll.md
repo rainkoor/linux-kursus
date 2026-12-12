@@ -6,6 +6,56 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="`&gt;` kirjutab faili üle ilma küsimata. Lõppu lisamiseks on `&gt;&gt;`, veateadete suunamiseks `2&gt;`." markdown>
+
+**1.** Mida teeb `käsk > fail.txt`, kui `fail.txt` on juba olemas?
+
+- Lisab väljundi faili lõppu
+- Kirjutab faili üle - vana sisu kaob
+- Annab vea, sest fail on olemas
+- Kirjutab faili ainult veateated
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="`uniq` võrdleb iga rida eelmisega. Sorteerimine paneb samad read kõrvuti, nii et kõik kordused loendatakse." markdown>
+
+**2.** Miks on käsus `sort nimed.txt | uniq -c` vaja enne `uniq`-i `sort`-i?
+
+- `uniq` loendab ainult **järjestikuseid** korduvaid ridu
+- `uniq` ei oska faili lugeda
+- `sort` eemaldab tühjad read
+- Ilma `sort`-ita loendab `uniq` tähti, mitte ridu
+
+</div>
+
+<div class="kiirtest" data-oige="3" data-selgitus="`^` tähendab rea algust ja `$` rea lõppu. `[root]` sobib ühe märgiga loetelust r, o või t." markdown>
+
+**3.** Milline regulaaravaldis leiab read, mis **algavad** sõnaga `root`?
+
+- `root$`
+- `*root`
+- `^root`
+- `[root]`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Nimeviit osutab teele ja jääb katki, kui algne fail kustutatakse. Kõvaviit on sama andmetega teine nimi." markdown>
+
+**4.** Mis vahe on nimeviidal (`ln -s`) ja kõvaviidal (`ln`)?
+
+- Kõvaviit töötab ka kataloogidega, nimeviit ainult failidega
+- Nimeviit on otsetee teisele failinimele; kõvaviit on sama faili teine nimi
+- Nimeviit kopeerib faili sisu
+- Vahet ei ole, `-s` teeb käsu lihtsalt kiiremaks
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Kuidas väljuda vim-ist muudatusi salvestamata? Aga salvestades?

@@ -4,7 +4,10 @@
 
 # Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
 
-**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian (serverid), AlmaLinux (klient) · **Eeldused:** moodulid 1–10 ja 20
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian (serverid), AlmaLinux (klient) · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[10](../moodul-10-alglaadimine/index.md) ja [20](../moodul-20-dhcp/index.md)
+
+> [!NOTE]
+> **Päriselust:** Arvutiklassi 30 masinat tuleb uuesti paigaldada. USB-pulgaga käimine võtab päeva, võrgust alglaadimisega (PXE) käivitad paigalduse kõigil korraga. Võrguketas (iSCSI) annab virtuaalmasinatele salvestusruumi keskse salvestusserveri pealt.
 
 ## Õpiväljundid
 
@@ -18,7 +21,7 @@ Mooduli läbinud õppija:
 - seadistab Linuxis iSCSI sihtmärgi ja ühendab selle Linuxi ning Windowsi initsiaatoriga.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 > [!WARNING]
 > **Ainult oma laborivõrgus!** PXE kasutab DHCP-d (moodul 20) ja mõjutab kõiki samas võrgus olevaid masinaid: võrgust käivituv arvuti võib kogemata sattuda paigaldajasse. Tee laboritöid ainult oma laborivõrgus, kus töötab sinu enda DHCP-server.
@@ -49,6 +52,8 @@ sequenceDiagram
     T->>K: alglaadimisprogramm (iPXE)
     Note over K: iPXE laadib edasi menüü,<br>kerneli, paigaldaja…
 ```
+
+*Joonise kirjeldus:* PXE: arvuti püsivara küsib DHCP-serverilt aadressi ja saab ka TFTP-serveri aadressi ning alglaadimisfaili nime; laadib TFTP-st alglaadimisprogrammi (iPXE), mis laadib edasi menüü, kerneli ja paigaldaja.
 
 | Komponent | Ülesanne |
 |---|---|
@@ -179,7 +184,7 @@ Täielik näide koos kõigi partitsioneerimise kinnitustega on Debiani paigaldus
 **Autoinstall (Ubuntu)** kasutab YAML-faili, mille algus on `#cloud-config` ja võti `autoinstall:` (identiteet, SSH, paketid, salvestus). Ubuntu paigaldaja kirjutab käsitsi paigalduse järel valmis näite faili `/var/log/installer/autoinstall-user-data`.
 
 > [!NOTE]
-> **Domeeniga liitmine** (moodulid 27-28) vajab domeeni parooli, mida vastustefaili avatekstina panna ei tohi. Tavaline lahendus: vastustefail paigaldab paketid (`sssd`, `realmd`) ja SSH-võtme, liitmise teeb pärast esimest käivitust Ansible (moodul 25) koos Vaultis hoitud parooliga.
+> **Domeeniga liitmine** (valikmoodulid 27-28) vajab domeeni parooli, mida vastustefaili avatekstina panna ei tohi. Tavaline lahendus: vastustefail paigaldab paketid (`sssd`, `realmd`) ja SSH-võtme, liitmine (`realm join`) tehakse pärast esimest käivitust eraldi sammuna: käsitsi või automatiseerimisvahendiga, mis hoiab parooli krüpteeritult (nt Ansible Vault, valikmoodul 25).
 
 <!-- PILT: ../pildid/m22-netbootxyz-menuu.png | netboot.xyz menüü võrgust alglaadimisel -->
 
@@ -316,6 +321,22 @@ AlmaLinuxis lisandub SELinux: TFTP failid peavad asuma kataloogis `/var/lib/tftp
 | iSCSI initsiaator | `iscsiadm -m discovery`, `-m node --login` | `iscsiadm -m session`, `lsblk` |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [8.1 Plokkseadmed](../moodul-08-kettad-lvm/index.md#81-plokkseadmed) - plokkseadmed ja failisüsteemid
+- [10.1 Alglaadimise ülevaade](../moodul-10-alglaadimine/index.md#101-alglaadimise-ülevaade) - alglaadimise etapid
+- [17.2 Veebiserver nginx](../moodul-17-veebiserverid/index.md#172-veebiserver-nginx) - veebiserver paigaldusfailide jagamiseks
+- [20.3 Kea DHCP-server](../moodul-20-dhcp/index.md#203-kea-dhcp-server) - DHCP valikud PXE jaoks
+
+**Kasutatakse edasi:**
+
+- [25.5 Virtuaalmasinad koodina: cloud-init ja OpenTofu](../moodul-25-automatiseerimine/index.md#255-virtuaalmasinad-koodina-cloud-init-ja-opentofu) - cloud-init ja automaatne paigaldus (valikmoodul)
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - iSCSI ja võrgukettad virtualiseerimisel
+<!-- /seosed -->
 
 ## Lisamaterjal
 

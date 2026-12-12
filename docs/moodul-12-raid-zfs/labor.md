@@ -10,6 +10,8 @@
 | **Kestus** | 2 × 90 minutit |
 | **Vajalik** | Laboritöö 8 AlmaLinuxi masin ja **kaks uut 2 GiB lisaketast** (pluss kolmas 2 GiB ketas 1. osa lõpus), Ubuntu masin |
 | **Eesmärk** | Ehitada tarkvaraline RAID ja vahetada rikkis ketas ning tutvuda ZFS-iga |
+| **Aruande mall** | [Markdown](../aruandemallid/labor-12.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-12.odt) - küsimused on mallis juba sees |
+| **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
 > **Aruanne:** vasta küsimustele **K1–K9**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
@@ -19,6 +21,8 @@
 ---
 
 ## 1. osa. Tarkvaraline RAID 1 (AlmaLinux)
+
+*Ajakulu: umbes 105 min*
 
 **1.1** Lisa Proxmoxis masinale kaks 2 GiB ketast (*Hardware* → *Add* → *Hard Disk*). Leia nende nimed (selles juhendis `/dev/sdd` ja `/dev/sde`):
 
@@ -76,6 +80,8 @@ watch -n1 cat /proc/mdstat          # välju Ctrl+C
 
 ## 2. osa. ZFS (Ubuntu)
 
+*Ajakulu: umbes 45 min*
+
 Tee see osa Ubuntu masinas (seal on ZFS kernelis kaasas). Kasutame pärisketaste asemel faile, et midagi katki ei läheks.
 
 ```bash
@@ -102,6 +108,8 @@ zfs list -o name,used,compressratio labor/andmed
 ---
 
 ## 3. osa. Kokkuvõte
+
+*Ajakulu: umbes 10 min*
 
 > **K8.** Täida tabel: RAID 1 (`mdadm`), LVM, ZFS mirror - töökindlus, hetktõmmised, andmete kontrollsummad, suurendamine, kus kasutada?
 

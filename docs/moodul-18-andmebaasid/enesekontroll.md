@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Töötava andmebaasi failid võivad koopia ajal muutuda; dump annab järjepideva koopia." markdown>
+
+**1.** Kuidas varundada töötavat MariaDB andmebaasi?
+
+- Kopeerida kataloog `/var/lib/mysql`
+- Teha dump (`mariadb-dump`)
+- Teha `tar` failist `my.cnf`
+- Andmebaasi ei varundata
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Väikseima õiguse põhimõte: rakenduse viga ei ohusta teisi andmebaase." markdown>
+
+**2.** Millise kasutajaga peaks veebirakendus andmebaasi kasutama?
+
+- `root`
+- Oma kasutajaga, millel on õigused ainult oma andmebaasile
+- Anonüümse kasutajaga
+- Kõigi rakenduste ühise kasutajaga
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Võti-väärtus hoidla mälus on Valkey/Redis." markdown>
+
+**3.** Mis on SQLite?
+
+- Mälus töötav võti-väärtus hoidla
+- Üks fail, mida rakendus otse kasutab - eraldi serverit ei ole
+- MariaDB kergem versioon
+- PostgreSQL-i klient
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Miks peab veebirakendusel olema oma andmebaasikasutaja?

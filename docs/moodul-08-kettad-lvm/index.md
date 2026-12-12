@@ -4,7 +4,10 @@
 
 # Moodul 8. Kettad, failisüsteemid ja LVM
 
-**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–7
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[7](../moodul-07-vork-ssh/index.md)
+> [!NOTE]
+> **Päriselust:** Andmebaasiserveri ketas saab täis reede õhtul. Kui failisüsteem on LVM-i peal, lisad uue ketta ja suurendad mahtu töö käigus mõne minutiga. Kui ei ole, ootab sind pikk öö.
+
 ## Õpiväljundid
 
 Mooduli läbinud õppija:
@@ -23,7 +26,7 @@ Mooduli läbinud õppija:
 - taastab kadunud partitsioonitabeli TestDiskiga ja kirjeldab andmete taastamise reegleid.
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
 
 ---
 
@@ -38,6 +41,8 @@ flowchart LR
     B -. "või" .-> L["LVM: PV → VG → LV<br>(8.7)"]
     L --> C
 ```
+
+*Joonise kirjeldus:* Uus ketas kasutusele viie sammuga: leia ketas (`lsblk`), tee partitsioon, loo failisüsteem, haagi ja tee haakimine püsivaks (`/etc/fstab`); LVM lisab vahele füüsilise köite, köitegrupi ja loogilise köite.
 
 Kogu tee ühe juhendina on punkti 8.5 lõpus: [Uus ketas kasutusele samm-sammult](#uus-ketas-kasutusele-samm-sammult).
 
@@ -407,6 +412,8 @@ flowchart BT
     end
 ```
 
+*Joonise kirjeldus:* LVM-i kihid alt üles: kettad ja partitsioonid on füüsilised köited (PV), need moodustavad köitegrupi (VG), millest luuakse loogilised köited (LV) failisüsteemidega; osa ruumi jääb vabaks hilisemaks suurendamiseks.
+
 | Kiht | Selgitus | Käsud |
 |---|---|---|
 | **PV** (*Physical Volume*) | Ketas või partitsioon, mis on LVM-i jaoks ette valmistatud | `pvcreate`, `pvs`, `pvdisplay` |
@@ -530,6 +537,8 @@ flowchart LR
     A["virtuaalne ketas"] --> B["partitsioon"] --> C["PV"] --> D["LV"] --> E["failisüsteem"]
 ```
 
+*Joonise kirjeldus:* Ketta suurendamise järjekord: kõigepealt virtuaalne ketas hüperviisoris, siis partitsioon, LVM-i füüsiline ja loogiline köide ning lõpuks failisüsteem.
+
 Näide AlmaLinuxis, kus `sda3` on LVM-i PV:
 
 ```bash
@@ -562,6 +571,8 @@ flowchart TD
     A["/dev/sdb1<br>LUKS konteiner, krüpteeritud"] -- "cryptsetup open" --> B["/dev/mapper/andmed<br>avatud, krüpteerimata vaade"]
     B --> C["failisüsteem (ext4/XFS) või LVM"]
 ```
+
+*Joonise kirjeldus:* LUKS: krüpteeritud partitsioon avatakse käsuga `cryptsetup open`, mis loob krüpteerimata vaate `/dev/mapper/andmed`; sinna peale tehakse failisüsteem või LVM.
 
 Krüpteeritud lisaketas:
 
@@ -791,6 +802,25 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 | `testdisk`, `photorec`, `ddrescue` | Partitsioonide ja failide taastamine |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+## Seosed teiste moodulitega
+
+<!-- seosed -->
+**Toetub** (vajadusel korda üle):
+
+- [1.7 Failisüsteemi hierarhia](../moodul-01-sissejuhatus/index.md#17-failisüsteemi-hierarhia) - failisüsteemi hierarhia ja haakepunktid
+- [2.5 Teksti töötlemine](../moodul-02-failid-tekst-torud/index.md#25-teksti-töötlemine) - `lsblk`, `df` ja `du` väljundi filtreerimine
+- [4.2 apt - Debian ja Ubuntu](../moodul-04-pakihaldus/index.md#42-apt---debian-ja-ubuntu) - failisüsteemi tööriistade paigaldamine (`xfsprogs`, `lvm2`)
+
+**Kasutatakse edasi:**
+
+- [9.1 Miks varundada ja mis ei ole varukoopia?](../moodul-09-varundus/index.md#91-miks-varundada-ja-mis-ei-ole-varukoopia) - mida varundada ja kuhu: eraldi ketas, LVM-i hetktõmmis
+- [10.6 Süsteemi taastamine](../moodul-10-alglaadimine/index.md#106-süsteemi-taastamine) - vigane `/etc/fstab` ja hädaolukorra režiim
+- [12.1 RAID ja mdadm](../moodul-12-raid-zfs/index.md#121-raid-ja-mdadm) - RAID ja ZFS: salvestuse süvendus
+- [21.2 NFS: failide jagamine Linuxile](../moodul-21-failiserverid/index.md#212-nfs-failide-jagamine-linuxile) - võrgukettad NFS ja Samba haakimine `fstab`-is
+- [22.2 iSCSI](../moodul-22-pxe-iscsi/index.md#222-iscsi) - iSCSI: plokkseade üle võrgu
+- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - virtuaalmasinate kettad Proxmoxis
+<!-- /seosed -->
+
 ## Lisamaterjal
 
 - Red Hat Enterprise Linux dokumentatsioon - „Managing file systems“, „Configuring and managing logical volumes“ (docs.redhat.com)

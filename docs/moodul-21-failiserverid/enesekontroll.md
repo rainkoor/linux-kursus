@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="NFS ja Samba jagavad faile; iSCSI ketast, mida kasutab üks klient korraga." markdown>
+
+**1.** Mida jagab iSCSI erinevalt NFS-ist ja Sambast?
+
+- Faile ja katalooge
+- Plokkseadet (ketast)
+- Printereid
+- Kasutajakontosid
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="SGID paneb uutele failidele grupi ja vaike-ACL annab grupile õigused." markdown>
+
+**2.** Mida on vaja, et ühiskaustas saaksid kõik grupi liikmed muuta ka teiste loodud faile?
+
+- `chmod 777`
+- SGID kataloogil (`chmod 2770`) ja vaike-ACL (`setfacl -d -m g:grupp:rwx`)
+- Kõik kasutajad juurkasutajaks
+- Samba prügikast
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Nii ei takista kättesaamatu server alglaadimist." markdown>
+
+**3.** Mida teeb autofs?
+
+- Varundab võrgukettaid
+- Haagib võrgukataloogi alles kasutamisel ja tegevusetuse järel lahti
+- Loob Samba kasutajad
+- Kontrollib NFS-i õigusi
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on NFS-i `root_squash` ja miks see vaikimisi sees on?

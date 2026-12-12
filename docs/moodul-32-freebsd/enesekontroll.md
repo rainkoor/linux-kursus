@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="FreeBSD-s pole systemd-d; teenused lubatakse failis `/etc/rc.conf`." markdown>
+
+**1.** Kuidas lubatakse FreeBSD-s teenus alglaadimisel käivituma?
+
+- `systemctl enable nginx`
+- `sysrc nginx_enable=YES`
+- `service nginx enable`
+- `pkg enable nginx`
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Baassüsteem ja lisatarkvara (`/usr/local`) on FreeBSD-s eraldi." markdown>
+
+**2.** Mis vahe on `pkg`-l ja `freebsd-update`-l?
+
+- Vahet ei ole
+- `pkg` haldab lisatarkvara, `freebsd-update` baassüsteemi uuendusi
+- `freebsd-update` paigaldab lisatarkvara
+- `pkg` uuendab kernelit
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="OPNsense&#x27;i veebiliides kasutab `quick`-reegleid, seal kehtib esimene sobiv." markdown>
+
+**3.** Milline reegel kehtib FreeBSD `pf`-is vaikimisi?
+
+- Esimene sobiv
+- Viimane sobiv (kui pole võtmesõna `quick`)
+- Kõige rangem
+- Juhuslik
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on FreeBSD baassüsteem ja mille poolest erineb see Linuxi distrost?

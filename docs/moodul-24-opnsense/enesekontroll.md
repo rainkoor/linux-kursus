@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Seepärast pane täpsemad reeglid ülespoole ja üldisemad alla." markdown>
+
+**1.** Kuidas töödeldakse OPNsense'i tulemüürireegleid?
+
+- Kehtib viimane sobiv reegel
+- Reeglid on liidese kaupa, ülevalt alla - kehtib esimene sobiv
+- Kõik reeglid kehtivad korraga
+- Ainult WAN-i reeglid kehtivad
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Selle faili allalaadimine on täielik varukoopia." markdown>
+
+**2.** Kus on OPNsense'i kogu seadistus?
+
+- `/etc/rc.conf`
+- `/conf/config.xml`
+- `/usr/local/etc/pf.conf`
+- Ainult veebiliideses
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Kesta kasuta diagnostikaks." markdown>
+
+**3.** Miks ei tohi OPNsense'is seadistada käsitsi FreeBSD kestast (konsoolimenüü punkt 8)?
+
+- Kest ei toeta käske
+- Käsitsi muudatused kirjutatakse veebiliidese seadistusest üle
+- See lülitab tulemüüri välja
+- See kustutab litsentsi
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on OPNsense ja millisel operatsioonisüsteemil see põhineb? Kuidas on see seotud pfSense'iga?

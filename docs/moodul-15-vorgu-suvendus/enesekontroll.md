@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Võrgukaartide koondamine on bond, VPN on WireGuard. Proxmoxi `vmbr0` on sild." markdown>
+
+**1.** Milleks on **sild** (*bridge*)?
+
+- Mitme võrgukaardi koondamiseks kiiremaks ühenduseks
+- Tarkvaraliseks kommutaatoriks - nt virtuaalmasinad samasse võrku
+- VPN-tunneli loomiseks
+- IPv6 aadresside jagamiseks
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Ilma edastamiseta ei saada kernel pakette ühest liidesest teise; ilma NAT-ita ei tea välisvõrk sisevõrgu aadresse." markdown>
+
+**2.** Mida on vaja, et Linux töötaks ruuterina ja sisevõrgu masinad pääseksid internetti?
+
+- Ainult kahte võrgukaarti
+- Edastamist (`net.ipv4.ip_forward=1`) ja NAT-i (`masquerade`)
+- DHCP-serverit
+- VLAN-liidest
+
+</div>
+
+<div class="kiirtest" data-oige="1" data-selgitus="`tcpdump` näitab pakette; `-w` salvestab püüdmise faili Wiresharki jaoks." markdown>
+
+**3.** Kuidas näed liidesel DNS-päringuid?
+
+- `sudo tcpdump -i ens18 -n port 53`
+- `ss -tulpn`
+- `wg show`
+- `ip r`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mis on WireGuardis `AllowedIPs` kahekordne roll?

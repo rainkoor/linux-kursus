@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Ketaste avastamise järjekord võib muutuda. Enne taaskäivitust kontrolli `sudo mount -a` ja `findmnt --verify`." markdown>
+
+**1.** Miks haakida failisüsteemid failis `/etc/fstab` eelistatult **UUID** järgi?
+
+- UUID on lühem kirjutada
+- Seadme nimi (`/dev/sdb`) võib alglaadimiste vahel muutuda, UUID mitte
+- UUID-ga failisüsteem on kiirem
+- Ilma UUID-ta ei saa failisüsteemi haakida
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Krüpteerimine on LUKS. LVM paneb kettad köiterühma, millest luuakse paindlikud köited." markdown>
+
+**2.** Mis on LVM-i suurim eelis?
+
+- Krüpteerib kettad
+- Loogilist köidet saab hiljem suurendada ilma partitsioone muutmata
+- Asendab varundust
+- Kiirendab kettaid kaks korda
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="`du` näitab kataloogide suurust. `lsblk` näitab seadmeid, `free -h` mälu." markdown>
+
+**3.** `df -h` näitab, et failisüsteem on 100% täis. Milline käsk aitab leida, mis ruumi võtab?
+
+- `lsblk`
+- `du -sh *`
+- `mount -a`
+- `free -h`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Mida tähendavad seadmenimed `/dev/sdb2`, `/dev/vda1` ja `/dev/nvme0n1p3`?

@@ -1,7 +1,7 @@
 """MkDocsi hook: eemaldab GitHubi navigatsiooniread ja teisendab GitHubi stiilis märkused (> [!NOTE] jt) Materiali kastideks.
 
 Lisaks:
-- märkus sildiga **Lühidalt:** saab eraldi kastitüübi (abstract), sildiga **Lisaväljakutse:** kastitüübi example;
+- märkus sildiga **Lühidalt:** saab eraldi kastitüübi (abstract), sildiga **Lisaväljakutse:** kastitüübi example, sildiga **Päriselust:** kastitüübi quote;
 - plokk <details><summary>…</summary> … </details> saab Materiali avatavaks kastiks
   (enesekontrolli "Vastus" ja "Lahendus" rohelise kastina);
 - laboritöödes, kus on aruande küsimuste loend (<!-- kysimused -->, tools/kysimused.py),
@@ -61,6 +61,8 @@ def on_page_markdown(markdown, **kwargs):
                     liik = "abstract"
                 elif pealkiri == "Lisaväljakutse":
                     liik = "example"
+                elif pealkiri == "Päriselust":
+                    liik = "quote"
         if valja and valja[-1].strip():
             valja.append("")
         valja.append(f'!!! {liik} "{pealkiri.replace(chr(34), chr(39))}"')
@@ -83,7 +85,7 @@ def avatavad(markdown):
         pealkiri = m.group(1).strip().replace('"', "'")
         sisu = m.group(2).strip("\n").split("\n")
         keha = "\n".join(("    " + r) if r.strip() else "" for r in sisu)
-        liik = "success" if pealkiri in ("Vastus", "Lahendus") else "note"
+        liik = "success" if pealkiri in ("Vastus", "Lahendus") else ("tip" if pealkiri.startswith("Vihje") else "note")
         return f'??? {liik} "{pealkiri}"\n\n{keha}\n'
     return DETAILS.sub(asenda, markdown)
 

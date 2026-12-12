@@ -25,6 +25,7 @@ class Laadija(yaml.SafeLoader):
 
 
 Laadija.add_multi_constructor("tag:yaml.org,2002:python/", lambda l, s, n: None)
+Laadija.add_constructor("!ENV", lambda l, n: None)
 
 
 def menyy():

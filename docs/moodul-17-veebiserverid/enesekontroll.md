@@ -6,6 +6,45 @@
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
+## Kiirtest
+
+<!-- kiirtest -->
+Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+
+<div class="kiirtest" data-oige="2" data-selgitus="Saidi lubamine on viit `sites-enabled/`-isse. Viga leia enne, kui see saidi maha võtab." markdown>
+
+**1.** Miks käivitada `nginx -t` enne `systemctl reload nginx`?
+
+- See teeb nginx-i kiiremaks
+- See kontrollib seadistuse süntaksit, et vigane seadistus ei jõuaks tööle
+- See uuendab sertifikaadid
+- See lubab saidi
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="keepalived annab jaoturile ka virtuaalse IP, mis liigub rikke korral teise masinasse." markdown>
+
+**2.** Mida teeb koormusejaotur (nt HAProxy)?
+
+- Pakib veebilehed kokku
+- Jagab päringud mitme taustserveri vahel
+- Hangib sertifikaate
+- Kaitseb SQL-süstimise eest
+
+</div>
+
+<div class="kiirtest" data-oige="2" data-selgitus="Pakett paigaldatakse uuesti; kadunud CA võtme korral tuleb kõik sertifikaadid ja usaldus uuesti teha." markdown>
+
+**3.** Mille varundamine on veebiserveris eriti oluline?
+
+- nginx-i pakett
+- Oma CA võti - Let's Encrypti sertifikaadi saab uuesti, oma CA-d mitte
+- `/var/log/nginx`
+- `/tmp`
+
+</div>
+<!-- /kiirtest -->
+
 ## Küsimused
 
 **1.** Kirjelda üldist töövoogu uue serveriteenuse paigaldamisel.
