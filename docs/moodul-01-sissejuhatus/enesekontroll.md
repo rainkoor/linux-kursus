@@ -170,6 +170,15 @@ GPL nõuab, et muudetud versiooni levitamisel avaldatakse ka lähtekood sama lit
 
 </details>
 
+**19.** Mis vahe on `man`-lehel ja `tldr`-lehel? Millal kasutad kumba?
+
+<details>
+<summary>Vastus</summary>
+
+`man`-leht kirjeldab käsu kõiki võtmeid ja käitumist täpselt (ja vastab paigaldatud versioonile). `tldr` näitab ainult mõnda levinumat kasutusnäidet. `tldr` sobib meeldetuletuseks („kuidas tar-arhiivi lahti pakkida?“), `man` siis, kui tahad täpselt aru saada või vajad harvemat võtit.
+
+</details>
+
 ## Praktilised miniülesanded
 
 **1.** Loo **ühe käsuga** kataloogid `~/test/2024`, `~/test/2025` ja `~/test/2026`.

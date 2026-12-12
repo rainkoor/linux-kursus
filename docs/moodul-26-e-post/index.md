@@ -288,6 +288,8 @@ swaks --to jaan@lab.example --from mari@lab.example --server mail.lab.example:58
       --tls --auth-user mari --auth-password 'parool'
 ```
 
+<!-- PILT: ../pildid/m26-thunderbird-konto.png | Thunderbirdi konto käsitsi seadistus: IMAP 993 SSL/TLS ja SMTP 587 STARTTLS -->
+
 ## 26.6 Rämpspost, DKIM ja turvalisus
 
 > [!TIP]

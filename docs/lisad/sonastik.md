@@ -17,6 +17,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | alglaadija | bootloader | Programm, mis laadib kerneli (nt GRUB) |
 | alglaadimine | boot | Arvuti käivitamine kuni operatsioonisüsteemi töövalmiduseni |
 | alglaadimiskeskkond | boot environment | ZFS-i juurfailisüsteemi kloon, millest saab alglaadida; võimaldab uuenduse kiiret tagasivõttu (`bectl`) |
+| alias (kestas) | alias | Lühinimi käsule koos valikutega, nt `alias ll='ls -lh'` |
 | alias (tulemüüris) | alias | Nimega rühm aadresse või porte, mida kasutatakse tulemüürireeglites |
 | ALSA | AlmaLinux Security Advisory | AlmaLinuxi turvateade parandatud haavatavuse kohta |
 | andmebaas | database | Struktureeritud andmete kogum ja seda haldav server |
@@ -197,6 +198,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | keskkond | environment | Nimi-väärtus paaride kogum, mille protsess saab käivitamisel vanemprotsessilt kaasa |
 | keskkonnamuutuja | environment variable | Muutuja, mis pärandatakse käivitatavatele programmidele |
 | kest | shell | Käske tõlgendav programm, nt Bash, `sh`, `zsh` või `fish`; vt ka sisselogimiskest |
+| kestafunktsioon | shell function | Kestas defineeritud käskude plokk, mis töötab jooksvas kestas ja saab kasutada argumente |
 | kickstart | kickstart | Red Hati perekonna automaatse paigalduse vastustefail (`inst.ks=`) |
 | kihiline kaitse | defense in depth | Mitme teineteist täiendava kaitsekihi kasutamine |
 | kleepuv bitt (sticky bit) | sticky bit | Kataloogil: faile saab kustutada ainult nende omanik |

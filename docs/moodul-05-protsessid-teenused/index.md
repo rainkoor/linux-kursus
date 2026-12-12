@@ -127,6 +127,8 @@ pstree -p                    # protsesside puu koos PID-dega
 top
 ```
 
+<!-- PILT: ../pildid/m05-htop.png | htop: protsessorituumade ja mälu ribad, protsessid puuvaates (F5) -->
+
 Ülaosas on süsteemi kokkuvõte:
 
 ```text
@@ -231,7 +233,40 @@ Kui logid välja, saavad sinu kesta tööd signaali `SIGHUP` ja lõpetavad. Et p
 nohup ./pikk-skript.sh > valjund.log 2>&1 &
 ```
 
-Mugavam lahendus on terminali multiplekser **tmux** (või vanem **screen**): sellega saab seansist lahti ühenduda ja hiljem uuesti tagasi tulla, nii et kõik töötab edasi. Püsivalt töötavad programmid tuleb aga muuta **teenusteks** (vt punkt 5.6).
+Mugavam ja tavalisem lahendus on terminali multiplekser (allpool).
+
+### Terminali multiplekser: tmux ja screen
+
+Kui SSH-ühendus katkeb (wifi, sülearvuti kaas, VPN), lõpetatakse kõik selles seansis töötavad käsud - ka pooleli jäänud uuendus või kopeerimine. **Terminali multiplekser** hoiab seanssi serveris alles: ühendud lahti, hiljem tagasi ja kõik töötab edasi. Lisaks saab ühes SSH-ühenduses hoida mitut akent ja jagada ekraani osadeks.
+
+**tmux** on tänapäevane valik, **screen** vanem, kuid leidub peaaegu igas serveris. Mõlema põhimõte on sama.
+
+```bash
+sudo apt install tmux          # AlmaLinux: sudo dnf install tmux
+tmux new -s uuendus            # uus seanss nimega "uuendus"
+sudo apt full-upgrade          # pikk töö seansis
+# Ctrl+B, siis d               # ühenda lahti (detach) - töö jätkub
+tmux ls                        # töötavad seansid
+tmux attach -t uuendus         # ühenda tagasi (ka teisest arvutist)
+```
+
+<!-- PILT: ../pildid/m05-tmux-aknad.png | tmux jagatud ekraaniga: vasakul top, paremal journalctl -f, allservas olekuriba seansi nime ja akendega -->
+
+tmux-i käsud algavad **eesliitega Ctrl+B** (vajuta, lase lahti, siis vajuta järgmist klahvi):
+
+| tmux (Ctrl+B, siis …) | screen (Ctrl+A, siis …) | Tegevus |
+|---|---|---|
+| **d** | **d** | ühenda lahti, seanss jääb tööle |
+| **c** | **c** | uus aken |
+| **n** / **p** / **0-9** | **n** / **p** / **0-9** | järgmine / eelmine / kindel aken |
+| **%** / **"** | **\|** / **S** | jaga ekraan kõrvuti / üksteise alla |
+| nooleklahv | **Tab** | liigu paani vahel |
+| **[** | **Esc** | kerimisrežiim (välju **q**) |
+| **x** | **k** | sulge paan või aken |
+| `tmux attach -t nimi` | `screen -r nimi` | ühenda tagasi |
+| `tmux ls` | `screen -ls` | seansside loend |
+
+Hea tava: **käivita iga pikk või riskantne töö serveris tmux-is** (uuendused, suurte failide kopeerimine, kerneli kompileerimine, andmebaasi taastamine). Kui ühendus katkeb, ühendu uuesti ja kirjuta `tmux attach`. Püsivalt töötavad programmid tuleb aga muuta **teenusteks** (punkt 5.6) - tmux on inimese töö jaoks, mitte teenuste käitamiseks.
 
 ## 5.5 Prioriteedid
 
@@ -673,7 +708,7 @@ systemd teeb rohkem (sõltuvused, paralleelne käivitamine, cgroups, journal). r
 | `top`, `htop` | Protsessid reaalajas |
 | `kill`, `kill -9`, `pkill`, `killall` | Saada signaale |
 | `käsk &`, Ctrl+Z, `jobs`, `bg`, `fg` | Taustatööd |
-| `nohup`, `tmux` | Seansist sõltumatu töö |
+| `nohup`, `tmux`, `screen` | Seansist sõltumatu töö; `tmux attach` ühendab tagasi |
 | `nice`, `renice` | Prioriteet |
 | `systemctl start/stop/restart/reload` | Teenuse haldus praegu |
 | `systemctl enable/disable` | Automaatne käivitus |

@@ -67,6 +67,17 @@ echo "Kasutaja on $USER"
 
 > **K2.** Selgita kummagi `ls` käsu tulemust. Mis vahe on ülakomadel ja jutumärkidel?
 
+**1.5** Loo endale aliased ja üks kestafunktsioon (teooria punkt 6.1, „Aliased ja kestafunktsioonid“). Kirjuta faili `~/.bash_aliases`:
+
+```bash
+alias ll='ls -lh'
+alias ports='sudo ss -tulpn'
+alias jf='journalctl -f'
+mkcd() { mkdir -p "$1" && cd "$1"; }
+```
+
+Laadi see (`source ~/.bashrc`) ja proovi: `ll`, `type ll`, `mkcd ~/proov/a/b && pwd`, `\ls`. 7. osas paned faili `~/.bash_aliases` ka Git-hoidlasse.
+
 ---
 
 ## 2. osa. Argumendid ja tingimused
@@ -350,9 +361,10 @@ git log
 ```bash
 mkdir -p skriptid
 cp ~/bin/* skriptid/
+cp ~/.bash_aliases skriptid/bash_aliases
 ls skriptid
 git add skriptid
-git commit -m "Lisa laboritöö 6 halduskriptid"
+git commit -m "Lisa laboritöö 6 halduskriptid ja aliased"
 ```
 
 **7.4** Muuda üht skripti (nt lisa kommentaar), vaata muudatust ja salvesta:

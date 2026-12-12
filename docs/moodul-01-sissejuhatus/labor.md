@@ -82,6 +82,17 @@ man -k passwd
 
 > **K8.** Millise võtmega küsib `cp` enne olemasoleva faili ülekirjutamist kinnitust?
 
+**3.4** Paigalda `tldr` ja võrdle selle väljundit `man`-lehega (teooria punkt 1.6). Kui masinas internetti ei ole, kasuta veebiversiooni tldr.inbrowser.app.
+
+```bash
+sudo apt install tealdeer
+tldr --update
+tldr tar
+tldr cp
+```
+
+Kumba kasutaksid, kui oled käsu võtme unustanud, ja kumba, kui tahad aru saada, mida mingi võti täpselt teeb?
+
 ---
 
 ## 4. osa. Failisüsteemis liikumine

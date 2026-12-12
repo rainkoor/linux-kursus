@@ -16,6 +16,7 @@
 Mooduli läbinud õppija:
 
 - selgitab kestade erinevusi ja POSIX-ühilduvust ning vahetab sisselogimiskesta;
+- teeb igapäevast tööd lihtsamaks aliaste ja kestafunktsioonidega;
 - loob ja käivitab Bashi skripte;
 - kasutab muutujaid, keskkonnamuutujaid ja käskude asendust;
 - kasutab jutumärke õigesti;
@@ -126,6 +127,47 @@ Kest loeb käivitumisel seadistusfaile. Millised, sõltub sellest, kas tegu on *
 | `fish` | - | `~/.config/fish/config.fish` |
 
 Debiani ja Ubuntu `~/.profile` loeb omakorda `~/.bashrc`-i, seega piisab tavaliselt sellest, kui kirjutad aliased ja muutujad faili `~/.bashrc` (punkt 6.2). Uute kasutajate algfailid tulevad kataloogist `/etc/skel` (moodul 3). Muudatuse rakendamiseks avatud kestas: `source ~/.bashrc`.
+
+### Aliased ja kestafunktsioonid igapäevaseks tööks
+
+> [!TIP]
+> **Lühidalt:** **Alias** on lühinimi käsule (`alias ll='ls -lh'`), **kestafunktsioon** on väike käskude plokk, mis oskab kasutada argumente. Püsivalt kirjuta need faili `~/.bashrc` (või `~/.bash_aliases`). `type nimi` näitab, kas käsk on alias, funktsioon või programm; `\nimi` käivitab algse käsu aliast mööda minnes.
+
+Halduri igapäevased käsud korduvad: pikad valikud, sama kataloog, sama logi. Neid ei pea iga kord välja kirjutama.
+
+```bash
+alias                          # kõik praegu kehtivad aliased
+alias ll='ls -lh'              # loo alias (kehtib ainult selles kestas)
+alias ..='cd ..'
+alias ports='sudo ss -tulpn'
+alias jf='journalctl -f'
+type ll                        # ll is aliased to `ls -lh'
+unalias ports                  # eemalda alias
+\ls                            # käivita päris ls, mitte alias
+command ls                     # sama
+```
+
+Aliasel ei ole argumente - kõik, mis kirjutad aliase järel, lisatakse lihtsalt käsu lõppu. Kui on vaja argumente kasutada käsu keskel või teha mitu sammu, kasuta **kestafunktsiooni** (punkt 6.9):
+
+```bash
+mkcd() { mkdir -p "$1" && cd "$1"; }               # loo kataloog ja mine sinna
+logi() { sudo journalctl -u "$1" -n "${2:-50}" --no-pager; }   # logi nginx 20
+kuhu() { type "$1"; command -v "$1"; }
+declare -f mkcd               # näita funktsiooni sisu
+```
+
+Funktsioon käivitub **samas kestas** - seepärast saab `mkcd` muuta sinu jooksvat kataloogi, eraldi skript (`mkcd.sh`) seda ei saaks.
+
+**Püsivaks** lisa aliased ja funktsioonid faili `~/.bashrc` ning loe see uuesti (`source ~/.bashrc`). Debiani ja Ubuntu `~/.bashrc` loeb ka faili `~/.bash_aliases`, kui see on olemas - nii jäävad sinu lisandused eraldi. Kõigile kasutajatele kehtivad aliased lähevad faili `/etc/bash.bashrc` (Debian, Ubuntu) või `/etc/profile.d/*.sh` (kõik distrod).
+
+| Kasuta | Kui |
+|---|---|
+| **alias** | lühendad üht käsku koos valikutega (`ll`, `ports`) |
+| **kestafunktsioon** | on vaja argumente, mitut sammu või jooksva kesta muutmist (`cd`, muutujad) |
+| **skript** (punkt 6.1) | tööd kasutavad ka teised, taimer või cron, või on loogikat rohkem kui paar rida |
+
+> [!WARNING]
+> **Aliased ei kehti skriptides** (mitteinteraktiivne bash ei loe `~/.bashrc`-i ega laienda aliasi) - skriptis kirjuta käsk alati täielikult välja. Ära tee ka aliasi, mis muudab ohtliku käsu käitumist ootamatuks (nt `alias rm='rm -rf'`). AlmaLinuxis on juurkasutajal vaikimisi ettevaatusaliased `rm -i`, `cp -i` ja `mv -i` - teistes masinates neid ei pruugi olla, seega ära harju neile lootma.
 
 ## 6.2 Muutujad
 
@@ -872,6 +914,8 @@ git push -u origin main                                 # saada muudatused
 git pull                                                # too teiste muudatused
 git clone git@github.com:kasutaja/serverid.git          # kopeeri hoidla
 ```
+
+<!-- PILT: ../pildid/m06-github-hoidla.png | GitHubi hoidla leht pärast esimest `git push`-i: failid, sissekannete arv ja README -->
 
 Meeskonnatöös tehakse muudatused tavaliselt eraldi harus ja liidetakse põhiharuga **liitmistaotluse** (*pull request*, *merge request*) kaudu, kus kolleeg saab muudatuse enne üle vaadata.
 

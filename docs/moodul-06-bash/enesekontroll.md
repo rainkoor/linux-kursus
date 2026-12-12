@@ -251,6 +251,24 @@ Skript töötab eraldi alamprotsessis ja alamprotsess ei saa muuta vanema (sinu 
 
 </details>
 
+**28.** Mis vahe on aliasel, kestafunktsioonil ja skriptil? Miks ei saa käsku `mkcd` (loo kataloog ja mine sinna) teha aliase ega skriptina?
+
+<details>
+<summary>Vastus</summary>
+
+Alias asendab ainult käsu nime (argumendid lähevad lõppu), funktsioon saab kasutada argumente ja mitut sammu ning töötab samas kestas, skript käivitub eraldi protsessis. `mkcd` vajab argumenti keskel (`mkdir -p "$1" && cd "$1"`) - alias seda ei oska - ja peab muutma jooksva kesta kataloogi, mida eraldi protsessina töötav skript teha ei saa. Seega sobib funktsioon failis `~/.bashrc`.
+
+</details>
+
+**29.** Lisasid `~/.bashrc`-i rea `alias ll='ls -lh'`, kuid skriptis annab `ll` vea `command not found`. Miks? Kuidas käivitad päris `ls`-i, kui `ls` on alias?
+
+<details>
+<summary>Vastus</summary>
+
+Mitteinteraktiivne bash (skript) ei loe `~/.bashrc`-i ega laienda aliasi - skriptis kirjuta käsk täielikult. Aliasest mööda: `\ls` või `command ls`; `type ls` näitab, mis `ls` tegelikult on.
+
+</details>
+
 ## Praktilised miniülesanded
 
 **1.** `paaris` - saab argumendina arvu ja ütleb, kas see on paaris või paaritu. Kui argument pole täisarv, kirjutab veateate ja lõpetab koodiga 1.

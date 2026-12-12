@@ -350,6 +350,8 @@ Näide: virtuaalmasinale on lisatud uus tühi ketas ja see peab olema kataloogis
 
 Kui tahad hiljem köidet suurendada, kasuta partitsiooni asemel LVM-i (punkt 8.7) - sammud 3-7 jäävad samaks, ainult seade on `/dev/vg_andmed/lv_andmed`.
 
+<!-- PILT: ../pildid/m08-proxmox-lisa-ketas.png | Proxmoxi *Hardware* → *Add* → *Hard Disk* aken (siin SCSI, suurus 5 GiB) -->
+
 ## 8.6 Saaleala (swap)
 
 > [!TIP]

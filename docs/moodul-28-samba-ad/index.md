@@ -370,6 +370,8 @@ Kataloog ja DNS replitseeritakse automaatselt; kontrolli `samba-tool drs showrep
 > [!NOTE]
 > **Märkus:** domeeniga saab liita ainult Windowsi Pro, Education ja Enterprise väljaandeid, mitte Home'i.
 
+<!-- PILT: ../pildid/m28-domeeniga-liitumine.png | Windowsi domeeniga liitumise aken ja teade „Welcome to the ad.lab.example domain“ -->
+
 ### RSAT - haldus Windowsist
 
 Domeeniga liidetud Windowsi arvutisse paigalda **RSAT** (*Seaded* → *Süsteem* → *Valikulised funktsioonid* → *Lisa funktsioon*): *Active Directory Domain Services and Lightweight Directory Services Tools*, *Group Policy Management Tools*, *DNS Server Tools*. Seejärel saab Samba domeeni hallata samamoodi nagu Windows Serverit:

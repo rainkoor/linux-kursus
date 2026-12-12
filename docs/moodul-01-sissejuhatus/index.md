@@ -245,7 +245,7 @@ Käsuajalugu saad vaadata käsuga `history`.
 ## 1.6 Abi leidmine
 
 > [!TIP]
-> **Lühidalt:** `man käsk` näitab käsu kasutusjuhendit (välju klahviga **q**), `käsk --help` annab lühiabi. Tehisintellekti vastust kontrolli enne käivitamist.
+> **Lühidalt:** `man käsk` näitab käsu kasutusjuhendit (välju klahviga **q**), `käsk --help` annab lühiabi ja `tldr käsk` näitab levinumaid kasutusnäiteid. Tehisintellekti vastust kontrolli enne käivitamist.
 
 Ükski süsteemiadministraator ei mäleta kõiki käske ja võtmeid. Oluline on osata abi leida.
 
@@ -254,6 +254,8 @@ Käsuajalugu saad vaadata käsuga `history`.
 ```bash
 man ls
 ```
+
+<!-- PILT: ../pildid/m01-man-leht.png | `man ls` terminalis: jaotised NAME, SYNOPSIS, DESCRIPTION ja allservas olekurida -->
 
 Avaneb käsu kasutusjuhend (*manual page*). Selles liikumiseks:
 
@@ -284,6 +286,23 @@ Enamik käske näitab võtmega `--help` lühikest kokkuvõtet:
 ```bash
 cp --help
 ```
+
+### `tldr` - näited
+
+`man`-leht kirjeldab kõiki võtmeid, kuid sageli tahad lihtsalt teada, **kuidas käsku tavaliselt kasutatakse**. Seda näitab **tldr** (*too long; didn't read*): kogukonna kirjutatud lühikesed lehed, igaühes paar kõige levinumat kasutusnäidet koos selgitusega.
+
+```bash
+sudo apt install tealdeer      # Debian, Ubuntu; käsu nimi on tldr
+tldr --update                  # laadi lehed alla (vajab internetti, tee üks kord)
+tldr tar
+tldr ssh-keygen
+```
+
+<!-- PILT: ../pildid/m01-tldr.png | `tldr tar` väljund: lühikirjeldus ja värvilised käsunäited -->
+
+Näiteks `tldr tar` näitab kohe, kuidas arhiiv luua, vaadata ja lahti pakkida - `man tar` on aga mitukümmend lehekülge. AlmaLinuxis on `tealdeer` EPEL-hoidlas (moodul 4); ilma paigalduseta saab samu lehti vaadata veebis aadressil **tldr.inbrowser.app**.
+
+`tldr` ei asenda `man`-i: tldr-lehed on lühikesed ega kirjelda kõiki võtmeid, ja need ei pruugi vastata just sinu süsteemi versioonile. Kasuta `tldr`-i meeldetuletuseks ja `man`-i, kui tahad täpselt aru saada.
 
 ### Muud abivahendid
 
@@ -637,7 +656,7 @@ Halduriõigusi ja `sudo` käsku käsitleme lähemalt moodulis 3.
 | `rm -r tee` | Kustuta (jäädavalt!) |
 | `cat`, `less`, `head`, `tail` | Vaata faili sisu |
 | `file fail` | Näita faili tüüpi |
-| `man käsk`, `käsk --help` | Leia abi |
+| `man käsk`, `käsk --help`, `tldr käsk` | Leia abi |
 | `history` | Näita käsuajalugu |
 | `cat /etc/os-release` | Näita distro versiooni |
 

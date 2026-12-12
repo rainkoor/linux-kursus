@@ -102,7 +102,7 @@ Kui kirjutad skripti, mis peab töötama igal pool, kasuta ainult POSIX-võtmeid
 > [!TIP]
 > **Lühidalt:** Serveris muudad faile terminalis. **nano** on lihtne (salvesta **Ctrl+O**, välju **Ctrl+X**). **vim** on võimsam, kuid tal on režiimid: `i` - kirjuta, **Esc** - tagasi, `:wq` - salvesta ja välju.
 
-Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta terminalis.
+Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta terminalis. Lisaks neile kahele kasutatakse ka Midnight Commanderi redaktorit **mcedit** (punkt 2.11).
 
 ### nano
 
@@ -111,6 +111,8 @@ Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta t
 ```bash
 nano fail.txt
 ```
+
+<!-- PILT: ../pildid/m02-nano.png | nano, avatud fail `/etc/hosts`, allservas otseteed (^O, ^X, ^W) -->
 
 | Klahv | Tegevus |
 |---|---|
@@ -123,6 +125,8 @@ nano fail.txt
 | **Ctrl+_** | Mine reale (number) |
 
 ### vim
+
+<!-- PILT: ../pildid/m02-vim-reziimid.png | vim sisestusrežiimis: allservas `-- INSERT --`, failis paar muudetud rida -->
 
 **vi** on olemas peaaegu igas UNIX-i süsteemis, ka siis, kui midagi muud pole paigaldatud. **vim** on selle täiustatud versioon. vim on võimas, kuid harjumatu, sest sellel on mitu **režiimi**:
 
@@ -582,6 +586,46 @@ find . -name "*.png" -print0 | xargs -0 -P4 -n1 optipng   # 4 paralleelset prots
 > [!NOTE]
 > **Tühikud ja erimärgid:** ilma `-print0` ja `-0`-ta jagab `xargs` failinimed tühikute kohalt - fail `minu fail.txt` muutuks kaheks argumendiks. Paljudel juhtudel on lihtsam kasutada `find ... -exec käsk {} +`.
 
+## 2.11 Failihaldur Midnight Commander
+
+> [!TIP]
+> **Lühidalt:** **Midnight Commander** (`mc`) on kahe paneeliga tekstipõhine failihaldur, mis töötab ka SSH kaudu. **Tab** vahetab paneeli, **F3** näitab, **F4** muudab, **F5** kopeerib, **F6** teisaldab, **F8** kustutab ja **F10** väljub. See ei asenda käske, kuid teeb failide sirvimise, kopeerimise ja võrdlemise mugavaks.
+
+Paljud administraatorid kasutavad igapäevaselt **Midnight Commanderit** - klassikalise Norton Commanderi stiilis failihaldurit, mis töötab terminalis ja seega ka üle SSH. Vasakus ja paremas paneelis on kaks kataloogi; faile kopeeritakse ja teisaldatakse ühest paneelist teise.
+
+```bash
+sudo apt install mc            # AlmaLinux: sudo dnf install mc
+mc                             # käivita
+mcedit /etc/hosts              # ainult mc redaktor (nagu nano)
+```
+
+<!-- PILT: ../pildid/m02-mc-paneelid.png | Midnight Commander kahe paneeliga: vasakul /etc, paremal kodukataloog, allservas funktsiooniklahvid -->
+
+| Klahv | Tegevus |
+|---|---|
+| **Tab** | vaheta aktiivset paneeli |
+| **Enter** | ava kataloog või käivita fail |
+| **Insert** või **Ctrl+T** | märgi fail (mitu faili korraga) |
+| **F3** / **F4** | vaata / muuda faili (`mcedit`) |
+| **F5** / **F6** | kopeeri / teisalda (või nimeta ümber) teise paneeli kataloogi |
+| **F7** / **F8** | loo kataloog / kustuta |
+| **F9** | menüü (sortimine, kataloogide võrdlemine, ühendused) |
+| **F10** | välju |
+| **Ctrl+O** | peida paneelid ja näita kesta (sama klahv toob paneelid tagasi) |
+| **Alt+?** | otsi faile |
+
+Allservas on alati näha, mida funktsiooniklahvid teevad - kui terminal ei edasta F-klahve (nt mõnes veebikonsoolis), vajuta **Esc** ja seejärel numbrit (**Esc 5** = F5).
+
+**Kasulikud võimalused:**
+
+- **Teise serveri failid:** *Left* või *Right* menüüst *Shell link* ja aadress `kasutaja@server` - paneelis on teise masina failid (SSH kaudu) ja neid saab kopeerida nagu kohalikke.
+- **Kataloogide võrdlemine:** *Command* → *Compare directories* märgib failid, mis erinevad - kiire viis näha, mis on varukoopias puudu.
+- **Arhiivid:** Enter `tar.gz` või `zip` failil avab selle nagu kataloogi.
+- **Õigused:** *File* → *Chmod* ja *Chown* näitavad õigusi linnukestena.
+
+> [!WARNING]
+> `mc` on mugav, kuid see **ei asenda käske**: skriptides, automaatikas ja paljudes serverites (kus `mc` pole paigaldatud) on vaja `cp`, `mv`, `find` ja teisi käske. Kasuta `mc`-d abivahendina, kui käsud on selged. **sudo mc** annab juurkasutaja õigused kogu failisüsteemile - ole kustutamisel ettevaatlik.
+
 ---
 
 ## Distrode erinevused
@@ -637,6 +681,7 @@ Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldise
 | `zcat`, `zgrep` | Loe pakitud faile |
 | `diff -u`, `patch` | Failide võrdlemine ja paigad |
 | `find … -print0 \| xargs -0 käsk` | Väljund argumentideks |
+| `mc`, `mcedit` | Failihaldur Midnight Commander ja selle redaktor |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
 

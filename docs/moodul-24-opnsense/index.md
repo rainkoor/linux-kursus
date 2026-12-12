@@ -157,6 +157,8 @@ Ava LAN-i võrgus olevast masinast brauseris `https://<LAN-aadress>` (nt `https:
 > [!TIP]
 > **Lühidalt:** OPNsense jagab LAN-is aadresse (vaikimisi **Dnsmasq**, alternatiiv Kea) ja lahendab nimesid **Unbound** DNS-iga. Staatilistele serveritele tee DHCP-s reserveeringud ja DNS-is kirjed.
 
+<!-- PILT: ../pildid/m24-dhcp-rendid.png | OPNsense'i DHCP renditud aadresside loend (*Leases*) -->
+
 ### DHCP
 
 Uutes OPNsense'i versioonides on vaikimisi DHCP-server **Dnsmasq** (*Services* → *Dnsmasq DNS & DHCP*). Alternatiiv on **Kea** (*Services* → *Kea DHCP*). Vanem **ISC DHCP** on aegunud ega saa enam turvaparandusi - vanemates juhendites näed seda menüüs *Services* → *ISC DHCPv4*.

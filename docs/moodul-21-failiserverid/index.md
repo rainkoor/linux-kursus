@@ -276,6 +276,8 @@ sudo systemctl restart smbd
 
 Kui Windows ei luba ühenduda („*You can't access this shared folder because your organization's security policies block unauthenticated guest access*“), on jagamine seadistatud külalisele - Windows 11 keelab külalisena ühendumise. Kasuta päris kasutajat ja `smbpasswd -a`.
 
+<!-- PILT: ../pildid/m21-windows-vorguketas.png | Windowsi aken *Ühenda võrgudraiv* (*Map network drive*) aadressiga `\\debian1.lab.example\jagatud` -->
+
 ### Ühendumine Linuxist
 
 Samba ei ole ainult Windowsi jaoks. Linuxi klient saab SMB-jagamist kasutada sama hästi kui NFS-i ja sellel on mõned eelised: kasutaja tõendab end **parooliga** (NFS usaldab ainult UID-numbrit), ühendus võib olla **krüpteeritud** (SMB3) ja segakeskkonnas piisab ühest jagamisest kõigile klientidele.
@@ -289,6 +291,8 @@ smbclient //debian1.lab.example/jagatud -U mari -c "put aruanne.pdf; ls"
 ```
 
 **Töölaual** (GNOME Files, Dolphin): failihalduri aadressiribale `smb://debian1.lab.example/jagatud`. Töölaud haagib jagamise kasutaja nimel (GNOME-is paistab see kataloogis `/run/user/<UID>/gvfs/`).
+
+<!-- PILT: ../pildid/m21-gnome-files-smb.png | GNOME Files: *Other Locations* → `smb://debian1.lab.example/jagatud`, ühendatud jagamine külgribal -->
 
 **Haagi kataloogi** käsuga `mount -t cifs` (pakett `cifs-utils`; CIFS on SMB vana nimi). Parool hoitakse eraldi failis, mida saab lugeda ainult juurkasutaja:
 
@@ -337,6 +341,8 @@ Windowsis on olemas ka NFS-klient (*Client for NFS*), kuid ainult **Pro, Enterpr
 ```powershell
 Enable-WindowsOptionalFeature -Online -FeatureName ServicesForNFS-ClientOnly, ClientForNFS-Infrastructure -NoRestart
 ```
+
+<!-- PILT: ../pildid/m21-windows-nfs-klient.png | Windowsi funktsioonide aken (*Turn Windows features on or off*): *Services for NFS* → *Client for NFS* märgitud -->
 
 **2. Luba serveris NFSv3** - Windows vajab lisaks pordile 2049 ka porte 111 (`rpcbind`) ja `mountd`. Debianis on NFSv3 vaikimisi sees; tulemüüris ava need ainult Windowsi masinale.
 
@@ -474,6 +480,8 @@ Mida TrueNASi puhul arvestada:
 - **Mälu:** soovitatav vähemalt 8 GiB, sest ARC kasutab vaba mälu vahemäluna.
 - **RAID ja hetktõmmised ei ole varukoopia** - andmed peavad olema ka teises masinas või asukohas (replikatsioon, 3-2-1 reegel, moodul 9).
 
+<!-- PILT: ../pildid/m21-truenas-andmekogumid.png | TrueNASi *Datasets* vaade koos SMB- ja NFS-jagamistega -->
+
 ## 21.8 Prindiserver: CUPS
 
 > [!TIP]
@@ -518,6 +526,8 @@ Laboris päris printerit ei ole. Selle asemel sobib **virtuaalne PDF-printer** (
 
 > [!NOTE]
 > **Samba ja printerid.** Windowsi domeenis jagatakse printereid sageli Samba kaudu (`[printers]` jagamine, draiverite levitamine klientidele). Tänapäevaste draiverita printeritega on IPP lihtsam ja töötab kõigi klientidega ühtemoodi. Varunda `/etc/cups/` (printerite seadistus on failis `printers.conf`).
+
+<!-- PILT: ../pildid/m21-cups-veebiliides.png | CUPS-i veebiliides (`https://server:631`), vahekaart *Printers* koos jagatud printeriga -->
 
 ## 21.9 Failiserveri varundus
 

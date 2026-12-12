@@ -141,6 +141,10 @@ GRUB-i menüüs saab parameetreid muuta **ainult selleks korraks**:
 
 Muudatus ei salvestu - järgmisel käivitusel on kõik endine. Nii saab mittekäivituvat süsteemi taastada.
 
+<!-- PILT: ../pildid/m10-grub-menuu.png | GRUB-i menüü Debianis (*Advanced options* rida näha) -->
+
+<!-- PILT: ../pildid/m10-grub-muutmine.png | GRUB-i kirje muutmine klahviga **e**: rida `linux …`, millele on lisatud parameeter -->
+
 ## 10.4 Kernel ja initramfs
 
 > [!TIP]
@@ -215,6 +219,8 @@ systemd-analyze critical-chain           # kõige aeglasem sõltuvuste ahel
 systemd-analyze plot > alglaadimine.svg  # ajajoon pildina
 ```
 
+<!-- PILT: ../pildid/m10-alglaadimise-ajajoon.png | `systemd-analyze plot` väljund brauseris: teenuste käivitumise ajajoon -->
+
 ```text
 Startup finished in 1.982s (kernel) + 6.410s (userspace) = 8.393s
 multi-user.target reached after 6.390s in userspace.
@@ -259,6 +265,8 @@ Give root password for maintenance
 
 > [!NOTE]
 > **Debian ja Ubuntu:** kui juurkasutaja konto on lukus (Ubuntus alati, Debianis siis, kui paigaldusel parooli ei määratud), ei saa taastamis- ja hädaolukorra režiimi sisse logida. Siis aitab ainult `init=/bin/bash` (vt allpool) või paigaldusmeedia taastamisrežiim.
+
+<!-- PILT: ../pildid/m10-hadaolukorra-reziim.png | Konsool hädaolukorra režiimis: teade „You are in emergency mode“ ja juurkasutaja parooli küsimus -->
 
 ### Juurkasutaja parooli lähtestamine
 
@@ -348,6 +356,8 @@ sudo mount /dev/sda2 /mnt/boot                       # /boot on LVM-ist väljas
 
 > [!NOTE]
 > **Märkus:** püsivara saab süsteemi käivitada ka **võrgust** (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt moodul 22.
+
+<!-- PILT: ../pildid/m10-debiani-taastamisreziim.png | Debiani paigaldusmeedia *Rescue mode*: juurfailisüsteemi valik -->
 
 ---
 

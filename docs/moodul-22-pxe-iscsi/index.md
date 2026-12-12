@@ -65,6 +65,8 @@ sequenceDiagram
 
 DHCP-server saab kliendi püsivara tuvastada valiku 93 (*client system architecture*) järgi ja jagada õige faili. Kea-s tehakse seda **kliendiklassidega** (`client-classes`).
 
+<!-- PILT: ../pildid/m22-pxe-alglaadimine.png | Proxmoxi konsool: võrgust käivituv klient saab DHCP-st aadressi ja laadib TFTP-st alglaadimisfaili -->
+
 ### PXE Kea-s
 
 Lihtsaim seadistus (ainult BIOS-kliendid) - lisa alamvõrgu juurde:
@@ -281,6 +283,8 @@ Väljalogimine: `sudo iscsiadm -m node --logout`.
 ### Initsiaator: Windows
 
 Windowsis (v.a Home-versioonid) on iSCSI initsiaator sisseehitatud: käivita `iscsicpl`, sisesta *Target* väljale sihtmärgi aadress ja vajuta *Quick Connect*. Initsiaatori IQN on vahekaardil *Configuration* - lisa see sihtmärgi ACL-i. Seejärel vorminda ketas kettahalduses (`diskmgmt.msc`).
+
+<!-- PILT: ../pildid/m22-windows-iscsi-initsiaator.png | Windowsi *iSCSI Initiator* vahekaart *Targets* ühendatud sihtmärgiga -->
 
 ### CHAP
 

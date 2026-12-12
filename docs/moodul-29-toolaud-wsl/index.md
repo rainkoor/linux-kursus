@@ -168,6 +168,8 @@ Kui programmi Linuxi versiooni pole, aitab mõnikord **Wine** (Windowsi API ühi
 
 </details>
 
+<!-- PILT: ../pildid/m29-tarkvarakeskus.png | Ubuntu tarkvarakeskus (*App Center*) või GNOME Software koos Flathubi rakendusega -->
+
 ---
 
 ## 29.5 Mängud: Steam, Proton ja SteamOS

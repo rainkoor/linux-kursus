@@ -69,6 +69,8 @@ Iseõppijale VirtualBoxis või kodusel Proxmoxil ei ole see samm kriitiline: sea
 
 Selle kursuse näidetes on õppija võrguks `10.0.83.0/24` - asenda `83` oma võrgu numbriga. Linuxi kursuse masinad kasutavad selles võrgus aadresse **`.100`–`.199`**; aadressid `.2`–`.99` on HKHK-s Windowsi kursuse laborimasinate jaoks, nii et mõlema kursuse masinad saavad samas võrgus korraga töötada.
 
+<!-- PILT: ../pildid/lisa-proxmox-konsool.png | Proxmoxi konsool (*Console*, noVNC) uue masina sisselogimisviibaga -->
+
 ### Probleemid ja lahendused
 
 | Probleem | Lahendus |
@@ -284,6 +286,8 @@ Täpsemalt moodulis 7. Avalikult kättesaadavatele serveritele lisa `fail2ban` (
 ### 7.5 Hetktõmmis
 
 Kui masin on paigaldatud ja põhiseadistus tehtud, **tee hetktõmmis** (Proxmoxis *Snapshots* → *Take Snapshot*, nimi nt `puhas-paigaldus`). Laboritöödes saad alati sellesse olekusse tagasi minna.
+
+<!-- PILT: ../pildid/lisa-proxmox-hetktommis.png | Proxmoxi vahekaart *Snapshots* ja aken *Take Snapshot* -->
 
 ---
 

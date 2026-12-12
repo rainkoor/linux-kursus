@@ -259,6 +259,8 @@ kool.lab.example {
 
 **Proxmox VE** oskab samuti kasutada oma ACME-serverit: *Datacenter* → *ACME* → *Accounts* → *Add*, aadressiks oma CA kataloog (sõlm peab juur-CA-d usaldama).
 
+<!-- PILT: ../pildid/m33-brauseri-sertifikaat.png | Brauseri sertifikaadivaade: `kool.lab.example` → Labori CA Intermediate → Labori CA Root -->
+
 ## 33.5 Lühiajalised sertifikaadid ja automaatne uuendamine
 
 > [!TIP]
@@ -400,6 +402,10 @@ GPO lisab sertifikaadi ka **hiljem domeeniga liituvatele** arvutitele - see ongi
 
 > [!WARNING]
 > Juur-CA lisamine usaldusloendisse tähendab, et **iga sertifikaat, mille see CA allkirjastab, on arvuti jaoks ehtne** - ka näiteks `www.pank.ee` jaoks. Seepärast hoia CA võtmeid hästi ja kaalu juur-CA juures **nimepiiranguid** (*Name Constraints*, punkt 33.8). Ära kunagi lisa usaldusloendisse CA-d, mille päritolu sa ei tea.
+
+<!-- PILT: ../pildid/m33-certlm-juur-ca.png | `certlm.msc`: *Trusted Root Certification Authorities* koos Labori CA-ga -->
+
+<!-- PILT: ../pildid/m33-gpo-juur-ca.png | Group Policy Management Editor: *Public Key Policies* → *Trusted Root Certification Authorities* imporditud CA-ga -->
 
 ## 33.8 Turvalisus, varundus ja rikked
 
