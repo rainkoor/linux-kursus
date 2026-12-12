@@ -282,6 +282,11 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     m = re.match(r"(moodul-(\d\d)-[^/]+)/(index|labor|enesekontroll)\.md$", src)
     kat, nr, leht = (m.group(1), int(m.group(2)), m.group(3)) if m else (None, None, None)
 
+    # Avaleht ja kava on oma vahelehel ainsad lehed: vasak menüü oleks tühi - peida see,
+    # et tekst kasutaks kogu laiust (Materiali "hide: navigation", ilma front matterita GitHubi jaoks)
+    if src in ("index.md", "kava.md"):
+        page.meta["hide"] = list(dict.fromkeys(page.meta.get("hide", []) + ["navigation"]))
+
     # saki pealkiri
     if kat and nr in MOODULID:
         nimed = {"index": "Teooria", "labor": "Labor", "enesekontroll": "Enesekontroll"}
