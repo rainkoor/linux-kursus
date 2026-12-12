@@ -28,6 +28,11 @@ SILT = re.compile(r"^\*\*([^*]+?):\*\*\s*(.*)$")
 def on_page_markdown(markdown, **kwargs):
     # GitHubi navigatsioonirida (tools/navigatsioon.py) - veebilehel näitab Material seda ise
     markdown = re.sub(r"\n*<!-- navigatsioon -->.*?<!-- /navigatsioon -->\n?", "\n", markdown, flags=re.S)
+    # HTML-i <img> teid MkDocs ei teisenda. Kataloogi-URL-ide tõttu (lisad/distrod.md ->
+    # lisad/distrod/index.html) on mitte-index lehtedel vaja üht "../" juurde.
+    page = kwargs.get("page")
+    if page is not None and not page.file.src_uri.endswith("index.md"):
+        markdown = re.sub(r'(<img\s+src=")(?![a-z]+:|/|#)', r"\1../", markdown)
     read = markdown.split("\n")
     valja = []
     koodis = False

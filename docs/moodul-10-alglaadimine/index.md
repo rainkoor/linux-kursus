@@ -26,6 +26,10 @@ Mooduli läbinud õppija:
 > [!TIP]
 > **Lühidalt:** Alglaadimine käib etappidena: püsivara (BIOS/UEFI) → alglaadija GRUB → kernel ja initramfs → systemd → teenused ja sisselogimine. Kui süsteem ei käivitu, otsi viga etapi kaupa.
 
+![Animatsioon: alglaadimise etapid süttivad järjest](../pildid/infograafika/m10-alglaadimine.svg)
+
+*Animatsioon: alglaadimise etapid järjest.*
+
 Kui vajutad arvuti toitenuppu, toimub enne sisselogimisviipa mitu etappi. Iga etapp laadib järgmise:
 
 ```mermaid

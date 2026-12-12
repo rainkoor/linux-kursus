@@ -298,6 +298,10 @@ Näide: virtuaalmasinale on lisatud uus tühi ketas ja see peab olema kataloogis
 
 1. **Leia ketas** - otsi ketast, millel pole partitsioone ega haakepunkti (siin `sdb`):
 
+![Animatsioon: uus ketas: lsblk, parted, mkfs ja mount](../pildid/animatsioonid/m08-uus-ketas.svg)
+
+*Animatsioon: lühike kokkuvõte. Allpool on iga samm koos selgitusega.*
+
     ```bash
     lsblk
     ```

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" font-family="Inter, Roboto, Segoe UI, DejaVu Sans, Arial, sans-serif">
+<title>ls -l rea ja failiõiguste selgitus</title>
+<rect width="900" height="420" rx="12" fill="#ffffff" stroke="#d0d4e4"/>
+<text x="450.0" y="32" font-size="20" fill="#263238" text-anchor="middle" font-weight="bold">Mida tähendab  ls -l  rida?</text>
+<rect x="59" y="103" width="16.6" height="34" rx="5" fill="#8e24aa" fill-opacity="0.12"/>
+<text x="60" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#8e24aa" textLength="14.6" lengthAdjust="spacingAndGlyphs">-</text>
+<rect x="73.6" y="103" width="45.8" height="34" rx="5" fill="#1e88e5" fill-opacity="0.12"/>
+<text x="74.6" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#1e88e5" textLength="43.8" lengthAdjust="spacingAndGlyphs">rwx</text>
+<rect x="117.39999999999999" y="103" width="45.8" height="34" rx="5" fill="#43a047" fill-opacity="0.12"/>
+<text x="118.39999999999999" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#43a047" textLength="43.8" lengthAdjust="spacingAndGlyphs">r-x</text>
+<rect x="161.2" y="103" width="45.8" height="34" rx="5" fill="#fb8c00" fill-opacity="0.12"/>
+<text x="162.2" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#fb8c00" textLength="43.8" lengthAdjust="spacingAndGlyphs">---</text>
+<rect x="205.0" y="103" width="45.8" height="34" rx="5" fill="#607080" fill-opacity="0.12"/>
+<text x="206.0" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#607080" textLength="43.8" lengthAdjust="spacingAndGlyphs"> 1 </text>
+<rect x="248.8" y="103" width="60.4" height="34" rx="5" fill="#1e88e5" fill-opacity="0.12"/>
+<text x="249.8" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#1e88e5" textLength="58.4" lengthAdjust="spacingAndGlyphs">mari</text>
+<text x="308.2" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#263238" textLength="14.6" lengthAdjust="spacingAndGlyphs"> </text>
+<rect x="321.8" y="103" width="118.8" height="34" rx="5" fill="#43a047" fill-opacity="0.12"/>
+<text x="322.8" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#43a047" textLength="116.8" lengthAdjust="spacingAndGlyphs">opetajad</text>
+<rect x="438.6" y="103" width="294.0" height="34" rx="5" fill="#607080" fill-opacity="0.12"/>
+<text x="439.6" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#607080" textLength="292.0" lengthAdjust="spacingAndGlyphs"> 1204 dets 12 10:15 </text>
+<rect x="730.6" y="103" width="148.0" height="34" rx="5" fill="#263238" fill-opacity="0.12"/>
+<text x="731.6" y="128" font-size="24" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="bold" fill="#263238" textLength="146.0" lengthAdjust="spacingAndGlyphs">aruanne.sh</text>
+<path d="M 279.0 102 L 279.0 86.0 L 279.0 86.0 L 279.0 70" fill="none" stroke="#1e88e5" stroke-width="2"/>
+<text x="279.0" y="62" font-size="15" fill="#1e88e5" text-anchor="middle" font-weight="bold">omanik</text>
+<path d="M 381.2 102 L 381.2 86.0 L 381.2 86.0 L 381.2 70" fill="none" stroke="#43a047" stroke-width="2"/>
+<text x="381.2" y="62" font-size="15" fill="#43a047" text-anchor="middle" font-weight="bold">grupp</text>
+<path d="M 67.3 138 L 67.3 148 L 80 148 L 80 182" fill="none" stroke="#8e24aa" stroke-width="2"/>
+<text x="80" y="200" font-size="15" fill="#8e24aa" text-anchor="middle" font-weight="bold">tüüp</text>
+<text x="80" y="218" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">- fail, d kataloog,</text>
+<text x="80" y="234" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">l viit</text>
+<path d="M 96.5 138 L 96.5 157 L 230 157 L 230 182" fill="none" stroke="#1e88e5" stroke-width="2"/>
+<text x="230" y="200" font-size="15" fill="#1e88e5" text-anchor="middle" font-weight="bold">omanik (u)</text>
+<text x="230" y="218" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">r loeb, w kirjutab,</text>
+<text x="230" y="234" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">x käivitab</text>
+<path d="M 140.29999999999998 138 L 140.29999999999998 166 L 380 166 L 380 182" fill="none" stroke="#43a047" stroke-width="2"/>
+<text x="380" y="200" font-size="15" fill="#43a047" text-anchor="middle" font-weight="bold">grupp (g)</text>
+<text x="380" y="218" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">grupi liikmed</text>
+<path d="M 184.1 138 L 184.1 175 L 520 175 L 520 182" fill="none" stroke="#fb8c00" stroke-width="2"/>
+<text x="520" y="200" font-size="15" fill="#fb8c00" text-anchor="middle" font-weight="bold">teised (o)</text>
+<text x="520" y="218" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">kõik ülejäänud</text>
+<text x="60" y="300" font-size="16" fill="#263238" text-anchor="start" font-weight="bold">Numbritena:</text>
+<text x="60" y="328" font-size="15" fill="#607080" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">r = 4   w = 2   x = 1</text>
+<text x="60" y="350" font-size="13" fill="#607080" text-anchor="start" font-weight="normal">liida igas kolmikus kokku</text>
+<rect x="450" y="278" width="104" height="70" rx="8" fill="#1e88e5" fill-opacity="0.12" stroke="#1e88e5"/>
+<text x="502" y="300" font-size="18" fill="#1e88e5" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">rwx</text>
+<text x="502" y="320" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">4+2+1</text>
+<text x="502" y="342" font-size="18" fill="#1e88e5" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">7</text>
+<rect x="570" y="278" width="104" height="70" rx="8" fill="#43a047" fill-opacity="0.12" stroke="#43a047"/>
+<text x="622" y="300" font-size="18" fill="#43a047" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">r-x</text>
+<text x="622" y="320" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">4+0+1</text>
+<text x="622" y="342" font-size="18" fill="#43a047" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">5</text>
+<rect x="690" y="278" width="104" height="70" rx="8" fill="#fb8c00" fill-opacity="0.12" stroke="#fb8c00"/>
+<text x="742" y="300" font-size="18" fill="#fb8c00" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">---</text>
+<text x="742" y="320" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">0+0+0</text>
+<text x="742" y="342" font-size="18" fill="#fb8c00" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">0</text>
+<text x="622" y="382" font-size="16" fill="#263238" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">chmod 750 aruanne.sh</text>
+</svg>

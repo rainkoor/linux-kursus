@@ -315,6 +315,10 @@ systemctl is-active httpd             # kas töötab
 systemctl is-enabled httpd            # kas on lubatud
 ```
 
+![Animatsioon: teenus käima ja alglaadimisel lubatuks](../pildid/animatsioonid/m05-systemctl.svg)
+
+*Animatsioon: `systemctl enable --now` käivitab teenuse kohe ja lubab selle alglaadimisel.*
+
 > [!WARNING]
 > **start ja enable on eri asjad!** `start` käivitab teenuse **praegu**, `enable` määrab, et teenus käivitub **järgmisel alglaadimisel**. Uue teenuse puhul on tavaliselt vaja mõlemat: `enable --now`.
 
@@ -523,6 +527,12 @@ Crontab'i rea vorming:
 │ │ │ │ │
 * * * * *  käsk
 ```
+
+<div class="vidin" data-vidin="cron" markdown>
+
+> **cron-avaldise selgitaja** on kursuse veebilehel: kirjuta avaldis (nt `30 2 * * 1-5`) ja näed selle tähendust ning järgmisi käivitusaegu.
+
+</div>
 
 | Näide | Tähendus |
 |---|---|

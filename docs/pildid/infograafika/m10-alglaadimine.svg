@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="260" viewBox="0 0 980 260" role="img" font-family="Inter, Roboto, Segoe UI, DejaVu Sans, Arial, sans-serif">
+<title>Linuxi alglaadimise etapid</title>
+<rect width="980" height="260" rx="12" fill="#ffffff" stroke="#d0d4e4"/>
+<text x="490.0" y="34" font-size="19" fill="#263238" text-anchor="middle" font-weight="bold">Linuxi alglaadimine etappide kaupa (moodul 10)</text>
+<rect width="0" height="0"><animate id="tsykkel" attributeName="x" from="0" to="0" dur="12.600000000000001s" begin="0s;tsykkel.end"/></rect>
+<rect x="5.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+0.0s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+0.0s"/></rect>
+<text x="75.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">1. Püsivara</text>
+<text x="75.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">UEFI / BIOS</text>
+<text x="75.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">testib riistvara,</text>
+<text x="75.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">leiab alglaaduri</text>
+<path d="M 148.0 115 l 18 0 m -7 -6 l 7 6 l -7 6" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="171.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+1.6s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+1.6s"/></rect>
+<text x="241.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">2. Alglaadur</text>
+<text x="241.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">GRUB</text>
+<text x="241.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">menüü, laadib</text>
+<text x="241.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">kerneli ja initramfs-i</text>
+<path d="M 314.0 115 l 18 0 m -7 -6 l 7 6 l -7 6" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="337.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+3.2s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+3.2s"/></rect>
+<text x="407.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">3. Kernel</text>
+<text x="407.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">vmlinuz</text>
+<text x="407.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">draiverid,</text>
+<text x="407.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">haagib juure</text>
+<path d="M 480.0 115 l 18 0 m -7 -6 l 7 6 l -7 6" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="503.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+4.800000000000001s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+4.800000000000001s"/></rect>
+<text x="573.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">4. initramfs</text>
+<text x="573.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">ajutine juur</text>
+<text x="573.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">leiab päris</text>
+<text x="573.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">juurfailisüsteemi</text>
+<path d="M 646.0 115 l 18 0 m -7 -6 l 7 6 l -7 6" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="669.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+6.4s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+6.4s"/></rect>
+<text x="739.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">5. systemd</text>
+<text x="739.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">PID 1</text>
+<text x="739.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">käivitab teenused</text>
+<text x="739.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">(target)</text>
+<path d="M 812.0 115 l 18 0 m -7 -6 l 7 6 l -7 6" fill="none" stroke="#607080" stroke-width="2"/>
+<rect x="835.0" y="60" width="140" height="110" rx="10" fill="#eef0f8" stroke="#3949ab" stroke-width="1.5"><set attributeName="fill" to="#eef0f8" begin="tsykkel.begin"/><set attributeName="fill" to="#ffd54f" begin="tsykkel.begin+8.0s"/><set attributeName="stroke-width" to="1.5" begin="tsykkel.begin"/><set attributeName="stroke-width" to="3" begin="tsykkel.begin+8.0s"/></rect>
+<text x="905.0" y="88" font-size="15" fill="#3949ab" text-anchor="middle" font-weight="bold">6. Sisselogimine</text>
+<text x="905.0" y="110" font-size="13" fill="#263238" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">login / SSH</text>
+<text x="905.0" y="136" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">süsteem on</text>
+<text x="905.0" y="152" font-size="12" fill="#607080" text-anchor="middle" font-weight="normal">valmis</text>
+<text x="490.0" y="205" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">Kui midagi läheb valesti:  grub rescue&gt;  (2)  ·  Kernel panic (3-4)  ·  emergency mode (5)  ·  teenus ei käivitu (5)</text>
+<text x="490.0" y="230" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">Iga etapi uurimine ja parandamine: moodul 10, punktid 10.1-10.6</text>
+</svg>

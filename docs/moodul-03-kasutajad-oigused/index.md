@@ -277,6 +277,10 @@ Kui kolleeg logib sisse SSH-võtmega (moodul 7), kopeerib ta oma avaliku võtme 
 > [!TIP]
 > **Lühidalt:** Igal failil on omanik, grupp ja õigused kolmele: omanik, grupp, teised. `r` - lugemine, `w` - kirjutamine, `x` - käivitamine. Vaata käsuga `ls -l`.
 
+![ls -l rea osad: tüüp, omaniku, grupi ja teiste õigused, omanik ja grupp](../pildid/infograafika/m03-oiguste-anatoomia.svg)
+
+*`ls -l` rea osad ja õiguste numbriline kuju.*
+
 Iga faili ja kataloogi kohta on määratud **omanik** (kasutaja), **grupp** ja **õigused** kolmele kategooriale.
 
 ```bash
@@ -397,6 +401,16 @@ chmod 755 skript.sh
 
 > [!WARNING]
 > **Ära kasuta `chmod 777`!** See annab kõigile kõik õigused. Kui midagi „ei tööta õiguste pärast“, otsi õiget lahendust (õige omanik või grupp), mitte ära ava kõike.
+
+![Animatsioon: chmod 640 ja chmod u+x](../pildid/animatsioonid/m03-chmod.svg)
+
+*Animatsioon: õiguste muutmine numbri ja sümboliga.*
+
+<div class="vidin" data-vidin="chmod" markdown>
+
+> **Õiguste kalkulaator** on kursuse veebilehel: märgi linnukesed ja näed numbrilist kuju ning `chmod` käsku (ja vastupidi).
+
+</div>
 
 ## 3.8 Omaniku muutmine: chown ja chgrp
 

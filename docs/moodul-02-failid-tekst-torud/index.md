@@ -222,6 +222,10 @@ find / -name "*.conf" 2> /dev/null   # peida veateated
 käsk1 | käsk2 | käsk3
 ```
 
+![Animatsioon: toru ehitamine samm-sammult](../pildid/animatsioonid/m02-toru.svg)
+
+*Animatsioon: toru ehitatakse järk-järgult - iga käsu järel vaata väljundit ja lisa järgmine samm.*
+
 Iga käsk töötleb eelmise väljundit ja annab tulemuse edasi - nagu konveier:
 
 ```mermaid

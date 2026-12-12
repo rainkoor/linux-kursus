@@ -373,6 +373,10 @@ Joonisel on **esimese taseme kataloogid** (sinised) ja nende olulisemad **alamka
 > [!TIP]
 > **Lühidalt:** `pwd` - kus ma olen, `ls` - mis siin on, `cd` - mine mujale. **Absoluutne tee** algab märgiga `/`, **suhteline tee** algab sealt, kus parajasti oled. `..` on ülemkataloog, `~` kodukataloog.
 
+![Animatsioon: pwd, ls ja cd terminalis](../pildid/animatsioonid/m01-esimesed-kasud.svg)
+
+*Animatsioon: kus ma olen (`pwd`), mis siin on (`ls`) ja liikumine (`cd`). Animatsioon kordub.*
+
 ### Kus ma olen? - `pwd`
 
 ```bash

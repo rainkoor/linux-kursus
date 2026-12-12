@@ -60,6 +60,16 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 | `10.0.83.154/24` | IPv4-aadress ja võrgumask (`/24` = `255.255.255.0`) |
 | `fe80::...` | IPv6 lingikohalik aadress |
 
+![IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa](../pildid/infograafika/m07-ip-aadress.svg)
+
+*Prefiks `/24` tähendab, et esimesed 24 bitti on võrguosa.*
+
+<div class="vidin" data-vidin="alamvork" markdown>
+
+> **Alamvõrgu kalkulaator** on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt `10.0.83.152/24`) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.
+
+</div>
+
 ### Marsruudid
 
 ```bash
@@ -532,6 +542,10 @@ flowchart TD
     S5 -- viga --> V5["DNS-seadistus"]
     S6 -- viga --> V6["teenus, tulemüür, port"]
 ```
+
+![Animatsioon: võrgu diagnoosimine kihtide kaupa](../pildid/animatsioonid/m07-vorgu-diagnoos.svg)
+
+*Animatsioon: sama töövoog terminalis - siin oli viga nimelahenduses.*
 
 Täiendavad tööriistad:
 

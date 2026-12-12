@@ -94,3 +94,53 @@ Salvesta kausta `docs/pildid/logod/`. Ära muuda logode värve ega proportsioone
 | `debian.svg` | Debian Open Use Logo koos nimega (`openlogo.svg`) | debian.org/logos/ |
 | `ubuntu.svg` | Ubuntu logo | design.ubuntu.com → *Brand* või ubuntu.com → *Logos* |
 | `almalinux.svg` | AlmaLinuxi logo (horisontaalne) | almalinux.org/branding/ |
+| `alpine.svg` | Alpine Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `amazonlinux.svg` | Amazon Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `archlinux.svg` | Arch Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `bazzite.svg` | Bazzite logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `cachyos.svg` | CachyOS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `centos.svg` | CentOS Stream logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `elementary.svg` | elementary OS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `endeavouros.svg` | EndeavourOS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `fedora.svg` | Fedora logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `gentoo.svg` | Gentoo logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `kali.svg` | Kali Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `linuxmint.svg` | Linux Mint logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `manjaro.svg` | Manjaro logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `mxlinux.svg` | MX Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `nixos.svg` | NixOS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `opensuse.svg` | openSUSE Leap logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `oracle.svg` | Oracle Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `popos.svg` | Pop!_OS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `proxmox.svg` | Proxmox VE logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `raspberrypi.svg` | Raspberry Pi OS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `redhat.svg` | Red Hat Enterprise Linux (RHEL) logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `rocky.svg` | Rocky Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `slackware.svg` | Slackware logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `steamos.svg` | SteamOS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `suse.svg` | SUSE Linux Enterprise (SLES) logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `tails.svg` | Tails logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `truenas.svg` | TrueNAS SCALE logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `void.svg` | Void Linux logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `zorin.svg` | Zorin OS logo (SVG, läbipaistev taust) | distro ametlik koduleht (*brand*, *press*, *logo*) või Wikimedia Commons |
+| `freebsd.svg` | FreeBSD logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+| `openbsd.svg` | OpenBSD logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+| `netbsd.svg` | NetBSD logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+| `dragonflybsd.svg` | DragonFly BSD logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+| `opnsense.svg` | OPNsense logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+| `pfsense.svg` | pfSense logo (SVG, läbipaistev taust) | projekti ametlik koduleht või Wikimedia Commons |
+
+
+Distrode logod on [distrode ülevaate](docs/lisad/distrod.md) tabelites kohatäidetena (`<!-- LOGO: … -->`). Kui logo on kaustas `docs/pildid/logod/` olemas, asendab `python3 tools/pildid.py` kohatäite 32 px kõrguse pildiga. Kontrolli iga logo kasutustingimusi (kaubamärgid) ja lisa autoriõiguse märge README ja avalehe jaotisse „Logod ja maskotid“.
+
+## Animatsioonid ja infograafikad
+
+Neid ei pildistata, need **genereeritakse** skriptidega ja on SVG-failid (töötavad nii GitHubis kui ka veebilehel):
+
+| Kaust | Skript | Sisu |
+|---|---|---|
+| `docs/pildid/animatsioonid/` | `python3 tools/terminal_anim.py` | animeeritud terminaliseansid (käsud trükitakse, väljund ilmub) |
+| `docs/pildid/infograafika/` | `python3 tools/infograafika.py` | õiguste anatoomia, IP-aadress, animeeritud alglaadimise jada |
+| `docs/pildid/fhs.svg` | `python3 tools/fhs_joonis.py` | failisüsteemi hierarhia |
+
+Sisu muutmiseks muuda skriptis olevat loendit (nt `STSEENID`) ja käivita skript uuesti. Interaktiivsed tööriistad (õiguste kalkulaator, alamvõrgu kalkulaator, cron-avaldise selgitaja) on failis `docs/javascripts/vidinad.js` ja töötavad ainult veebilehel.
