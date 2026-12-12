@@ -55,3 +55,7 @@
   outline: 2px solid var(--md-accent-fg-color);
   border-color: transparent;
 }
+/* Logod ja maskotid: Material seab piltidele height: auto, mistõttu HTML-i
+   height-atribuut ei mõju ja SVG venib kogu laiuse peale. */
+.md-typeset img[height="110"] { height: 110px; width: auto; }
+.md-typeset img[height="56"]  { height: 56px;  width: auto; }
