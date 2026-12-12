@@ -36,6 +36,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | autenditud saatmine | submission | Kirja saatmine kasutaja programmist serverisse pordil 587 autentimise ja TLS-iga |
 | autofs | automounter | Teenus, mis haagib võrgukettad automaatselt esimesel kasutamisel ja lahutab jõudeolekus |
 | avalik võti | public key | Võtmepaari jagatav osa |
+| avaliku võtme taristu | public key infrastructure, PKI | CA-d, sertifikaadid, reeglid ja tööriistad, millega sertifikaate väljastatakse ja usaldatakse |
 | avatud lähtekood | open source | Tarkvara, mille lähtekood on avalik ja mida võib uurida, muuta ja levitada |
 | avatud relee | open relay | E-posti server, mis edastab kõigi kirju võõrastesse domeenidesse; rämpsposti tööriist |
 | avatud resolver | open resolver | Rekursiivne DNS-server, mis vastab kõigile internetis; kasutatakse rünnakuteks |
@@ -170,6 +171,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | journald | systemd-journald | systemd logiteenus, mille logisid loetakse käsuga `journalctl` |
 | JSON | JavaScript Object Notation | Levinud tekstipõhine andmevorming (API-d, seadistusfailid) |
 | juhtsõlm | control node | Masin, kus Ansible töötab ja kust hallatakse teisi masinaid |
+| juur-CA | root CA | Sertifitseerimiskeskuse iseenda allkirjastatud tipp-sertifikaat, mida kliendid usaldavad oma usaldusloendi kaudu |
 | juurdekasvuvarundus | incremental backup | Varundus, mis kopeerib ainult eelmisest varundusest muutunud andmed |
 | juurkasutaja | root, superuser | Piiramatute õigustega kasutaja |
 | juurkasutajata konteiner | rootless container | Konteiner, mis töötab tavakasutaja õigustes |
@@ -401,6 +403,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | RTO | Recovery Time Objective | Kui kiiresti peab teenus pärast riket taastuma |
 | ruuteri teade (RA) | router advertisement | IPv6 ruuteri teade võrgu prefiksi ja vaikelüüsiga; SLAAC-i alus |
 | räsi | hash | Andmetest (nt paroolist või failist) arvutatud lühike pöördumatu väärtus; vt ka kontrollsumma |
+| rühmapoliitika | Group Policy, GPO | Active Directory vahend Windowsi arvutite ja kasutajate seadistuste tsentraalseks haldamiseks |
 | saaleala | swap | Kettaruum, mida kasutatakse mälu laiendusena |
 | SAN | Subject Alternative Name | Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib |
 | scrub (tervikluse kontroll) | scrub | ZFS-i kõigi andmete läbilugemine ja kontrollsummade kontroll |
@@ -459,6 +462,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | SUID | set user ID | Programm töötab faili omaniku õigustes |
 | sõlm (klastris) | node | Klastri üks masin |
 | sõltuvus | dependency | Pakett, mida teine pakett töötamiseks vajab |
+| sõrmejälg (sertifikaadi) | fingerprint | Sertifikaadi räsi, millega selle ehtsust kontrollitakse |
 | säilitusreegel | retention policy, prune | Reegel, mitu varukoopiat (päeva, nädala, kuu kaupa) alles hoida |
 | süsteemikutse | system call | Programmi pöördumine kerneli poole (nt faili avamine) |
 | systemd-resolved | systemd-resolved | systemd DNS-i lahendaja teenus (Ubuntu vaikimisi, `resolvectl`) |
@@ -517,12 +521,14 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | UNIX-i filosoofia | Unix philosophy | Põhimõtted: iga programm teeb üht asja hästi, programmid töötavad koos, tekst on universaalne liides |
 | Uptime Kuma | Uptime Kuma | Lihtne veebipõhine teenuste kättesaadavuse jälgija |
 | URL | Uniform Resource Locator | Veebiressursi aadress, nt `https://example.com/leht` |
+| usaldusloend | trust store | Operatsioonisüsteemi või brauseri loend juur-CA-dest, mida usaldatakse |
 | USE meetod | Utilization, Saturation, Errors | Jõudlusanalüüsi meetod: iga ressursi kasutus, küllastus ja vead |
 | USN | Ubuntu Security Notice | Ubuntu turvateade parandatud haavatavuse kohta |
 | UTC | Coordinated Universal Time | Koordineeritud maailmaaeg; serverid hoiavad kella sageli UTC-s |
 | util-linux | util-linux | Linuxi süsteemikäskude pakett (`mount`, `lsblk`, `fdisk` jt) |
 | UUID | Universally Unique Identifier | Unikaalne identifikaator, millega nt failisüsteemi `/etc/fstab`-is tuvastatakse |
 | vaba tarkvara | free software | Tarkvara, mida kasutaja võib vabalt kasutada, uurida, muuta ja levitada (vabadus, mitte hind) |
+| vahe-CA | intermediate CA | Juur-CA allkirjastatud CA, mis väljastab igapäevaseid sertifikaate |
 | vahemälu mürgitamine | cache poisoning | Rünne, kus resolveri vahemällu sokutatakse võltsitud DNS-vastus |
 | vaikelüüs | default gateway | Ruuter, kuhu saadetakse kohalikust võrgust väljuv liiklus |
 | vaikimisi keelamine | default deny | Tulemüüri põhimõte: keela kõik ja luba ainult vajalik |

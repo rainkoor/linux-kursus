@@ -55,7 +55,7 @@ Kursus koosneb kolmest osast ja on jaotatud kaheks õppeaastaks. Kummagi õppeaa
 |---|---|---|---|---|
 | **Põhiosa - 1. aasta** | 1–11, proovieksam, lõpuprojekt | 80 h | 24 h | **104 h** |
 | **Süvendusosa - 2. aasta** | 12–23, proovieksam, lõpuprojekt | 80 h | 24 h | **104 h** |
-| **Valikmoodulid** | 24–32 | - | - | 86 h |
+| **Valikmoodulid** | 24–33 | - | - | 94 h |
 
 **HKHK õppes** vastab see Linuxi ja BSD halduse aine mahule: 1. aastal läbitakse põhiosa ja tehakse [põhiosa lõpuprojekt](lopuprojekt-pohiosa.md), 2. aastal süvendusosa ja [süvendusosa lõpuprojekt](lopuprojekt.md). Laboritööd on mahukad - kõiki osi ei pea tegema: õpetaja valib, millised osad tehakse tunnis, millised iseseisvalt ja millised jäävad valikuliseks. Moodulit 23 (seire) ja valikmoodulit 25 (automatiseerimine) käsitletakse HKHK-s põhjalikumalt eraldi ainetes „IT-süsteemide monitooring“ ja „IT-süsteemide automatiseerimine“. Valikmoodulite teemad kaetakse HKHK-s teistes ainetes (nt veebi- ja e-posti serverid, küberturvalisus, majutuskeskkonna riistvara) või eriprojektides, mis seovad õpitud ained tervikuks.
 
@@ -121,8 +121,9 @@ HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides. Iseõ
 | 30 | [Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](moodul-30-virtualiseerimine/index.md) | 12 | Debian, Proxmox VE, XCP-ng |
 | 31 | [Kubernetes: k3s](moodul-31-kubernetes/index.md) | 10 | Debian |
 | 32 | [FreeBSD server](moodul-32-freebsd/index.md) | 10 | FreeBSD |
+| 33 | [Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](moodul-33-sertifikaadikeskus/index.md) | 8 | Debian, Ubuntu, AlmaLinux, Windows |
 
-Valikmoodulid 24, 27 ja 28 ehitavad üksteise peale (OPNsense'i laborivõrk → LDAP → AD). Automatiseerimine (25) eeldab süvendusosa serverimooduleid ja sobib ettevalmistuseks aineks „IT-süsteemide automatiseerimine“, e-posti server (26) eeldab DNS-i moodulit 19. Moodulid 29–32 on iseseisvad (moodul 31 eeldab konteinereid ja veebiservereid, moodulid 16–17; moodul 32 eeldab põhiosa ja sobib hästi pärast moodulit 24).
+Valikmoodulid 24, 27 ja 28 ehitavad üksteise peale (OPNsense'i laborivõrk → LDAP → AD). Automatiseerimine (25) eeldab süvendusosa serverimooduleid ja sobib ettevalmistuseks aineks „IT-süsteemide automatiseerimine“, e-posti server (26) eeldab DNS-i moodulit 19. Moodulid 29–33 on iseseisvad (moodul 31 eeldab konteinereid ja veebiservereid, moodulid 16–17; moodul 32 eeldab põhiosa ja sobib hästi pärast moodulit 24; moodul 33 eeldab veebiservereid ja DNS-i, moodulid 17 ja 19, ning Windowsi rühmapoliitika osas moodulit 28).
 
 Laborikeskkonna ettevalmistus (HKHK Proxmoxi ligipääs, võrguplaan, virtuaalmasinad ja paigaldus) on kirjeldatud lisas [Laborikeskkond ja paigaldus](lisad/paigaldus.md). Kõik laboritööd kasutavad sama IP-plaani, nii et õppija ehitab ühe keskkonna, mis kasvab moodulist moodulisse.
 
@@ -413,6 +414,14 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 **Õpiväljundid:** õppija paigaldab ja haldab FreeBSD serverit käsurealt, uuendab seda turvaliselt alglaadimiskeskkondadega, seadistab pf-i ja jaili ning võrdleb FreeBSD ja Linuxi haldust.
 
 **Iseõppeks:** FreeBSD Handbook; „Absolute FreeBSD“ (M. W. Lucas); BastilleBSD.
+
+### Valikmoodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+
+**Teemad:** avaliku võtme taristu (juur-CA, vahe-CA, ahel, usaldusloend), sisevõrgu CA valikud, step-ca paigaldus ja teenusena käitamine, väljastajad (JWK, ACME, OIDC), sertifikaatide väljastamine, uuendamine ja tühistamine, kehtivusajad, ACME (certbot, Caddy, Proxmox), lühiajalised sertifikaadid ja automaatne uuendamine (`cert-renewer@` taimer), CA usaldamine Linuxis ja brauserites, CA usaldamine Windowsis (PowerShell, skript sõrmejälje kontrolliga, domeeni rühmapoliitika), CA turvalisus, nimepiirangud, varundus ja rikked.
+
+**Õpiväljundid:** õppija ehitab sisevõrgule sertifikaadikeskuse, mille sertifikaate serverid hangivad ja uuendavad automaatselt, ning paneb kõik kliendid - ka domeeni Windowsi arvutid - CA-d automaatselt usaldama.
+
+**Iseõppeks:** Smallstepi dokumentatsioon (smallstep.com/docs); Microsoft Learn - sertifikaatide levitamine rühmapoliitikaga.
 
 ### Proovieksamid
 

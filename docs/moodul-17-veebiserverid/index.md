@@ -303,7 +303,7 @@ sudo update-ca-certificates
 Windowsis imporditakse CA sertifikaat (`certmgr.msc` → *Trusted Root Certification Authorities*), brauseris Firefox kasutab oma sertifikaadihoidlat.
 
 > [!NOTE]
-> Proxmox VE, Active Directory sertifikaaditeenused ja tööriistad nagu `step-ca` kasutavad sama põhimõtet automatiseeritult.
+> Proxmox VE, Active Directory sertifikaaditeenused ja tööriistad nagu `step-ca` kasutavad sama põhimõtet automatiseeritult. Sisevõrgu CA koos automaatse väljastamise (ACME), uuendamise ja Windowsi klientide automaatse usaldamisega on valikmoodulis [33](../moodul-33-sertifikaadikeskus/index.md).
 
 <!-- PILT: ../pildid/m17-sertifikaadi-ahel.png | Brauseri sertifikaadivaade: labori CA → serveri sertifikaat (pärast CA usaldamist) -->
 

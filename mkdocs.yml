@@ -191,6 +191,10 @@ nav:
           - Teooria: moodul-32-freebsd/index.md
           - Laboritöö: moodul-32-freebsd/labor.md
           - Enesekontroll: moodul-32-freebsd/enesekontroll.md
+      - "Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine":
+          - Teooria: moodul-33-sertifikaadikeskus/index.md
+          - Laboritöö: moodul-33-sertifikaadikeskus/labor.md
+          - Enesekontroll: moodul-33-sertifikaadikeskus/enesekontroll.md
   - Lisad:
       - Laborikeskkond ja paigaldus: lisad/paigaldus.md
       - Tõrkeotsingu töövoog: lisad/torkeotsing.md

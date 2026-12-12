@@ -17,12 +17,18 @@ Mooduli läbinud õppija:
 - selgitab iSCSI põhimõtteid (sihtmärk, initsiaator, LUN, IQN);
 - seadistab Linuxis iSCSI sihtmärgi ja ühendab selle Linuxi ning Windowsi initsiaatoriga.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha.
+
 > [!WARNING]
 > **Ainult oma laborivõrgus!** PXE kasutab DHCP-d (moodul 20) ja mõjutab kõiki samas võrgus olevaid masinaid: võrgust käivituv arvuti võib kogemata sattuda paigaldajasse. Tee laboritöid ainult oma laborivõrgus, kus töötab sinu enda DHCP-server.
 
 ---
 
 ## 22.1 PXE - alglaadimine üle võrgu
+
+> [!TIP]
+> **Lühidalt:** PXE-ga käivitub arvuti võrgust: DHCP-server ütleb kliendile TFTP-serveri ja alglaadimisfaili nime, klient laadib selle alla ja käivitab. Koos vastustefailiga (kickstart, preseed, autoinstall) paigaldub Linux ilma ühegi küsimuseta. BIOS ja UEFI vajavad erinevat alglaadimisfaili.
 
 **PXE** (*Preboot eXecution Environment*) võimaldab arvutil käivituda ilma kõvaketta või USB-mäluta - alglaadimisprogramm laaditakse võrgust. Seda kasutatakse:
 
@@ -176,6 +182,9 @@ Täielik näide koos kõigi partitsioneerimise kinnitustega on Debiani paigaldus
 <!-- PILT: ../pildid/m22-netbootxyz-menuu.png | netboot.xyz menüü võrgust alglaadimisel -->
 
 ## 22.2 iSCSI
+
+> [!TIP]
+> **Lühidalt:** iSCSI jagab võrgu kaudu **plokkseadet** (ketast), mitte faile. Server (*target*, Linuxis `targetcli`) jagab LUN-i, klient (*initiator*, Linuxis `iscsiadm`) näeb seda kohaliku kettana. Ühte LUN-i tohib tavalise failisüsteemiga kasutada korraga **ainult üks** klient.
 
 **iSCSI** (*Internet Small Computer System Interface*) jagab **plokkseadmeid** (kettaid) üle IP-võrgu. Erinevalt NFS-ist ja Sambast (failitasemel jagamine) näeb klient iSCSI ketast nagu oma kohalikku ketast - selle saab partitsioneerida, vormindada ja haakida.
 

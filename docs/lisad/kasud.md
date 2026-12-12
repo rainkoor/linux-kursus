@@ -42,6 +42,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | 30 | [Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/index.md) |
 | 31 | [Kubernetes: k3s](../moodul-31-kubernetes/index.md) |
 | 32 | [FreeBSD server](../moodul-32-freebsd/index.md) |
+| 33 | [Oma sertifikaadikeskus](../moodul-33-sertifikaadikeskus/index.md) |
 
 ## A
 
@@ -88,7 +89,8 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `cancel` | Tühistab prinditöö | [21](../moodul-21-failiserverid/index.md) |
 | `cat` | Väljastab faili sisu | [1](../moodul-01-sissejuhatus/index.md) |
 | `cd` | Kataloogi vahetamine | [1](../moodul-01-sissejuhatus/index.md) |
-| `certbot` | Let's Encrypti sertifikaatide hankimine ja uuendamine | [17](../moodul-17-veebiserverid/index.md) |
+| `certbot` | Let's Encrypti sertifikaatide hankimine ja uuendamine | [17](../moodul-17-veebiserverid/index.md), [33](../moodul-33-sertifikaadikeskus/index.md) |
+| `certutil` | Windows: sertifikaadihoidla haldus (`-addstore Root`); Linuxis NSS andmebaasi tööriist (`libnss3-tools`) | [33](../moodul-33-sertifikaadikeskus/index.md) |
 | `chage` | Parooli aegumise seaded | [3](../moodul-03-kasutajad-oigused/index.md) |
 | `chgrp` | Muudab faili gruppi | [3](../moodul-03-kasutajad-oigused/index.md) |
 | `chmod` | Muudab faili õigusi | [3](../moodul-03-kasutajad-oigused/index.md) |
@@ -410,6 +412,8 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `ssh-copy-id` | Kopeerib avaliku võtme serverisse | [7](../moodul-07-vork-ssh/index.md) |
 | `ssh-keygen` | Loob SSH-võtmepaari | [7](../moodul-07-vork-ssh/index.md) |
 | `sshd` | SSH-server; `sshd -t` seadistuse kontroll, `sshd -T` tegelikud seaded | [7](../moodul-07-vork-ssh/index.md) |
+| `step` | step-ca klient: sertifikaatide taotlemine, uurimine, uuendamine (`step ca certificate`, `step certificate inspect`) | [33](../moodul-33-sertifikaadikeskus/index.md) |
+| `step-ca` | Sertifikaadikeskuse server (ACME, lühiajalised sertifikaadid) | [33](../moodul-33-sertifikaadikeskus/index.md) |
 | `strace` | Protsessi süsteemikutsete jälgimine | [23](../moodul-23-seire/index.md) |
 | `su` | Vahetab kasutajat | [3](../moodul-03-kasutajad-oigused/index.md) |
 | `sudo` | Käivitab käsu teise kasutajana (vaikimisi juurkasutajana) | [3](../moodul-03-kasutajad-oigused/index.md) |
@@ -460,6 +464,8 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `uname` | Kerneli ja arhitektuuri info | [1](../moodul-01-sissejuhatus/index.md) |
 | `uniq` | Eemaldab või loendab järjestikused korduvad read (`-c`) | [2](../moodul-02-failid-tekst-torud/index.md) |
 | `unset` | Kustutab muutuja | [6](../moodul-06-bash/index.md) |
+| `update-ca-certificates` | Uuendab süsteemi usaldatud CA-de loendit (Debian, Ubuntu) | [17](../moodul-17-veebiserverid/index.md), [33](../moodul-33-sertifikaadikeskus/index.md) |
+| `update-ca-trust` | Uuendab süsteemi usaldatud CA-de loendit (AlmaLinux) | [17](../moodul-17-veebiserverid/index.md), [33](../moodul-33-sertifikaadikeskus/index.md) |
 | `update-grub` | Genereerib GRUB-i menüü (Debian, Ubuntu) | [10](../moodul-10-alglaadimine/index.md) |
 | `update-initramfs` | Loob initramfs-i uuesti (Debian, Ubuntu) | [10](../moodul-10-alglaadimine/index.md) |
 | `uptime` | Kui kaua süsteem on töötanud ja keskmine koormus | [1](../moodul-01-sissejuhatus/index.md) |

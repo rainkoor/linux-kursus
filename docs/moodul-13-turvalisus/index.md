@@ -33,7 +33,7 @@ Turvalisus ei ole üks tööriist ega seadistus, vaid **kihiline kaitse** (*defe
 |---|---|---|
 | **Vähim õigus** | Iga kasutaja ja teenus saab ainult vajalikud õigused | Moodul 3 |
 | **Vähendatud ründepind** | Paigalda ja käivita ainult vajalik tarkvara, sulge mittevajalikud pordid | Moodulid 4, 5, 7 |
-| **Uuendamine** | Paigalda turvauuendused kiiresti | Moodul 4, punkt 13.2 |
+| **Uuendamine** | Paigalda turvauuendused kiiresti | Moodul 4; punkt 13.2 |
 | **Tugev autentimine** | SSH-võtmed, keelatud parooliga ja juurkasutaja sisselogimine | Moodul 7 |
 | **Võrgu filtreerimine** | Tulemüür lubab ainult vajaliku | Moodul 7 |
 | **Isoleerimine** | SELinux/AppArmor piiravad, mida ülevõetud teenus teha saab | Moodul 14 |

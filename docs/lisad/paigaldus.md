@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Moodul 33. Enesekontroll](../moodul-33-sertifikaadikeskus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->
 
 # Laborikeskkond ja serverite paigaldus
@@ -96,10 +96,10 @@ Kursuse laboritööd kasutavad seda plaani. Sama masin teenib mitut laboritööd
 
 | Virtuaalmasina nimi | Hostinimi | IP-aadress | Teenused (laboritööd) |
 |---|---|---|---|
-| `debian1-IT24-MariMaasikas` | `debian1` | `10.0.83.152` | SSH, varundus (9), veeb (17), andmebaasid (18), DNS (19), DHCP (20), failiserver (21), PXE (25), LDAP (27) |
-| `debian2-IT24-MariMaasikas` | `debian2` | `10.0.83.153` | SSH, DNS-i sekundaarserver (19), kaugvarundus (21), iSCSI (25) |
+| `debian1-IT24-MariMaasikas` | `debian1` | `10.0.83.152` | SSH, varundus (9), veeb (17), andmebaasid (18), DNS (19), DHCP (20), failiserver (21), PXE (22), LDAP (27) |
+| `debian2-IT24-MariMaasikas` | `debian2` | `10.0.83.153` | SSH, DNS-i sekundaarserver (19), kaugvarundus (21), iSCSI (22), sertifikaadikeskus step-ca (33) |
 | `ubuntu-IT24-MariMaasikas` | `ubuntusrv` (ka `mail`) | `10.0.83.154` | SSH, tulemüür (7, 13), varuserver (9), võrgu süvendus (15), konteinerid (16), Pi-hole (19B), seire (23), e-post (26) |
-| `alma-IT24-MariMaasikas` | `alma` | `10.0.83.155` | SSH, SELinux (14), võrgu süvendus (15), konteinerid ja Ansible'i juhtmasin (16, 22), Apache (17) |
+| `alma-IT24-MariMaasikas` | `alma` | `10.0.83.155` | SSH, SELinux (14), võrgu süvendus (15), konteinerid ja Ansible'i juhtmasin (16, 25), Apache (17) |
 | `dc1-IT24-MariMaasikas` | `dc1` | `10.0.83.156` | Samba AD DC (28) |
 | `ubuntuklient-IT24-MariMaasikas` | `ubuntuklient` | DHCP (`10.0.83.198` reserveeritud) | töölaud (29), domeeni liige (27–28) |
 | `winklient-IT24-MariMaasikas` | `winklient` | DHCP (`10.0.83.199` reserveeritud) | Windowsi klient (21, 28, 29) |
@@ -379,9 +379,9 @@ Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfail
 
 | Distro | Versioon | Kontrolli uusimat |
 |---|---|---|
-| Debian | 13 „trixie“ (13.7) | debian.org/releases/stable |
+| Debian | 13 „trixie“ (13.8) | debian.org/releases/stable |
 | Ubuntu Server | 24.04 LTS | ubuntu.com/about/release-cycle |
-| AlmaLinux | 10 | almalinux.org |
+| AlmaLinux | 10 (10.2) | almalinux.org |
 | FreeBSD | 15.1-RELEASE | freebsd.org/releases |
 | Proxmox VE | 9 | proxmox.com |
 
@@ -403,24 +403,25 @@ Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfail
 | [12. Salvestuse süvendus: RAID ja ZFS](../moodul-12-raid-zfs/labor.md) | AlmaLinux, Ubuntu | | | |
 | [13. Turvalisus ja logid](../moodul-13-turvalisus/labor.md) | Ubuntu, AlmaLinux | | | |
 | [14. SELinux, AppArmor ja audit](../moodul-14-mac-audit/labor.md) | AlmaLinux, Ubuntu | | | |
-| [13. Võrgu süvendus](../moodul-15-vorgu-suvendus/labor.md) | Ubuntu, AlmaLinux, Debian | | | |
-| [14. Konteinerid](../moodul-16-konteinerid/labor.md) | AlmaLinux | | | |
-| [15. Veebiserverid](../moodul-17-veebiserverid/labor.md) | Debian, AlmaLinux, Ubuntu | | | |
-| [16. Andmebaasid](../moodul-18-andmebaasid/labor.md) | Debian, AlmaLinux | | | |
-| [17. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) | Debian, klient Ubuntu | | | |
-| [18. DHCP-server](../moodul-20-dhcp/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
-| [19. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) | Debian, klient Ubuntu, Windows | | | |
-| [20. Ansible ja Vagrant](../moodul-25-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
-| [21. Seire ja jõudlus](../moodul-23-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
-| [22. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) | OPNsense | | | |
-| [23. PXE ja iSCSI](../moodul-22-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
-| [24. E-posti server](../moodul-26-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
-| [25. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
-| [26. Samba AD domeen](../moodul-28-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |
-| [27. Linux töölaual, Kali ja WSL](../moodul-29-toolaud-wsl/labor.md) | Ubuntu Desktop 24.04, Kali Linux, Windows 11 | | | |
-| [28. KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/labor.md) | Proxmox VE, XCP-ng | | | |
-| [29. k3s klaster](../moodul-31-kubernetes/labor.md) | Debian 13 | | | |
-| [30. FreeBSD server](../moodul-32-freebsd/labor.md) | FreeBSD 15 | | | |
+| [15. Võrgu süvendus](../moodul-15-vorgu-suvendus/labor.md) | Ubuntu, AlmaLinux, Debian | | | |
+| [16. Konteinerid](../moodul-16-konteinerid/labor.md) | AlmaLinux | | | |
+| [17. Veebiserverid (kooli väikeserver, I osa)](../moodul-17-veebiserverid/labor.md) | Debian, AlmaLinux, Ubuntu | | | |
+| [18. Andmebaasid (kooli väikeserver, II osa)](../moodul-18-andmebaasid/labor.md) | Debian, AlmaLinux | | | |
+| [19. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) | Debian, klient Ubuntu | | | |
+| [20. DHCP-server](../moodul-20-dhcp/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
+| [21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) | Debian, klient Ubuntu, Windows | | | |
+| [22. PXE ja iSCSI](../moodul-22-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
+| [23. Seire ja jõudlus](../moodul-23-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
+| [24. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) | OPNsense | | | |
+| [25. Ansible ja Vagrant](../moodul-25-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
+| [26. E-posti server](../moodul-26-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
+| [27. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
+| [28. Samba AD domeen](../moodul-28-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |
+| [29. Linux töölaual, Kali ja WSL](../moodul-29-toolaud-wsl/labor.md) | Ubuntu Desktop 24.04, Kali Linux, Windows 11 | | | |
+| [30. KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/labor.md) | Proxmox VE, XCP-ng | | | |
+| [31. k3s klaster](../moodul-31-kubernetes/labor.md) | Debian 13 | | | |
+| [32. FreeBSD server](../moodul-32-freebsd/labor.md) | FreeBSD 15 | | | |
+| [33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](../moodul-33-sertifikaadikeskus/labor.md) | Debian (CA), Ubuntu, AlmaLinux, Windows | | | |
 | [Proovieksam: põhiosa](../proovieksam-pohiosa.md) + kontrollskript | Debian | | | |
 | [Proovieksam: süvendusosa](../proovieksam.md) + kontrollskript | AlmaLinux | | | |
 
@@ -429,5 +430,5 @@ Tühi rida tähendab, et laboritöö on kirjutatud dokumentatsiooni ja kogemuse 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Moodul 33. Enesekontroll](../moodul-33-sertifikaadikeskus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->

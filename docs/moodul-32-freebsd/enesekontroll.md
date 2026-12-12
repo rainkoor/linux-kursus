@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 32. FreeBSD server](labor.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
+[← Laboritöö 32. FreeBSD server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](../moodul-33-sertifikaadikeskus/index.md)
 <!-- /navigatsioon -->
 
 # Moodul 32. Enesekontroll
@@ -182,5 +182,5 @@ pass in on $ext_if proto tcp from 10.0.83.0/24 to port ssh keep state
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 32. FreeBSD server](labor.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
+[← Laboritöö 32. FreeBSD server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](../moodul-33-sertifikaadikeskus/index.md)
 <!-- /navigatsioon -->
