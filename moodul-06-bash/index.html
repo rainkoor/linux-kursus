@@ -1237,6 +1237,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#aliased-ja-kestafunktsioonid-igapäevaseks-tööks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliased ja kestafunktsioonid igapäevaseks tööks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6161,6 +6172,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#aliased-ja-kestafunktsioonid-igapäevaseks-tööks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliased ja kestafunktsioonid igapäevaseks tööks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6665,6 +6687,7 @@
 <p>Mooduli läbinud õppija:</p>
 <ul>
 <li>selgitab kestade erinevusi ja POSIX-ühilduvust ning vahetab sisselogimiskesta;</li>
+<li>teeb igapäevast tööd lihtsamaks aliaste ja kestafunktsioonidega;</li>
 <li>loob ja käivitab Bashi skripte;</li>
 <li>kasutab muutujaid, keskkonnamuutujaid ja käskude asendust;</li>
 <li>kasutab jutumärke õigesti;</li>
@@ -6827,6 +6850,56 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-s<span class="w"> </
 </tbody>
 </table>
 <p>Debiani ja Ubuntu <code>~/.profile</code> loeb omakorda <code>~/.bashrc</code>-i, seega piisab tavaliselt sellest, kui kirjutad aliased ja muutujad faili <code>~/.bashrc</code> (punkt 6.2). Uute kasutajate algfailid tulevad kataloogist <code>/etc/skel</code> (moodul 3). Muudatuse rakendamiseks avatud kestas: <code>source ~/.bashrc</code>.</p>
+<h3 id="aliased-ja-kestafunktsioonid-igapäevaseks-tööks">Aliased ja kestafunktsioonid igapäevaseks tööks<a class="headerlink" href="#aliased-ja-kestafunktsioonid-igapäevaseks-tööks" title="Permanent link">&para;</a></h3>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Alias</strong> on lühinimi käsule (<code>alias ll='ls -lh'</code>), <strong>kestafunktsioon</strong> on väike käskude plokk, mis oskab kasutada argumente. Püsivalt kirjuta need faili <code>~/.bashrc</code> (või <code>~/.bash_aliases</code>). <code>type nimi</code> näitab, kas käsk on alias, funktsioon või programm; <code>\nimi</code> käivitab algse käsu aliast mööda minnes.</p>
+</div>
+<p>Halduri igapäevased käsud korduvad: pikad valikud, sama kataloog, sama logi. Neid ei pea iga kord välja kirjutama.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">alias</span><span class="w">                          </span><span class="c1"># kõik praegu kehtivad aliased</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">ll</span><span class="o">=</span><span class="s1">'ls -lh'</span><span class="w">              </span><span class="c1"># loo alias (kehtib ainult selles kestas)</span>
+<span class="nb">alias</span><span class="w"> </span>..<span class="o">=</span><span class="s1">'cd ..'</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">ports</span><span class="o">=</span><span class="s1">'sudo ss -tulpn'</span>
+<span class="nb">alias</span><span class="w"> </span><span class="nv">jf</span><span class="o">=</span><span class="s1">'journalctl -f'</span>
+<span class="nb">type</span><span class="w"> </span>ll<span class="w">                        </span><span class="c1"># ll is aliased to `ls -lh'</span>
+<span class="nb">unalias</span><span class="w"> </span>ports<span class="w">                  </span><span class="c1"># eemalda alias</span>
+<span class="se">\l</span>s<span class="w">                            </span><span class="c1"># käivita päris ls, mitte alias</span>
+<span class="nb">command</span><span class="w"> </span>ls<span class="w">                     </span><span class="c1"># sama</span>
+</code></pre></div>
+<p>Aliasel ei ole argumente - kõik, mis kirjutad aliase järel, lisatakse lihtsalt käsu lõppu. Kui on vaja argumente kasutada käsu keskel või teha mitu sammu, kasuta <strong>kestafunktsiooni</strong> (punkt 6.9):</p>
+<div class="highlight"><pre><span></span><code>mkcd<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w">               </span><span class="c1"># loo kataloog ja mine sinna</span>
+logi<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">50</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--no-pager<span class="p">;</span><span class="w"> </span><span class="o">}</span><span class="w">   </span><span class="c1"># logi nginx 20</span>
+kuhu<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">type</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+<span class="nb">declare</span><span class="w"> </span>-f<span class="w"> </span>mkcd<span class="w">               </span><span class="c1"># näita funktsiooni sisu</span>
+</code></pre></div>
+<p>Funktsioon käivitub <strong>samas kestas</strong> - seepärast saab <code>mkcd</code> muuta sinu jooksvat kataloogi, eraldi skript (<code>mkcd.sh</code>) seda ei saaks.</p>
+<p><strong>Püsivaks</strong> lisa aliased ja funktsioonid faili <code>~/.bashrc</code> ning loe see uuesti (<code>source ~/.bashrc</code>). Debiani ja Ubuntu <code>~/.bashrc</code> loeb ka faili <code>~/.bash_aliases</code>, kui see on olemas - nii jäävad sinu lisandused eraldi. Kõigile kasutajatele kehtivad aliased lähevad faili <code>/etc/bash.bashrc</code> (Debian, Ubuntu) või <code>/etc/profile.d/*.sh</code> (kõik distrod).</p>
+<table>
+<thead>
+<tr>
+<th>Kasuta</th>
+<th>Kui</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>alias</strong></td>
+<td>lühendad üht käsku koos valikutega (<code>ll</code>, <code>ports</code>)</td>
+</tr>
+<tr>
+<td><strong>kestafunktsioon</strong></td>
+<td>on vaja argumente, mitut sammu või jooksva kesta muutmist (<code>cd</code>, muutujad)</td>
+</tr>
+<tr>
+<td><strong>skript</strong> (punkt 6.1)</td>
+<td>tööd kasutavad ka teised, taimer või cron, või on loogikat rohkem kui paar rida</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Hoiatus</p>
+<p><strong>Aliased ei kehti skriptides</strong> (mitteinteraktiivne bash ei loe <code>~/.bashrc</code>-i ega laienda aliasi) - skriptis kirjuta käsk alati täielikult välja. Ära tee ka aliasi, mis muudab ohtliku käsu käitumist ootamatuks (nt <code>alias rm='rm -rf'</code>). AlmaLinuxis on juurkasutajal vaikimisi ettevaatusaliased <code>rm -i</code>, <code>cp -i</code> ja <code>mv -i</code> - teistes masinates neid ei pruugi olla, seega ära harju neile lootma.</p>
+</div>
 <h2 id="62-muutujad">6.2 Muutujad<a class="headerlink" href="#62-muutujad" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -7593,6 +7666,8 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 git<span class="w"> </span>pull<span class="w">                                                </span><span class="c1"># too teiste muudatused</span>
 git<span class="w"> </span>clone<span class="w"> </span>git@github.com:kasutaja/serverid.git<span class="w">          </span><span class="c1"># kopeeri hoidla</span>
 </code></pre></div>
+<!-- PILT: ../pildid/m06-github-hoidla.png | GitHubi hoidla leht pärast esimest `git push`-i: failid, sissekannete arv ja README -->
+
 <p>Meeskonnatöös tehakse muudatused tavaliselt eraldi harus ja liidetakse põhiharuga <strong>liitmistaotluse</strong> (<em>pull request</em>, <em>merge request</em>) kaudu, kus kolleeg saab muudatuse enne üle vaadata.</p>
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>

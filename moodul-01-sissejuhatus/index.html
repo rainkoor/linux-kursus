@@ -617,6 +617,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tldr---näited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tldr - näited
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#muud-abivahendid" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6130,6 +6141,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#tldr---näited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tldr - näited
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#muud-abivahendid" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6714,12 +6736,14 @@ ls<span class="w"> </span>--all<span class="w"> </span>--human-readable<span cla
 <h2 id="16-abi-leidmine">1.6 Abi leidmine<a class="headerlink" href="#16-abi-leidmine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>man käsk</code> näitab käsu kasutusjuhendit (välju klahviga <strong>q</strong>), <code>käsk --help</code> annab lühiabi. Tehisintellekti vastust kontrolli enne käivitamist.</p>
+<p><code>man käsk</code> näitab käsu kasutusjuhendit (välju klahviga <strong>q</strong>), <code>käsk --help</code> annab lühiabi ja <code>tldr käsk</code> näitab levinumaid kasutusnäiteid. Tehisintellekti vastust kontrolli enne käivitamist.</p>
 </div>
 <p>Ükski süsteemiadministraator ei mäleta kõiki käske ja võtmeid. Oluline on osata abi leida.</p>
 <h3 id="man---kasutusjuhend"><code>man</code> - kasutusjuhend<a class="headerlink" href="#man---kasutusjuhend" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>man<span class="w"> </span>ls
 </code></pre></div>
+<!-- PILT: ../pildid/m01-man-leht.png | `man ls` terminalis: jaotised NAME, SYNOPSIS, DESCRIPTION ja allservas olekurida -->
+
 <p>Avaneb käsu kasutusjuhend (<em>manual page</em>). Selles liikumiseks:</p>
 <table>
 <thead>
@@ -6755,6 +6779,17 @@ man<span class="w"> </span>-k<span class="w"> </span>copy
 <p>Enamik käske näitab võtmega <code>--help</code> lühikest kokkuvõtet:</p>
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>--help
 </code></pre></div>
+<h3 id="tldr---näited"><code>tldr</code> - näited<a class="headerlink" href="#tldr---näited" title="Permanent link">&para;</a></h3>
+<p><code>man</code>-leht kirjeldab kõiki võtmeid, kuid sageli tahad lihtsalt teada, <strong>kuidas käsku tavaliselt kasutatakse</strong>. Seda näitab <strong>tldr</strong> (<em>too long; didn't read</em>): kogukonna kirjutatud lühikesed lehed, igaühes paar kõige levinumat kasutusnäidet koos selgitusega.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>tealdeer<span class="w">      </span><span class="c1"># Debian, Ubuntu; käsu nimi on tldr</span>
+tldr<span class="w"> </span>--update<span class="w">                  </span><span class="c1"># laadi lehed alla (vajab internetti, tee üks kord)</span>
+tldr<span class="w"> </span>tar
+tldr<span class="w"> </span>ssh-keygen
+</code></pre></div>
+<!-- PILT: ../pildid/m01-tldr.png | `tldr tar` väljund: lühikirjeldus ja värvilised käsunäited -->
+
+<p>Näiteks <code>tldr tar</code> näitab kohe, kuidas arhiiv luua, vaadata ja lahti pakkida - <code>man tar</code> on aga mitukümmend lehekülge. AlmaLinuxis on <code>tealdeer</code> EPEL-hoidlas (moodul 4); ilma paigalduseta saab samu lehti vaadata veebis aadressil <strong>tldr.inbrowser.app</strong>.</p>
+<p><code>tldr</code> ei asenda <code>man</code>-i: tldr-lehed on lühikesed ega kirjelda kõiki võtmeid, ja need ei pruugi vastata just sinu süsteemi versioonile. Kasuta <code>tldr</code>-i meeldetuletuseks ja <code>man</code>-i, kui tahad täpselt aru saada.</p>
 <h3 id="muud-abivahendid">Muud abivahendid<a class="headerlink" href="#muud-abivahendid" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>type käsk</code> - näitab, kas tegu on programmi, kesta sisekäsu või aliasega;</li>
@@ -7291,7 +7326,7 @@ ip<span class="w"> </span>-br<span class="w"> </span>link<span class="w">       
 <td>Näita faili tüüpi</td>
 </tr>
 <tr>
-<td><code>man käsk</code>, <code>käsk --help</code></td>
+<td><code>man käsk</code>, <code>käsk --help</code>, <code>tldr käsk</code></td>
 <td>Leia abi</td>
 </tr>
 <tr>

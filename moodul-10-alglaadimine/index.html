@@ -6246,6 +6246,10 @@ sudo<span class="w"> </span>grub2-mkconfig<span class="w"> </span>-o<span class=
 <li>vajuta <strong>Ctrl+X</strong> või <strong>F10</strong>, et käivitada.</li>
 </ol>
 <p>Muudatus ei salvestu - järgmisel käivitusel on kõik endine. Nii saab mittekäivituvat süsteemi taastada.</p>
+<!-- PILT: ../pildid/m10-grub-menuu.png | GRUB-i menüü Debianis (*Advanced options* rida näha) -->
+
+<!-- PILT: ../pildid/m10-grub-muutmine.png | GRUB-i kirje muutmine klahviga **e**: rida `linux …`, millele on lisatud parameeter -->
+
 <h2 id="104-kernel-ja-initramfs">10.4 Kernel ja initramfs<a class="headerlink" href="#104-kernel-ja-initramfs" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -6331,6 +6335,8 @@ systemd-analyze<span class="w"> </span>blame<span class="w">                    
 systemd-analyze<span class="w"> </span>critical-chain<span class="w">           </span><span class="c1"># kõige aeglasem sõltuvuste ahel</span>
 systemd-analyze<span class="w"> </span>plot<span class="w"> </span>&gt;<span class="w"> </span>alglaadimine.svg<span class="w">  </span><span class="c1"># ajajoon pildina</span>
 </code></pre></div>
+<!-- PILT: ../pildid/m10-alglaadimise-ajajoon.png | `systemd-analyze plot` väljund brauseris: teenuste käivitumise ajajoon -->
+
 <div class="highlight"><pre><span></span><code>Startup finished in 1.982s (kernel) + 6.410s (userspace) = 8.393s
 multi-user.target reached after 6.390s in userspace.
 </code></pre></div>
@@ -6370,6 +6376,8 @@ Give root password for maintenance
 <p class="admonition-title">Debian ja Ubuntu</p>
 <p>Kui juurkasutaja konto on lukus (Ubuntus alati, Debianis siis, kui paigaldusel parooli ei määratud), ei saa taastamis- ja hädaolukorra režiimi sisse logida. Siis aitab ainult <code>init=/bin/bash</code> (vt allpool) või paigaldusmeedia taastamisrežiim.</p>
 </div>
+<!-- PILT: ../pildid/m10-hadaolukorra-reziim.png | Konsool hädaolukorra režiimis: teade „You are in emergency mode“ ja juurkasutaja parooli küsimus -->
+
 <h3 id="juurkasutaja-parooli-lähtestamine">Juurkasutaja parooli lähtestamine<a class="headerlink" href="#juurkasutaja-parooli-lähtestamine" title="Permanent link">&para;</a></h3>
 <p>Kui oled kaotanud juurkasutaja (ja kõigi <code>sudo</code>-kasutajate) parooli, kuid sul on ligipääs masina <strong>konsoolile</strong>, saad parooli lähtestada.</p>
 <p><strong>Debian ja Ubuntu:</strong></p>
@@ -6437,6 +6445,8 @@ sudo<span class="w"> </span>mount<span class="w"> </span>/dev/sda2<span class="w
 <p class="admonition-title">Märkus</p>
 <p>Püsivara saab süsteemi käivitada ka <strong>võrgust</strong> (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt moodul 22.</p>
 </div>
+<!-- PILT: ../pildid/m10-debiani-taastamisreziim.png | Debiani paigaldusmeedia *Rescue mode*: juurfailisüsteemi valik -->
+
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>

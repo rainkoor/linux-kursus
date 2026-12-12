@@ -6404,6 +6404,8 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 </li>
 </ul>
 <p>Kui Windows ei luba ühenduda („<em>You can't access this shared folder because your organization's security policies block unauthenticated guest access</em>“), on jagamine seadistatud külalisele - Windows 11 keelab külalisena ühendumise. Kasuta päris kasutajat ja <code>smbpasswd -a</code>.</p>
+<!-- PILT: ../pildid/m21-windows-vorguketas.png | Windowsi aken *Ühenda võrgudraiv* (*Map network drive*) aadressiga `\\debian1.lab.example\jagatud` -->
+
 <h3 id="ühendumine-linuxist">Ühendumine Linuxist<a class="headerlink" href="#ühendumine-linuxist" title="Permanent link">&para;</a></h3>
 <p>Samba ei ole ainult Windowsi jaoks. Linuxi klient saab SMB-jagamist kasutada sama hästi kui NFS-i ja sellel on mõned eelised: kasutaja tõendab end <strong>parooliga</strong> (NFS usaldab ainult UID-numbrit), ühendus võib olla <strong>krüpteeritud</strong> (SMB3) ja segakeskkonnas piisab ühest jagamisest kõigile klientidele.</p>
 <p><strong>Proovi ühendust <code>smbclient</code>-iga</strong> (pakett <code>smbclient</code>) - see töötab nagu FTP-klient:</p>
@@ -6412,6 +6414,8 @@ smbclient<span class="w"> </span>//debian1.lab.example/jagatud<span class="w"> <
 smbclient<span class="w"> </span>//debian1.lab.example/jagatud<span class="w"> </span>-U<span class="w"> </span>mari<span class="w"> </span>-c<span class="w"> </span><span class="s2">"put aruanne.pdf; ls"</span>
 </code></pre></div>
 <p><strong>Töölaual</strong> (GNOME Files, Dolphin): failihalduri aadressiribale <code>smb://debian1.lab.example/jagatud</code>. Töölaud haagib jagamise kasutaja nimel (GNOME-is paistab see kataloogis <code>/run/user/&lt;UID&gt;/gvfs/</code>).</p>
+<!-- PILT: ../pildid/m21-gnome-files-smb.png | GNOME Files: *Other Locations* → `smb://debian1.lab.example/jagatud`, ühendatud jagamine külgribal -->
+
 <p><strong>Haagi kataloogi</strong> käsuga <code>mount -t cifs</code> (pakett <code>cifs-utils</code>; CIFS on SMB vana nimi). Parool hoitakse eraldi failis, mida saab lugeda ainult juurkasutaja:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cifs-utils<span class="w">                </span><span class="c1"># AlmaLinux: sudo dnf install cifs-utils</span>
 sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span>/dev/null<span class="w"> </span>/etc/samba/mari.cred
@@ -6469,6 +6473,8 @@ findmnt<span class="w"> </span>/mnt/smb
 <p><strong>1. Lülita klient sisse</strong> (PowerShell administraatorina või <em>Windowsi funktsioonid</em> → <em>Services for NFS</em>):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">Enable-WindowsOptionalFeature</span> <span class="n">-Online</span> <span class="n">-FeatureName</span> <span class="n">ServicesForNFS-ClientOnly</span><span class="p">,</span> <span class="n">ClientForNFS-Infrastructure</span> <span class="n">-NoRestart</span>
 </code></pre></div>
+<!-- PILT: ../pildid/m21-windows-nfs-klient.png | Windowsi funktsioonide aken (*Turn Windows features on or off*): *Services for NFS* → *Client for NFS* märgitud -->
+
 <p><strong>2. Luba serveris NFSv3</strong> - Windows vajab lisaks pordile 2049 ka porte 111 (<code>rpcbind</code>) ja <code>mountd</code>. Debianis on NFSv3 vaikimisi sees; tulemüüris ava need ainult Windowsi masinale.</p>
 <p><strong>3. Lahenda kasutajate küsimus.</strong> Windowsi kasutajatel ei ole UID-numbreid, seega saadab klient vaikimisi UID ja GID väärtusega <code>-2</code> (anonüümne). Lihtsaim lahendus on serveris eraldi eksport, mis muudab kõik kliendid üheks kasutajaks:</p>
 <div class="highlight"><pre><span></span><code>/srv/nfs/windows  10.0.83.199(rw,sync,all_squash,anonuid=1001,anongid=1001,no_subtree_check)
@@ -6683,6 +6689,8 @@ sudo<span class="w"> </span>smbstatus<span class="w">                   </span><
 <li><strong>Mälu:</strong> soovitatav vähemalt 8 GiB, sest ARC kasutab vaba mälu vahemäluna.</li>
 <li><strong>RAID ja hetktõmmised ei ole varukoopia</strong> - andmed peavad olema ka teises masinas või asukohas (replikatsioon, 3-2-1 reegel, moodul 9).</li>
 </ul>
+<!-- PILT: ../pildid/m21-truenas-andmekogumid.png | TrueNASi *Datasets* vaade koos SMB- ja NFS-jagamistega -->
+
 <h2 id="218-prindiserver-cups">21.8 Prindiserver: CUPS<a class="headerlink" href="#218-prindiserver-cups" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -6736,6 +6744,8 @@ sudo<span class="w"> </span>cupsdisable<span class="w"> </span>kontor<span class
 <p class="admonition-title">Märkus</p>
 <p><strong>Samba ja printerid.</strong> Windowsi domeenis jagatakse printereid sageli Samba kaudu (<code>[printers]</code> jagamine, draiverite levitamine klientidele). Tänapäevaste draiverita printeritega on IPP lihtsam ja töötab kõigi klientidega ühtemoodi. Varunda <code>/etc/cups/</code> (printerite seadistus on failis <code>printers.conf</code>).</p>
 </div>
+<!-- PILT: ../pildid/m21-cups-veebiliides.png | CUPS-i veebiliides (`https://server:631`), vahekaart *Printers* koos jagatud printeriga -->
+
 <h2 id="219-failiserveri-varundus">21.9 Failiserveri varundus<a class="headerlink" href="#219-failiserveri-varundus" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>

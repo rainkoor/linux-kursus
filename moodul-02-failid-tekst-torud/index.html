@@ -957,6 +957,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#211-failihaldur-midnight-commander" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Failihaldur Midnight Commander
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#distrode-erinevused" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6285,6 +6296,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#211-failihaldur-midnight-commander" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.11 Failihaldur Midnight Commander
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#distrode-erinevused" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6495,11 +6517,13 @@ ls<span class="w"> </span>--version<span class="w">                </span><span 
 <p class="admonition-title">Lühidalt</p>
 <p>Serveris muudad faile terminalis. <strong>nano</strong> on lihtne (salvesta <strong>Ctrl+O</strong>, välju <strong>Ctrl+X</strong>). <strong>vim</strong> on võimsam, kuid tal on režiimid: <code>i</code> - kirjuta, <strong>Esc</strong> - tagasi, <code>:wq</code> - salvesta ja välju.</p>
 </div>
-<p>Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta terminalis.</p>
+<p>Serveris ei ole graafilist redaktorit, seega tuleb konfiguratsioonifaile muuta terminalis. Lisaks neile kahele kasutatakse ka Midnight Commanderi redaktorit <strong>mcedit</strong> (punkt 2.11).</p>
 <h3 id="nano">nano<a class="headerlink" href="#nano" title="Permanent link">&para;</a></h3>
 <p><strong>nano</strong> on lihtne ja algajasõbralik redaktor. Kõik olulised käsud on kirjas ekraani allservas, kus <code>^</code> tähendab klahvi <strong>Ctrl</strong>.</p>
 <div class="highlight"><pre><span></span><code>nano<span class="w"> </span>fail.txt
 </code></pre></div>
+<!-- PILT: ../pildid/m02-nano.png | nano, avatud fail `/etc/hosts`, allservas otseteed (^O, ^X, ^W) -->
+
 <table>
 <thead>
 <tr>
@@ -6539,6 +6563,8 @@ ls<span class="w"> </span>--version<span class="w">                </span><span 
 </tbody>
 </table>
 <h3 id="vim">vim<a class="headerlink" href="#vim" title="Permanent link">&para;</a></h3>
+<!-- PILT: ../pildid/m02-vim-reziimid.png | vim sisestusrežiimis: allservas `-- INSERT --`, failis paar muudetud rida -->
+
 <p><strong>vi</strong> on olemas peaaegu igas UNIX-i süsteemis, ka siis, kui midagi muud pole paigaldatud. <strong>vim</strong> on selle täiustatud versioon. vim on võimas, kuid harjumatu, sest sellel on mitu <strong>režiimi</strong>:</p>
 <table>
 <thead>
@@ -7156,6 +7182,80 @@ find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </spa
 <p class="admonition-title">Tühikud ja erimärgid</p>
 <p>Ilma <code>-print0</code> ja <code>-0</code>-ta jagab <code>xargs</code> failinimed tühikute kohalt - fail <code>minu fail.txt</code> muutuks kaheks argumendiks. Paljudel juhtudel on lihtsam kasutada <code>find ... -exec käsk {} +</code>.</p>
 </div>
+<h2 id="211-failihaldur-midnight-commander">2.11 Failihaldur Midnight Commander<a class="headerlink" href="#211-failihaldur-midnight-commander" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Midnight Commander</strong> (<code>mc</code>) on kahe paneeliga tekstipõhine failihaldur, mis töötab ka SSH kaudu. <strong>Tab</strong> vahetab paneeli, <strong>F3</strong> näitab, <strong>F4</strong> muudab, <strong>F5</strong> kopeerib, <strong>F6</strong> teisaldab, <strong>F8</strong> kustutab ja <strong>F10</strong> väljub. See ei asenda käske, kuid teeb failide sirvimise, kopeerimise ja võrdlemise mugavaks.</p>
+</div>
+<p>Paljud administraatorid kasutavad igapäevaselt <strong>Midnight Commanderit</strong> - klassikalise Norton Commanderi stiilis failihaldurit, mis töötab terminalis ja seega ka üle SSH. Vasakus ja paremas paneelis on kaks kataloogi; faile kopeeritakse ja teisaldatakse ühest paneelist teise.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>mc<span class="w">            </span><span class="c1"># AlmaLinux: sudo dnf install mc</span>
+mc<span class="w">                             </span><span class="c1"># käivita</span>
+mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><span class="c1"># ainult mc redaktor (nagu nano)</span>
+</code></pre></div>
+<!-- PILT: ../pildid/m02-mc-paneelid.png | Midnight Commander kahe paneeliga: vasakul /etc, paremal kodukataloog, allservas funktsiooniklahvid -->
+
+<table>
+<thead>
+<tr>
+<th>Klahv</th>
+<th>Tegevus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tab</strong></td>
+<td>vaheta aktiivset paneeli</td>
+</tr>
+<tr>
+<td><strong>Enter</strong></td>
+<td>ava kataloog või käivita fail</td>
+</tr>
+<tr>
+<td><strong>Insert</strong> või <strong>Ctrl+T</strong></td>
+<td>märgi fail (mitu faili korraga)</td>
+</tr>
+<tr>
+<td><strong>F3</strong> / <strong>F4</strong></td>
+<td>vaata / muuda faili (<code>mcedit</code>)</td>
+</tr>
+<tr>
+<td><strong>F5</strong> / <strong>F6</strong></td>
+<td>kopeeri / teisalda (või nimeta ümber) teise paneeli kataloogi</td>
+</tr>
+<tr>
+<td><strong>F7</strong> / <strong>F8</strong></td>
+<td>loo kataloog / kustuta</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>menüü (sortimine, kataloogide võrdlemine, ühendused)</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>välju</td>
+</tr>
+<tr>
+<td><strong>Ctrl+O</strong></td>
+<td>peida paneelid ja näita kesta (sama klahv toob paneelid tagasi)</td>
+</tr>
+<tr>
+<td><strong>Alt+?</strong></td>
+<td>otsi faile</td>
+</tr>
+</tbody>
+</table>
+<p>Allservas on alati näha, mida funktsiooniklahvid teevad - kui terminal ei edasta F-klahve (nt mõnes veebikonsoolis), vajuta <strong>Esc</strong> ja seejärel numbrit (<strong>Esc 5</strong> = F5).</p>
+<p><strong>Kasulikud võimalused:</strong></p>
+<ul>
+<li><strong>Teise serveri failid:</strong> <em>Left</em> või <em>Right</em> menüüst <em>Shell link</em> ja aadress <code>kasutaja@server</code> - paneelis on teise masina failid (SSH kaudu) ja neid saab kopeerida nagu kohalikke.</li>
+<li><strong>Kataloogide võrdlemine:</strong> <em>Command</em> → <em>Compare directories</em> märgib failid, mis erinevad - kiire viis näha, mis on varukoopias puudu.</li>
+<li><strong>Arhiivid:</strong> Enter <code>tar.gz</code> või <code>zip</code> failil avab selle nagu kataloogi.</li>
+<li><strong>Õigused:</strong> <em>File</em> → <em>Chmod</em> ja <em>Chown</em> näitavad õigusi linnukestena.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Hoiatus</p>
+<p><code>mc</code> on mugav, kuid see <strong>ei asenda käske</strong>: skriptides, automaatikas ja paljudes serverites (kus <code>mc</code> pole paigaldatud) on vaja <code>cp</code>, <code>mv</code>, <code>find</code> ja teisi käske. Kasuta <code>mc</code>-d abivahendina, kui käsud on selged. <strong>sudo mc</strong> annab juurkasutaja õigused kogu failisüsteemile - ole kustutamisel ettevaatlik.</p>
+</div>
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>
@@ -7322,6 +7422,10 @@ find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </spa
 <tr>
 <td><code>find … -print0 \| xargs -0 käsk</code></td>
 <td>Väljund argumentideks</td>
+</tr>
+<tr>
+<td><code>mc</code>, <code>mcedit</code></td>
+<td>Failihaldur Midnight Commander ja selle redaktor</td>
 </tr>
 </tbody>
 </table>

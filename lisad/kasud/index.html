@@ -6274,33 +6274,33 @@
 </tr>
 <tr>
 <td><code>alias</code></td>
-<td>Lühinimi käsule</td>
+<td>Lühinimi käsule (<code>alias ll='ls -lh'</code>); püsivalt <code>~/.bashrc</code>-is</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
 </tr>
 <tr>
 <td><code>ansible</code></td>
 <td>Ansible'i ad-hoc käsud</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>ansible-galaxy</code></td>
 <td>Rollid ja kollektsioonid</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>ansible-lint</code></td>
 <td>Ansible'i koodi kontroll</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>ansible-playbook</code></td>
 <td>Mänguraamatu käivitamine (<code>--check</code>, <code>--diff</code>)</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>ansible-vault</code></td>
 <td>Saladuste krüpteerimine</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>apache2ctl</code></td>
@@ -6474,7 +6474,7 @@
 <tr>
 <td><code>cloud-init</code></td>
 <td>VM-i esmase seadistuse olek (<code>status --long</code>)</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>conntrack</code></td>
@@ -6542,6 +6542,11 @@
 <td><code>debootstrap</code></td>
 <td>Paigaldab minimaalse Debiani või Ubuntu süsteemi kataloogi (nt <code>chroot</code>-i jaoks)</td>
 <td><a href="../../moodul-16-konteinerid/">16</a></td>
+</tr>
+<tr>
+<td><code>declare</code></td>
+<td>Muutujate ja funktsioonide info (<code>declare -f nimi</code> näitab funktsiooni)</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
 </tr>
 <tr>
 <td><code>df</code></td>
@@ -6926,7 +6931,7 @@
 <tr>
 <td><code>iscsiadm</code></td>
 <td>iSCSI initsiaator: avastamine ja sisselogimine</td>
-<td><a href="../../moodul-22-pxe-iscsi/">25</a></td>
+<td><a href="../../moodul-22-pxe-iscsi/">22</a></td>
 </tr>
 </tbody>
 </table>
@@ -7010,7 +7015,7 @@
 <tr>
 <td><code>ksvalidator</code></td>
 <td>Kickstarti faili kontroll</td>
-<td><a href="../../moodul-22-pxe-iscsi/">25</a></td>
+<td><a href="../../moodul-22-pxe-iscsi/">22</a></td>
 </tr>
 <tr>
 <td><code>kubectl</code></td>
@@ -7274,7 +7279,7 @@
 <tr>
 <td><code>molecule</code></td>
 <td>Ansible'i rollide testimine</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>mount</code></td>
@@ -7928,7 +7933,7 @@
 <tr>
 <td><code>targetcli</code></td>
 <td>iSCSI sihtmärgi seadistus (LIO)</td>
-<td><a href="../../moodul-22-pxe-iscsi/">25</a></td>
+<td><a href="../../moodul-22-pxe-iscsi/">22</a></td>
 </tr>
 <tr>
 <td><code>tcpdump</code></td>
@@ -7958,12 +7963,17 @@
 <tr>
 <td><code>tftp</code></td>
 <td>TFTP klient testimiseks</td>
-<td><a href="../../moodul-22-pxe-iscsi/">25</a></td>
+<td><a href="../../moodul-22-pxe-iscsi/">22</a></td>
 </tr>
 <tr>
 <td><code>timedatectl</code></td>
 <td>Kellaaeg, ajavöönd ja NTP olek</td>
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
+<td><code>tldr</code></td>
+<td>Käsu levinumad kasutusnäited (pakett <code>tealdeer</code>)</td>
+<td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
 <td><code>tmux</code></td>
@@ -7973,7 +7983,7 @@
 <tr>
 <td><code>tofu</code></td>
 <td>OpenTofu: infrastruktuur koodina (<code>plan</code>, <code>apply</code>)</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>top</code></td>
@@ -8053,6 +8063,11 @@
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
+<td><code>unalias</code></td>
+<td>Eemaldab aliase</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
 <td><code>uname</code></td>
 <td>Kerneli ja arhitektuuri info</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
@@ -8122,7 +8137,7 @@
 <tr>
 <td><code>vagrant</code></td>
 <td>Laborimasinad Vagrantfile'i järgi</td>
-<td><a href="../../moodul-25-automatiseerimine/">22</a></td>
+<td><a href="../../moodul-25-automatiseerimine/">25</a></td>
 </tr>
 <tr>
 <td><code>valkey-cli</code></td>

@@ -1124,6 +1124,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#terminali-multiplekser-tmux-ja-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminali multiplekser: tmux ja screen
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5957,6 +5968,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#terminali-multiplekser-tmux-ja-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminali multiplekser: tmux ja screen
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6361,6 +6383,8 @@ pstree<span class="w"> </span>-p<span class="w">                    </span><span
 <p><code>top</code> näitab protsesse reaalajas.</p>
 <div class="highlight"><pre><span></span><code>top
 </code></pre></div>
+<!-- PILT: ../pildid/m05-htop.png | htop: protsessorituumade ja mälu ribad, protsessid puuvaates (F5) -->
+
 <p>Ülaosas on süsteemi kokkuvõte:</p>
 <div class="highlight"><pre><span></span><code>top - 10:30:15 up 2 days,  3:12,  1 user,  load average: 0.15, 0.10, 0.05
 Tasks: 112 total,   1 running, 111 sleeping,   0 stopped,   0 zombie
@@ -6539,7 +6563,77 @@ killall<span class="w"> </span>firefox<span class="w">              </span><span
 <p>Kui logid välja, saavad sinu kesta tööd signaali <code>SIGHUP</code> ja lõpetavad. Et pikk töö jätkuks ka pärast väljalogimist:</p>
 <div class="highlight"><pre><span></span><code>nohup<span class="w"> </span>./pikk-skript.sh<span class="w"> </span>&gt;<span class="w"> </span>valjund.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
 </code></pre></div>
-<p>Mugavam lahendus on terminali multiplekser <strong>tmux</strong> (või vanem <strong>screen</strong>): sellega saab seansist lahti ühenduda ja hiljem uuesti tagasi tulla, nii et kõik töötab edasi. Püsivalt töötavad programmid tuleb aga muuta <strong>teenusteks</strong> (vt punkt 5.6).</p>
+<p>Mugavam ja tavalisem lahendus on terminali multiplekser (allpool).</p>
+<h3 id="terminali-multiplekser-tmux-ja-screen">Terminali multiplekser: tmux ja screen<a class="headerlink" href="#terminali-multiplekser-tmux-ja-screen" title="Permanent link">&para;</a></h3>
+<p>Kui SSH-ühendus katkeb (wifi, sülearvuti kaas, VPN), lõpetatakse kõik selles seansis töötavad käsud - ka pooleli jäänud uuendus või kopeerimine. <strong>Terminali multiplekser</strong> hoiab seanssi serveris alles: ühendud lahti, hiljem tagasi ja kõik töötab edasi. Lisaks saab ühes SSH-ühenduses hoida mitut akent ja jagada ekraani osadeks.</p>
+<p><strong>tmux</strong> on tänapäevane valik, <strong>screen</strong> vanem, kuid leidub peaaegu igas serveris. Mõlema põhimõte on sama.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>tmux<span class="w">          </span><span class="c1"># AlmaLinux: sudo dnf install tmux</span>
+tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>uuendus<span class="w">            </span><span class="c1"># uus seanss nimega "uuendus"</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>full-upgrade<span class="w">          </span><span class="c1"># pikk töö seansis</span>
+<span class="c1"># Ctrl+B, siis d               # ühenda lahti (detach) - töö jätkub</span>
+tmux<span class="w"> </span>ls<span class="w">                        </span><span class="c1"># töötavad seansid</span>
+tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>uuendus<span class="w">         </span><span class="c1"># ühenda tagasi (ka teisest arvutist)</span>
+</code></pre></div>
+<!-- PILT: ../pildid/m05-tmux-aknad.png | tmux jagatud ekraaniga: vasakul top, paremal journalctl -f, allservas olekuriba seansi nime ja akendega -->
+
+<p>tmux-i käsud algavad <strong>eesliitega Ctrl+B</strong> (vajuta, lase lahti, siis vajuta järgmist klahvi):</p>
+<table>
+<thead>
+<tr>
+<th>tmux (Ctrl+B, siis …)</th>
+<th>screen (Ctrl+A, siis …)</th>
+<th>Tegevus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>d</strong></td>
+<td><strong>d</strong></td>
+<td>ühenda lahti, seanss jääb tööle</td>
+</tr>
+<tr>
+<td><strong>c</strong></td>
+<td><strong>c</strong></td>
+<td>uus aken</td>
+</tr>
+<tr>
+<td><strong>n</strong> / <strong>p</strong> / <strong>0-9</strong></td>
+<td><strong>n</strong> / <strong>p</strong> / <strong>0-9</strong></td>
+<td>järgmine / eelmine / kindel aken</td>
+</tr>
+<tr>
+<td><strong>%</strong> / <strong>"</strong></td>
+<td><strong>|</strong> / <strong>S</strong></td>
+<td>jaga ekraan kõrvuti / üksteise alla</td>
+</tr>
+<tr>
+<td>nooleklahv</td>
+<td><strong>Tab</strong></td>
+<td>liigu paani vahel</td>
+</tr>
+<tr>
+<td><strong>[</strong></td>
+<td><strong>Esc</strong></td>
+<td>kerimisrežiim (välju <strong>q</strong>)</td>
+</tr>
+<tr>
+<td><strong>x</strong></td>
+<td><strong>k</strong></td>
+<td>sulge paan või aken</td>
+</tr>
+<tr>
+<td><code>tmux attach -t nimi</code></td>
+<td><code>screen -r nimi</code></td>
+<td>ühenda tagasi</td>
+</tr>
+<tr>
+<td><code>tmux ls</code></td>
+<td><code>screen -ls</code></td>
+<td>seansside loend</td>
+</tr>
+</tbody>
+</table>
+<p>Hea tava: <strong>käivita iga pikk või riskantne töö serveris tmux-is</strong> (uuendused, suurte failide kopeerimine, kerneli kompileerimine, andmebaasi taastamine). Kui ühendus katkeb, ühendu uuesti ja kirjuta <code>tmux attach</code>. Püsivalt töötavad programmid tuleb aga muuta <strong>teenusteks</strong> (punkt 5.6) - tmux on inimese töö jaoks, mitte teenuste käitamiseks.</p>
 <h2 id="55-prioriteedid">5.5 Prioriteedid<a class="headerlink" href="#55-prioriteedid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -7104,8 +7198,8 @@ sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span clas
 <td>Taustatööd</td>
 </tr>
 <tr>
-<td><code>nohup</code>, <code>tmux</code></td>
-<td>Seansist sõltumatu töö</td>
+<td><code>nohup</code>, <code>tmux</code>, <code>screen</code></td>
+<td>Seansist sõltumatu töö; <code>tmux attach</code> ühendab tagasi</td>
 </tr>
 <tr>
 <td><code>nice</code>, <code>renice</code></td>

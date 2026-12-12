@@ -6134,6 +6134,8 @@ kool.lab.example {
 }
 </code></pre></div>
 <p><strong>Proxmox VE</strong> oskab samuti kasutada oma ACME-serverit: <em>Datacenter</em> → <em>ACME</em> → <em>Accounts</em> → <em>Add</em>, aadressiks oma CA kataloog (sõlm peab juur-CA-d usaldama).</p>
+<!-- PILT: ../pildid/m33-brauseri-sertifikaat.png | Brauseri sertifikaadivaade: `kool.lab.example` → Labori CA Intermediate → Labori CA Root -->
+
 <h2 id="335-lühiajalised-sertifikaadid-ja-automaatne-uuendamine">33.5 Lühiajalised sertifikaadid ja automaatne uuendamine<a class="headerlink" href="#335-lühiajalised-sertifikaadid-ja-automaatne-uuendamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -6281,6 +6283,10 @@ openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span cla
 <p class="admonition-title">Hoiatus</p>
 <p>Juur-CA lisamine usaldusloendisse tähendab, et <strong>iga sertifikaat, mille see CA allkirjastab, on arvuti jaoks ehtne</strong> - ka näiteks <code>www.pank.ee</code> jaoks. Seepärast hoia CA võtmeid hästi ja kaalu juur-CA juures <strong>nimepiiranguid</strong> (<em>Name Constraints</em>, punkt 33.8). Ära kunagi lisa usaldusloendisse CA-d, mille päritolu sa ei tea.</p>
 </div>
+<!-- PILT: ../pildid/m33-certlm-juur-ca.png | `certlm.msc`: *Trusted Root Certification Authorities* koos Labori CA-ga -->
+
+<!-- PILT: ../pildid/m33-gpo-juur-ca.png | Group Policy Management Editor: *Public Key Policies* → *Trusted Root Certification Authorities* imporditud CA-ga -->
+
 <h2 id="338-turvalisus-varundus-ja-rikked">33.8 Turvalisus, varundus ja rikked<a class="headerlink" href="#338-turvalisus-varundus-ja-rikked" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>

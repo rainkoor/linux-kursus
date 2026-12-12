@@ -5984,6 +5984,8 @@
 </tbody>
 </table>
 <p>DHCP-server saab kliendi püsivara tuvastada valiku 93 (<em>client system architecture</em>) järgi ja jagada õige faili. Kea-s tehakse seda <strong>kliendiklassidega</strong> (<code>client-classes</code>).</p>
+<!-- PILT: ../pildid/m22-pxe-alglaadimine.png | Proxmoxi konsool: võrgust käivituv klient saab DHCP-st aadressi ja laadib TFTP-st alglaadimisfaili -->
+
 <h3 id="pxe-kea-s">PXE Kea-s<a class="headerlink" href="#pxe-kea-s" title="Permanent link">&para;</a></h3>
 <p>Lihtsaim seadistus (ainult BIOS-kliendid) - lisa alamvõrgu juurde:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"next-server"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.0.83.153"</span><span class="p">,</span>
@@ -6216,6 +6218,8 @@ sudo<span class="w"> </span>iscsiadm<span class="w"> </span>-m<span class="w"> <
 <p>Väljalogimine: <code>sudo iscsiadm -m node --logout</code>.</p>
 <h3 id="initsiaator-windows">Initsiaator: Windows<a class="headerlink" href="#initsiaator-windows" title="Permanent link">&para;</a></h3>
 <p>Windowsis (v.a Home-versioonid) on iSCSI initsiaator sisseehitatud: käivita <code>iscsicpl</code>, sisesta <em>Target</em> väljale sihtmärgi aadress ja vajuta <em>Quick Connect</em>. Initsiaatori IQN on vahekaardil <em>Configuration</em> - lisa see sihtmärgi ACL-i. Seejärel vorminda ketas kettahalduses (<code>diskmgmt.msc</code>).</p>
+<!-- PILT: ../pildid/m22-windows-iscsi-initsiaator.png | Windowsi *iSCSI Initiator* vahekaart *Targets* ühendatud sihtmärgiga -->
+
 <h3 id="chap">CHAP<a class="headerlink" href="#chap" title="Permanent link">&para;</a></h3>
 <p>Tootmises lisatakse ACL-ile ka CHAP-autentimine (<code>targetcli</code>-s ACL-i juures <code>set auth userid=… password=…</code>, initsiaatoris failis <code>/etc/iscsi/iscsid.conf</code> või <code>iscsiadm … -n node.session.auth.*</code>). iSCSI liiklus ei ole krüpteeritud, seepärast hoitakse see eraldi salvestusvõrgus (VLAN).</p>
 <hr />

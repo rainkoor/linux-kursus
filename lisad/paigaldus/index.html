@@ -6188,6 +6188,8 @@ passwd
 <p>Vaikelüüs ja DNS-server on <code>10.0.83.1</code>. Enne alustamist loe läbi <a href="../../moodul-07-vork-ssh/#enne-alustamist">Enne alustamist</a>, lõpuks kontrolli tulemust: <a href="../../moodul-07-vork-ssh/#kontrolli-tulemust">Kontrolli tulemust</a>. Kogu teema: <a href="../../moodul-07-vork-ssh/#72-püsiv-võrguseadistus">moodul 7, punkt 7.2</a>.</p>
 <p>Iseõppijale VirtualBoxis või kodusel Proxmoxil ei ole see samm kriitiline: seal annab aadressi enamasti DHCP (VirtualBoxi NAT või koduruuter) ja võrk töötab kohe. Staatiline aadress on vaja alles siis, kui masinad peavad üksteist kindlalt aadressilt leidma.</p>
 <p>Selle kursuse näidetes on õppija võrguks <code>10.0.83.0/24</code> - asenda <code>83</code> oma võrgu numbriga. Linuxi kursuse masinad kasutavad selles võrgus aadresse <strong><code>.100</code>–<code>.199</code></strong>; aadressid <code>.2</code>–<code>.99</code> on HKHK-s Windowsi kursuse laborimasinate jaoks, nii et mõlema kursuse masinad saavad samas võrgus korraga töötada.</p>
+<!-- PILT: ../pildid/lisa-proxmox-konsool.png | Proxmoxi konsool (*Console*, noVNC) uue masina sisselogimisviibaga -->
+
 <h3 id="probleemid-ja-lahendused">Probleemid ja lahendused<a class="headerlink" href="#probleemid-ja-lahendused" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6600,6 +6602,8 @@ ssh-copy-id<span class="w"> </span>kasutaja@10.0.83.152
 <p>Täpsemalt moodulis 7. Avalikult kättesaadavatele serveritele lisa <code>fail2ban</code> (moodul 13).</p>
 <h3 id="75-hetktõmmis">7.5 Hetktõmmis<a class="headerlink" href="#75-hetktõmmis" title="Permanent link">&para;</a></h3>
 <p>Kui masin on paigaldatud ja põhiseadistus tehtud, <strong>tee hetktõmmis</strong> (Proxmoxis <em>Snapshots</em> → <em>Take Snapshot</em>, nimi nt <code>puhas-paigaldus</code>). Laboritöödes saad alati sellesse olekusse tagasi minna.</p>
+<!-- PILT: ../pildid/lisa-proxmox-hetktommis.png | Proxmoxi vahekaart *Snapshots* ja aken *Take Snapshot* -->
+
 <hr />
 <h2 id="8-masinate-kloonimine-ja-mallid">8. Masinate kloonimine ja mallid<a class="headerlink" href="#8-masinate-kloonimine-ja-mallid" title="Permanent link">&para;</a></h2>
 <p>Kui vajad mitut ühesugust masinat, ei pea igaüht paigaldama. Proxmoxis saab masina kloonida (<em>Clone</em>) või teha sellest <strong>malli</strong> (<em>Convert to template</em>), millest kloonid luuakse.</p>

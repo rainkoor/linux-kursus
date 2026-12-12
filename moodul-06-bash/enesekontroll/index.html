@@ -5728,6 +5728,16 @@
 <summary>Vastus</summary>
 <p><code>PATH</code> on kooloniga eraldatud kataloogide loend, kust kest käske järjest otsib. Praegune kataloog ei ole turvalisuse pärast <code>PATH</code>-is, seepärast tuleb anda tee (<code>./</code>). Oma skriptide kataloogi saab lisada: <code>export PATH="$HOME/bin:$PATH"</code>.</p>
 </details>
+<p><strong>28.</strong> Mis vahe on aliasel, kestafunktsioonil ja skriptil? Miks ei saa käsku <code>mkcd</code> (loo kataloog ja mine sinna) teha aliase ega skriptina?</p>
+<details class="success">
+<summary>Vastus</summary>
+<p>Alias asendab ainult käsu nime (argumendid lähevad lõppu), funktsioon saab kasutada argumente ja mitut sammu ning töötab samas kestas, skript käivitub eraldi protsessis. <code>mkcd</code> vajab argumenti keskel (<code>mkdir -p "$1" &amp;&amp; cd "$1"</code>) - alias seda ei oska - ja peab muutma jooksva kesta kataloogi, mida eraldi protsessina töötav skript teha ei saa. Seega sobib funktsioon failis <code>~/.bashrc</code>.</p>
+</details>
+<p><strong>29.</strong> Lisasid <code>~/.bashrc</code>-i rea <code>alias ll='ls -lh'</code>, kuid skriptis annab <code>ll</code> vea <code>command not found</code>. Miks? Kuidas käivitad päris <code>ls</code>-i, kui <code>ls</code> on alias?</p>
+<details class="success">
+<summary>Vastus</summary>
+<p>Mitteinteraktiivne bash (skript) ei loe <code>~/.bashrc</code>-i ega laienda aliasi - skriptis kirjuta käsk täielikult. Aliasest mööda: <code>\ls</code> või <code>command ls</code>; <code>type ls</code> näitab, mis <code>ls</code> tegelikult on.</p>
+</details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> <code>paaris</code> - saab argumendina arvu ja ütleb, kas see on paaris või paaritu. Kui argument pole täisarv, kirjutab veateate ja lõpetab koodiga 1.</p>
 <details class="success">

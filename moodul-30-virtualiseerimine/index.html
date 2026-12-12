@@ -6806,6 +6806,8 @@ iface vmbr0.20 inet static
     gateway 10.20.0.1
 </code></pre></div>
 <p><strong>SDN</strong> (<em>Software-Defined Networking</em>, <em>Datacenter</em> → <em>SDN</em>) haldab tsoone ja virtuaalvõrke (<strong>VNet</strong>) kogu klastris korraga - HKHK laboris on õppijate võrgud osaliselt VNet-id (<code>vnetX</code>, vt <a href="../lisad/paigaldus/">paigalduslisa</a>, punkt 1).</p>
+<!-- PILT: ../pildid/m30-proxmox-vorgud.png | Proxmoxi sõlme *System* → *Network*: sild `vmbr0` ja VLAN-teadlik seadistus -->
+
 <h3 id="kasutajad-ja-õigused">Kasutajad ja õigused<a class="headerlink" href="#kasutajad-ja-õigused" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Realm</strong>: <em>Linux PAM</em> (hosti kasutajad, nt <code>root</code>), <em>Proxmox VE authentication server</em> (Proxmoxi enda kasutajad), LDAP või Active Directory (moodulid 27–28). HKHK-s logivad õppijad sisse realm'iga <code>hkhk.edu.ee</code>.</li>
