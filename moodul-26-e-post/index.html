@@ -4243,17 +4243,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#smtp-dialoog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SMTP-dialoog
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -5768,17 +5757,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#smtp-dialoog" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        SMTP-dialoog
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -5980,8 +5958,16 @@
 <li>testib e-posti serverit ja leiab vigu logidest;</li>
 <li>varundab e-posti serveri.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="261-kuidas-e-post-töötab">26.1 Kuidas e-post töötab<a class="headerlink" href="#261-kuidas-e-post-töötab" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kirja teekonnal osalevad <strong>MUA</strong> (postiklient), <strong>MSA/MTA</strong> (saatev server, Postfix) ja <strong>MDA</strong> (kirja postkasti panija, Dovecot). Serverid räägivad omavahel <strong>SMTP</strong>-d (port 25), kasutaja saadab kirja pordile 587 ja loeb <strong>IMAP</strong>-iga (port 993).</p>
+</div>
 <p>Kui Mari saadab Jaanile kirja, osalevad selles mitu programmi:</p>
 <pre class="mermaid"><code>flowchart LR
     A["Mari&lt;br&gt;MUA: Thunderbird"] -- "SMTP 587&lt;br&gt;autentimine + TLS" --&gt; B["Mari server&lt;br&gt;MSA/MTA: Postfix"]
@@ -6079,7 +6065,8 @@
 <li><strong>päis</strong> (<em>header</em>: <code>From:</code>, <code>To:</code>, <code>Subject:</code>) - mida kasutaja oma programmis näeb.</li>
 </ul>
 <p>Need võivad erineda (nt postiloendid, Bcc). Rämpspostitajad võltsivad sageli <code>From:</code> päist - selle vastu on SPF, DKIM ja DMARC (punkt 26.2).</p>
-<h3 id="smtp-dialoog">SMTP-dialoog<a class="headerlink" href="#smtp-dialoog" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Loe lähemalt: SMTP-dialoog</summary>
 <p>SMTP on tekstiprotokoll, mida saab ka käsitsi „rääkida“:</p>
 <div class="highlight"><pre><span></span><code>$ nc mail.lab.example 25
 220 mail.lab.example ESMTP Postfix (Ubuntu)
@@ -6101,7 +6088,12 @@ Tere, Jaan!
 QUIT
 </code></pre></div>
 <p>Vastuskoodid: <code>2xx</code> - õnnestus, <code>4xx</code> - ajutine viga (saatja proovib hiljem uuesti), <code>5xx</code> - püsiv viga (kiri tagastatakse saatjale).</p>
+</details>
 <h2 id="262-dns-ja-e-post">26.2 DNS ja e-post<a class="headerlink" href="#262-dns-ja-e-post" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Saatev server leiab saaja serveri <strong>MX</strong>-kirjest. <strong>SPF</strong>, <strong>DKIM</strong> ja <strong>DMARC</strong> aitavad saajal otsustada, kas kiri on päris või võltsitud; <strong>PTR</strong> (pöördkirje) peab vastama serveri nimele.</p>
+</div>
 <p>Saatev server leiab saaja serveri <strong>MX-kirjest</strong>. Teised kirjed aitavad saajal otsustada, kas kirja võib usaldada:</p>
 <table>
 <thead>
@@ -6162,6 +6154,10 @@ dig<span class="w"> </span>TXT<span class="w"> </span>hkhk.edu.ee<span class="w"
 dig<span class="w"> </span>TXT<span class="w"> </span>_dmarc.gmail.com<span class="w"> </span>+short
 </code></pre></div>
 <h2 id="263-postfix">26.3 Postfix<a class="headerlink" href="#263-postfix" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Postfix</strong> on Linuxi levinuim MTA. Põhiseadistus on failis <code>/etc/postfix/main.cf</code> (<code>postconf -n</code> näitab muudetud väärtusi), teenused failis <code>master.cf</code>. Kaitse releed (<code>mynetworks</code>, autentimine), et server ei saadaks võõraste rämpsposti.</p>
+</div>
 <p><strong>Postfix</strong> on Linuxi levinuim MTA: turvaline (koosneb väikestest eraldi õigustega protsessidest), kiire ja hästi dokumenteeritud.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>postfix<span class="w">          </span><span class="c1"># vali "Internet Site", süsteemi nimi lab.example</span>
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>bsd-mailx<span class="w"> </span>swaks<span class="w">  </span><span class="c1"># kliendid testimiseks</span>
@@ -6201,6 +6197,10 @@ opetajad:   mari, jaan
 </code></pre></div>
 <p><code>postmaster</code> ja <code>abuse</code> aadressid peavad igas domeenis olemas olema (standard). Domeenipõhised aliased (nt <code>info@lab.example</code> → <code>mari</code>) kirjeldatakse failis <code>virtual_alias_maps</code>.</p>
 <h2 id="264-dovecot-imap-ja-autentimine">26.4 Dovecot: IMAP ja autentimine<a class="headerlink" href="#264-dovecot-imap-ja-autentimine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Dovecot</strong> annab kasutajatele IMAP-ligipääsu postkastidele (Maildir) ja autendib kasutajad - ka Postfixi jaoks. IMAP käib ainult üle TLS-i (port 993).</p>
+</div>
 <p><strong>Dovecot</strong> annab kasutajatele IMAP-ligipääsu postkastidele ja autendib kasutajad - ka Postfixi jaoks.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>dovecot-imapd<span class="w"> </span>dovecot-lmtpd
 </code></pre></div>
@@ -6232,6 +6232,10 @@ sudo<span class="w"> </span>doveadm<span class="w"> </span>mailbox<span class="w
 <p><strong>Debian 13 kasutab Dovecot 2.4</strong>, kus mitme seade nimi muutus: <code>mail_location</code> asemel <code>mail_driver = maildir</code> ja <code>mail_path = ~/Maildir</code>, <code>ssl_cert</code> asemel <code>ssl_server_cert_file</code> (ilma <code>&lt;</code>-märgita) jne. Põhimõte on sama; kontrolli nimesid paketi näidisfailidest ja <code>doveconf -n</code> väljundist.</p>
 </div>
 <h2 id="265-kirjade-saatmine-submission">26.5 Kirjade saatmine: submission<a class="headerlink" href="#265-kirjade-saatmine-submission" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kasutajad saadavad kirju pordile <strong>587</strong> (<em>submission</em>) koos TLS-i ja autentimisega. Postfix küsib kasutaja parooli kontrollimist Dovecotilt (SASL).</p>
+</div>
 <p>Kasutajad ei saada kirju pordile 25 (seda blokeerivad paljud võrgud), vaid <strong>pordile 587</strong> koos <strong>TLS-i</strong> ja <strong>autentimisega</strong>. Lülita see sisse failis <code>/etc/postfix/master.cf</code> (rida on kommentaarina olemas):</p>
 <div class="highlight"><pre><span></span><code>submission inet n       -       y       -       -       smtpd
   -o syslog_name=postfix/submission
@@ -6253,6 +6257,10 @@ swaks<span class="w"> </span>--to<span class="w"> </span>jaan@lab.example<span c
 <span class="w">      </span>--tls<span class="w"> </span>--auth-user<span class="w"> </span>mari<span class="w"> </span>--auth-password<span class="w"> </span><span class="s1">'parool'</span>
 </code></pre></div>
 <h2 id="266-rämpspost-dkim-ja-turvalisus">26.6 Rämpspost, DKIM ja turvalisus<a class="headerlink" href="#266-rämpspost-dkim-ja-turvalisus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>OpenDKIM</strong> allkirjastab väljuvad kirjad ja avalik võti läheb DNS-i TXT-kirjesse. Rämpsposti tõrjuvad DNS-i mustad nimekirjad, Postfixi piirangud ja Rspamd; paroolide arvamist takistab fail2ban.</p>
+</div>
 <h3 id="dkim-allkiri-opendkim">DKIM-allkiri: OpenDKIM<a class="headerlink" href="#dkim-allkiri-opendkim" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>opendkim<span class="w"> </span>opendkim-tools
 sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/opendkim/keys/lab.example
@@ -6312,6 +6320,10 @@ sudo<span class="w"> </span>opendkim-testkey<span class="w"> </span>-d<span clas
 </tbody>
 </table>
 <h2 id="267-testimine-ja-tõrkeotsing">26.7 Testimine ja tõrkeotsing<a class="headerlink" href="#267-testimine-ja-tõrkeotsing" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Testi samm-sammult: <code>swaks</code> saatmiseks, <code>openssl s_client</code> TLS-i kontrolliks, <code>curl imaps://</code> postkasti lugemiseks. Probleemi põhjus on peaaegu alati logis <code>journalctl -u postfix</code> või <code>/var/log/mail.log</code>.</p>
+</div>
 <div class="highlight"><pre><span></span><code>swaks<span class="w"> </span>--to<span class="w"> </span>mari@lab.example<span class="w"> </span>--server<span class="w"> </span>mail.lab.example<span class="w">                 </span><span class="c1"># lihtne test port 25</span>
 openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>mail.lab.example:587<span class="w"> </span>-starttls<span class="w"> </span>smtp<span class="w"> </span>-quiet<span class="w">   </span><span class="c1"># TLS ja sertifikaat</span>
 curl<span class="w"> </span>-k<span class="w"> </span>--user<span class="w"> </span>mari:parool<span class="w"> </span><span class="s2">"imaps://mail.lab.example/INBOX"</span><span class="w">           </span><span class="c1"># postkasti kirjade arv (IMAP)</span>
@@ -6350,6 +6362,10 @@ sudo<span class="w"> </span>doveadm<span class="w"> </span>log<span class="w"> <
 </table>
 <p>Välise serveri testimiseks on veebitööriistad (nt mail-tester.com, MXToolbox), mis kontrollivad DNS-kirjeid, musti nimekirju ja allkirju.</p>
 <h2 id="268-varundus-ja-hooldus">26.8 Varundus ja hooldus<a class="headerlink" href="#268-varundus-ja-hooldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Varunda postkastid, seadistus, DKIM-võtmed ja sertifikaadid. Jälgi kirjade järjekorda (<code>postqueue -p</code>) ja kettaruumi.</p>
+</div>
 <p>Varunda (moodul 9):</p>
 <ul>
 <li>postkastid (<code>/home/*/Maildir</code>, virtuaalsete kasutajate korral <code>/var/vmail</code>);</li>

@@ -4818,17 +4818,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#hüperviisorite-võrdlus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hüperviisorite võrdlus
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -5922,17 +5911,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#hüperviisorite-võrdlus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Hüperviisorite võrdlus
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6259,8 +6237,16 @@
 <li>seadistab Proxmox Backup Serveri, varundab sinna virtuaalmasinaid ning taastab terve masina ja üksikud failid;</li>
 <li>paigaldab XCP-ng ja Xen Orchestra ning võrdleb seda Proxmoxiga.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="301-virtualiseerimise-alused">30.1 Virtualiseerimise alused<a class="headerlink" href="#301-virtualiseerimise-alused" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Hüperviisor</strong> käitab ühel füüsilisel serveril mitut eraldatud virtuaalmasinat. Tüüp 1 töötab otse riistvaral (Proxmox VE, XCP-ng, ESXi), tüüp 2 tavalise OS-i peal (VirtualBox). Protsessoril peab olema virtualiseerimise tugi (VT-x/AMD-V).</p>
+</div>
 <p><strong>Virtualiseerimine</strong> võimaldab ühel füüsilisel serveril (<strong>host</strong>) käitada mitut eraldatud operatsioonisüsteemi (<strong>külaline</strong>, <em>guest</em>). Seda teeb <strong>hüperviisor</strong>.</p>
 <table>
 <thead>
@@ -6337,7 +6323,8 @@ ls<span class="w"> </span>-l<span class="w"> </span>/dev/kvm<span class="w">    
 </tbody>
 </table>
 <p><strong>Paravirtualiseeritud</strong> seadmed (<strong>VirtIO</strong> KVM-is, Xeni PV-draiverid) on virtuaalmasinale „teadlikult virtuaalsed“ võrgu- ja kettakaardid, mis on palju kiiremad kui emuleeritud päris riistvara. Linux sisaldab VirtIO draivereid, Windows vajab eraldi draivereid.</p>
-<h3 id="hüperviisorite-võrdlus">Hüperviisorite võrdlus<a class="headerlink" href="#hüperviisorite-võrdlus" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Loe lähemalt: Hüperviisorite võrdlus</summary>
 <table>
 <thead>
 <tr>
@@ -6387,8 +6374,13 @@ ls<span class="w"> </span>-l<span class="w"> </span>/dev/kvm<span class="w">    
 </tbody>
 </table>
 <p>Broadcomi poolt VMware'i ostu järel (2023) muutusid VMware'i litsentsitingimused ja hinnad ning paljud asutused, sh koolid, on hakanud vaatama avatud alternatiive nagu Proxmox VE ja XCP-ng.</p>
+</details>
 <hr />
 <h2 id="302-kvm-ja-qemu-linuxis">30.2 KVM ja QEMU Linuxis<a class="headerlink" href="#302-kvm-ja-qemu-linuxis" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Linuxis teeb virtualiseerimise <strong>KVM</strong> (kerneli moodul) koos <strong>QEMU</strong>-ga (emuleerib seadmeid), haldust lihtsustab <strong>libvirt</strong> (<code>virsh</code>, <code>virt-manager</code>). Proxmox kasutab samu komponente.</p>
+</div>
 <p>Proxmoxi „kapoti all“ töötavad samad komponendid, mida saab kasutada igas Linuxis:</p>
 <pre class="mermaid"><code>flowchart TB
     A["virt-manager / virsh / Cockpit / Proxmoxi veebiliides"]
@@ -6456,6 +6448,10 @@ virsh<span class="w"> </span>console<span class="w"> </span>test1<span class="w"
 <p>Graafiliselt: <strong>virt-manager</strong> (töölaud) või <strong>Cockpit</strong> (<code>cockpit-machines</code>, veebiliides pordil 9090 - AlmaLinuxis levinud).</p>
 <hr />
 <h2 id="303-proxmox-ve">30.3 Proxmox VE<a class="headerlink" href="#303-proxmox-ve" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Proxmox VE</strong> on Debianil põhinev virtualiseerimisplatvorm: KVM-i virtuaalmasinad ja LXC konteinerid, salvestus (ZFS, Ceph), võrgu sillad, varundus (vzdump, Proxmox Backup Server), cloud-init mallid, õigused, API ja klaster - kõik ühes veebiliideses.</p>
+</div>
 <p><strong>Proxmox Virtual Environment</strong> on Debianil põhinev avatud lähtekoodiga virtualiseerimisplatvorm, mis ühendab ühte veebiliidesesse KVM-i virtuaalmasinad, <strong>LXC</strong> konteinerid, tarkvaralise salvestuse (ZFS, Ceph) ja võrgu, klastri, kõrge kättesaadavuse ning varundusvahendid. HKHK-s on kasutusel mitu Proxmoxi klastrit.</p>
 <table>
 <thead>
@@ -6853,6 +6849,10 @@ curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>
 </div>
 <hr />
 <h2 id="304-xcp-ng">30.4 XCP-ng<a class="headerlink" href="#304-xcp-ng" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>XCP-ng</strong> põhineb Xen hüperviisoril: VM-e haldab privilegeeritud domeen <strong>dom0</strong> ja käsurea tööriist <code>xe</code>, veebihaldus käib <strong>Xen Orchestra</strong>-ga. Külalistesse tuleb paigaldada Guest Tools.</p>
+</div>
 <p><strong>XCP-ng</strong> (<em>Xen Cloud Platform - next generation</em>) on Linuxi distributsioon, mis sisaldab <strong>Xen</strong> hüperviisorit ja <strong>XAPI</strong> haldusplatvormi töövalmis lahendusena. Projekt sündis pärast seda, kui Citrix lõpetas XenServeri tasuta avatud lähtekoodiga versiooni tarnimise.</p>
 <h3 id="xeni-ülesehitus">Xeni ülesehitus<a class="headerlink" href="#xeni-ülesehitus" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>flowchart TB
@@ -6918,6 +6918,10 @@ sudo<span class="w"> </span>./xo-install.sh<span class="w">          </span><spa
 
 <hr />
 <h2 id="305-proxmox-ve-või-xcp-ng">30.5 Proxmox VE või XCP-ng?<a class="headerlink" href="#305-proxmox-ve-või-xcp-ng" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Mõlemad on vabad ja tootmiskõlbulikud. Proxmox on Linuxi administraatorile tuttavam (Debian, LXC, ZFS sisse ehitatud); XCP-ng sobib Xeni ja VMware'i taustaga keskkondadesse.</p>
+</div>
 <table>
 <thead>
 <tr>

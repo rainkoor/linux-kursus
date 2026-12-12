@@ -4685,23 +4685,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="29.4 Tarkvara paigaldamine töölaual">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#levinud-alternatiivid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Levinud alternatiivid
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -5864,23 +5847,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="29.4 Tarkvara paigaldamine töölaual">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#levinud-alternatiivid" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Levinud alternatiivid
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -6128,8 +6094,16 @@
 <li>kasutab Kali Linuxit vastutustundlikult isoleeritud laboris;</li>
 <li>paigaldab ja kasutab WSL-i ning selgitab selle piiranguid.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="291-miks-töölaua-linux">29.1 Miks töölaua Linux?<a class="headerlink" href="#291-miks-töölaua-linux" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Linux on töölaual kasvanud mängude (Steam Deck), digitaalse suveräänsuse ja vanade arvutite tõttu. Administraatorile on töölaua Linux oluline, sest selle kasutajaid tuleb samuti toetada.</p>
+</div>
 <p>Serverites on Linux ammu valitsev operatsioonisüsteem. Töölaual on see olnud väike nišš, kuid viimastel aastatel on mitu suundumust Linuxi sinna tagasi toonud:</p>
 <ul>
 <li><strong>Mängud.</strong> Valve'i <strong>Steam Deck</strong> (2022) kasutab <strong>SteamOS</strong>-i - Arch Linuxil põhinevat distrot. Windowsi mängud töötavad seal ühilduvuskihi <strong>Proton</strong> abil. Steami riistvaraküsitluse järgi kasutas 2026. aasta oktoobris Linuxit ligikaudu 4% Steami kasutajatest ja neist umbes viiendik SteamOS-i - see on rohkem kui kunagi varem.</li>
@@ -6149,6 +6123,10 @@
 </div>
 <hr />
 <h2 id="292-töölaua-distrod">29.2 Töölaua distrod<a class="headerlink" href="#292-töölaua-distrod" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Levinumad töölaua distrod on Ubuntu, Linux Mint, Fedora, Debian ja Zorin OS; kasvavad <strong>muutumatud</strong> distrod (SteamOS, Fedora Silverblue), kus süsteem uueneb tervikuna. Enne paigaldust proovi distrot <strong>live-režiimis</strong>.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6231,6 +6209,10 @@
 <p>Töölaua paigaldus käib samamoodi nagu serveril (vt <a href="../lisad/paigaldus/">paigalduslisa</a>), lisaks pakub enamik distrosid <strong>live-režiimi</strong>: süsteemi saab enne paigaldust USB-mälupulgalt proovida.</p>
 <hr />
 <h2 id="293-graafiline-süsteem">29.3 Graafiline süsteem<a class="headerlink" href="#293-graafiline-süsteem" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaud koosneb kihtidest: kerneli graafikadraiverid, kuvaprotokoll (<strong>Wayland</strong> või vana X11), töölauakeskkond (GNOME, KDE Plasma, Xfce) ja rakendused. Sisselogimishaldur käivitub <code>graphical.target</code>-iga.</p>
+</div>
 <p>Linuxi töölaud koosneb mitmest vahetatavast kihist:</p>
 <pre class="mermaid"><code>flowchart TB
     A["rakendused&lt;br&gt;Firefox, LibreOffice, …"]
@@ -6307,6 +6289,10 @@ systemctl<span class="w"> </span>status<span class="w"> </span>gdm<span class="w
 
 <hr />
 <h2 id="294-tarkvara-paigaldamine-töölaual">29.4 Tarkvara paigaldamine töölaual<a class="headerlink" href="#294-tarkvara-paigaldamine-töölaual" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaual paigaldatakse tarkvara lisaks distro hoidlale <strong>Flatpakina</strong> (Flathub) või Snapina - need töötavad kõigis distrodes ja on liivakastis. Windowsi programmidele leidub sageli vaba alternatiiv.</p>
+</div>
 <p>Töölaual on lisaks distro hoidlale (moodul 4) levinud <strong>universaalsed paketid</strong>:</p>
 <table>
 <thead>
@@ -6367,7 +6353,8 @@ flatpak<span class="w"> </span>update
 flatpak<span class="w"> </span>uninstall<span class="w"> </span>--unused
 </code></pre></div>
 <p>Flatpaki rakenduse õigusi (failisüsteem, võrk, seadmed) saab vaadata ja muuta graafilise tööriistaga <strong>Flatseal</strong>.</p>
-<h3 id="levinud-alternatiivid">Levinud alternatiivid<a class="headerlink" href="#levinud-alternatiivid" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Loe lähemalt: Levinud alternatiivid</summary>
 <table>
 <thead>
 <tr>
@@ -6419,8 +6406,13 @@ flatpak<span class="w"> </span>uninstall<span class="w"> </span>--unused
 </tbody>
 </table>
 <p>Kui programmi Linuxi versiooni pole, aitab mõnikord <strong>Wine</strong> (Windowsi API ühilduvuskiht; graafiliselt Bottles, Lutris) või virtuaalmasin.</p>
+</details>
 <hr />
 <h2 id="295-mängud-steam-proton-ja-steamos">29.5 Mängud: Steam, Proton ja SteamOS<a class="headerlink" href="#295-mängud-steam-proton-ja-steamos" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Windowsi mängud töötavad Linuxis Valve'i ühilduvuskihiga <strong>Proton</strong> (Steamis sisse ehitatud). Kui hästi konkreetne mäng töötab, näitab ProtonDB; probleeme teevad petuvastusega mitmikmängud.</p>
+</div>
 <p><strong>Proton</strong> on Valve'i loodud Wine'il ja muudel vabadel komponentidel (DXVK, VKD3D - DirectX → Vulkan) põhinev ühilduvuskiht, mis on Steami kliendisse sisse ehitatud. Kasutaja jaoks näeb Windowsi mäng välja nagu Linuxi mäng.</p>
 <ul>
 <li>Steam Linuxil: Ubuntus <code>sudo apt install steam-installer</code> (või Flatpak <code>com.valvesoftware.Steam</code>); <em>Settings</em> → <em>Compatibility</em> → <em>Enable Steam Play for all other titles</em>.</li>
@@ -6431,6 +6423,10 @@ flatpak<span class="w"> </span>uninstall<span class="w"> </span>--unused
 <p><strong>SteamOS 3</strong> on muutumatu Arch-põhine distro: mängurežiim (Steam) ja töölauarežiim (KDE Plasma). Seda kasutavad Steam Deck, mõned teiste tootjate pihuarvutid ja Valve'i uued seadmed. Valve'i panus on parandanud ka Linuxi graafikadraivereid, KDE-d ja Wine'i, millest võidavad kõik töölaua kasutajad.</p>
 <hr />
 <h2 id="296-töölaua-haldus">29.6 Töölaua haldus<a class="headerlink" href="#296-töölaua-haldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölauda hallatakse samade vahenditega nagu serverit: kasutajad ja grupid, automaatsed uuendused, printerid (CUPS), varundus ja hetktõmmised (Timeshift). Eestis on oluline ID-kaardi tarkvara.</p>
+</div>
 <h3 id="kasutajad-ja-õigused">Kasutajad ja õigused<a class="headerlink" href="#kasutajad-ja-õigused" title="Permanent link">&para;</a></h3>
 <p>Graafilises seadete rakenduses loodud kasutajad on tavalised Linuxi kasutajad (moodul 3). Administraator on kasutaja, kes kuulub gruppi <code>sudo</code> (Ubuntu, Debian) või <code>wheel</code> (Fedora, AlmaLinux).</p>
 <h3 id="uuendused">Uuendused<a class="headerlink" href="#uuendused" title="Permanent link">&para;</a></h3>
@@ -6506,6 +6502,10 @@ pcsc_scan<span class="w">                     </span><span class="c1"># pakett p
 <p>Proxmoxis valitakse VM-ile graafikaadapter <em>Hardware</em> → <em>Display</em>: töölaua VM-ile sobib <strong>SPICE (qxl)</strong> või <strong>VirtIO-GPU</strong>.</p>
 <hr />
 <h2 id="297-distrode-erinevused-töölaual">29.7 Distrode erinevused töölaual<a class="headerlink" href="#297-distrode-erinevused-töölaual" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaual erinevad distrod peamiselt töölauakeskkonna, väljalasketsükli ja tarkvara paigaldamise poolest. Serverisse graafilist keskkonda ei paigaldata.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6554,6 +6554,10 @@ pcsc_scan<span class="w">                     </span><span class="c1"># pakett p
 </div>
 <hr />
 <h2 id="298-kali-linux">29.8 Kali Linux<a class="headerlink" href="#298-kali-linux" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Kali Linux</strong> on Debianil põhinev turvatestimise distro sadade tööriistadega. Kasuta seda <strong>ainult isoleeritud laborivõrgus</strong> ja ainult süsteemide vastu, mille testimiseks on sul luba.</p>
+</div>
 <p><strong>Kali Linux</strong> (arendaja OffSec) on Debian testing'ul põhinev distro <strong>turvatestimiseks ja digiekspertiisiks</strong>. Sellesse on eelnevalt paigaldatud sadu tööriistu:</p>
 <table>
 <thead>
@@ -6600,6 +6604,10 @@ pcsc_scan<span class="w">                     </span><span class="c1"># pakett p
 <p>Sarnane distro on <strong>Parrot Security OS</strong>.</p>
 <hr />
 <h2 id="299-wsl---linux-windowsis">29.9 WSL - Linux Windowsis<a class="headerlink" href="#299-wsl---linux-windowsis" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>WSL 2</strong> käitab päris Linuxi kernelit Windowsis kerges virtuaalmasinas. See sobib käsurea, skriptide ja arendamise õppimiseks, kuid mitte serverihalduse teemade jaoks, mis vajavad päris masinat (alglaadimine, kettad, võrk, tulemüür).</p>
+</div>
 <p><strong>WSL</strong> (<em>Windows Subsystem for Linux</em>) võimaldab käivitada Linuxi distrot otse Windowsis. Praegune versioon <strong>WSL 2</strong> käitab päris Linuxi kernelit kerges Hyper-V virtuaalmasinas, mis käivitub sekunditega ja jagab Windowsiga failisüsteemi, võrku ja kuva. WSL on alates 2025. aastast avatud lähtekoodiga.</p>
 <pre class="mermaid"><code>flowchart TD
     W["Windows 11"] --&gt; P["Windowsi programmid&lt;br&gt;PowerShell, VS Code, brauser"]

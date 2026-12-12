@@ -6113,8 +6113,16 @@
 <li>varundab ja taastab OPNsense'i seadistuse;</li>
 <li>kasutab FreeBSD käsurida ja võrdleb seda Linuxiga.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="241-miks-opnsense">24.1 Miks OPNsense?<a class="headerlink" href="#241-miks-opnsense" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>OPNsense on FreeBSD-l põhinev avatud lähtekoodiga tulemüür ja ruuter. Selles moodulis ehitame sellega <strong>isoleeritud laborivõrgu</strong>, mida saavad kasutada ka teised moodulid (DHCP, PXE, domeen), ning näeme, milline on BSD-süsteem Linuxiga võrreldes.</p>
+</div>
 <p>Seni oleme kõike teinud Linuxis. Selles moodulis kasutame <strong>BSD</strong>-põhist süsteemi, sest:</p>
 <ul>
 <li><strong>tulemüürid ja ruuterid</strong> on valdkond, kus BSD on väga levinud (OPNsense, pfSense) - neid kohtab koolides, väikeettevõtetes ja kodudes;</li>
@@ -6160,6 +6168,10 @@
 </table>
 <p>Mõlemad oskavad: tulemüür (pf), NAT, DHCP, DNS (Unbound), VPN (WireGuard, OpenVPN, IPsec), liikluse piiramine, VLAN-id, pistikprogrammid (nt IDS/IPS).</p>
 <h2 id="242-võrgu-ülesehitus">24.2 Võrgu ülesehitus<a class="headerlink" href="#242-võrgu-ülesehitus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>OPNsense'il on kaks liidest: <strong>WAN</strong> (kooli võrk või internet) ja <strong>LAN</strong> (isoleeritud laborivõrk). LAN-i masinad saavad internetti OPNsense'i kaudu (NAT) ega sega kooli võrku.</p>
+</div>
 <p>Tüüpiline OPNsense'i paigaldus jagab võrgu kaheks:</p>
 <pre class="mermaid"><code>flowchart TD
     I["Kooli võrk / internet"] --- W
@@ -6204,6 +6216,10 @@
 <p>Isoleeritud silla saab teha Proxmoxi sõlme <em>System</em> → <em>Network</em> → <em>Create</em> → <em>Linux Bridge</em>, jättes <em>Bridge ports</em> tühjaks. Klastris on mugavam <strong>SDN</strong> (<em>Datacenter</em> → <em>SDN</em>), kus VNet on kõigis sõlmedes sama nimega kättesaadav. Laborimasinate võrguliides ühendatakse samasse silda või VNet-i.</p>
 <p>VirtualBoxis: WAN - <em>Bridged Adapter</em>, LAN - <em>Internal Network</em>.</p>
 <h2 id="243-paigaldus">24.3 Paigaldus<a class="headerlink" href="#243-paigaldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Loo Proxmoxis kahe võrguliidesega VM, paigalda OPNsense konsoolist, määra liidesed (WAN <code>vtnet0</code>, LAN <code>vtnet1</code>) ja ava veebiliides LAN-i poolelt. Konsoolimenüü aitab, kui veebiliides ei ole kättesaadav.</p>
+</div>
 <h3 id="virtuaalmasin">Virtuaalmasin<a class="headerlink" href="#virtuaalmasin" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6287,6 +6303,10 @@
 <!-- PILT: ../pildid/m24-armatuurlaud.png | OPNsense'i veebiliidese armatuurlaud (*Lobby → Dashboard*) -->
 
 <h2 id="244-dhcp-ja-dns">24.4 DHCP ja DNS<a class="headerlink" href="#244-dhcp-ja-dns" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>OPNsense jagab LAN-is aadresse (vaikimisi <strong>Dnsmasq</strong>, alternatiiv Kea) ja lahendab nimesid <strong>Unbound</strong> DNS-iga. Staatilistele serveritele tee DHCP-s reserveeringud ja DNS-is kirjed.</p>
+</div>
 <h3 id="dhcp">DHCP<a class="headerlink" href="#dhcp" title="Permanent link">&para;</a></h3>
 <p>Uutes OPNsense'i versioonides on vaikimisi DHCP-server <strong>Dnsmasq</strong> (<em>Services</em> → <em>Dnsmasq DNS &amp; DHCP</em>). Alternatiiv on <strong>Kea</strong> (<em>Services</em> → <em>Kea DHCP</em>). Vanem <strong>ISC DHCP</strong> on aegunud ega saa enam turvaparandusi - vanemates juhendites näed seda menüüs <em>Services</em> → <em>ISC DHCPv4</em>.</p>
 <p>Olulised seaded (nimetused võivad versiooniti veidi erineda):</p>
@@ -6338,6 +6358,10 @@
 <li>võimaldab suunata kindla domeeni päringud teisele serverile (<em>Query Forwarding</em>) - nt <code>ad.lab.example</code> päringud domeenikontrollerile (moodul 28).</li>
 </ul>
 <h2 id="245-tulemüür">24.5 Tulemüür<a class="headerlink" href="#245-tulemüür" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Tulemüür põhineb FreeBSD <strong>pf</strong>-il: reeglid on <strong>liidese kaupa</strong>, kehtivad sisenevale liiklusele ja neid töödeldakse ülevalt alla - kehtib <strong>esimene sobiv</strong> reegel. <strong>Aliased</strong> teevad reeglid loetavaks, <strong>pordisuunamine</strong> (NAT) toob teenuse WAN-i poolelt kättesaadavaks.</p>
+</div>
 <p>OPNsense'i tulemüür põhineb FreeBSD-s <strong>pf</strong>-il (<em>packet filter</em>). Reegleid hallatakse veebiliideses <em>Firewall</em> → <em>Rules</em>.</p>
 <h3 id="kuidas-reegleid-töödeldakse">Kuidas reegleid töödeldakse<a class="headerlink" href="#kuidas-reegleid-töödeldakse" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6472,6 +6496,10 @@
 <li><em>Interfaces</em> → <em>Diagnostics</em> - ping, traceroute, pakettide püüdmine (<em>Packet Capture</em>), ARP-tabel, olekute tabel (<em>States</em>).</li>
 </ul>
 <h2 id="246-haldus">24.6 Haldus<a class="headerlink" href="#246-haldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kogu seadistus on ühes failis <code>/conf/config.xml</code> - selle allalaadimine on täielik varukoopia. Uuendused, kasutajad ja pistikprogrammid on menüüs <em>System</em>.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6509,6 +6537,10 @@
 <p>Kogu OPNsense'i seadistus on <strong>ühes XML-failis</strong> (<code>/conf/config.xml</code>). Selle allalaadimine on täielik varukoopia - uude masinasse paigaldades saab selle kohe importida.</p>
 <p>Proxmoxi jaoks paigalda pistikprogramm <strong><code>os-qemu-guest-agent</code></strong>.</p>
 <h2 id="247-freebsd-käsurida">24.7 FreeBSD käsurida<a class="headerlink" href="#247-freebsd-käsurida" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Konsoolimenüü punkt 8 avab FreeBSD kesta. Kasuta seda <strong>diagnostikaks</strong>, mitte seadistamiseks - käsitsi tehtud muudatused kirjutatakse veebiliidese seadistusest üle.</p>
+</div>
 <p>Konsoolimenüü punkt <strong>8</strong> avab FreeBSD kesta. OPNsense'i hallatakse tavaliselt veebiliidesest - <strong>käsitsi tehtud muudatused (nt failides <code>/etc</code>) kirjutatakse üle</strong>, sest süsteem genereerib seadistuse failist <code>config.xml</code>. Käsurida sobib aga suurepäraselt diagnostikaks ja BSD tundmaõppimiseks.</p>
 <table>
 <thead>
@@ -6593,6 +6625,10 @@
 </table>
 <p>Näed, et põhitööriistad (<code>ls</code>, <code>cd</code>, <code>grep</code>, <code>ps</code>, <code>top</code>, <code>tcpdump</code>, <code>ssh</code>) on samad, kuid süsteemi haldus (võrk, teenused, tulemüür, paketid) erineb.</p>
 <h2 id="248-turvalisus">24.8 Turvalisus<a class="headerlink" href="#248-turvalisus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Muuda vaikeparool, hoia veebiliides ainult LAN-is, ära ava haldusporte WAN-i poole, hoia süsteem uuendatud ja varunda seadistus enne iga suurt muudatust.</p>
+</div>
 <ul>
 <li>muuda juurkasutaja parool ja loo eraldi administraatorikasutaja;</li>
 <li>veebiliides peaks olema kättesaadav ainult LAN-ist (vaikimisi nii);</li>

@@ -4525,17 +4525,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#active-directory-või-openldap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Active Directory või OpenLDAP?
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -4729,17 +4718,6 @@
     <span class="md-ellipsis">
       
         Varundus
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#teine-domeenikontroller" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Teine domeenikontroller
       
     </span>
   </a>
@@ -6011,17 +5989,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#active-directory-või-openldap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Active Directory või OpenLDAP?
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -6215,17 +6182,6 @@
     <span class="md-ellipsis">
       
         Varundus
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#teine-domeenikontroller" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Teine domeenikontroller
       
     </span>
   </a>
@@ -6459,8 +6415,16 @@
 <li>liidab domeeniga Ubuntu ja AlmaLinuxi masina (realmd, SSSD) ning piirab sisselogimist ja <code>sudo</code> õigusi AD gruppide järgi;</li>
 <li>lahendab tüüpilisi probleeme (DNS, kellaaeg, Kerberos).</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="281-mis-on-active-directory">28.1 Mis on Active Directory?<a class="headerlink" href="#281-mis-on-active-directory" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Active Directory</strong> on Microsofti kataloogiteenus: LDAP + Kerberos + DNS + rühmapoliitika. <strong>Samba</strong> oskab olla täisväärtuslik AD domeenikontroller, mida Windowsi arvutid ei erista Windows Serverist.</p>
+</div>
 <p><strong>Active Directory (AD)</strong> on Microsofti kataloogiteenus, mis on enamiku asutuste (ka koolide) kasutajahalduse alus. AD ühendab mitu tehnoloogiat:</p>
 <table>
 <thead>
@@ -6543,7 +6507,8 @@
 </tr>
 </tbody>
 </table>
-<h3 id="active-directory-või-openldap">Active Directory või OpenLDAP?<a class="headerlink" href="#active-directory-või-openldap" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Loe lähemalt: Active Directory või OpenLDAP?</summary>
 <table>
 <thead>
 <tr>
@@ -6580,12 +6545,16 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition note">
-<p class="admonition-title">Märkus</p>
-<p>Kui keskkonnas on Windowsi arvutid, on AD peaaegu alati õige valik. Puhtalt Linuxi keskkonnas on lihtsam OpenLDAP või FreeIPA.</p>
-</div>
+<blockquote>
+<p><strong>Märkus:</strong> kui keskkonnas on Windowsi arvutid, on AD peaaegu alati õige valik. Puhtalt Linuxi keskkonnas on lihtsam OpenLDAP või FreeIPA.</p>
+</blockquote>
+</details>
 <hr />
 <h2 id="282-kerberos-lühidalt">28.2 Kerberos lühidalt<a class="headerlink" href="#282-kerberos-lühidalt" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Kerberos</strong> autendib piletitega: sisselogimisel saab kasutaja domeenikontrollerilt <strong>TGT</strong>, sellega küsib teenuste pileteid ja parool üle võrgu ei liigu. Kerberos nõuab, et <strong>kellad oleksid sünkroonis</strong> (alla 5 minuti) ja DNS töötaks.</p>
+</div>
 <p>Kerberos on autentimisprotokoll, kus usaldatav kolmas osapool (<strong>KDC</strong> - <em>Key Distribution Center</em>, AD-s on see domeenikontroller) annab välja <strong>pileteid</strong>:</p>
 <ol>
 <li>Kasutaja logib sisse; klient saab KDC-lt <strong>TGT</strong> (<em>Ticket Granting Ticket</em>) - „sissepääsupileti“, mis kehtib vaikimisi 10 tundi.</li>
@@ -6614,6 +6583,10 @@ kdestroy<span class="w">                             </span><span class="c1"># k
 </code></pre></div>
 <hr />
 <h2 id="283-planeerimine">28.3 Planeerimine<a class="headerlink" href="#283-planeerimine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Domeenikontroller on eraldi staatilise aadressiga masin ja domeeni oma DNS-server. Kasuta alamdomeeni (<code>ad.lab.example</code>), mitte <code>.local</code>-i, ja suuna teiste DNS-serverite domeenipäringud DC-le.</p>
+</div>
 <p>Laboris on domeenikontroller <strong>eraldi virtuaalmasin</strong>, sest DC peab ise olema DNS-server (port 53) ega tohi jagada masinat muude DNS- või DHCP-teenustega.</p>
 <table>
 <thead>
@@ -6662,6 +6635,10 @@ kdestroy<span class="w">                             </span><span class="c1"># k
 </div>
 <hr />
 <h2 id="284-domeenikontrolleri-paigaldus-debian">28.4 Domeenikontrolleri paigaldus (Debian)<a class="headerlink" href="#284-domeenikontrolleri-paigaldus-debian" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Seadista hostinimi, <code>/etc/hosts</code> ja staatiline IP, paigalda Samba AD paketid, loo domeen käsuga <code>samba-tool domain provision</code> ja käivita teenus <code>samba-ad-dc</code>. Kontrolli DNS-i SRV-kirjeid, Kerberost (<code>kinit</code>) ja kellaaega.</p>
+</div>
 <h3 id="ettevalmistus">Ettevalmistus<a class="headerlink" href="#ettevalmistus" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>dc1
 </code></pre></div>
@@ -6739,6 +6716,10 @@ sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</
 </code></pre></div>
 <hr />
 <h2 id="285-domeeni-haldus-samba-tool">28.5 Domeeni haldus: <code>samba-tool</code><a class="headerlink" href="#285-domeeni-haldus-samba-tool" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Domeeni hallatakse käsuga <strong><code>samba-tool</code></strong>: kasutajad, grupid, OU-d, paroolipoliitika, DNS-kirjed ja varundus. Teine domeenikontroller annab töökindluse.</p>
+</div>
 <h3 id="kasutajad">Kasutajad<a class="headerlink" href="#kasutajad" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>samba-tool<span class="w"> </span>user<span class="w"> </span>create<span class="w"> </span>mari<span class="w"> </span>--given-name<span class="o">=</span>Mari<span class="w"> </span>--surname<span class="o">=</span>Maasikas
 sudo<span class="w"> </span>samba-tool<span class="w"> </span>user<span class="w"> </span>list
@@ -6779,13 +6760,19 @@ sudo<span class="w"> </span>ldbsearch<span class="w"> </span>-H<span class="w"> 
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>samba-tool<span class="w"> </span>domain<span class="w"> </span>backup<span class="w"> </span>online<span class="w"> </span>--targetdir<span class="o">=</span>/srv/varu<span class="w"> </span>--server<span class="o">=</span>dc1<span class="w"> </span>-U<span class="w"> </span>administrator
 </code></pre></div>
 <p>Varukoopiast taastatakse käsuga <code>samba-tool domain backup restore</code>. Kuna Samba DC-de vahel SYSVOL-i ei replitseerita, varunda ka kataloog <code>/var/lib/samba/sysvol</code>.</p>
-<h3 id="teine-domeenikontroller">Teine domeenikontroller<a class="headerlink" href="#teine-domeenikontroller" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Loe lähemalt: Teine domeenikontroller</summary>
 <p>Teine DC liidetakse olemasolevasse domeeni (samad ettevalmistused, aga provisioning'u asemel):</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>samba-tool<span class="w"> </span>domain<span class="w"> </span>join<span class="w"> </span>ad.lab.example<span class="w"> </span>DC<span class="w"> </span>-U<span class="w"> </span>administrator<span class="w"> </span>--dns-backend<span class="o">=</span>SAMBA_INTERNAL
 </code></pre></div>
 <p>Kataloog ja DNS replitseeritakse automaatselt; kontrolli <code>samba-tool drs showrepl</code>.</p>
+</details>
 <hr />
 <h2 id="286-windowsi-klient">28.6 Windowsi klient<a class="headerlink" href="#286-windowsi-klient" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Windowsi klient vajab DNS-iks domeenikontrollerit, seejärel liidetakse see domeeniga süsteemi seadetest. Domeeni saab hallata Windowsist <strong>RSAT</strong>-tööriistadega ja seadistusi jagada <strong>rühmapoliitikaga</strong> (GPO).</p>
+</div>
 <ol>
 <li>Seadista Windowsi võrguliidese DNS-iks DC (<code>10.0.83.156</code>) või OPNsense, kui seal on Query Forwarding.</li>
 <li>
@@ -6826,6 +6813,10 @@ sudo<span class="w"> </span>ldbsearch<span class="w"> </span>-H<span class="w"> 
 
 <hr />
 <h2 id="287-linuxi-klient-realmd-ja-sssd">28.7 Linuxi klient: realmd ja SSSD<a class="headerlink" href="#287-linuxi-klient-realmd-ja-sssd" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Linuxi masin liidetakse domeeniga <strong><code>realm join</code></strong>-iga (realmd), kasutajad ja autentimise annab <strong>SSSD</strong> (<code>id_provider = ad</code>). Eeldused: DNS leiab DC SRV-kirjed ja kell on sünkroonis. Sisselogimist piirab <code>realm permit</code>, <code>sudo</code> õigused antakse AD grupile.</p>
+</div>
 <p><strong>realmd</strong> avastab domeeni ja liidab masina sellega (loob arvutikonto, Kerberose võtmefaili <code>/etc/krb5.keytab</code> ja SSSD seadistuse). <strong>SSSD</strong> teeb seejärel sama mis moodulis 27: annab NSS-ile ja PAM-ile kasutajad ning autendib, aga <code>id_provider = ad</code>.</p>
 <h3 id="ettevalmistus-kõik-distrod">Ettevalmistus (kõik distrod)<a class="headerlink" href="#ettevalmistus-kõik-distrod" title="Permanent link">&para;</a></h3>
 <ul>
@@ -6922,6 +6913,10 @@ sudo<span class="w"> </span>realm<span class="w"> </span>permit<span class="w"> 
 </code></pre></div>
 <hr />
 <h2 id="288-kui-on-olemas-windows-server-ad">28.8 Kui on olemas Windows Server AD<a class="headerlink" href="#288-kui-on-olemas-windows-server-ad" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kui asutuses on Windows Serveri domeenikontrollerid, liidetakse Linuxi kliendid <strong>täpselt samamoodi</strong> (realmd + SSSD). Erinevad ainult haldustööriistad ja DNS.</p>
+</div>
 <p>Paljudes asutustes (ka HKHK laborivõrgu IT25 plaanis) on domeenikontrollerid Windows Serverid (nt <code>AD1</code> ja <code>AD2</code>, mis pakuvad AD-d, DNS-i ja DHCP-d). Linuxi kliendi liitmine käib <strong>täpselt samamoodi</strong> nagu punktis 28.7 - realmd ja SSSD ei tee vahet, kas DC on Windows või Samba. Erinevused:</p>
 <ul>
 <li>DNS-iks on Windows Serveri DNS (sageli jagab selle DHCP);</li>
@@ -6931,6 +6926,10 @@ sudo<span class="w"> </span>realm<span class="w"> </span>permit<span class="w"> 
 <p>Samba AD DC on hea viis õppida AD-d ilma Windows Serveri litsentsita ja mõista, mis toimub „kapoti all“: LDAP, Kerberos ja DNS.</p>
 <hr />
 <h2 id="289-veaotsing">28.9 Veaotsing<a class="headerlink" href="#289-veaotsing" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Enamik probleeme on <strong>DNS</strong> (klient ei leia DC-d), <strong>kellaaeg</strong> (Kerberos) või <strong>SSSD vahemälu</strong>. Kontrolli järjest: <code>host -t SRV</code>, <code>timedatectl</code>, <code>kinit</code>, <code>realm list</code>, <code>id</code>, SSSD logid.</p>
+</div>
 <table>
 <thead>
 <tr>

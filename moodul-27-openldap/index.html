@@ -6118,8 +6118,16 @@
 <li>seadistab Linuxi kliendid autentima LDAP-ist SSSD abil;</li>
 <li>varundab ja taastab LDAP-kataloogi.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="271-miks-tsentraalne-autentimine">27.1 Miks tsentraalne autentimine?<a class="headerlink" href="#271-miks-tsentraalne-autentimine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kui masinaid ja kasutajaid on palju, hoitakse kasutajad <strong>ühes kataloogis</strong> (LDAP) ja kõik masinad küsivad neid sealt: üks kasutaja, üks parool, üks koht muudatusteks.</p>
+</div>
 <p>Moodulis 3 lõid kasutajad igasse masinasse eraldi (<code>/etc/passwd</code>). Kui sul on 3 serverit ja 5 kasutajat, on see talutav. Kui sul on 50 serverit ja 500 kasutajat (nt kool), tekivad probleemid:</p>
 <ul>
 <li>uus õppija tuleb luua igasse masinasse;</li>
@@ -6155,6 +6163,10 @@
 </tbody>
 </table>
 <h2 id="272-ldap-i-põhimõisted">27.2 LDAP-i põhimõisted<a class="headerlink" href="#272-ldap-i-põhimõisted" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>LDAP-kataloog on <strong>puu</strong>, kus iga kirje nimi on <strong>DN</strong> (nt <code>uid=mari,ou=People,dc=lab,dc=example</code>). Kirje tüübi ja väljad määravad <strong>objektiklassid</strong> ja <strong>atribuudid</strong>. Ühendus peab olema krüpteeritud (LDAPS 636 või StartTLS 389).</p>
+</div>
 <p><strong>LDAP</strong> (<em>Lightweight Directory Access Protocol</em>) on protokoll kataloogi andmete lugemiseks ja muutmiseks. Kataloog on <strong>puu</strong> (<em>DIT - Directory Information Tree</em>):</p>
 <div class="highlight"><pre><span></span><code>                    dc=lab,dc=example                 (juur, ehk base DN)
                    /                 \
@@ -6281,6 +6293,10 @@
 </table>
 <p><strong>Bind</strong> on LDAP-i sisselogimine: kasutaja tõendab end DN-i ja parooliga. <strong>Anonüümne bind</strong> (ilma kasutajata) võimaldab tavaliselt avalikku infot lugeda - paroolide räsisid mitte.</p>
 <h2 id="273-openldap-i-paigaldus">27.3 OpenLDAP-i paigaldus<a class="headerlink" href="#273-openldap-i-paigaldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>OpenLDAP-i server on <code>slapd</code>, tööriistad paketis <code>ldap-utils</code>. Algseadistus tehakse <code>dpkg-reconfigure slapd</code>-iga; serveri seadistus ise on kataloogis <code>cn=config</code> ja seda muudetakse LDIF-failide ja <code>ldapmodify</code>-ga.</p>
+</div>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>slapd<span class="w"> </span>ldap-utils
 sudo<span class="w"> </span>dpkg-reconfigure<span class="w"> </span>slapd
 </code></pre></div>
@@ -6333,6 +6349,10 @@ sudo<span class="w"> </span>ldapmodify<span class="w"> </span>-Y<span class="w">
 </code></pre></div>
 <p><code>-Y EXTERNAL</code> tähendab, et autentimine toimub operatsioonisüsteemi kasutaja järgi (juurkasutaja = kataloogi seadistuse haldur). Vanemates juhendites kasutatav fail <code>slapd.conf</code> on aegunud.</p>
 <h2 id="274-ldif-ja-kirjete-haldus">27.4 LDIF ja kirjete haldus<a class="headerlink" href="#274-ldif-ja-kirjete-haldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kirjed kirjeldatakse <strong>LDIF</strong>-vormingus ja lisatakse <code>ldapadd</code>-iga, otsitakse <code>ldapsearch</code>-iga, muudetakse <code>ldapmodify</code>-ga. Kasutajal on objektiklassid <code>inetOrgPerson</code> ja <code>posixAccount</code>, grupil <code>posixGroup</code>. <strong>ACL</strong>-id määravad, kes mida lugeda ja muuta tohib.</p>
+</div>
 <p><strong>LDIF</strong> (<em>LDAP Data Interchange Format</em>) on tekstivorming kirjete kirjeldamiseks. Kirjed eraldatakse tühja reaga.</p>
 <!-- PILT: ../pildid/m27-lam-kasutajad.png | LAM-i kasutajate loend (`ou=kasutajad`) -->
 
@@ -6447,6 +6467,10 @@ ldapdelete<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> <
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ldapsearch<span class="w"> </span>-Y<span class="w"> </span>EXTERNAL<span class="w"> </span>-H<span class="w"> </span>ldapi:///<span class="w"> </span>-b<span class="w"> </span><span class="nv">cn</span><span class="o">=</span>config<span class="w"> </span><span class="s2">"(olcDatabase={1}mdb)"</span><span class="w"> </span>olcAccess<span class="w"> </span>-LLL
 </code></pre></div>
 <h2 id="275-tls">27.5 TLS<a class="headerlink" href="#275-tls" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Lihtne bind saadab parooli avatekstina, seega lisa serverile <strong>TLS-sertifikaat</strong> (oma CA, moodul 17 või 33) ja lase klientidel CA-d usaldada.</p>
+</div>
 <p>LDAP-i lihtne bind saadab parooli <strong>avatekstina</strong>. Tootmises peab ühendus olema krüpteeritud.</p>
 <p>Sertifikaat luuakse nagu moodulis 17 (oma CA, SAN-iga serveri DNS-nimele, nt <code>debian1.lab.example</code>). Failid ja õigused:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/ldap/tls
@@ -6478,6 +6502,10 @@ TLS_CACERT /etc/ldap/tls/labori-ca.crt
 </code></pre></div>
 <p>LDAPS-i (port 636) jaoks lisa failis <code>/etc/default/slapd</code> reale <code>SLAPD_SERVICES</code> <code>ldaps:///</code> ja taaskäivita <code>slapd</code>.</p>
 <h2 id="276-ldap-account-manager">27.6 LDAP Account Manager<a class="headerlink" href="#276-ldap-account-manager" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>LAM</strong> on veebiliides kasutajate ja gruppide haldamiseks: jagab UID-numbreid, loob paroolide räsid ja impordib kasutajaid CSV-st. Muuda kohe vaikimisi peaparool.</p>
+</div>
 <p><strong>LAM</strong> (<em>LDAP Account Manager</em>) on PHP-põhine veebiliides kasutajate, gruppide ja paroolide haldamiseks. See jagab automaatselt UID- ja GID-numbreid, loob parooli räsid ja oskab hulgi importida (CSV).</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ldap-account-manager
 </code></pre></div>
@@ -6491,6 +6519,10 @@ TLS_CACERT /etc/ldap/tls/labori-ca.crt
 </ul>
 <p>LAM-i saab käivitada ka konteinerina (Docker/Podman, moodul 16) ja selle ette panna pöördpuhverserveri koos TLS-iga.</p>
 <h2 id="277-linuxi-kliendid-sssd">27.7 Linuxi kliendid: SSSD<a class="headerlink" href="#277-linuxi-kliendid-sssd" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>SSSD</strong> ühendab Linuxi kliendi kataloogiga: kasutajad ja grupid tulevad LDAP-ist, parool kontrollitakse LDAP-is ja vahemälu laseb sisse logida ka siis, kui server on korraks maas. Kodukataloogi loob esimesel sisselogimisel <code>pam_mkhomedir</code>.</p>
+</div>
 <p><strong>SSSD</strong> (<em>System Security Services Daemon</em>) ühendab Linuxi kataloogiteenusega: kasutajad ja grupid tulevad LDAP-ist (<code>getent passwd</code>, <code>id</code>), paroolid kontrollitakse LDAP-is ja SSSD hoiab vahemälu, et sisselogimine töötaks ka siis, kui server korraks kättesaamatu on.</p>
 <pre class="mermaid"><code>flowchart LR
     A["login, ssh"] --&gt; PAM --&gt; SSSD
@@ -6547,6 +6579,10 @@ journalctl<span class="w"> </span>-u<span class="w"> </span>sssd
 </code></pre></div>
 <p><code>getent passwd</code> ilma kasutajanimeta LDAP-i kasutajaid ei näita (<code>enumerate = false</code>), kuid nime järgi küsides näitab.</p>
 <h2 id="278-varundus-ja-taastamine">27.8 Varundus ja taastamine<a class="headerlink" href="#278-varundus-ja-taastamine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Varunda kataloog <code>slapcat</code>-iga eraldi seadistus (<code>-n 0</code>) ja andmed (<code>-n 1</code>); taasta <code>slapadd</code>-iga tühja andmebaasi.</p>
+</div>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>slapcat<span class="w"> </span>-n<span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>config.ldif<span class="w">        </span><span class="c1"># seadistus (cn=config)</span>
 sudo<span class="w"> </span>slapcat<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>andmed.ldif<span class="w">        </span><span class="c1"># andmed</span>
 </code></pre></div>

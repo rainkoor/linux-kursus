@@ -5975,8 +5975,16 @@
 <li>loob jaili ja käivitab selles teenuse;</li>
 <li>võrdleb FreeBSD ja Linuxi haldust.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="321-bsd-ja-freebsd">32.1 BSD ja FreeBSD<a class="headerlink" href="#321-bsd-ja-freebsd" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>FreeBSD</strong> on terviklik operatsioonisüsteem: kernel ja baassüsteem arendatakse koos, kolmanda osapoole tarkvara on eraldi (<code>/usr/local</code>). Sellel põhinevad OPNsense ja pfSense ning seda kasutavad näiteks Netflix ja Sony.</p>
+</div>
 <p><strong>BSD</strong> (<em>Berkeley Software Distribution</em>) sai alguse 1970. aastate lõpus California Berkeley ülikoolis UNIX-i täiendustena. Sellest on välja kasvanud mitu vaba operatsioonisüsteemi (ajalugu vt <a href="../lisad/distrod/#bsd-ja-linux">BSD ja Linux</a>):</p>
 <table>
 <thead>
@@ -6054,6 +6062,10 @@
 </table>
 <p><strong>Väljalasked.</strong> <em>RELEASE</em> versioonid (nt 15.1) on toetatud kindla aja; uuemaid toetatud versioone näed lehelt freebsd.org → <em>Releases</em>. Lisaks on arendusharud <em>STABLE</em> ja <em>CURRENT</em>. Lab kasutab viimast <em>RELEASE</em> versiooni.</p>
 <h2 id="322-paigaldus">32.2 Paigaldus<a class="headerlink" href="#322-paigaldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Paigaldaja <strong>bsdinstall</strong> on lühike tekstipõhine viisard; vali failisüsteemiks <strong>ZFS</strong>. Juurkasutajaks saavad <code>su -</code> abil ainult grupi <code>wheel</code> liikmed.</p>
+</div>
 <p>FreeBSD paigaldaja <strong>bsdinstall</strong> on tekstipõhine ja lühike. Proxmoxis: tüüp <em>Other</em>, ketas VirtIO SCSI, võrk VirtIO (FreeBSD-s <code>vtnet0</code>), 2 vCPU, 2 GiB RAM, 20 GiB ketas. Paigalduspilt <code>FreeBSD-15.x-RELEASE-amd64-disc1.iso</code> (download.freebsd.org).</p>
 <table>
 <thead>
@@ -6109,6 +6121,10 @@
 <!-- PILT: ../pildid/m32-bsdinstall-zfs.png | bsdinstall *ZFS Configuration* aken -->
 
 <h2 id="323-esimesed-sammud">32.3 Esimesed sammud<a class="headerlink" href="#323-esimesed-sammud" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Uuri süsteemi: <code>freebsd-version -kru</code> (versioon), <code>sysctl</code> (riistvara ja kerneli info), <code>top</code>, <code>ps</code>, <code>dmesg</code>. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (BSD tööriistad, mitte GNU).</p>
+</div>
 <div class="highlight"><pre><span></span><code>freebsd-version<span class="w"> </span>-kru<span class="w">     </span><span class="c1"># kerneli, töötava kerneli ja kasutajaruumi versioon</span>
 uname<span class="w"> </span>-a
 sysctl<span class="w"> </span>hw.model<span class="w"> </span>hw.ncpu<span class="w"> </span>hw.physmem
@@ -6122,6 +6138,10 @@ top
 <p><strong>Kest.</strong> Juurkasutaja ja uute kasutajate kest on <code>sh</code> (POSIX-kest, mitte bash). Bash on paigaldatav paketina ja asub <code>/usr/local/bin/bash</code> - seepärast kirjutatakse FreeBSD-s skriptide algusesse <code>#!/bin/sh</code> või <code>#!/usr/bin/env bash</code>, mitte <code>#!/bin/bash</code>.</p>
 <p><strong>Abi:</strong> <code>man hier</code> (kataloogide tähendus), <code>man rc.conf</code>, <code>man 7 security</code>, FreeBSD Handbook (docs.freebsd.org).</p>
 <h2 id="324-olulised-failid-ja-kataloogid">32.4 Olulised failid ja kataloogid<a class="headerlink" href="#324-olulised-failid-ja-kataloogid" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Peamine seadistusfail on <strong><code>/etc/rc.conf</code></strong> (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis <code>/usr/local</code>.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6173,6 +6193,10 @@ top
 </tbody>
 </table>
 <h2 id="325-tarkvara-ja-uuendused">32.5 Tarkvara ja uuendused<a class="headerlink" href="#325-tarkvara-ja-uuendused" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Lisatarkvara paigaldatakse <strong><code>pkg</code></strong>-iga, baassüsteemi turva- ja versiooniuuendused käivad <strong><code>freebsd-update</code></strong>-iga. Need on kaks eraldi asja.</p>
+</div>
 <h3 id="pkg---kolmanda-osapoole-paketid">pkg - kolmanda osapoole paketid<a class="headerlink" href="#pkg---kolmanda-osapoole-paketid" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>pkg<span class="w"> </span>bootstrap<span class="w"> </span>-y<span class="w">          </span><span class="c1"># esimesel korral paigaldab pkg enda</span>
 pkg<span class="w"> </span>update<span class="w">                </span><span class="c1"># värskenda pakettide loendit</span>
@@ -6201,6 +6225,10 @@ pkg<span class="w"> </span>upgrade<span class="w">               </span><span cl
 <p>Pärast uuendust kontrolli <code>freebsd-version -kru</code>. <strong>Enne põhiversiooni uuendust loe väljalaskemärkmeid</strong> (<em>Release Notes</em>) - seal on kirjas ka vajalikud eelparandused.</p>
 <p><strong>pkgbase.</strong> FreeBSD 15-s saab baassüsteemi paigaldada ka <strong>pakettidena</strong> (paigaldajas valik <em>Packages</em>). Siis uuendatakse kogu süsteem (baas ja lisatarkvara) käsuga <code>pkg upgrade</code> - sarnaselt Linuxi distrodega. See on uus viis ja muutub tulevikus tõenäoliselt peamiseks; laboris kasutame traditsioonilist paigaldust, mida enamik olemasolevaid servereid kasutab.</p>
 <h2 id="326-teenused-rcd-ja-rcconf">32.6 Teenused: rc.d ja rc.conf<a class="headerlink" href="#326-teenused-rcd-ja-rcconf" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>FreeBSD-s pole systemd-d: teenuseid käivitavad <strong>rc.d</strong> skriptid ja alglaadimisel lubatakse need failis <code>rc.conf</code> (<code>sysrc nginx_enable=YES</code>). Teenust juhitakse käsuga <code>service</code>.</p>
+</div>
 <p>FreeBSD-s pole systemd-d. Teenuste käivitusskriptid on kataloogides <code>/etc/rc.d/</code> (baassüsteem) ja <code>/usr/local/etc/rc.d/</code> (paketid). Teenus käivitub alglaadimisel, kui failis <code>/etc/rc.conf</code> on rida <code>&lt;teenus&gt;_enable="YES"</code>.</p>
 <div class="highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">nginx_enable</span><span class="o">=</span>YES<span class="w">          </span><span class="c1"># kirjuta rc.conf-i (turvalisem kui käsitsi muutmine)</span>
 sysrc<span class="w"> </span>-a<span class="w">                        </span><span class="c1"># kõik rc.conf seaded</span>
@@ -6247,6 +6275,10 @@ sysrc<span class="w"> </span>-x<span class="w"> </span>nginx_enable<span class="
 </table>
 <p>Logid kirjutab <strong>syslogd</strong> tekstifailidesse; logide rotatsiooni teeb <strong>newsyslog</strong> (<code>/etc/newsyslog.conf</code>, vasteks Linuxi <code>logrotate</code>). <strong>periodic</strong> käivitab igapäevased kontrollid (kettaruum, turvateated, sisselogimised) ja saadab tulemuse juurkasutaja postkasti (<code>mail</code> või <code>less /var/mail/root</code>).</p>
 <h2 id="327-kasutajad-ja-halduriõigused">32.7 Kasutajad ja halduriõigused<a class="headerlink" href="#327-kasutajad-ja-halduriõigused" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kasutajaid hallatakse käsuga <strong><code>pw</code></strong> (või interaktiivse <code>adduser</code>-iga). Halduriõigused annab grupp <strong><code>wheel</code></strong> (<code>su</code>) või paketist paigaldatud <code>doas</code>/<code>sudo</code>.</p>
+</div>
 <div class="highlight"><pre><span></span><code>adduser<span class="w">                          </span><span class="c1"># interaktiivne kasutaja loomine</span>
 pw<span class="w"> </span>groupadd<span class="w"> </span>opetajad<span class="w"> </span>-g<span class="w"> </span><span class="m">4000</span>
 pw<span class="w"> </span>useradd<span class="w"> </span>mari<span class="w"> </span>-m<span class="w"> </span>-s<span class="w"> </span>/bin/sh<span class="w"> </span>-G<span class="w"> </span>opetajad,wheel<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Mari Maasikas"</span>
@@ -6263,6 +6295,10 @@ id<span class="w"> </span>mari
 doas<span class="w"> </span>pkg<span class="w"> </span>update<span class="w">                  </span><span class="c1"># tavakasutajana</span>
 </code></pre></div>
 <h2 id="328-võrk">32.8 Võrk<a class="headerlink" href="#328-võrk" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Võrku vaadatakse ja seadistatakse ajutiselt <code>ifconfig</code>-iga, püsivalt failis <code>rc.conf</code>. Kuulavad pordid näitab <code>sockstat</code>.</p>
+</div>
 <div class="highlight"><pre><span></span><code>ifconfig<span class="w">                         </span><span class="c1"># liidesed (nagu ip a)</span>
 netstat<span class="w"> </span>-rn<span class="w">                      </span><span class="c1"># marsruudid (nagu ip r)</span>
 sockstat<span class="w"> </span>-4l<span class="w">                     </span><span class="c1"># kuulavad pordid (nagu ss -tlnp)</span>
@@ -6281,6 +6317,10 @@ service<span class="w"> </span>netif<span class="w"> </span>restart<span class="
 </div>
 <p>IPv6, VLAN (<code>vlans_vtnet0</code>), liitliides (<code>lagg</code>) ja sild (<code>bridge</code>) seadistatakse samuti <code>rc.conf</code>-is (vt <code>man rc.conf</code>).</p>
 <h2 id="329-zfs-ja-alglaadimiskeskkonnad">32.9 ZFS ja alglaadimiskeskkonnad<a class="headerlink" href="#329-zfs-ja-alglaadimiskeskkonnad" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>ZFS on FreeBSD-s esmaklassiline. <strong>Alglaadimiskeskkonnad</strong> (<code>bectl</code>) teevad süsteemist enne uuendust koopia, mille saab vea korral alglaadimisel valida.</p>
+</div>
 <p>FreeBSD on üks vanimaid ja küpsemaid ZFS-i platvorme (OpenZFS on mõlemas sama, vt moodul 12). Paigaldaja <em>Auto (ZFS)</em> loob kogumi <code>zroot</code> ja andmekogumid:</p>
 <div class="highlight"><pre><span></span><code>zfs<span class="w"> </span>list
 <span class="c1"># zroot/ROOT/default   - juurfailisüsteem (aktiivne alglaadimiskeskkond)</span>
@@ -6301,6 +6341,10 @@ bectl<span class="w"> </span>destroy<span class="w"> </span>vana-keskkond<span c
 <!-- PILT: ../pildid/m32-alglaadija-be.png | FreeBSD alglaadija menüü, *Boot Environments* valik -->
 
 <h2 id="3210-tulemüür-pf">32.10 Tulemüür pf<a class="headerlink" href="#3210-tulemüür-pf" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>pf</strong> on OpenBSD-st pärit tulemüür (sama, mis OPNsense'is). Reeglid on failis <code>/etc/pf.conf</code>; erinevalt nftables-ist kehtib <strong>viimane sobiv</strong> reegel, kui ei kasutata võtmesõna <code>quick</code>.</p>
+</div>
 <p><strong>pf</strong> (<em>packet filter</em>) pärineb OpenBSD-st ja on sama tulemüür, mida kasutab OPNsense (moodul 24). Reeglid on failis <code>/etc/pf.conf</code>. Erinevalt <code>nftables</code>-ist kehtib pf-is <strong>viimane sobiv reegel</strong>, kui reeglil pole võtmesõna <code>quick</code>.</p>
 <div class="highlight"><pre><span></span><code># /etc/pf.conf
 ext_if = "vtnet0"
@@ -6332,6 +6376,10 @@ pfctl<span class="w"> </span>-f<span class="w"> </span>/etc/pf.conf<span class="
 <p><strong>Lülita pf esimest korda sisse Proxmoxi konsoolist.</strong> Olemasoleva SSH-ühenduse pakettidel pole pf-i olekutabelis kirjet ja <code>block in all</code> võib seansi katkestada. Turvanõks kaugtööks: <code>pfctl -f /etc/pf.conf; sleep 60; pfctl -d</code> - kui sa ühendust ei kaota, katkesta <code>sleep</code> (Ctrl+C) enne tulemüüri väljalülitamist.</p>
 </div>
 <h2 id="3211-jailid">32.11 Jailid<a class="headerlink" href="#3211-jailid" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Jail</strong> on isoleeritud keskkond oma failisüsteemi, IP-aadressi, kasutajate ja protsessidega, kuid sama kerneliga - FreeBSD vaste Linuxi konteineritele.</p>
+</div>
 <p><strong>Jail</strong> on FreeBSD isoleeritud keskkond (aastast 2000 - üks konteinerite eelkäijaid). See sündis <code>chroot</code>-i (moodul 16) täiendusena: <code>chroot</code> eraldab ainult failisüsteemi, jail lisab eraldi protsessid, võrgu ja kasutajad. Jailil on oma failisüsteemi juur, oma IP-aadress, oma kasutajad ja protsessid, kuid <strong>sama kernel</strong>. Jaili protsessid ei näe hosti ega teiste jailide protsesse. Jailis töötab tavaliselt üks teenus (veebiserver, andmebaas).</p>
 <pre class="mermaid"><code>flowchart TB
     subgraph H ["FreeBSD host - üks kernel"]
@@ -6401,6 +6449,10 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
 </code></pre></div>
 <p>Jaili uuendatakse nagu tavalist süsteemi (<code>freebsd-update -b /usr/local/jails/www …</code>, <code>pkg -j www upgrade</code>) ja see on ZFS-i andmekogum - hetktõmmis enne muudatust annab kiire tagasivõtu. Suurema hulga jailide puhul kasuta haldurit (nt <strong>Bastille</strong>: <code>bastille create</code>, <code>bastille pkg</code>, mallid).</p>
 <h2 id="3212-freebsd-ja-linux-halduse-kokkuvõte">32.12 FreeBSD ja Linux: halduse kokkuvõte<a class="headerlink" href="#3212-freebsd-ja-linux-halduse-kokkuvõte" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kokkuvõttev tabel: millise käsu või failiga teeb sama haldustoimingu Debianis, AlmaLinuxis ja FreeBSD-s.</p>
+</div>
 <table>
 <thead>
 <tr>

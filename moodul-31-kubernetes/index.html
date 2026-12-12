@@ -6265,8 +6265,16 @@
 <li>paigaldab rakenduse Helmiga;</li>
 <li>hooldab klastrit (sõlme tühjendamine, uuendamine, varundus) ning kirjeldab kõrge kättesaadavuse ja GitOps-i põhimõtteid.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+</div>
 <hr />
 <h2 id="311-miks-orkestreerimine">31.1 Miks orkestreerimine?<a class="headerlink" href="#311-miks-orkestreerimine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kubernetes käitab konteinereid <strong>mitmes serveris</strong> korraga: paigutab need, taaskäivitab rikke korral ja uuendab katkestuseta. Väheste teenuste jaoks on Compose või Quadlet (moodul 16) lihtsam.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -6310,6 +6318,10 @@
 </table>
 <p><strong>Millal Kubernetest ei ole vaja?</strong> Kui sul on paar teenust ühes või kahes serveris, on Compose või Quadlet (moodul 16) koos varundusega <strong>lihtsam, odavam ja töökindlam</strong> - Kubernetes lisab palju liikuvaid osi, mida tuleb õppida, jälgida ja uuendada. Kubernetes tasub end ära, kui teenuseid ja servereid on palju, rakendusi uuendatakse tihti või on vaja kõrget kättesaadavust. Paljud ettevõtted kasutavad seda ka seetõttu, et see on kujunenud <strong>ühtseks liideseks</strong> kõigi pilveplatvormide vahel.</p>
 <h2 id="312-kubernetese-ülesehitus">31.2 Kubernetese ülesehitus<a class="headerlink" href="#312-kubernetese-ülesehitus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Klastril on <strong>juhtkiht</strong> (API-server, etcd, ajastaja, kontrollerid) ja <strong>sõlmed</strong>, kus töötavad podid. Sina kirjeldad soovitud oleku (YAML-manifest) ja Kubernetes hoiab seda. Põhiobjektid on Pod, Deployment, Service, Ingress, ConfigMap, Secret ja PVC.</p>
+</div>
 <pre class="mermaid"><code>flowchart TB
     U["kubectl (sina)"] -- HTTPS --&gt; API
     subgraph CP ["juhtkiht (control plane)"]
@@ -6413,6 +6425,10 @@
 </tbody>
 </table>
 <h2 id="313-kubernetese-distributsioonid">31.3 Kubernetese distributsioonid<a class="headerlink" href="#313-kubernetese-distributsioonid" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kubernetesest on palju distributsioone. Kursusel kasutame <strong>k3s</strong>-i: väike, ühe binaarfailiga, päris mitmesõlmeline klaster, mis sobib laborisse ja servaseadmetesse.</p>
+</div>
 <p>Kubernetes on avatud lähtekoodiga projekt (CNCF), mille põhjal on tehtud palju distributsioone - sarnaselt Linuxi kerneli ja Linuxi distrodega.</p>
 <table>
 <thead>
@@ -6496,6 +6512,10 @@
 </ul>
 <p><strong>minikube või kind</strong> sobivad iseõppijale, kellel on ainult üks arvuti (ka Windows koos WSL-iga, moodul 29): <code>minikube start</code> loob klastri mõne minutiga ja kõik selle mooduli <code>kubectl</code> harjutused (24.5–24.9) töötavad ka seal. Mitme sõlme ja hoolduse harjutusi (24.4, 24.11) seal teha ei saa.</p>
 <h2 id="314-k3s-klastri-paigaldus">31.4 k3s klastri paigaldus<a class="headerlink" href="#314-k3s-klastri-paigaldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>K3s paigaldatakse ühe skriptiga: esimene masin on <strong>server</strong>, teised liituvad <strong>agentidena</strong> serveri tokeniga. Kaasas on containerd, Flannel, CoreDNS, Traefik ja kohalik salvestus. Tulemüüris peavad olema avatud klastri pordid.</p>
+</div>
 <p>Laboris on kolm Debiani masinat:</p>
 <table>
 <thead>
@@ -6642,6 +6662,10 @@ systemctl<span class="w"> </span>status<span class="w"> </span>k3s-agent
 </table>
 <p>Debianis pole tulemüür vaikimisi sees. Kui kasutad <code>ufw</code>-d (moodul 7), luba lisaks portidele ka podi- ja teenusevõrk: <code>sudo ufw allow from 10.42.0.0/16</code> ja <code>sudo ufw allow from 10.43.0.0/16</code>. AlmaLinuxis soovitab k3s-i dokumentatsioon firewalld välja lülitada või lisada podi- ja teenusevõrk tsooni <code>trusted</code> (<code>firewall-cmd --permanent --zone=trusted --add-source=10.42.0.0/16</code> jne).</p>
 <h2 id="315-kubectl-ja-esimene-rakendus">31.5 kubectl ja esimene rakendus<a class="headerlink" href="#315-kubectl-ja-esimene-rakendus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><code>kubectl</code> on klastri haldustööriist (<code>get</code>, <code>describe</code>, <code>logs</code>, <code>apply</code>). Rakendus kirjeldatakse <strong>Deploymentina</strong> (mitu podi) ja tehakse kättesaadavaks <strong>Service</strong>-iga.</p>
+</div>
 <h3 id="kubectl-põhikäsud">kubectl põhikäsud<a class="headerlink" href="#kubectl-põhikäsud" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6786,6 +6810,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> <
 <p>Veebirakendused avatakse väljapoole tavaliselt <strong>Ingressi</strong> kaudu (punkt 31.8).</p>
 <p><strong>Isetervenemine:</strong> kustuta üks pod (<code>kubectl delete pod &lt;nimi&gt; -n kool</code>) - Deployment loob kohe uue, sest soovitud olek on 3 koopiat.</p>
 <h2 id="316-skaleerimine-uuendused-ja-tagasivõtt">31.6 Skaleerimine, uuendused ja tagasivõtt<a class="headerlink" href="#316-skaleerimine-uuendused-ja-tagasivõtt" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><code>kubectl scale</code> muudab podide arvu, <code>kubectl set image</code> uuendab rakendust järk-järgult katkestuseta ja <code>kubectl rollout undo</code> võtab uuenduse tagasi.</p>
+</div>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>scale<span class="w"> </span>deployment<span class="w"> </span>kool<span class="w"> </span>-n<span class="w"> </span>kool<span class="w"> </span>--replicas<span class="o">=</span><span class="m">5</span>
 kubectl<span class="w"> </span><span class="nb">set</span><span class="w"> </span>image<span class="w"> </span>deployment/kool<span class="w"> </span><span class="nv">veeb</span><span class="o">=</span>docker.io/library/nginx:1.28-alpine<span class="w"> </span>-n<span class="w"> </span>kool
 kubectl<span class="w"> </span>rollout<span class="w"> </span>status<span class="w"> </span>deployment/kool<span class="w"> </span>-n<span class="w"> </span>kool<span class="w">     </span><span class="c1"># jälgi uuendust</span>
@@ -6796,6 +6824,10 @@ kubectl<span class="w"> </span>rollout<span class="w"> </span>undo<span class="w
 <p>Püsivalt muudetakse ikka <strong>manifesti</strong> (pilt, koopiate arv) ja tehakse <code>kubectl apply</code> - nii on Gitis alati tegelik olek. <code>kubectl scale</code> ja <code>set image</code> sobivad katsetamiseks ja hädaolukorda.</p>
 <p><strong>Ressursid:</strong> <code>requests</code> on garanteeritud osa, mille järgi ajastaja valib sõlme; <code>limits</code> on ülempiir (cgroup, moodul 5). Mälupiirangu ületamisel tapab kernel konteineri (<code>OOMKilled</code> väljundis <code>kubectl describe pod</code>).</p>
 <h2 id="317-seadistus-ja-saladused-configmap-ja-secret">31.7 Seadistus ja saladused: ConfigMap ja Secret<a class="headerlink" href="#317-seadistus-ja-saladused-configmap-ja-secret" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>ConfigMap</strong> hoiab seadistust, <strong>Secret</strong> paroole ja võtmeid; mõlemad antakse podile failina või keskkonnamuutujana. Secret on vaikimisi ainult base64-kodeeritud, mitte krüpteeritud - ära pane seda Gitti avatekstina.</p>
+</div>
 <p><strong>ConfigMap</strong> hoiab seadistust, mille saab podile anda failina või keskkonnamuutujana:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ConfigMap</span>
@@ -6839,6 +6871,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <p><strong>Secret ei ole krüpteeritud</strong> - väärtus on ainult base64-kodeeritud ja seda näeb igaüks, kellel on õigus Secret'eid lugeda. Kaitse tuleb õigustest (RBAC) ja andmebaasi krüpteerimisest (k3s: <code>secrets-encryption: true</code>). Secret'eid <strong>ei panda Giti</strong> avatekstina - selleks on vahendid nagu Sealed Secrets, SOPS või External Secrets (sarnaselt Ansible Vaultiga, moodul 25).</p>
 </div>
 <h2 id="318-väljast-ligipääs-ingress-ja-tls">31.8 Väljast ligipääs: Ingress ja TLS<a class="headerlink" href="#318-väljast-ligipääs-ingress-ja-tls" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Ingress</strong> suunab nime ja tee järgi päringud teenustele; k3s-is teeb seda Traefik pordil 80 ja 443. TLS-i jaoks pane sertifikaat Secret'iks või kasuta cert-manageri.</p>
+</div>
 <p><strong>Ingress</strong> kirjeldab, milline nimi ja tee suunatakse millisele teenusele. Seda täidab <strong>Ingressi kontroller</strong> - k3s-is Traefik (moodul 17), mis kuulab kõigil sõlmedel porte 80 ja 443.</p>
 <p>Päringu teekond kliendist podini:</p>
 <pre class="mermaid"><code>flowchart LR
@@ -6880,6 +6916,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <p>Avalikus klastris hangib sertifikaate automaatselt <strong>cert-manager</strong> (Let's Encrypt ACME, moodul 17) - see on Kubernetese vaste certbotile.</p>
 </div>
 <h2 id="319-püsiandmed-persistentvolumeclaim">31.9 Püsiandmed: PersistentVolumeClaim<a class="headerlink" href="#319-püsiandmed-persistentvolumeclaim" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Podi failisüsteem kaob koos podiga. Püsivad andmed küsib pod <strong>PVC</strong>-ga ja <strong>StorageClass</strong> otsustab, kust ketas tuleb (k3s-is vaikimisi sõlme kohalik kataloog).</p>
+</div>
 <p>Konteineri failisüsteem kaob koos podiga. Andmed, mis peavad säilima (andmebaas, üleslaadimised), pannakse <strong>püsikettale</strong>. Pod küsib ketast <strong>PVC</strong>-ga ja <strong>StorageClass</strong> otsustab, kust see võetakse.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PersistentVolumeClaim</span>
@@ -6928,6 +6968,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 </table>
 <p>Andmebaase käivitatakse Kubernetesis tavaliselt <strong>StatefulSet</strong>-iga, mis annab igale podile püsiva nime ja oma ketta. Väiksemas asutuses on sageli mõistlikum hoida andmebaas eraldi VM-is (moodul 18) ja Kubernetesis ainult rakendusi.</p>
 <h2 id="3110-helm---kubernetese-pakihaldur">31.10 Helm - Kubernetese pakihaldur<a class="headerlink" href="#3110-helm---kubernetese-pakihaldur" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Helm</strong> on Kubernetese pakihaldur: rakendus pakitakse tabeliks (<em>chart</em>), mida paigaldatakse ja uuendatakse ühe käsuga ning seadistatakse failiga <code>values.yaml</code>.</p>
+</div>
 <p>Päris rakendus koosneb kümnetest manifestidest. <strong>Helm</strong> pakib need <strong>tabeliks</strong> (<em>chart</em>), mida saab paigaldada, seadistada ja uuendada ühe käsuga - nagu <code>apt</code> paketid (moodul 4).</p>
 <p>Helm on üks binaarfail; paigalda see ametliku juhendi järgi (helm.sh → <em>Docs</em> → <em>Installing Helm</em>), näiteks väljalaske failist:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">HELM</span><span class="o">=</span>v3.x.y<span class="w">        </span><span class="c1"># vaata viimast versiooni: github.com/helm/helm/releases</span>
@@ -6985,6 +7029,10 @@ kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> <
 <p>Usalda tabeleid nagu kolmanda osapoole hoidlaid (moodul 4): eelista projekti ametlikke tabeleid ja vaata enne paigaldust üle, mida need loovad (<code>helm template</code>).</p>
 </div>
 <h2 id="3111-klastri-haldus">31.11 Klastri haldus<a class="headerlink" href="#3111-klastri-haldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Sõlme hoolduseks tühjenda see (<code>kubectl drain</code>), uuenda k3s järk-järgult, varunda klastri olek (etcd hetktõmmis) ja manifestid, jälgi klastrit seiresüsteemiga. Kõrge kättesaadavus vajab kolme serversõlme.</p>
+</div>
 <h3 id="sõlme-hooldus">Sõlme hooldus<a class="headerlink" href="#sõlme-hooldus" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>cordon<span class="w"> </span>k3s2<span class="w">                                         </span><span class="c1"># uusi pode sinna ei paigutata</span>
 kubectl<span class="w"> </span>drain<span class="w"> </span>k3s2<span class="w"> </span>--ignore-daemonsets<span class="w"> </span>--delete-emptydir-data<span class="w">   </span><span class="c1"># vii podid mujale</span>
