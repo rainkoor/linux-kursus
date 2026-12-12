@@ -5305,6 +5305,147 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../moodul-33-sertifikaadikeskus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../moodul-33-sertifikaadikeskus/labor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../moodul-33-sertifikaadikeskus/enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -5771,12 +5912,20 @@
 <li>selgitab iSCSI põhimõtteid (sihtmärk, initsiaator, LUN, IQN);</li>
 <li>seadistab Linuxis iSCSI sihtmärgi ja ühendab selle Linuxi ning Windowsi initsiaatoriga.</li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
 <p><strong>Ainult oma laborivõrgus!</strong> PXE kasutab DHCP-d (moodul 20) ja mõjutab kõiki samas võrgus olevaid masinaid: võrgust käivituv arvuti võib kogemata sattuda paigaldajasse. Tee laboritöid ainult oma laborivõrgus, kus töötab sinu enda DHCP-server.</p>
 </div>
 <hr />
 <h2 id="221-pxe---alglaadimine-üle-võrgu">22.1 PXE - alglaadimine üle võrgu<a class="headerlink" href="#221-pxe---alglaadimine-üle-võrgu" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>PXE-ga käivitub arvuti võrgust: DHCP-server ütleb kliendile TFTP-serveri ja alglaadimisfaili nime, klient laadib selle alla ja käivitab. Koos vastustefailiga (kickstart, preseed, autoinstall) paigaldub Linux ilma ühegi küsimuseta. BIOS ja UEFI vajavad erinevat alglaadimisfaili.</p>
+</div>
 <p><strong>PXE</strong> (<em>Preboot eXecution Environment</em>) võimaldab arvutil käivituda ilma kõvaketta või USB-mäluta - alglaadimisprogramm laaditakse võrgust. Seda kasutatakse:</p>
 <ul>
 <li>operatsioonisüsteemide <strong>masspaigalduseks</strong> (klassiruum, ettevõte);</li>
@@ -5946,6 +6095,10 @@ tasksel tasksel/first multiselect standard, ssh-server
 <!-- PILT: ../pildid/m22-netbootxyz-menuu.png | netboot.xyz menüü võrgust alglaadimisel -->
 
 <h2 id="222-iscsi">22.2 iSCSI<a class="headerlink" href="#222-iscsi" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>ISCSI jagab võrgu kaudu <strong>plokkseadet</strong> (ketast), mitte faile. Server (<em>target</em>, Linuxis <code>targetcli</code>) jagab LUN-i, klient (<em>initiator</em>, Linuxis <code>iscsiadm</code>) näeb seda kohaliku kettana. Ühte LUN-i tohib tavalise failisüsteemiga kasutada korraga <strong>ainult üks</strong> klient.</p>
+</div>
 <p><strong>iSCSI</strong> (<em>Internet Small Computer System Interface</em>) jagab <strong>plokkseadmeid</strong> (kettaid) üle IP-võrgu. Erinevalt NFS-ist ja Sambast (failitasemel jagamine) näeb klient iSCSI ketast nagu oma kohalikku ketast - selle saab partitsioneerida, vormindada ja haakida.</p>
 <table>
 <thead>
