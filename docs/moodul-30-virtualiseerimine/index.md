@@ -21,9 +21,15 @@ Mooduli läbinud õppija:
 - seadistab Proxmox Backup Serveri, varundab sinna virtuaalmasinaid ning taastab terve masina ja üksikud failid;
 - paigaldab XCP-ng ja Xen Orchestra ning võrdleb seda Proxmoxiga.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 30.1 Virtualiseerimise alused
+
+> [!TIP]
+> **Lühidalt:** **Hüperviisor** käitab ühel füüsilisel serveril mitut eraldatud virtuaalmasinat. Tüüp 1 töötab otse riistvaral (Proxmox VE, XCP-ng, ESXi), tüüp 2 tavalise OS-i peal (VirtualBox). Protsessoril peab olema virtualiseerimise tugi (VT-x/AMD-V).
 
 **Virtualiseerimine** võimaldab ühel füüsilisel serveril (**host**) käitada mitut eraldatud operatsioonisüsteemi (**külaline**, *guest*). Seda teeb **hüperviisor**.
 
@@ -60,7 +66,8 @@ ls -l /dev/kvm                          # KVM on kasutatav
 
 **Paravirtualiseeritud** seadmed (**VirtIO** KVM-is, Xeni PV-draiverid) on virtuaalmasinale „teadlikult virtuaalsed“ võrgu- ja kettakaardid, mis on palju kiiremad kui emuleeritud päris riistvara. Linux sisaldab VirtIO draivereid, Windows vajab eraldi draivereid.
 
-### Hüperviisorite võrdlus
+<details>
+<summary>Loe lähemalt: Hüperviisorite võrdlus</summary>
 
 | | Proxmox VE | XCP-ng | VMware vSphere/ESXi | Microsoft Hyper-V |
 |---|---|---|---|---|
@@ -72,9 +79,14 @@ ls -l /dev/kvm                          # KVM on kasutatav
 
 Broadcomi poolt VMware'i ostu järel (2023) muutusid VMware'i litsentsitingimused ja hinnad ning paljud asutused, sh koolid, on hakanud vaatama avatud alternatiive nagu Proxmox VE ja XCP-ng.
 
+</details>
+
 ---
 
 ## 30.2 KVM ja QEMU Linuxis
+
+> [!TIP]
+> **Lühidalt:** Linuxis teeb virtualiseerimise **KVM** (kerneli moodul) koos **QEMU**-ga (emuleerib seadmeid), haldust lihtsustab **libvirt** (`virsh`, `virt-manager`). Proxmox kasutab samu komponente.
 
 Proxmoxi „kapoti all“ töötavad samad komponendid, mida saab kasutada igas Linuxis:
 
@@ -127,6 +139,9 @@ Graafiliselt: **virt-manager** (töölaud) või **Cockpit** (`cockpit-machines`,
 ---
 
 ## 30.3 Proxmox VE
+
+> [!TIP]
+> **Lühidalt:** **Proxmox VE** on Debianil põhinev virtualiseerimisplatvorm: KVM-i virtuaalmasinad ja LXC konteinerid, salvestus (ZFS, Ceph), võrgu sillad, varundus (vzdump, Proxmox Backup Server), cloud-init mallid, õigused, API ja klaster - kõik ühes veebiliideses.
 
 **Proxmox Virtual Environment** on Debianil põhinev avatud lähtekoodiga virtualiseerimisplatvorm, mis ühendab ühte veebiliidesesse KVM-i virtuaalmasinad, **LXC** konteinerid, tarkvaralise salvestuse (ZFS, Ceph) ja võrgu, klastri, kõrge kättesaadavuse ning varundusvahendid. HKHK-s on kasutusel mitu Proxmoxi klastrit.
 
@@ -470,6 +485,9 @@ Sõlme eemaldamine klastrist:
 
 ## 30.4 XCP-ng
 
+> [!TIP]
+> **Lühidalt:** **XCP-ng** põhineb Xen hüperviisoril: VM-e haldab privilegeeritud domeen **dom0** ja käsurea tööriist `xe`, veebihaldus käib **Xen Orchestra**-ga. Külalistesse tuleb paigaldada Guest Tools.
+
 **XCP-ng** (*Xen Cloud Platform - next generation*) on Linuxi distributsioon, mis sisaldab **Xen** hüperviisorit ja **XAPI** haldusplatvormi töövalmis lahendusena. Projekt sündis pärast seda, kui Citrix lõpetas XenServeri tasuta avatud lähtekoodiga versiooni tarnimise.
 
 ### Xeni ülesehitus
@@ -560,6 +578,9 @@ Pärast paigaldust ava `http(s)://<VM-i IP>`. Vaikimisi kasutaja on `admin@admin
 ---
 
 ## 30.5 Proxmox VE või XCP-ng?
+
+> [!TIP]
+> **Lühidalt:** Mõlemad on vabad ja tootmiskõlbulikud. Proxmox on Linuxi administraatorile tuttavam (Debian, LXC, ZFS sisse ehitatud); XCP-ng sobib Xeni ja VMware'i taustaga keskkondadesse.
 
 | | Proxmox VE | XCP-ng |
 |---|---|---|

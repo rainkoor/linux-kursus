@@ -22,9 +22,15 @@ Mooduli läbinud õppija:
 - seadistab Linuxi kliendid autentima LDAP-ist SSSD abil;
 - varundab ja taastab LDAP-kataloogi.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 27.1 Miks tsentraalne autentimine?
+
+> [!TIP]
+> **Lühidalt:** Kui masinaid ja kasutajaid on palju, hoitakse kasutajad **ühes kataloogis** (LDAP) ja kõik masinad küsivad neid sealt: üks kasutaja, üks parool, üks koht muudatusteks.
 
 Moodulis 3 lõid kasutajad igasse masinasse eraldi (`/etc/passwd`). Kui sul on 3 serverit ja 5 kasutajat, on see talutav. Kui sul on 50 serverit ja 500 kasutajat (nt kool), tekivad probleemid:
 
@@ -43,6 +49,9 @@ Moodulis 3 lõid kasutajad igasse masinasse eraldi (`/etc/passwd`). Kui sul on 3
 | lldap, Authentik, Keycloak | Kergemad või veebirakendustele suunatud lahendused |
 
 ## 27.2 LDAP-i põhimõisted
+
+> [!TIP]
+> **Lühidalt:** LDAP-kataloog on **puu**, kus iga kirje nimi on **DN** (nt `uid=mari,ou=People,dc=lab,dc=example`). Kirje tüübi ja väljad määravad **objektiklassid** ja **atribuudid**. Ühendus peab olema krüpteeritud (LDAPS 636 või StartTLS 389).
 
 **LDAP** (*Lightweight Directory Access Protocol*) on protokoll kataloogi andmete lugemiseks ja muutmiseks. Kataloog on **puu** (*DIT - Directory Information Tree*):
 
@@ -92,6 +101,9 @@ Linuxi kasutaja jaoks vajalikud objektiklassid: **`posixAccount`** (UID, GID, ko
 
 ## 27.3 OpenLDAP-i paigaldus
 
+> [!TIP]
+> **Lühidalt:** OpenLDAP-i server on `slapd`, tööriistad paketis `ldap-utils`. Algseadistus tehakse `dpkg-reconfigure slapd`-iga; serveri seadistus ise on kataloogis `cn=config` ja seda muudetakse LDIF-failide ja `ldapmodify`-ga.
+
 ```bash
 sudo apt install slapd ldap-utils
 sudo dpkg-reconfigure slapd
@@ -130,6 +142,9 @@ sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f muudatus.ldif
 `-Y EXTERNAL` tähendab, et autentimine toimub operatsioonisüsteemi kasutaja järgi (juurkasutaja = kataloogi seadistuse haldur). Vanemates juhendites kasutatav fail `slapd.conf` on aegunud.
 
 ## 27.4 LDIF ja kirjete haldus
+
+> [!TIP]
+> **Lühidalt:** Kirjed kirjeldatakse **LDIF**-vormingus ja lisatakse `ldapadd`-iga, otsitakse `ldapsearch`-iga, muudetakse `ldapmodify`-ga. Kasutajal on objektiklassid `inetOrgPerson` ja `posixAccount`, grupil `posixGroup`. **ACL**-id määravad, kes mida lugeda ja muuta tohib.
 
 **LDIF** (*LDAP Data Interchange Format*) on tekstivorming kirjete kirjeldamiseks. Kirjed eraldatakse tühja reaga.
 
@@ -247,6 +262,9 @@ sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b cn=config "(olcDatabase={1}mdb)" olc
 
 ## 27.5 TLS
 
+> [!TIP]
+> **Lühidalt:** Lihtne bind saadab parooli avatekstina, seega lisa serverile **TLS-sertifikaat** (oma CA, moodul 17 või 33) ja lase klientidel CA-d usaldada.
+
 LDAP-i lihtne bind saadab parooli **avatekstina**. Tootmises peab ühendus olema krüpteeritud.
 
 Sertifikaat luuakse nagu moodulis 17 (oma CA, SAN-iga serveri DNS-nimele, nt `debian1.lab.example`). Failid ja õigused:
@@ -294,6 +312,9 @@ LDAPS-i (port 636) jaoks lisa failis `/etc/default/slapd` reale `SLAPD_SERVICES`
 
 ## 27.6 LDAP Account Manager
 
+> [!TIP]
+> **Lühidalt:** **LAM** on veebiliides kasutajate ja gruppide haldamiseks: jagab UID-numbreid, loob paroolide räsid ja impordib kasutajaid CSV-st. Muuda kohe vaikimisi peaparool.
+
 **LAM** (*LDAP Account Manager*) on PHP-põhine veebiliides kasutajate, gruppide ja paroolide haldamiseks. See jagab automaatselt UID- ja GID-numbreid, loob parooli räsid ja oskab hulgi importida (CSV).
 
 ```bash
@@ -311,6 +332,9 @@ Veebiliides: `http://<server>/lam`. Esmalt seadista **LAM configuration** → **
 LAM-i saab käivitada ka konteinerina (Docker/Podman, moodul 16) ja selle ette panna pöördpuhverserveri koos TLS-iga.
 
 ## 27.7 Linuxi kliendid: SSSD
+
+> [!TIP]
+> **Lühidalt:** **SSSD** ühendab Linuxi kliendi kataloogiga: kasutajad ja grupid tulevad LDAP-ist, parool kontrollitakse LDAP-is ja vahemälu laseb sisse logida ka siis, kui server on korraks maas. Kodukataloogi loob esimesel sisselogimisel `pam_mkhomedir`.
 
 **SSSD** (*System Security Services Daemon*) ühendab Linuxi kataloogiteenusega: kasutajad ja grupid tulevad LDAP-ist (`getent passwd`, `id`), paroolid kontrollitakse LDAP-is ja SSSD hoiab vahemälu, et sisselogimine töötaks ka siis, kui server korraks kättesaamatu on.
 
@@ -387,6 +411,9 @@ journalctl -u sssd
 `getent passwd` ilma kasutajanimeta LDAP-i kasutajaid ei näita (`enumerate = false`), kuid nime järgi küsides näitab.
 
 ## 27.8 Varundus ja taastamine
+
+> [!TIP]
+> **Lühidalt:** Varunda kataloog `slapcat`-iga eraldi seadistus (`-n 0`) ja andmed (`-n 1`); taasta `slapadd`-iga tühja andmebaasi.
 
 ```bash
 sudo slapcat -n 0 > config.ldif        # seadistus (cn=config)

@@ -22,9 +22,15 @@ Mooduli läbinud õppija:
 - kasutab Kali Linuxit vastutustundlikult isoleeritud laboris;
 - paigaldab ja kasutab WSL-i ning selgitab selle piiranguid.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 29.1 Miks töölaua Linux?
+
+> [!TIP]
+> **Lühidalt:** Linux on töölaual kasvanud mängude (Steam Deck), digitaalse suveräänsuse ja vanade arvutite tõttu. Administraatorile on töölaua Linux oluline, sest selle kasutajaid tuleb samuti toetada.
 
 Serverites on Linux ammu valitsev operatsioonisüsteem. Töölaual on see olnud väike nišš, kuid viimastel aastatel on mitu suundumust Linuxi sinna tagasi toonud:
 
@@ -43,6 +49,9 @@ Serverites on Linux ammu valitsev operatsioonisüsteem. Töölaual on see olnud 
 ---
 
 ## 29.2 Töölaua distrod
+
+> [!TIP]
+> **Lühidalt:** Levinumad töölaua distrod on Ubuntu, Linux Mint, Fedora, Debian ja Zorin OS; kasvavad **muutumatud** distrod (SteamOS, Fedora Silverblue), kus süsteem uueneb tervikuna. Enne paigaldust proovi distrot **live-režiimis**.
 
 | Distro | Alus | Töölaud | Kellele |
 |---|---|---|---|
@@ -65,6 +74,9 @@ Töölaua paigaldus käib samamoodi nagu serveril (vt [paigalduslisa](../lisad/p
 ---
 
 ## 29.3 Graafiline süsteem
+
+> [!TIP]
+> **Lühidalt:** Töölaud koosneb kihtidest: kerneli graafikadraiverid, kuvaprotokoll (**Wayland** või vana X11), töölauakeskkond (GNOME, KDE Plasma, Xfce) ja rakendused. Sisselogimishaldur käivitub `graphical.target`-iga.
 
 Linuxi töölaud koosneb mitmest vahetatavast kihist:
 
@@ -108,6 +120,9 @@ Töölauakeskkondade võrdlus:
 
 ## 29.4 Tarkvara paigaldamine töölaual
 
+> [!TIP]
+> **Lühidalt:** Töölaual paigaldatakse tarkvara lisaks distro hoidlale **Flatpakina** (Flathub) või Snapina - need töötavad kõigis distrodes ja on liivakastis. Windowsi programmidele leidub sageli vaba alternatiiv.
+
 Töölaual on lisaks distro hoidlale (moodul 4) levinud **universaalsed paketid**:
 
 | | Distro hoidla (`apt`, `dnf`) | **Flatpak** (Flathub) | **Snap** (Snap Store) | **AppImage** |
@@ -133,7 +148,8 @@ flatpak uninstall --unused
 
 Flatpaki rakenduse õigusi (failisüsteem, võrk, seadmed) saab vaadata ja muuta graafilise tööriistaga **Flatseal**.
 
-### Levinud alternatiivid
+<details>
+<summary>Loe lähemalt: Levinud alternatiivid</summary>
 
 | Windowsis | Linuxis |
 |---|---|
@@ -150,9 +166,14 @@ Flatpaki rakenduse õigusi (failisüsteem, võrk, seadmed) saab vaadata ja muuta
 
 Kui programmi Linuxi versiooni pole, aitab mõnikord **Wine** (Windowsi API ühilduvuskiht; graafiliselt Bottles, Lutris) või virtuaalmasin.
 
+</details>
+
 ---
 
 ## 29.5 Mängud: Steam, Proton ja SteamOS
+
+> [!TIP]
+> **Lühidalt:** Windowsi mängud töötavad Linuxis Valve'i ühilduvuskihiga **Proton** (Steamis sisse ehitatud). Kui hästi konkreetne mäng töötab, näitab ProtonDB; probleeme teevad petuvastusega mitmikmängud.
 
 **Proton** on Valve'i loodud Wine'il ja muudel vabadel komponentidel (DXVK, VKD3D - DirectX → Vulkan) põhinev ühilduvuskiht, mis on Steami kliendisse sisse ehitatud. Kasutaja jaoks näeb Windowsi mäng välja nagu Linuxi mäng.
 
@@ -166,6 +187,9 @@ Kui programmi Linuxi versiooni pole, aitab mõnikord **Wine** (Windowsi API ühi
 ---
 
 ## 29.6 Töölaua haldus
+
+> [!TIP]
+> **Lühidalt:** Töölauda hallatakse samade vahenditega nagu serverit: kasutajad ja grupid, automaatsed uuendused, printerid (CUPS), varundus ja hetktõmmised (Timeshift). Eestis on oluline ID-kaardi tarkvara.
 
 ### Kasutajad ja õigused
 
@@ -236,6 +260,9 @@ Proxmoxis valitakse VM-ile graafikaadapter *Hardware* → *Display*: töölaua V
 
 ## 29.7 Distrode erinevused töölaual
 
+> [!TIP]
+> **Lühidalt:** Töölaual erinevad distrod peamiselt töölauakeskkonna, väljalasketsükli ja tarkvara paigaldamise poolest. Serverisse graafilist keskkonda ei paigaldata.
+
 | | Ubuntu Desktop | Debian | AlmaLinux / Fedora |
 |---|---|---|---|
 | Vaikimisi töölaud | GNOME (Ubuntu kohandustega) | paigaldusel valitav, vaikimisi GNOME | AlmaLinux: „Workstation“ / „Server with GUI“ (GNOME); Fedora Workstation |
@@ -250,6 +277,9 @@ Proxmoxis valitakse VM-ile graafikaadapter *Hardware* → *Display*: töölaua V
 ---
 
 ## 29.8 Kali Linux
+
+> [!TIP]
+> **Lühidalt:** **Kali Linux** on Debianil põhinev turvatestimise distro sadade tööriistadega. Kasuta seda **ainult isoleeritud laborivõrgus** ja ainult süsteemide vastu, mille testimiseks on sul luba.
 
 **Kali Linux** (arendaja OffSec) on Debian testing'ul põhinev distro **turvatestimiseks ja digiekspertiisiks**. Sellesse on eelnevalt paigaldatud sadu tööriistu:
 
@@ -276,6 +306,9 @@ Sarnane distro on **Parrot Security OS**.
 ---
 
 ## 29.9 WSL - Linux Windowsis
+
+> [!TIP]
+> **Lühidalt:** **WSL 2** käitab päris Linuxi kernelit Windowsis kerges virtuaalmasinas. See sobib käsurea, skriptide ja arendamise õppimiseks, kuid mitte serverihalduse teemade jaoks, mis vajavad päris masinat (alglaadimine, kettad, võrk, tulemüür).
 
 **WSL** (*Windows Subsystem for Linux*) võimaldab käivitada Linuxi distrot otse Windowsis. Praegune versioon **WSL 2** käitab päris Linuxi kernelit kerges Hyper-V virtuaalmasinas, mis käivitub sekunditega ja jagab Windowsiga failisüsteemi, võrku ja kuva. WSL on alates 2025. aastast avatud lähtekoodiga.
 

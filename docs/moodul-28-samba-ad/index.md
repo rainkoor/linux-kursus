@@ -21,9 +21,15 @@ Mooduli läbinud õppija:
 - liidab domeeniga Ubuntu ja AlmaLinuxi masina (realmd, SSSD) ning piirab sisselogimist ja `sudo` õigusi AD gruppide järgi;
 - lahendab tüüpilisi probleeme (DNS, kellaaeg, Kerberos).
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 28.1 Mis on Active Directory?
+
+> [!TIP]
+> **Lühidalt:** **Active Directory** on Microsofti kataloogiteenus: LDAP + Kerberos + DNS + rühmapoliitika. **Samba** oskab olla täisväärtuslik AD domeenikontroller, mida Windowsi arvutid ei erista Windows Serverist.
 
 **Active Directory (AD)** on Microsofti kataloogiteenus, mis on enamiku asutuste (ka koolide) kasutajahalduse alus. AD ühendab mitu tehnoloogiat:
 
@@ -56,7 +62,8 @@ Põhimõisted:
 | Funktsionaalne tase | uusim | kuni 2008 R2 (uuemad versioonid katsetamisel) |
 | Tüüpiline kasutus | suurettevõtted, Windowsi-keskne keskkond | väikeasutused, koolid, labor, Linuxi-keskne keskkond |
 
-### Active Directory või OpenLDAP?
+<details>
+<summary>Loe lähemalt: Active Directory või OpenLDAP?</summary>
 
 | | OpenLDAP (moodul 27) | Active Directory |
 |---|---|---|
@@ -66,12 +73,16 @@ Põhimõisted:
 | GPO | puudub | olemas |
 | Linuxi kliendid | SSSD (`id_provider = ldap`) | SSSD (`id_provider = ad`), realmd |
 
-> [!NOTE]
 > **Märkus:** kui keskkonnas on Windowsi arvutid, on AD peaaegu alati õige valik. Puhtalt Linuxi keskkonnas on lihtsam OpenLDAP või FreeIPA.
+
+</details>
 
 ---
 
 ## 28.2 Kerberos lühidalt
+
+> [!TIP]
+> **Lühidalt:** **Kerberos** autendib piletitega: sisselogimisel saab kasutaja domeenikontrollerilt **TGT**, sellega küsib teenuste pileteid ja parool üle võrgu ei liigu. Kerberos nõuab, et **kellad oleksid sünkroonis** (alla 5 minuti) ja DNS töötaks.
 
 Kerberos on autentimisprotokoll, kus usaldatav kolmas osapool (**KDC** - *Key Distribution Center*, AD-s on see domeenikontroller) annab välja **pileteid**:
 
@@ -108,6 +119,9 @@ kdestroy                             # kustuta piletid
 
 ## 28.3 Planeerimine
 
+> [!TIP]
+> **Lühidalt:** Domeenikontroller on eraldi staatilise aadressiga masin ja domeeni oma DNS-server. Kasuta alamdomeeni (`ad.lab.example`), mitte `.local`-i, ja suuna teiste DNS-serverite domeenipäringud DC-le.
+
 Laboris on domeenikontroller **eraldi virtuaalmasin**, sest DC peab ise olema DNS-server (port 53) ega tohi jagada masinat muude DNS- või DHCP-teenustega.
 
 | Seade | Väärtus näites |
@@ -132,6 +146,9 @@ Reeglid:
 ---
 
 ## 28.4 Domeenikontrolleri paigaldus (Debian)
+
+> [!TIP]
+> **Lühidalt:** Seadista hostinimi, `/etc/hosts` ja staatiline IP, paigalda Samba AD paketid, loo domeen käsuga `samba-tool domain provision` ja käivita teenus `samba-ad-dc`. Kontrolli DNS-i SRV-kirjeid, Kerberost (`kinit`) ja kellaaega.
 
 ### Ettevalmistus
 
@@ -250,6 +267,9 @@ sudo ufw enable
 
 ## 28.5 Domeeni haldus: `samba-tool`
 
+> [!TIP]
+> **Lühidalt:** Domeeni hallatakse käsuga **`samba-tool`**: kasutajad, grupid, OU-d, paroolipoliitika, DNS-kirjed ja varundus. Teine domeenikontroller annab töökindluse.
+
 ### Kasutajad
 
 ```bash
@@ -313,7 +333,8 @@ sudo samba-tool domain backup online --targetdir=/srv/varu --server=dc1 -U admin
 
 Varukoopiast taastatakse käsuga `samba-tool domain backup restore`. Kuna Samba DC-de vahel SYSVOL-i ei replitseerita, varunda ka kataloog `/var/lib/samba/sysvol`.
 
-### Teine domeenikontroller
+<details>
+<summary>Loe lähemalt: Teine domeenikontroller</summary>
 
 Teine DC liidetakse olemasolevasse domeeni (samad ettevalmistused, aga provisioning'u asemel):
 
@@ -323,9 +344,14 @@ sudo samba-tool domain join ad.lab.example DC -U administrator --dns-backend=SAM
 
 Kataloog ja DNS replitseeritakse automaatselt; kontrolli `samba-tool drs showrepl`.
 
+</details>
+
 ---
 
 ## 28.6 Windowsi klient
+
+> [!TIP]
+> **Lühidalt:** Windowsi klient vajab DNS-iks domeenikontrollerit, seejärel liidetakse see domeeniga süsteemi seadetest. Domeeni saab hallata Windowsist **RSAT**-tööriistadega ja seadistusi jagada **rühmapoliitikaga** (GPO).
 
 1. Seadista Windowsi võrguliidese DNS-iks DC (`10.0.83.156`) või OPNsense, kui seal on Query Forwarding.
 2. Kontrolli PowerShellis:
@@ -367,6 +393,9 @@ GPO-d salvestatakse DC kataloogi `/var/lib/samba/sysvol/ad.lab.example/Policies/
 ---
 
 ## 28.7 Linuxi klient: realmd ja SSSD
+
+> [!TIP]
+> **Lühidalt:** Linuxi masin liidetakse domeeniga **`realm join`**-iga (realmd), kasutajad ja autentimise annab **SSSD** (`id_provider = ad`). Eeldused: DNS leiab DC SRV-kirjed ja kell on sünkroonis. Sisselogimist piirab `realm permit`, `sudo` õigused antakse AD grupile.
 
 **realmd** avastab domeeni ja liidab masina sellega (loob arvutikonto, Kerberose võtmefaili `/etc/krb5.keytab` ja SSSD seadistuse). **SSSD** teeb seejärel sama mis moodulis 27: annab NSS-ile ja PAM-ile kasutajad ning autendib, aga `id_provider = ad`.
 
@@ -475,6 +504,9 @@ sudo realm leave ad.lab.example -U Administrator
 
 ## 28.8 Kui on olemas Windows Server AD
 
+> [!TIP]
+> **Lühidalt:** Kui asutuses on Windows Serveri domeenikontrollerid, liidetakse Linuxi kliendid **täpselt samamoodi** (realmd + SSSD). Erinevad ainult haldustööriistad ja DNS.
+
 Paljudes asutustes (ka HKHK laborivõrgu IT25 plaanis) on domeenikontrollerid Windows Serverid (nt `AD1` ja `AD2`, mis pakuvad AD-d, DNS-i ja DHCP-d). Linuxi kliendi liitmine käib **täpselt samamoodi** nagu punktis 28.7 - realmd ja SSSD ei tee vahet, kas DC on Windows või Samba. Erinevused:
 
 - DNS-iks on Windows Serveri DNS (sageli jagab selle DHCP);
@@ -486,6 +518,9 @@ Samba AD DC on hea viis õppida AD-d ilma Windows Serveri litsentsita ja mõista
 ---
 
 ## 28.9 Veaotsing
+
+> [!TIP]
+> **Lühidalt:** Enamik probleeme on **DNS** (klient ei leia DC-d), **kellaaeg** (Kerberos) või **SSSD vahemälu**. Kontrolli järjest: `host -t SRV`, `timedatectl`, `kinit`, `realm list`, `id`, SSSD logid.
 
 | Sümptom | Tõenäoline põhjus | Kontroll |
 |---|---|---|

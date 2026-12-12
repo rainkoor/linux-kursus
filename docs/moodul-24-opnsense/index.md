@@ -18,9 +18,15 @@ Mooduli läbinud õppija:
 - varundab ja taastab OPNsense'i seadistuse;
 - kasutab FreeBSD käsurida ja võrdleb seda Linuxiga.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 24.1 Miks OPNsense?
+
+> [!TIP]
+> **Lühidalt:** OPNsense on FreeBSD-l põhinev avatud lähtekoodiga tulemüür ja ruuter. Selles moodulis ehitame sellega **isoleeritud laborivõrgu**, mida saavad kasutada ka teised moodulid (DHCP, PXE, domeen), ning näeme, milline on BSD-süsteem Linuxiga võrreldes.
 
 Seni oleme kõike teinud Linuxis. Selles moodulis kasutame **BSD**-põhist süsteemi, sest:
 
@@ -41,6 +47,9 @@ Seni oleme kõike teinud Linuxis. Selles moodulis kasutame **BSD**-põhist süst
 Mõlemad oskavad: tulemüür (pf), NAT, DHCP, DNS (Unbound), VPN (WireGuard, OpenVPN, IPsec), liikluse piiramine, VLAN-id, pistikprogrammid (nt IDS/IPS).
 
 ## 24.2 Võrgu ülesehitus
+
+> [!TIP]
+> **Lühidalt:** OPNsense'il on kaks liidest: **WAN** (kooli võrk või internet) ja **LAN** (isoleeritud laborivõrk). LAN-i masinad saavad internetti OPNsense'i kaudu (NAT) ega sega kooli võrku.
 
 Tüüpiline OPNsense'i paigaldus jagab võrgu kaheks:
 
@@ -76,6 +85,9 @@ Isoleeritud silla saab teha Proxmoxi sõlme *System* → *Network* → *Create* 
 VirtualBoxis: WAN - *Bridged Adapter*, LAN - *Internal Network*.
 
 ## 24.3 Paigaldus
+
+> [!TIP]
+> **Lühidalt:** Loo Proxmoxis kahe võrguliidesega VM, paigalda OPNsense konsoolist, määra liidesed (WAN `vtnet0`, LAN `vtnet1`) ja ava veebiliides LAN-i poolelt. Konsoolimenüü aitab, kui veebiliides ei ole kättesaadav.
 
 ### Virtuaalmasin
 
@@ -142,6 +154,9 @@ Ava LAN-i võrgus olevast masinast brauseris `https://<LAN-aadress>` (nt `https:
 
 ## 24.4 DHCP ja DNS
 
+> [!TIP]
+> **Lühidalt:** OPNsense jagab LAN-is aadresse (vaikimisi **Dnsmasq**, alternatiiv Kea) ja lahendab nimesid **Unbound** DNS-iga. Staatilistele serveritele tee DHCP-s reserveeringud ja DNS-is kirjed.
+
 ### DHCP
 
 Uutes OPNsense'i versioonides on vaikimisi DHCP-server **Dnsmasq** (*Services* → *Dnsmasq DNS & DHCP*). Alternatiiv on **Kea** (*Services* → *Kea DHCP*). Vanem **ISC DHCP** on aegunud ega saa enam turvaparandusi - vanemates juhendites näed seda menüüs *Services* → *ISC DHCPv4*.
@@ -172,6 +187,9 @@ OPNsense kasutab DNS-i lahendajana **Unbound**-i (*Services* → *Unbound DNS*).
 - võimaldab suunata kindla domeeni päringud teisele serverile (*Query Forwarding*) - nt `ad.lab.example` päringud domeenikontrollerile (moodul 28).
 
 ## 24.5 Tulemüür
+
+> [!TIP]
+> **Lühidalt:** Tulemüür põhineb FreeBSD **pf**-il: reeglid on **liidese kaupa**, kehtivad sisenevale liiklusele ja neid töödeldakse ülevalt alla - kehtib **esimene sobiv** reegel. **Aliased** teevad reeglid loetavaks, **pordisuunamine** (NAT) toob teenuse WAN-i poolelt kättesaadavaks.
 
 OPNsense'i tulemüür põhineb FreeBSD-s **pf**-il (*packet filter*). Reegleid hallatakse veebiliideses *Firewall* → *Rules*.
 
@@ -240,6 +258,9 @@ Nüüd suunatakse ühendus `http://<WAN-aadress>:8080` sisevõrgu masina `alma` 
 
 ## 24.6 Haldus
 
+> [!TIP]
+> **Lühidalt:** Kogu seadistus on ühes failis `/conf/config.xml` - selle allalaadimine on täielik varukoopia. Uuendused, kasutajad ja pistikprogrammid on menüüs *System*.
+
 | Tegevus | Kus |
 |---|---|
 | Uuendused | *System* → *Firmware* → *Updates* (või konsoolis punkt 12) |
@@ -254,6 +275,9 @@ Kogu OPNsense'i seadistus on **ühes XML-failis** (`/conf/config.xml`). Selle al
 Proxmoxi jaoks paigalda pistikprogramm **`os-qemu-guest-agent`**.
 
 ## 24.7 FreeBSD käsurida
+
+> [!TIP]
+> **Lühidalt:** Konsoolimenüü punkt 8 avab FreeBSD kesta. Kasuta seda **diagnostikaks**, mitte seadistamiseks - käsitsi tehtud muudatused kirjutatakse veebiliidese seadistusest üle.
 
 Konsoolimenüü punkt **8** avab FreeBSD kesta. OPNsense'i hallatakse tavaliselt veebiliidesest - **käsitsi tehtud muudatused (nt failides `/etc`) kirjutatakse üle**, sest süsteem genereerib seadistuse failist `config.xml`. Käsurida sobib aga suurepäraselt diagnostikaks ja BSD tundmaõppimiseks.
 
@@ -277,6 +301,9 @@ Konsoolimenüü punkt **8** avab FreeBSD kesta. OPNsense'i hallatakse tavaliselt
 Näed, et põhitööriistad (`ls`, `cd`, `grep`, `ps`, `top`, `tcpdump`, `ssh`) on samad, kuid süsteemi haldus (võrk, teenused, tulemüür, paketid) erineb.
 
 ## 24.8 Turvalisus
+
+> [!TIP]
+> **Lühidalt:** Muuda vaikeparool, hoia veebiliides ainult LAN-is, ära ava haldusporte WAN-i poole, hoia süsteem uuendatud ja varunda seadistus enne iga suurt muudatust.
 
 - muuda juurkasutaja parool ja loo eraldi administraatorikasutaja;
 - veebiliides peaks olema kättesaadav ainult LAN-ist (vaikimisi nii);

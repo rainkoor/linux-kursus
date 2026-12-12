@@ -27,9 +27,15 @@ Mooduli läbinud õppija:
 - paigaldab rakenduse Helmiga;
 - hooldab klastrit (sõlme tühjendamine, uuendamine, varundus) ning kirjeldab kõrge kättesaadavuse ja GitOps-i põhimõtteid.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 31.1 Miks orkestreerimine?
+
+> [!TIP]
+> **Lühidalt:** Kubernetes käitab konteinereid **mitmes serveris** korraga: paigutab need, taaskäivitab rikke korral ja uuendab katkestuseta. Väheste teenuste jaoks on Compose või Quadlet (moodul 16) lihtsam.
 
 | Ülesanne | Üks masin (moodul 16) | Kubernetes |
 |---|---|---|
@@ -43,6 +49,9 @@ Mooduli läbinud õppija:
 **Millal Kubernetest ei ole vaja?** Kui sul on paar teenust ühes või kahes serveris, on Compose või Quadlet (moodul 16) koos varundusega **lihtsam, odavam ja töökindlam** - Kubernetes lisab palju liikuvaid osi, mida tuleb õppida, jälgida ja uuendada. Kubernetes tasub end ära, kui teenuseid ja servereid on palju, rakendusi uuendatakse tihti või on vaja kõrget kättesaadavust. Paljud ettevõtted kasutavad seda ka seetõttu, et see on kujunenud **ühtseks liideseks** kõigi pilveplatvormide vahel.
 
 ## 31.2 Kubernetese ülesehitus
+
+> [!TIP]
+> **Lühidalt:** Klastril on **juhtkiht** (API-server, etcd, ajastaja, kontrollerid) ja **sõlmed**, kus töötavad podid. Sina kirjeldad soovitud oleku (YAML-manifest) ja Kubernetes hoiab seda. Põhiobjektid on Pod, Deployment, Service, Ingress, ConfigMap, Secret ja PVC.
 
 ```mermaid
 flowchart TB
@@ -91,6 +100,9 @@ flowchart TB
 
 ## 31.3 Kubernetese distributsioonid
 
+> [!TIP]
+> **Lühidalt:** Kubernetesest on palju distributsioone. Kursusel kasutame **k3s**-i: väike, ühe binaarfailiga, päris mitmesõlmeline klaster, mis sobib laborisse ja servaseadmetesse.
+
 Kubernetes on avatud lähtekoodiga projekt (CNCF), mille põhjal on tehtud palju distributsioone - sarnaselt Linuxi kerneli ja Linuxi distrodega.
 
 | Distributsioon | Kellelt | Iseloomustus | Sobib |
@@ -118,6 +130,9 @@ minikube on hea vahend, kuid see on mõeldud **arendaja arvutisse**: üks sõlm,
 **minikube või kind** sobivad iseõppijale, kellel on ainult üks arvuti (ka Windows koos WSL-iga, moodul 29): `minikube start` loob klastri mõne minutiga ja kõik selle mooduli `kubectl` harjutused (24.5–24.9) töötavad ka seal. Mitme sõlme ja hoolduse harjutusi (24.4, 24.11) seal teha ei saa.
 
 ## 31.4 k3s klastri paigaldus
+
+> [!TIP]
+> **Lühidalt:** k3s paigaldatakse ühe skriptiga: esimene masin on **server**, teised liituvad **agentidena** serveri tokeniga. Kaasas on containerd, Flannel, CoreDNS, Traefik ja kohalik salvestus. Tulemüüris peavad olema avatud klastri pordid.
 
 Laboris on kolm Debiani masinat:
 
@@ -214,6 +229,9 @@ Iga komponendi saab välja lülitada (nt `disable: [traefik]` seadistusfailis), 
 Debianis pole tulemüür vaikimisi sees. Kui kasutad `ufw`-d (moodul 7), luba lisaks portidele ka podi- ja teenusevõrk: `sudo ufw allow from 10.42.0.0/16` ja `sudo ufw allow from 10.43.0.0/16`. AlmaLinuxis soovitab k3s-i dokumentatsioon firewalld välja lülitada või lisada podi- ja teenusevõrk tsooni `trusted` (`firewall-cmd --permanent --zone=trusted --add-source=10.42.0.0/16` jne).
 
 ## 31.5 kubectl ja esimene rakendus
+
+> [!TIP]
+> **Lühidalt:** `kubectl` on klastri haldustööriist (`get`, `describe`, `logs`, `apply`). Rakendus kirjeldatakse **Deploymentina** (mitu podi) ja tehakse kättesaadavaks **Service**-iga.
 
 ### kubectl põhikäsud
 
@@ -314,6 +332,9 @@ Veebirakendused avatakse väljapoole tavaliselt **Ingressi** kaudu (punkt 31.8).
 
 ## 31.6 Skaleerimine, uuendused ja tagasivõtt
 
+> [!TIP]
+> **Lühidalt:** `kubectl scale` muudab podide arvu, `kubectl set image` uuendab rakendust järk-järgult katkestuseta ja `kubectl rollout undo` võtab uuenduse tagasi.
+
 ```bash
 kubectl scale deployment kool -n kool --replicas=5
 kubectl set image deployment/kool veeb=docker.io/library/nginx:1.28-alpine -n kool
@@ -329,6 +350,9 @@ Püsivalt muudetakse ikka **manifesti** (pilt, koopiate arv) ja tehakse `kubectl
 **Ressursid:** `requests` on garanteeritud osa, mille järgi ajastaja valib sõlme; `limits` on ülempiir (cgroup, moodul 5). Mälupiirangu ületamisel tapab kernel konteineri (`OOMKilled` väljundis `kubectl describe pod`).
 
 ## 31.7 Seadistus ja saladused: ConfigMap ja Secret
+
+> [!TIP]
+> **Lühidalt:** **ConfigMap** hoiab seadistust, **Secret** paroole ja võtmeid; mõlemad antakse podile failina või keskkonnamuutujana. Secret on vaikimisi ainult base64-kodeeritud, mitte krüpteeritud - ära pane seda Gitti avatekstina.
 
 **ConfigMap** hoiab seadistust, mille saab podile anda failina või keskkonnamuutujana:
 
@@ -384,6 +408,9 @@ kubectl get secret db-parool -n kool -o jsonpath='{.data.parool}' | base64 -d
 
 ## 31.8 Väljast ligipääs: Ingress ja TLS
 
+> [!TIP]
+> **Lühidalt:** **Ingress** suunab nime ja tee järgi päringud teenustele; k3s-is teeb seda Traefik pordil 80 ja 443. TLS-i jaoks pane sertifikaat Secret'iks või kasuta cert-manageri.
+
 **Ingress** kirjeldab, milline nimi ja tee suunatakse millisele teenusele. Seda täidab **Ingressi kontroller** - k3s-is Traefik (moodul 17), mis kuulab kõigil sõlmedel porte 80 ja 443.
 
 Päringu teekond kliendist podini:
@@ -436,6 +463,9 @@ Klient peab nime lahendama mõne sõlme aadressiks (DNS või `/etc/hosts`). Kõi
 
 ## 31.9 Püsiandmed: PersistentVolumeClaim
 
+> [!TIP]
+> **Lühidalt:** Podi failisüsteem kaob koos podiga. Püsivad andmed küsib pod **PVC**-ga ja **StorageClass** otsustab, kust ketas tuleb (k3s-is vaikimisi sõlme kohalik kataloog).
+
 Konteineri failisüsteem kaob koos podiga. Andmed, mis peavad säilima (andmebaas, üleslaadimised), pannakse **püsikettale**. Pod küsib ketast **PVC**-ga ja **StorageClass** otsustab, kust see võetakse.
 
 ```yaml
@@ -465,6 +495,9 @@ Podis: `volumes: - name: andmed, persistentVolumeClaim: { claimName: andmed }` j
 Andmebaase käivitatakse Kubernetesis tavaliselt **StatefulSet**-iga, mis annab igale podile püsiva nime ja oma ketta. Väiksemas asutuses on sageli mõistlikum hoida andmebaas eraldi VM-is (moodul 18) ja Kubernetesis ainult rakendusi.
 
 ## 31.10 Helm - Kubernetese pakihaldur
+
+> [!TIP]
+> **Lühidalt:** **Helm** on Kubernetese pakihaldur: rakendus pakitakse tabeliks (*chart*), mida paigaldatakse ja uuendatakse ühe käsuga ning seadistatakse failiga `values.yaml`.
 
 Päris rakendus koosneb kümnetest manifestidest. **Helm** pakib need **tabeliks** (*chart*), mida saab paigaldada, seadistada ja uuendada ühe käsuga - nagu `apt` paketid (moodul 4).
 
@@ -502,6 +535,9 @@ Seadistused hoitakse failis `values.yaml` Gitis, mitte käsurea `--set` võtmete
 > Usalda tabeleid nagu kolmanda osapoole hoidlaid (moodul 4): eelista projekti ametlikke tabeleid ja vaata enne paigaldust üle, mida need loovad (`helm template`).
 
 ## 31.11 Klastri haldus
+
+> [!TIP]
+> **Lühidalt:** Sõlme hoolduseks tühjenda see (`kubectl drain`), uuenda k3s järk-järgult, varunda klastri olek (etcd hetktõmmis) ja manifestid, jälgi klastrit seiresüsteemiga. Kõrge kättesaadavus vajab kolme serversõlme.
 
 ### Sõlme hooldus
 

@@ -26,9 +26,15 @@ Mooduli läbinud õppija:
 - loob jaili ja käivitab selles teenuse;
 - võrdleb FreeBSD ja Linuxi haldust.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 32.1 BSD ja FreeBSD
+
+> [!TIP]
+> **Lühidalt:** **FreeBSD** on terviklik operatsioonisüsteem: kernel ja baassüsteem arendatakse koos, kolmanda osapoole tarkvara on eraldi (`/usr/local`). Sellel põhinevad OPNsense ja pfSense ning seda kasutavad näiteks Netflix ja Sony.
 
 **BSD** (*Berkeley Software Distribution*) sai alguse 1970. aastate lõpus California Berkeley ülikoolis UNIX-i täiendustena. Sellest on välja kasvanud mitu vaba operatsioonisüsteemi (ajalugu vt [BSD ja Linux](../lisad/distrod.md#bsd-ja-linux)):
 
@@ -57,6 +63,9 @@ FreeBSD-d kasutavad näiteks Netflix (videoedastuse serverid), Juniper (ruuterit
 
 ## 32.2 Paigaldus
 
+> [!TIP]
+> **Lühidalt:** Paigaldaja **bsdinstall** on lühike tekstipõhine viisard; vali failisüsteemiks **ZFS**. Juurkasutajaks saavad `su -` abil ainult grupi `wheel` liikmed.
+
 FreeBSD paigaldaja **bsdinstall** on tekstipõhine ja lühike. Proxmoxis: tüüp *Other*, ketas VirtIO SCSI, võrk VirtIO (FreeBSD-s `vtnet0`), 2 vCPU, 2 GiB RAM, 20 GiB ketas. Paigalduspilt `FreeBSD-15.x-RELEASE-amd64-disc1.iso` (download.freebsd.org).
 
 | Samm | Valik laboris |
@@ -78,6 +87,9 @@ Pärast taaskäivitust logi sisse tavakasutajana SSH-ga. Juurkasutajaks saab `su
 
 ## 32.3 Esimesed sammud
 
+> [!TIP]
+> **Lühidalt:** Uuri süsteemi: `freebsd-version -kru` (versioon), `sysctl` (riistvara ja kerneli info), `top`, `ps`, `dmesg`. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (BSD tööriistad, mitte GNU).
+
 ```sh
 freebsd-version -kru     # kerneli, töötava kerneli ja kasutajaruumi versioon
 uname -a
@@ -97,6 +109,9 @@ Enamik moodulites 1–3 õpitud käske töötab samamoodi (`ls`, `cd`, `grep`, `
 
 ## 32.4 Olulised failid ja kataloogid
 
+> [!TIP]
+> **Lühidalt:** Peamine seadistusfail on **`/etc/rc.conf`** (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis `/usr/local`.
+
 | Fail või kataloog | Tähendus |
 |---|---|
 | `/etc/rc.conf` | **peamine seadistusfail**: hostinimi, võrk, lubatud teenused |
@@ -111,6 +126,9 @@ Enamik moodulites 1–3 õpitud käske töötab samamoodi (`ls`, `cd`, `grep`, `
 | `/etc/periodic/`, `/var/mail/root` | igapäevased ja -nädalased kontrollid; aruanded saadetakse e-postiga juurkasutajale |
 
 ## 32.5 Tarkvara ja uuendused
+
+> [!TIP]
+> **Lühidalt:** Lisatarkvara paigaldatakse **`pkg`**-iga, baassüsteemi turva- ja versiooniuuendused käivad **`freebsd-update`**-iga. Need on kaks eraldi asja.
 
 ### pkg - kolmanda osapoole paketid
 
@@ -152,6 +170,9 @@ Pärast uuendust kontrolli `freebsd-version -kru`. **Enne põhiversiooni uuendus
 
 ## 32.6 Teenused: rc.d ja rc.conf
 
+> [!TIP]
+> **Lühidalt:** FreeBSD-s pole systemd-d: teenuseid käivitavad **rc.d** skriptid ja alglaadimisel lubatakse need failis `rc.conf` (`sysrc nginx_enable=YES`). Teenust juhitakse käsuga `service`.
+
 FreeBSD-s pole systemd-d. Teenuste käivitusskriptid on kataloogides `/etc/rc.d/` (baassüsteem) ja `/usr/local/etc/rc.d/` (paketid). Teenus käivitub alglaadimisel, kui failis `/etc/rc.conf` on rida `<teenus>_enable="YES"`.
 
 ```sh
@@ -178,6 +199,9 @@ Logid kirjutab **syslogd** tekstifailidesse; logide rotatsiooni teeb **newsyslog
 
 ## 32.7 Kasutajad ja halduriõigused
 
+> [!TIP]
+> **Lühidalt:** Kasutajaid hallatakse käsuga **`pw`** (või interaktiivse `adduser`-iga). Halduriõigused annab grupp **`wheel`** (`su`) või paketist paigaldatud `doas`/`sudo`.
+
 ```sh
 adduser                          # interaktiivne kasutaja loomine
 pw groupadd opetajad -g 4000
@@ -200,6 +224,9 @@ doas pkg update                  # tavakasutajana
 ```
 
 ## 32.8 Võrk
+
+> [!TIP]
+> **Lühidalt:** Võrku vaadatakse ja seadistatakse ajutiselt `ifconfig`-iga, püsivalt failis `rc.conf`. Kuulavad pordid näitab `sockstat`.
 
 ```sh
 ifconfig                         # liidesed (nagu ip a)
@@ -224,6 +251,9 @@ service netif restart && service routing restart
 IPv6, VLAN (`vlans_vtnet0`), liitliides (`lagg`) ja sild (`bridge`) seadistatakse samuti `rc.conf`-is (vt `man rc.conf`).
 
 ## 32.9 ZFS ja alglaadimiskeskkonnad
+
+> [!TIP]
+> **Lühidalt:** ZFS on FreeBSD-s esmaklassiline. **Alglaadimiskeskkonnad** (`bectl`) teevad süsteemist enne uuendust koopia, mille saab vea korral alglaadimisel valida.
 
 FreeBSD on üks vanimaid ja küpsemaid ZFS-i platvorme (OpenZFS on mõlemas sama, vt moodul 12). Paigaldaja *Auto (ZFS)* loob kogumi `zroot` ja andmekogumid:
 
@@ -252,6 +282,9 @@ Uuemad `freebsd-update` versioonid loovad ZFS-i juurfailisüsteemi korral enne p
 <!-- PILT: ../pildid/m32-alglaadija-be.png | FreeBSD alglaadija menüü, *Boot Environments* valik -->
 
 ## 32.10 Tulemüür pf
+
+> [!TIP]
+> **Lühidalt:** **pf** on OpenBSD-st pärit tulemüür (sama, mis OPNsense'is). Reeglid on failis `/etc/pf.conf`; erinevalt nftables-ist kehtib **viimane sobiv** reegel, kui ei kasutata võtmesõna `quick`.
 
 **pf** (*packet filter*) pärineb OpenBSD-st ja on sama tulemüür, mida kasutab OPNsense (moodul 24). Reeglid on failis `/etc/pf.conf`. Erinevalt `nftables`-ist kehtib pf-is **viimane sobiv reegel**, kui reeglil pole võtmesõna `quick`.
 
@@ -289,6 +322,9 @@ pfctl -f /etc/pf.conf            # laadi muudatused uuesti
 > **Lülita pf esimest korda sisse Proxmoxi konsoolist.** Olemasoleva SSH-ühenduse pakettidel pole pf-i olekutabelis kirjet ja `block in all` võib seansi katkestada. Turvanõks kaugtööks: `pfctl -f /etc/pf.conf; sleep 60; pfctl -d` - kui sa ühendust ei kaota, katkesta `sleep` (Ctrl+C) enne tulemüüri väljalülitamist.
 
 ## 32.11 Jailid
+
+> [!TIP]
+> **Lühidalt:** **Jail** on isoleeritud keskkond oma failisüsteemi, IP-aadressi, kasutajate ja protsessidega, kuid sama kerneliga - FreeBSD vaste Linuxi konteineritele.
 
 **Jail** on FreeBSD isoleeritud keskkond (aastast 2000 - üks konteinerite eelkäijaid). See sündis `chroot`-i (moodul 16) täiendusena: `chroot` eraldab ainult failisüsteemi, jail lisab eraldi protsessid, võrgu ja kasutajad. Jailil on oma failisüsteemi juur, oma IP-aadress, oma kasutajad ja protsessid, kuid **sama kernel**. Jaili protsessid ei näe hosti ega teiste jailide protsesse. Jailis töötab tavaliselt üks teenus (veebiserver, andmebaas).
 
@@ -347,6 +383,9 @@ service -j www nginx start
 Jaili uuendatakse nagu tavalist süsteemi (`freebsd-update -b /usr/local/jails/www …`, `pkg -j www upgrade`) ja see on ZFS-i andmekogum - hetktõmmis enne muudatust annab kiire tagasivõtu. Suurema hulga jailide puhul kasuta haldurit (nt **Bastille**: `bastille create`, `bastille pkg`, mallid).
 
 ## 32.12 FreeBSD ja Linux: halduse kokkuvõte
+
+> [!TIP]
+> **Lühidalt:** Kokkuvõttev tabel: millise käsu või failiga teeb sama haldustoimingu Debianis, AlmaLinuxis ja FreeBSD-s.
 
 | Tegevus | Debian / AlmaLinux | FreeBSD |
 |---|---|---|

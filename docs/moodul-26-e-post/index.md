@@ -29,9 +29,15 @@ Mooduli läbinud õppija:
 - testib e-posti serverit ja leiab vigu logidest;
 - varundab e-posti serveri.
 
+> [!NOTE]
+> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
+
 ---
 
 ## 26.1 Kuidas e-post töötab
+
+> [!TIP]
+> **Lühidalt:** Kirja teekonnal osalevad **MUA** (postiklient), **MSA/MTA** (saatev server, Postfix) ja **MDA** (kirja postkasti panija, Dovecot). Serverid räägivad omavahel **SMTP**-d (port 25), kasutaja saadab kirja pordile 587 ja loeb **IMAP**-iga (port 993).
 
 Kui Mari saadab Jaanile kirja, osalevad selles mitu programmi:
 
@@ -70,7 +76,8 @@ SMTP-s on kirjal kaks aadresside komplekti, nagu paberkirjal ümbrik ja kirja se
 
 Need võivad erineda (nt postiloendid, Bcc). Rämpspostitajad võltsivad sageli `From:` päist - selle vastu on SPF, DKIM ja DMARC (punkt 26.2).
 
-### SMTP-dialoog
+<details>
+<summary>Loe lähemalt: SMTP-dialoog</summary>
 
 SMTP on tekstiprotokoll, mida saab ka käsitsi „rääkida“:
 
@@ -97,7 +104,12 @@ QUIT
 
 Vastuskoodid: `2xx` - õnnestus, `4xx` - ajutine viga (saatja proovib hiljem uuesti), `5xx` - püsiv viga (kiri tagastatakse saatjale).
 
+</details>
+
 ## 26.2 DNS ja e-post
+
+> [!TIP]
+> **Lühidalt:** Saatev server leiab saaja serveri **MX**-kirjest. **SPF**, **DKIM** ja **DMARC** aitavad saajal otsustada, kas kiri on päris või võltsitud; **PTR** (pöördkirje) peab vastama serveri nimele.
 
 Saatev server leiab saaja serveri **MX-kirjest**. Teised kirjed aitavad saajal otsustada, kas kirja võib usaldada:
 
@@ -133,6 +145,9 @@ dig TXT _dmarc.gmail.com +short
 ```
 
 ## 26.3 Postfix
+
+> [!TIP]
+> **Lühidalt:** **Postfix** on Linuxi levinuim MTA. Põhiseadistus on failis `/etc/postfix/main.cf` (`postconf -n` näitab muudetud väärtusi), teenused failis `master.cf`. Kaitse releed (`mynetworks`, autentimine), et server ei saadaks võõraste rämpsposti.
 
 **Postfix** on Linuxi levinuim MTA: turvaline (koosneb väikestest eraldi õigustega protsessidest), kiire ja hästi dokumenteeritud.
 
@@ -193,6 +208,9 @@ sudo newaliases
 
 ## 26.4 Dovecot: IMAP ja autentimine
 
+> [!TIP]
+> **Lühidalt:** **Dovecot** annab kasutajatele IMAP-ligipääsu postkastidele (Maildir) ja autendib kasutajad - ka Postfixi jaoks. IMAP käib ainult üle TLS-i (port 993).
+
 **Dovecot** annab kasutajatele IMAP-ligipääsu postkastidele ja autendib kasutajad - ka Postfixi jaoks.
 
 ```bash
@@ -239,6 +257,9 @@ sudo doveadm mailbox list -u mari
 
 ## 26.5 Kirjade saatmine: submission
 
+> [!TIP]
+> **Lühidalt:** Kasutajad saadavad kirju pordile **587** (*submission*) koos TLS-i ja autentimisega. Postfix küsib kasutaja parooli kontrollimist Dovecotilt (SASL).
+
 Kasutajad ei saada kirju pordile 25 (seda blokeerivad paljud võrgud), vaid **pordile 587** koos **TLS-i** ja **autentimisega**. Lülita see sisse failis `/etc/postfix/master.cf` (rida on kommentaarina olemas):
 
 ```text
@@ -268,6 +289,9 @@ swaks --to jaan@lab.example --from mari@lab.example --server mail.lab.example:58
 ```
 
 ## 26.6 Rämpspost, DKIM ja turvalisus
+
+> [!TIP]
+> **Lühidalt:** **OpenDKIM** allkirjastab väljuvad kirjad ja avalik võti läheb DNS-i TXT-kirjesse. Rämpsposti tõrjuvad DNS-i mustad nimekirjad, Postfixi piirangud ja Rspamd; paroolide arvamist takistab fail2ban.
 
 ### DKIM-allkiri: OpenDKIM
 
@@ -317,6 +341,9 @@ Allkirjastatud kirja päises on rida `DKIM-Signature: v=1; a=rsa-sha256; d=lab.e
 
 ## 26.7 Testimine ja tõrkeotsing
 
+> [!TIP]
+> **Lühidalt:** Testi samm-sammult: `swaks` saatmiseks, `openssl s_client` TLS-i kontrolliks, `curl imaps://` postkasti lugemiseks. Probleemi põhjus on peaaegu alati logis `journalctl -u postfix` või `/var/log/mail.log`.
+
 ```bash
 swaks --to mari@lab.example --server mail.lab.example                 # lihtne test port 25
 openssl s_client -connect mail.lab.example:587 -starttls smtp -quiet   # TLS ja sertifikaat
@@ -336,6 +363,9 @@ sudo doveadm log errors
 Välise serveri testimiseks on veebitööriistad (nt mail-tester.com, MXToolbox), mis kontrollivad DNS-kirjeid, musti nimekirju ja allkirju.
 
 ## 26.8 Varundus ja hooldus
+
+> [!TIP]
+> **Lühidalt:** Varunda postkastid, seadistus, DKIM-võtmed ja sertifikaadid. Jälgi kirjade järjekorda (`postqueue -p`) ja kettaruumi.
 
 Varunda (moodul 9):
 
