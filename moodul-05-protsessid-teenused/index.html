@@ -6700,6 +6700,8 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">en
 systemctl<span class="w"> </span>is-active<span class="w"> </span>httpd<span class="w">             </span><span class="c1"># kas töötab</span>
 systemctl<span class="w"> </span>is-enabled<span class="w"> </span>httpd<span class="w">            </span><span class="c1"># kas on lubatud</span>
 </code></pre></div>
+<p><img alt="Animatsioon: teenus käima ja alglaadimisel lubatuks" src="../pildid/animatsioonid/m05-systemctl.svg" /></p>
+<p><em>Animatsioon: <code>systemctl enable --now</code> käivitab teenuse kohe ja lubab selle alglaadimisel.</em></p>
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
 <p><strong>start ja enable on eri asjad!</strong> <code>start</code> käivitab teenuse <strong>praegu</strong>, <code>enable</code> määrab, et teenus käivitub <strong>järgmisel alglaadimisel</strong>. Uue teenuse puhul on tavaliselt vaja mõlemat: <code>enable --now</code>.</p>
@@ -6908,6 +6910,11 @@ sudo<span class="w"> </span>crontab<span class="w"> </span>-u<span class="w"> </
 │ │ │ │ │
 * * * * *  käsk
 </code></pre></div>
+<div class="vidin" data-vidin="cron">
+<blockquote>
+<p><strong>cron-avaldise selgitaja</strong> on kursuse veebilehel: kirjuta avaldis (nt <code>30 2 * * 1-5</code>) ja näed selle tähendust ning järgmisi käivitusaegu.</p>
+</blockquote>
+</div>
 <table>
 <thead>
 <tr>
@@ -7353,6 +7360,8 @@ sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span clas
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
       
     
   </body>

@@ -6688,6 +6688,8 @@ sudo<span class="w"> </span>whoami<span class="w">                          </sp
 <p class="admonition-title">Lühidalt</p>
 <p>Igal failil on omanik, grupp ja õigused kolmele: omanik, grupp, teised. <code>r</code> - lugemine, <code>w</code> - kirjutamine, <code>x</code> - käivitamine. Vaata käsuga <code>ls -l</code>.</p>
 </div>
+<p><img alt="ls -l rea osad: tüüp, omaniku, grupi ja teiste õigused, omanik ja grupp" src="../pildid/infograafika/m03-oiguste-anatoomia.svg" /></p>
+<p><em><code>ls -l</code> rea osad ja õiguste numbriline kuju.</em></p>
 <p>Iga faili ja kataloogi kohta on määratud <strong>omanik</strong> (kasutaja), <strong>grupp</strong> ja <strong>õigused</strong> kolmele kategooriale.</p>
 <div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l
 </code></pre></div>
@@ -6874,6 +6876,13 @@ chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>s
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
 <p><strong>Ära kasuta <code>chmod 777</code>!</strong> See annab kõigile kõik õigused. Kui midagi „ei tööta õiguste pärast“, otsi õiget lahendust (õige omanik või grupp), mitte ära ava kõike.</p>
+</div>
+<p><img alt="Animatsioon: chmod 640 ja chmod u+x" src="../pildid/animatsioonid/m03-chmod.svg" /></p>
+<p><em>Animatsioon: õiguste muutmine numbri ja sümboliga.</em></p>
+<div class="vidin" data-vidin="chmod">
+<blockquote>
+<p><strong>Õiguste kalkulaator</strong> on kursuse veebilehel: märgi linnukesed ja näed numbrilist kuju ning <code>chmod</code> käsku (ja vastupidi).</p>
+</blockquote>
 </div>
 <h2 id="38-omaniku-muutmine-chown-ja-chgrp">3.8 Omaniku muutmine: chown ja chgrp<a class="headerlink" href="#38-omaniku-muutmine-chown-ja-chgrp" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -7421,6 +7430,8 @@ sudo<span class="w"> </span>localectl<span class="w"> </span>set-x11-keymap<span
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
       
     
   </body>

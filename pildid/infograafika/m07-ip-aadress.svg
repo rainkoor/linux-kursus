@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" font-family="Inter, Roboto, Segoe UI, DejaVu Sans, Arial, sans-serif">
+<title>IP-aadressi võrgu- ja masinaosa</title>
+<rect width="900" height="330" rx="12" fill="#ffffff" stroke="#d0d4e4"/>
+<text x="450.0" y="36" font-size="20" fill="#263238" text-anchor="middle" font-weight="bold">IP-aadress ja võrgumask: 10.0.83.152/24</text>
+<rect x="60" y="60" width="190" height="44" rx="6" fill="#3949ab" fill-opacity="0.12" stroke="#3949ab"/>
+<text x="155.0" y="90" font-size="22" fill="#3949ab" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10</text>
+<text x="155.0" y="132" font-size="18" fill="#3949ab" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">00001010</text>
+<rect x="260" y="60" width="190" height="44" rx="6" fill="#3949ab" fill-opacity="0.12" stroke="#3949ab"/>
+<text x="355.0" y="90" font-size="22" fill="#3949ab" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">0</text>
+<text x="355.0" y="132" font-size="18" fill="#3949ab" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">00000000</text>
+<rect x="460" y="60" width="190" height="44" rx="6" fill="#3949ab" fill-opacity="0.12" stroke="#3949ab"/>
+<text x="555.0" y="90" font-size="22" fill="#3949ab" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">83</text>
+<text x="555.0" y="132" font-size="18" fill="#3949ab" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">01010011</text>
+<rect x="660" y="60" width="190" height="44" rx="6" fill="#00897b" fill-opacity="0.12" stroke="#00897b"/>
+<text x="755.0" y="90" font-size="22" fill="#00897b" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">152</text>
+<text x="755.0" y="132" font-size="18" fill="#00897b" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10011000</text>
+<path d="M 60 150 v 10 h 590 v -10" fill="none" stroke="#3949ab" stroke-width="2"/>
+<text x="355.0" y="182" font-size="16" fill="#3949ab" text-anchor="middle" font-weight="bold">võrguosa: 24 bitti (/24)</text>
+<text x="355.0" y="202" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">sama kõigil selle võrgu masinatel</text>
+<path d="M 660 150 v 10 h 190 v -10" fill="none" stroke="#00897b" stroke-width="2"/>
+<text x="755.0" y="182" font-size="16" fill="#00897b" text-anchor="middle" font-weight="bold">masina osa: 8 bitti</text>
+<text x="755.0" y="202" font-size="13" fill="#607080" text-anchor="middle" font-weight="normal">igal masinal erinev</text>
+<text x="60" y="245" font-size="14" fill="#607080" text-anchor="start" font-weight="normal">Võrgumask</text>
+<text x="220" y="245" font-size="14" fill="#263238" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">255.255.255.0</text>
+<text x="60" y="266" font-size="14" fill="#607080" text-anchor="start" font-weight="normal">Võrgu aadress</text>
+<text x="220" y="266" font-size="14" fill="#263238" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10.0.83.0</text>
+<text x="60" y="287" font-size="14" fill="#607080" text-anchor="start" font-weight="normal">Leviaadress</text>
+<text x="220" y="287" font-size="14" fill="#263238" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10.0.83.255</text>
+<text x="60" y="308" font-size="14" fill="#607080" text-anchor="start" font-weight="normal">Masinatele</text>
+<text x="220" y="308" font-size="14" fill="#263238" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace">10.0.83.1 - 10.0.83.254 (254 aadressi)</text>
+<text x="840" y="300" font-size="13" fill="#607080" text-anchor="end" font-weight="normal">/16 = 65 534 masinat · /24 = 254 · /30 = 2</text>
+</svg>

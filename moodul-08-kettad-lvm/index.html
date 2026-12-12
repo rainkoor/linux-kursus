@@ -6702,11 +6702,15 @@ df<span class="w"> </span>-h
 <h3 id="uus-ketas-kasutusele-samm-sammult">Uus ketas kasutusele samm-sammult<a class="headerlink" href="#uus-ketas-kasutusele-samm-sammult" title="Permanent link">&para;</a></h3>
 <p>Näide: virtuaalmasinale on lisatud uus tühi ketas ja see peab olema kataloogis <code>/srv/andmed</code> ka pärast taaskäivitust. Sama töökäik sobib igale distrole.</p>
 <ol>
-<li>
-<p><strong>Leia ketas</strong> - otsi ketast, millel pole partitsioone ega haakepunkti (siin <code>sdb</code>):</p>
-<div class="highlight"><pre><span></span><code>lsblk
+<li><strong>Leia ketas</strong> - otsi ketast, millel pole partitsioone ega haakepunkti (siin <code>sdb</code>):</li>
+</ol>
+<p><img alt="Animatsioon: uus ketas: lsblk, parted, mkfs ja mount" src="../pildid/animatsioonid/m08-uus-ketas.svg" /></p>
+<p><em>Animatsioon: lühike kokkuvõte. Allpool on iga samm koos selgitusega.</em></p>
+<div class="highlight"><pre><span></span><code>```bash
+lsblk
+```
 </code></pre></div>
-</li>
+<ol>
 <li>
 <p><strong>Tee partitsioon</strong> (vt fdiski näide punktis 8.2) ja kontrolli:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>fdisk<span class="w"> </span>/dev/sdb<span class="w">          </span><span class="c1"># g, n, Enter, Enter, Enter, w</span>
@@ -7403,6 +7407,8 @@ sudo<span class="w"> </span>testdisk<span class="w"> </span>/dev/sdb
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
       
     
   </body>

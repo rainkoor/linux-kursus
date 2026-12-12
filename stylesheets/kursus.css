@@ -62,3 +62,32 @@
 .md-typeset img[height="56"]  { height: 40px;  width: auto; vertical-align: middle; }
 /* distrode tabel: logo ja tekst ühel kõrgusel nagu GitHubis */
 .md-typeset tr:has(img[height="56"]) td { vertical-align: middle; }
+
+/* Interaktiivsed tööriistad (docs/javascripts/vidinad.js) */
+.md-typeset .vidin {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-accent-fg-color);
+  border-radius: 6px;
+  padding: 0.4rem 1rem 0.6rem;
+  margin: 1.2em 0;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .vidin-pealkiri { font-weight: 700; margin: 0.4em 0; }
+.md-typeset .vidin-tabel { margin: 0.4em 0; font-size: 0.75rem; }
+.md-typeset .vidin-tabel td, .md-typeset .vidin-tabel th { padding: 0.3em 0.8em; text-align: center; }
+.md-typeset .vidin-sisend {
+  font-family: var(--md-code-font-family); padding: 0.2em 0.4em;
+  border: 1px solid var(--md-default-fg-color--light); border-radius: 4px;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color);
+}
+.md-typeset .vidin-vork { color: #3949ab; font-weight: 700; }
+.md-typeset .vidin-host { color: #00897b; font-weight: 700; }
+[data-md-color-scheme="slate"] .md-typeset .vidin-vork { color: #8c9eff; }
+[data-md-color-scheme="slate"] .md-typeset .vidin-host { color: #64ffda; }
+
+/* Animatsioonid ja infograafikad: ei veni üle lehe ega jää väiksemaks kui vaja */
+.md-typeset img[src*="animatsioonid/"], .md-typeset img[src*="infograafika/"] {
+  display: block; margin: 1em auto; max-width: 100%;
+}
+.md-typeset img[height="32"]  { height: 32px;  width: auto; max-width: 96px; vertical-align: middle; }
+.md-typeset tr:has(img[height="32"]) td { vertical-align: middle; }

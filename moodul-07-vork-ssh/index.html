@@ -6684,6 +6684,13 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 </tr>
 </tbody>
 </table>
+<p><img alt="IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa" src="../pildid/infograafika/m07-ip-aadress.svg" /></p>
+<p><em>Prefiks <code>/24</code> tähendab, et esimesed 24 bitti on võrguosa.</em></p>
+<div class="vidin" data-vidin="alamvork">
+<blockquote>
+<p><strong>Alamvõrgu kalkulaator</strong> on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt <code>10.0.83.152/24</code>) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.</p>
+</blockquote>
+</div>
 <h3 id="marsruudid">Marsruudid<a class="headerlink" href="#marsruudid" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route
 </code></pre></div>
@@ -7220,6 +7227,8 @@ tcp   LISTEN 127.0.0.1:3306      0.0.0.0:*         users:(("mariadbd",pid=950,fd
     S4 -- viga --&gt; V4["ruuter, NAT"]
     S5 -- viga --&gt; V5["DNS-seadistus"]
     S6 -- viga --&gt; V6["teenus, tulemüür, port"]</code></pre>
+<p><img alt="Animatsioon: võrgu diagnoosimine kihtide kaupa" src="../pildid/animatsioonid/m07-vorgu-diagnoos.svg" /></p>
+<p><em>Animatsioon: sama töövoog terminalis - siin oli viga nimelahenduses.</em></p>
 <p>Täiendavad tööriistad:</p>
 <div class="highlight"><pre><span></span><code>tracepath<span class="w"> </span>debian.org<span class="w">             </span><span class="c1"># näita teed sihtkohani (ruuterid vahel)</span>
 mtr<span class="w"> </span>debian.org<span class="w">                   </span><span class="c1"># tracepath + ping reaalajas (pakett mtr)</span>
@@ -8001,6 +8010,8 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
       
     
   </body>

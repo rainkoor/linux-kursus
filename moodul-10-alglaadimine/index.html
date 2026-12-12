@@ -6055,6 +6055,8 @@
 <p class="admonition-title">Lühidalt</p>
 <p>Alglaadimine käib etappidena: püsivara (BIOS/UEFI) → alglaadija GRUB → kernel ja initramfs → systemd → teenused ja sisselogimine. Kui süsteem ei käivitu, otsi viga etapi kaupa.</p>
 </div>
+<p><img alt="Animatsioon: alglaadimise etapid süttivad järjest" src="../pildid/infograafika/m10-alglaadimine.svg" /></p>
+<p><em>Animatsioon: alglaadimise etapid järjest.</em></p>
 <p>Kui vajutad arvuti toitenuppu, toimub enne sisselogimisviipa mitu etappi. Iga etapp laadib järgmise:</p>
 <pre class="mermaid"><code>flowchart LR
     A["Püsivara&lt;br&gt;UEFI/BIOS&lt;br&gt;riistvara test,&lt;br&gt;alglaadimisseade"] --&gt; B["Alglaadija&lt;br&gt;GRUB&lt;br&gt;valib kerneli&lt;br&gt;ja parameetrid"]
@@ -6649,6 +6651,8 @@ sudo<span class="w"> </span>grubby<span class="w"> </span>--info<span class="o">
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
       
     
   </body>
