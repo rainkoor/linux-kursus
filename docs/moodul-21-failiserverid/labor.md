@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 21. Faili- ja prindiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Enesekontroll →](enesekontroll.md)
+[← Moodul 21. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon
@@ -380,5 +380,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 21. Faili- ja prindiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Enesekontroll →](enesekontroll.md)
+[← Moodul 21. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
 <!-- /navigatsioon -->

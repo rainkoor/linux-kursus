@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 6. Enesekontroll](../moodul-06-bash/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 7. Võrk, SSH ja tulemüür →](labor.md)
+[← Laboritöö 6. Halduskriptid ja Git](../moodul-06-bash/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 7. Võrk ja SSH
@@ -1129,7 +1129,7 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 | `timedatectl`, `chronyc sources`, `chronyc tracking` | Kellaaeg ja NTP |
 | `ssh -J`, `ProxyJump` | Hüppeserver |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 15; lokaat ja klaviatuur moodulis 3.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 15; lokaat ja klaviatuur moodulis 3.
 
 ## Seosed teiste moodulitega
 
@@ -1161,5 +1161,5 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 <!-- navigatsioon -->
 ---
 
-[← Moodul 6. Enesekontroll](../moodul-06-bash/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 7. Võrk, SSH ja tulemüür →](labor.md)
+[← Laboritöö 6. Halduskriptid ja Git](../moodul-06-bash/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

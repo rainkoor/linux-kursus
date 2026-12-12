@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 24. OPNsense laborivõrgu tulemüürina](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-25-automatiseerimine/index.md)
+[← Moodul 24. BSD praktikas: OPNsense tulemüür](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 24. Enesekontroll
@@ -232,5 +232,5 @@ Haldusliidese kaudu saab muuta kogu tulemüüri seadistust. Avalik haldusliides 
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 24. OPNsense laborivõrgu tulemüürina](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-25-automatiseerimine/index.md)
+[← Moodul 24. BSD praktikas: OPNsense tulemüür](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
 <!-- /navigatsioon -->

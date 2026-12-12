@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 27. Kataloogiteenused: OpenLDAP](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Enesekontroll →](enesekontroll.md)
+[← Moodul 27. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Active Directory Linuxis: Samba AD DC →](../moodul-28-samba-ad/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid
@@ -251,5 +251,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 27. Kataloogiteenused: OpenLDAP](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Enesekontroll →](enesekontroll.md)
+[← Moodul 27. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Active Directory Linuxis: Samba AD DC →](../moodul-28-samba-ad/index.md)
 <!-- /navigatsioon -->

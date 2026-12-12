@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 31. Enesekontroll](../moodul-31-kubernetes/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 32. FreeBSD server →](labor.md)
+[← Laboritöö 31. k3s klaster](../moodul-31-kubernetes/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 32. FreeBSD server
@@ -431,7 +431,7 @@ Moodulis on üks süsteem - FreeBSD. Linuxi distrodega võrdlus on punktis 32.12
 | Jailid | `/etc/jail.conf`, `service jail start`, `jls`, `jexec`, `pkg -j`, `service -j` |
 | Logid | `/var/log/messages`, `/var/log/auth.log`, `/var/mail/root` (periodic) |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -458,5 +458,5 @@ Moodulis on üks süsteem - FreeBSD. Linuxi distrodega võrdlus on punktis 32.12
 <!-- navigatsioon -->
 ---
 
-[← Moodul 31. Enesekontroll](../moodul-31-kubernetes/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 32. FreeBSD server →](labor.md)
+[← Laboritöö 31. k3s klaster](../moodul-31-kubernetes/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

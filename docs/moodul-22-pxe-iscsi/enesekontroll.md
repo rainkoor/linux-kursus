@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 22. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
+[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 22. Enesekontroll
@@ -174,5 +174,5 @@ sudo iscsiadm -m node --logoutall=all
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 22. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
+[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
 <!-- /navigatsioon -->

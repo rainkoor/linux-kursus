@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 20. DHCP-server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Faili- ja prindiserverid →](../moodul-21-failiserverid/index.md)
+[← Moodul 20. DHCP](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 20. DHCP-server →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 20. Enesekontroll
@@ -199,5 +199,5 @@ sudo networkctl renew ens18                       # kliendis
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 20. DHCP-server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Faili- ja prindiserverid →](../moodul-21-failiserverid/index.md)
+[← Moodul 20. DHCP](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 20. DHCP-server →](labor.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 16. Konteinerid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Enesekontroll →](enesekontroll.md)
+[← Moodul 16. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Veebiserverid →](../moodul-17-veebiserverid/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 16. Konteinerid
@@ -302,5 +302,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 16. Konteinerid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Enesekontroll →](enesekontroll.md)
+[← Moodul 16. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Veebiserverid →](../moodul-17-veebiserverid/index.md)
 <!-- /navigatsioon -->

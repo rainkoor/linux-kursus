@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 10. Alglaadimine ja süsteemi taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Kernel ja systemd süvitsi →](../moodul-11-kernel-systemd/index.md)
+[← Moodul 10. Alglaadimine ja süsteemi taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 10. Alglaadimine ja süsteemi taastamine →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 10. Enesekontroll
@@ -191,5 +191,5 @@ Muuda failis `/etc/default/grub` rida `GRUB_CMDLINE_LINUX="nomodeset"` ja käivi
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 10. Alglaadimine ja süsteemi taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Kernel ja systemd süvitsi →](../moodul-11-kernel-systemd/index.md)
+[← Moodul 10. Alglaadimine ja süsteemi taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 10. Alglaadimine ja süsteemi taastamine →](labor.md)
 <!-- /navigatsioon -->

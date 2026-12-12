@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 9. Varundus ja taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Enesekontroll →](enesekontroll.md)
+[← Moodul 9. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Alglaadimine ja süsteemi taastamine →](../moodul-10-alglaadimine/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 9. Varundus ja taastamine
@@ -347,5 +347,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 9. Varundus ja taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Enesekontroll →](enesekontroll.md)
+[← Moodul 9. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Alglaadimine ja süsteemi taastamine →](../moodul-10-alglaadimine/index.md)
 <!-- /navigatsioon -->

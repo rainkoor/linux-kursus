@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
+[← Laboritöö 24. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
@@ -542,7 +542,7 @@ OpenTofu peab **olekufaili** `terraform.tfstate`, kus on kirjas, mida ta on loon
 | `cloud-init status`, `#cloud-config` | VM-i esmane seadistus |
 | `tofu init`, `plan`, `apply`, `destroy` | Virtuaalmasinad koodina (OpenTofu) |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -570,5 +570,5 @@ OpenTofu peab **olekufaili** `terraform.tfstate`, kus on kirjas, mida ta on loon
 <!-- navigatsioon -->
 ---
 
-[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
+[← Laboritöö 24. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

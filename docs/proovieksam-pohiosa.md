@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
+[← Laboritöö 11. Kernel ja systemd süvitsi](moodul-11-kernel-systemd/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: põhiosa
@@ -114,5 +114,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ar
 <!-- navigatsioon -->
 ---
 
-[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
+[← Laboritöö 11. Kernel ja systemd süvitsi](moodul-11-kernel-systemd/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
 <!-- /navigatsioon -->

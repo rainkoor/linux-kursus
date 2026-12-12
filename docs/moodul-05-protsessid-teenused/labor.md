@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 5. Protsessid, teenused ja systemd](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Enesekontroll →](enesekontroll.md)
+[← Moodul 5. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Bashi skriptimine ja Git →](../moodul-06-bash/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 5. Protsessid, teenused ja ajastamine
@@ -435,5 +435,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 5. Protsessid, teenused ja systemd](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Enesekontroll →](enesekontroll.md)
+[← Moodul 5. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Bashi skriptimine ja Git →](../moodul-06-bash/index.md)
 <!-- /navigatsioon -->

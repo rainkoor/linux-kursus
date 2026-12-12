@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 2. Enesekontroll](../moodul-02-failid-tekst-torud/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid →](labor.md)
+[← Laboritöö 2. Logide analüüs ja failide haldus](../moodul-02-failid-tekst-torud/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 3. Kasutajad, grupid ja õigused
@@ -726,7 +726,7 @@ Lähemalt vt moodul 32, punkt 32.7.
 | `/etc/pam.d/`, `pwquality.conf`, `faillock` | PAM, paroolinõuded, lukustamine |
 | `localectl`, `locale`, `dpkg-reconfigure locales` | Lokaat ja klaviatuur |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -756,5 +756,5 @@ Lähemalt vt moodul 32, punkt 32.7.
 <!-- navigatsioon -->
 ---
 
-[← Moodul 2. Enesekontroll](../moodul-02-failid-tekst-torud/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid →](labor.md)
+[← Laboritöö 2. Logide analüüs ja failide haldus](../moodul-02-failid-tekst-torud/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

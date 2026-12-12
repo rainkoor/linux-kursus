@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 12. Salvestuse süvendus: RAID ja ZFS](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 12. Enesekontroll →](enesekontroll.md)
+[← Moodul 12. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Turvalisus ja logid →](../moodul-13-turvalisus/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 12. Salvestuse süvendus: RAID ja ZFS
@@ -153,5 +153,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 12. Salvestuse süvendus: RAID ja ZFS](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 12. Enesekontroll →](enesekontroll.md)
+[← Moodul 12. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Turvalisus ja logid →](../moodul-13-turvalisus/index.md)
 <!-- /navigatsioon -->

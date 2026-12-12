@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Enesekontroll →](enesekontroll.md)
+[← Moodul 33. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
@@ -284,5 +284,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Enesekontroll →](enesekontroll.md)
+[← Moodul 33. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 12. Enesekontroll](../moodul-12-raid-zfs/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 13. Turvalisus ja logid →](labor.md)
+[← Laboritöö 12. Salvestuse süvendus: RAID ja ZFS](../moodul-12-raid-zfs/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 13. Turvalisus ja logid
@@ -435,7 +435,7 @@ OpenBSD programmid piiravad ise oma õigusi süsteemikutsetega `pledge` (mida pr
 | `lynis audit system` | Turvaaudit |
 | `sha256sum -c`, `gpg --verify` | Failide terviklus ja allkirjad |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -467,5 +467,5 @@ OpenBSD programmid piiravad ise oma õigusi süsteemikutsetega `pledge` (mida pr
 <!-- navigatsioon -->
 ---
 
-[← Moodul 12. Enesekontroll](../moodul-12-raid-zfs/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 13. Turvalisus ja logid →](labor.md)
+[← Laboritöö 12. Salvestuse süvendus: RAID ja ZFS](../moodul-12-raid-zfs/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

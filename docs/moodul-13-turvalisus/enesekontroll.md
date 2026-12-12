@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 13. Turvalisus ja logid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
+[← Moodul 13. Turvalisus ja logid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 13. Turvalisus ja logid →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 13. Enesekontroll
@@ -172,5 +172,5 @@ journalctl -u ssh --since "24 hours ago" | grep -E "Failed|Invalid user" \
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 13. Turvalisus ja logid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
+[← Moodul 13. Turvalisus ja logid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 13. Turvalisus ja logid →](labor.md)
 <!-- /navigatsioon -->

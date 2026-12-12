@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 30. Enesekontroll](../moodul-30-virtualiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 31. k3s klaster →](labor.md)
+[← Laboritöö 30. KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 31. Kubernetes: k3s
@@ -631,7 +631,7 @@ Kontrolli enne paigaldust k3s-i dokumentatsioonist (docs.k3s.io → *Installatio
 | Hooldus | `kubectl cordon/drain/uncordon`, `k3s etcd-snapshot save`, `kubectl top` |
 | Eemaldus | `k3s-uninstall.sh`, `k3s-agent-uninstall.sh` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -659,5 +659,5 @@ Kontrolli enne paigaldust k3s-i dokumentatsioonist (docs.k3s.io → *Installatio
 <!-- navigatsioon -->
 ---
 
-[← Moodul 30. Enesekontroll](../moodul-30-virtualiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 31. k3s klaster →](labor.md)
+[← Laboritöö 30. KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

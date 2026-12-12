@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 33. Enesekontroll](../moodul-33-sertifikaadikeskus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](../moodul-33-sertifikaadikeskus/labor.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->
 
 # Laborikeskkond ja serverite paigaldus
@@ -434,5 +434,5 @@ Tühi rida tähendab, et laboritöö on kirjutatud dokumentatsiooni ja kogemuse 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 33. Enesekontroll](../moodul-33-sertifikaadikeskus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](../moodul-33-sertifikaadikeskus/labor.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->

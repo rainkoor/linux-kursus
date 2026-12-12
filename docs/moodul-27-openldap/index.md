@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 26. Enesekontroll](../moodul-26-e-post/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid →](labor.md)
+[← Laboritöö 26. E-posti server](../moodul-26-e-post/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 27. Kataloogiteenused: OpenLDAP
@@ -469,7 +469,7 @@ Seepärast paigaldatakse selles moodulis OpenLDAP-server Debiani ja AlmaLinux on
 | Klient | `/etc/sssd/sssd.conf`, `getent passwd`, `id` |
 | Varundus | `slapcat -n 0`, `slapcat -n 1`, `slapadd` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -496,5 +496,5 @@ Seepärast paigaldatakse selles moodulis OpenLDAP-server Debiani ja AlmaLinux on
 <!-- navigatsioon -->
 ---
 
-[← Moodul 26. Enesekontroll](../moodul-26-e-post/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid →](labor.md)
+[← Laboritöö 26. E-posti server](../moodul-26-e-post/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

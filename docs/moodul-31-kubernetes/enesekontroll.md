@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 31. k3s klaster](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. FreeBSD server →](../moodul-32-freebsd/index.md)
+[← Moodul 31. Kubernetes: k3s](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 31. k3s klaster →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 31. Enesekontroll
@@ -277,5 +277,5 @@ kubectl uncordon k3s3
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 31. k3s klaster](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. FreeBSD server →](../moodul-32-freebsd/index.md)
+[← Moodul 31. Kubernetes: k3s](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 31. k3s klaster →](labor.md)
 <!-- /navigatsioon -->

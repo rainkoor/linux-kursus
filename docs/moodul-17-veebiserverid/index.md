@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 16. Enesekontroll](../moodul-16-konteinerid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 17. Veebiserverid (kooli väikeserver, I osa) →](labor.md)
+[← Laboritöö 16. Konteinerid](../moodul-16-konteinerid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 17. Veebiserverid
@@ -770,7 +770,7 @@ AlmaLinuxis tuleb arvestada SELinuxiga (moodul 14): veebifailid mittestandardses
 | keepalived | `apt install keepalived` | `/etc/keepalived/keepalived.conf` | `ip -br a`, `journalctl -u keepalived` |
 | Koormustest | `apt install apache2-utils` | - | `ab -n … -c … URL`, `wrk` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Seejärel jätka moodulis 18 sama serveriga.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). Seejärel jätka moodulis 18 sama serveriga.
 
 ## Seosed teiste moodulitega
 
@@ -804,5 +804,5 @@ AlmaLinuxis tuleb arvestada SELinuxiga (moodul 14): veebifailid mittestandardses
 <!-- navigatsioon -->
 ---
 
-[← Moodul 16. Enesekontroll](../moodul-16-konteinerid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 17. Veebiserverid (kooli väikeserver, I osa) →](labor.md)
+[← Laboritöö 16. Konteinerid](../moodul-16-konteinerid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

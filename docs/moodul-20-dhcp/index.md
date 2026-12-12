@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 19. Enesekontroll](../moodul-19-dns/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 20. DHCP-server →](labor.md)
+[← Laboritöö 19. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 20. DHCP
@@ -318,7 +318,7 @@ Seadistusfail sobib hästi Gitisse (moodul 6): iga uus reserveering on üks comm
 | `networkctl renew`, `nmcli connection up`, `dhclient` | Kliendi rendi uuendamine |
 | `tcpdump -ni ens18 port 67 or port 68` | DHCP-liikluse püüdmine |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Võrgu kaudu alglaadimist (PXE), mis kasutab DHCP-d, käsitleb moodul 22.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). Võrgu kaudu alglaadimist (PXE), mis kasutab DHCP-d, käsitleb moodul 22.
 
 ## Seosed teiste moodulitega
 
@@ -345,5 +345,5 @@ Seadistusfail sobib hästi Gitisse (moodul 6): iga uus reserveering on üks comm
 <!-- navigatsioon -->
 ---
 
-[← Moodul 19. Enesekontroll](../moodul-19-dns/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 20. DHCP-server →](labor.md)
+[← Laboritöö 19. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

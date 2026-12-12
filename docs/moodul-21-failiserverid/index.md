@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 20. Enesekontroll](../moodul-20-dhcp/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon →](labor.md)
+[← Laboritöö 20. DHCP-server](../moodul-20-dhcp/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 21. Faili- ja prindiserverid
@@ -621,7 +621,7 @@ AlmaLinuxis tuleb lisaks arvestada SELinuxiga (moodul 14): Samba jagamised (`sam
 | TrueNAS | ISO, eraldi masin/VM | veebiliides: *Storage*, *Datasets*, *Shares*, *Data Protection* | `zpool status`, Windowsi *Previous Versions* |
 | Varundus | `apt install restic` | `RESTIC_REPOSITORY`, taimer | `restic snapshots`, taastamistest |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -650,5 +650,5 @@ AlmaLinuxis tuleb lisaks arvestada SELinuxiga (moodul 14): Samba jagamised (`sam
 <!-- navigatsioon -->
 ---
 
-[← Moodul 20. Enesekontroll](../moodul-20-dhcp/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon →](labor.md)
+[← Laboritöö 20. DHCP-server](../moodul-20-dhcp/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 4. Pakihaldus kolmel distrol](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Protsessid, teenused ja systemd →](../moodul-05-protsessid-teenused/index.md)
+[← Moodul 4. Tarkvara ja pakihaldus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 4. Pakihaldus kolmel distrol →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 4. Enesekontroll
@@ -285,5 +285,5 @@ grep '^Install:' /var/log/apt/history.log         # A
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 4. Pakihaldus kolmel distrol](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Protsessid, teenused ja systemd →](../moodul-05-protsessid-teenused/index.md)
+[← Moodul 4. Tarkvara ja pakihaldus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 4. Pakihaldus kolmel distrol →](labor.md)
 <!-- /navigatsioon -->

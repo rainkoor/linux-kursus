@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 29. Linux töölaual ja WSL](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Enesekontroll →](enesekontroll.md)
+[← Moodul 29. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng →](../moodul-30-virtualiseerimine/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 29. Linux töölaual, Kali ja WSL
@@ -333,5 +333,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 29. Linux töölaual ja WSL](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Enesekontroll →](enesekontroll.md)
+[← Moodul 29. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng →](../moodul-30-virtualiseerimine/index.md)
 <!-- /navigatsioon -->

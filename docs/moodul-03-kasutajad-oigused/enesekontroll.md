@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Tarkvara ja pakihaldus →](../moodul-04-pakihaldus/index.md)
+[← Moodul 3. Kasutajad, grupid ja õigused](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 3. Enesekontroll
@@ -294,5 +294,5 @@ sudo userdel -r ain && sudo groupdel opetajad
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Tarkvara ja pakihaldus →](../moodul-04-pakihaldus/index.md)
+[← Moodul 3. Kasutajad, grupid ja õigused](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid →](labor.md)
 <!-- /navigatsioon -->

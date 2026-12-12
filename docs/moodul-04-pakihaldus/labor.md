@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 4. Tarkvara ja pakihaldus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Enesekontroll →](enesekontroll.md)
+[← Moodul 4. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Protsessid, teenused ja systemd →](../moodul-05-protsessid-teenused/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 4. Pakihaldus kolmel distrol
@@ -397,5 +397,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 4. Tarkvara ja pakihaldus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Enesekontroll →](enesekontroll.md)
+[← Moodul 4. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Protsessid, teenused ja systemd →](../moodul-05-protsessid-teenused/index.md)
 <!-- /navigatsioon -->

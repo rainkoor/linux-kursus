@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 30. KVM, Proxmox VE ja XCP-ng](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Kubernetes: k3s →](../moodul-31-kubernetes/index.md)
+[← Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 30. KVM, Proxmox VE ja XCP-ng →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 30. Enesekontroll
@@ -265,5 +265,5 @@ virsh -c qemu:///system list
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 30. KVM, Proxmox VE ja XCP-ng](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Kubernetes: k3s →](../moodul-31-kubernetes/index.md)
+[← Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 30. KVM, Proxmox VE ja XCP-ng →](labor.md)
 <!-- /navigatsioon -->

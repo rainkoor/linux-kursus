@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
+[← Moodul 21. Faili- ja prindiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 21. Enesekontroll
@@ -270,5 +270,5 @@ lp -d kontor /etc/hostname
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
+[← Moodul 21. Faili- ja prindiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon →](labor.md)
 <!-- /navigatsioon -->

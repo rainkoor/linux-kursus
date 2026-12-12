@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 8. Kettad, failisüsteemid ja LVM](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Varundus ja taastamine →](../moodul-09-varundus/index.md)
+[← Moodul 8. Kettad, failisüsteemid ja LVM](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 8. Kettad, failisüsteemid ja LVM →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 8. Enesekontroll
@@ -358,5 +358,5 @@ sudo smartctl -t short /dev/sda
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 8. Kettad, failisüsteemid ja LVM](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Varundus ja taastamine →](../moodul-09-varundus/index.md)
+[← Moodul 8. Kettad, failisüsteemid ja LVM](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 8. Kettad, failisüsteemid ja LVM →](labor.md)
 <!-- /navigatsioon -->

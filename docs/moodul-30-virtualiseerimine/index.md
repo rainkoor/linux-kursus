@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 29. Enesekontroll](../moodul-29-toolaud-wsl/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 30. KVM, Proxmox VE ja XCP-ng →](labor.md)
+[← Laboritöö 29. Linux töölaual, Kali ja WSL](../moodul-29-toolaud-wsl/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
@@ -632,7 +632,7 @@ Mõlemad on vabad ja tootmiskõlbulikud. Valiku määravad olemasolevad oskused,
 | Klaster | `pvecm create/add/status/nodes/delnode` |
 | XCP-ng | `xsconsole`, `xe vm-list/sr-list/sr-create`, Xen Orchestra |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -660,5 +660,5 @@ Mõlemad on vabad ja tootmiskõlbulikud. Valiku määravad olemasolevad oskused,
 <!-- navigatsioon -->
 ---
 
-[← Moodul 29. Enesekontroll](../moodul-29-toolaud-wsl/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 30. KVM, Proxmox VE ja XCP-ng →](labor.md)
+[← Laboritöö 29. Linux töölaual, Kali ja WSL](../moodul-29-toolaud-wsl/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

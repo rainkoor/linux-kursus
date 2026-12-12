@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 6. Bashi skriptimine ja Git](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Enesekontroll →](enesekontroll.md)
+[← Moodul 6. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Võrk ja SSH →](../moodul-07-vork-ssh/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 6. Halduskriptid ja Git
@@ -534,5 +534,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 6. Bashi skriptimine ja Git](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Enesekontroll →](enesekontroll.md)
+[← Moodul 6. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Võrk ja SSH →](../moodul-07-vork-ssh/index.md)
 <!-- /navigatsioon -->

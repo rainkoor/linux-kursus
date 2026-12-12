@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 23. Seire ja jõudlus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Enesekontroll →](enesekontroll.md)
+[← Moodul 23. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: süvendusosa →](../proovieksam.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 23. Seire ja jõudlus
@@ -257,5 +257,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 23. Seire ja jõudlus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Enesekontroll →](enesekontroll.md)
+[← Moodul 23. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: süvendusosa →](../proovieksam.md)
 <!-- /navigatsioon -->

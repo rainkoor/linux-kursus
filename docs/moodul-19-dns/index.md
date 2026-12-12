@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 18. Enesekontroll](../moodul-18-andmebaasid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 19. Kooli väikeserver, III osa: DNS →](labor.md)
+[← Laboritöö 18. Andmebaasid (kooli väikeserver, II osa)](../moodul-18-andmebaasid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 19. DNS ja nimelahendus
@@ -571,7 +571,7 @@ AlmaLinuxis kontrollib SELinux, et `named` kirjutaks ainult lubatud kataloogides
 | `Corefile`, `/etc/dnsmasq.d/` | CoreDNS, dnsmasq |
 | `pihole status`, `pihole -q` | Pi-hole |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -601,5 +601,5 @@ AlmaLinuxis kontrollib SELinux, et `named` kirjutaks ainult lubatud kataloogides
 <!-- navigatsioon -->
 ---
 
-[← Moodul 18. Enesekontroll](../moodul-18-andmebaasid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 19. Kooli väikeserver, III osa: DNS →](labor.md)
+[← Laboritöö 18. Andmebaasid (kooli väikeserver, II osa)](../moodul-18-andmebaasid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

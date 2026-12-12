@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 4. Enesekontroll](../moodul-04-pakihaldus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 5. Protsessid, teenused ja ajastamine →](labor.md)
+[← Laboritöö 4. Pakihaldus kolmel distrol](../moodul-04-pakihaldus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 5. Protsessid, teenused ja systemd
@@ -744,7 +744,7 @@ systemd teeb rohkem (sõltuvused, paralleelne käivitamine, cgroups, journal). r
 | `ulimit`, `/etc/security/limits.conf` | Kasutajate ressursipiirangud |
 | `systemctl set-property`, `MemoryMax=`, `CPUQuota=`, `systemd-cgtop` | Teenuste ressursipiirangud |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -774,5 +774,5 @@ systemd teeb rohkem (sõltuvused, paralleelne käivitamine, cgroups, journal). r
 <!-- navigatsioon -->
 ---
 
-[← Moodul 4. Enesekontroll](../moodul-04-pakihaldus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 5. Protsessid, teenused ja ajastamine →](labor.md)
+[← Laboritöö 4. Pakihaldus kolmel distrol](../moodul-04-pakihaldus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 5. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

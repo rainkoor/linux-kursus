@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 27. Enesekontroll](../moodul-27-openldap/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 28. Samba AD domeen →](labor.md)
+[← Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 28. Active Directory Linuxis: Samba AD DC
@@ -582,7 +582,7 @@ Seepärast on selles moodulis domeenikontroller Debian ning Ubuntu ja AlmaLinux 
 | Ligipääsu piiramine | `realm deny --all`, `realm permit -g <grupp>` |
 | Windowsi liitmine | `Add-Computer -DomainName ad.lab.example -Restart` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -609,5 +609,5 @@ Seepärast on selles moodulis domeenikontroller Debian ning Ubuntu ja AlmaLinux 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 27. Enesekontroll](../moodul-27-openldap/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 28. Samba AD domeen →](labor.md)
+[← Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 8. Kettad, failisüsteemid ja LVM](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Enesekontroll →](enesekontroll.md)
+[← Moodul 8. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Varundus ja taastamine →](../moodul-09-varundus/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 8. Kettad, failisüsteemid ja LVM
@@ -574,5 +574,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 8. Kettad, failisüsteemid ja LVM](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Enesekontroll →](enesekontroll.md)
+[← Moodul 8. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Varundus ja taastamine →](../moodul-09-varundus/index.md)
 <!-- /navigatsioon -->

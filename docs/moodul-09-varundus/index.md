@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 8. Enesekontroll](../moodul-08-kettad-lvm/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 9. Varundus ja taastamine →](labor.md)
+[← Laboritöö 8. Kettad, failisüsteemid ja LVM](../moodul-08-kettad-lvm/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 9. Varundus ja taastamine
@@ -389,7 +389,7 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 | `restic init/backup/snapshots/restore/forget/check` | Krüpteeritud deduplitseeriv varundus |
 | Taastamistest | Varunduse ainus tõeline kontroll |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -423,5 +423,5 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 <!-- navigatsioon -->
 ---
 
-[← Moodul 8. Enesekontroll](../moodul-08-kettad-lvm/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 9. Varundus ja taastamine →](labor.md)
+[← Laboritöö 8. Kettad, failisüsteemid ja LVM](../moodul-08-kettad-lvm/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 9. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

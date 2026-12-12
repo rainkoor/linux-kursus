@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Kursuse kava](../kava.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 1. Esimesed sammud käsureal →](labor.md)
+[← Kursuse kava](../kava.md) · [Sisukord](../../README.md#sisukord) · [Moodul 1. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 1. Linux ja käsurida
@@ -671,7 +671,7 @@ Halduriõigusi ja `sudo` käsku käsitleme lähemalt moodulis 3.
 | `history` | Näita käsuajalugu |
 | `cat /etc/os-release` | Näita distro versiooni |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -698,5 +698,5 @@ Halduriõigusi ja `sudo` käsku käsitleme lähemalt moodulis 3.
 <!-- navigatsioon -->
 ---
 
-[← Kursuse kava](../kava.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 1. Esimesed sammud käsureal →](labor.md)
+[← Kursuse kava](../kava.md) · [Sisukord](../../README.md#sisukord) · [Moodul 1. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

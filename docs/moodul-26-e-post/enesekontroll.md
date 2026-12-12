@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 26. E-posti server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Kataloogiteenused: OpenLDAP →](../moodul-27-openldap/index.md)
+[← Moodul 26. E-posti server](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 26. Enesekontroll
@@ -199,5 +199,5 @@ swaks --to jaan@lab.example --from mari@lab.example --server mail.lab.example:58
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 26. E-posti server](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Kataloogiteenused: OpenLDAP →](../moodul-27-openldap/index.md)
+[← Moodul 26. E-posti server](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
 <!-- /navigatsioon -->

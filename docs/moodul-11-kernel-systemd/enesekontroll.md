@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 11. Kernel ja systemd süvitsi](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
+[← Moodul 11. Kernel ja systemd süvitsi](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 11. Kernel ja systemd süvitsi →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 11. Enesekontroll
@@ -212,5 +212,5 @@ sudo sysctl --system && sysctl vm.swappiness
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 11. Kernel ja systemd süvitsi](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
+[← Moodul 11. Kernel ja systemd süvitsi](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 11. Kernel ja systemd süvitsi →](labor.md)
 <!-- /navigatsioon -->

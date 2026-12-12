@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 17. Veebiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Enesekontroll →](enesekontroll.md)
+[← Moodul 17. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Andmebaasid →](../moodul-18-andmebaasid/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 17. Veebiserverid (kooli väikeserver, I osa)
@@ -383,5 +383,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 17. Veebiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Enesekontroll →](enesekontroll.md)
+[← Moodul 17. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Andmebaasid →](../moodul-18-andmebaasid/index.md)
 <!-- /navigatsioon -->

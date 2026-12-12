@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 23. Seire ja jõudlus](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: süvendusosa →](../proovieksam.md)
+[← Moodul 23. Seire ja jõudlus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 23. Enesekontroll
@@ -296,5 +296,5 @@ strace -e trace=openat ls /etc
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 23. Seire ja jõudlus](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: süvendusosa →](../proovieksam.md)
+[← Moodul 23. Seire ja jõudlus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
 <!-- /navigatsioon -->

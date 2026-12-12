@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Active Directory Linuxis: Samba AD DC →](../moodul-28-samba-ad/index.md)
+[← Moodul 27. Kataloogiteenused: OpenLDAP](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 27. Enesekontroll
@@ -249,5 +249,5 @@ ldapdelete -x -D cn=admin,dc=lab,dc=example -W "uid=test,ou=People,dc=lab,dc=exa
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Active Directory Linuxis: Samba AD DC →](../moodul-28-samba-ad/index.md)
+[← Moodul 27. Kataloogiteenused: OpenLDAP](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid →](labor.md)
 <!-- /navigatsioon -->

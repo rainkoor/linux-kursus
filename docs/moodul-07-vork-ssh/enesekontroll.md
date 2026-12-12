@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 7. Võrk, SSH ja tulemüür](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Kettad, failisüsteemid ja LVM →](../moodul-08-kettad-lvm/index.md)
+[← Moodul 7. Võrk ja SSH](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 7. Võrk, SSH ja tulemüür →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 7. Enesekontroll
@@ -316,5 +316,5 @@ sudo firewall-cmd --list-all
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 7. Võrk, SSH ja tulemüür](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Kettad, failisüsteemid ja LVM →](../moodul-08-kettad-lvm/index.md)
+[← Moodul 7. Võrk ja SSH](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 7. Võrk, SSH ja tulemüür →](labor.md)
 <!-- /navigatsioon -->

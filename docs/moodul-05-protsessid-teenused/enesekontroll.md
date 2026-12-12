@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 5. Protsessid, teenused ja ajastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Bashi skriptimine ja Git →](../moodul-06-bash/index.md)
+[← Moodul 5. Protsessid, teenused ja systemd](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 5. Protsessid, teenused ja ajastamine →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 5. Enesekontroll
@@ -285,5 +285,5 @@ Crontab'i kirje (`crontab -e`):
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 5. Protsessid, teenused ja ajastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Bashi skriptimine ja Git →](../moodul-06-bash/index.md)
+[← Moodul 5. Protsessid, teenused ja systemd](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 5. Protsessid, teenused ja ajastamine →](labor.md)
 <!-- /navigatsioon -->

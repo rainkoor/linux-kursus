@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 19. Kooli väikeserver, III osa: DNS](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. DHCP →](../moodul-20-dhcp/index.md)
+[← Moodul 19. DNS ja nimelahendus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 19. Kooli väikeserver, III osa: DNS →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 19. Enesekontroll
@@ -219,5 +219,5 @@ dig www.debian.org +trace
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 19. Kooli väikeserver, III osa: DNS](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. DHCP →](../moodul-20-dhcp/index.md)
+[← Moodul 19. DNS ja nimelahendus](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 19. Kooli väikeserver, III osa: DNS →](labor.md)
 <!-- /navigatsioon -->

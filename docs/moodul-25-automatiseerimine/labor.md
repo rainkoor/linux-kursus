@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
+[← Moodul 25. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 25. Ansible ja Vagrant
@@ -369,5 +369,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
+[← Moodul 25. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
 <!-- /navigatsioon -->

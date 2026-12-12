@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 20. DHCP](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. Enesekontroll →](enesekontroll.md)
+[← Moodul 20. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Faili- ja prindiserverid →](../moodul-21-failiserverid/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 20. DHCP-server
@@ -194,5 +194,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 20. DHCP](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. Enesekontroll →](enesekontroll.md)
+[← Moodul 20. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 21. Faili- ja prindiserverid →](../moodul-21-failiserverid/index.md)
 <!-- /navigatsioon -->

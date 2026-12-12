@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 12. Salvestuse süvendus: RAID ja ZFS](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Turvalisus ja logid →](../moodul-13-turvalisus/index.md)
+[← Moodul 12. Salvestuse süvendus: RAID ja ZFS](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 12. Enesekontroll
@@ -169,5 +169,5 @@ sudo zfs send andmed/kodu@eile | ssh varu sudo zfs receive varu/kodu
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 12. Salvestuse süvendus: RAID ja ZFS](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Turvalisus ja logid →](../moodul-13-turvalisus/index.md)
+[← Moodul 12. Salvestuse süvendus: RAID ja ZFS](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
 <!-- /navigatsioon -->

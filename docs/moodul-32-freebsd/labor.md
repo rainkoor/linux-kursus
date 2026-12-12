@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 32. FreeBSD server](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. Enesekontroll →](enesekontroll.md)
+[← Moodul 32. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](../moodul-33-sertifikaadikeskus/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 32. FreeBSD server
@@ -351,5 +351,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 32. FreeBSD server](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. Enesekontroll →](enesekontroll.md)
+[← Moodul 32. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](../moodul-33-sertifikaadikeskus/index.md)
 <!-- /navigatsioon -->

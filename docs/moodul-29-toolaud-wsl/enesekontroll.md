@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 29. Linux töölaual, Kali ja WSL](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng →](../moodul-30-virtualiseerimine/index.md)
+[← Moodul 29. Linux töölaual ja WSL](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 29. Linux töölaual, Kali ja WSL →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 29. Enesekontroll
@@ -252,5 +252,5 @@ default=mari
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 29. Linux töölaual, Kali ja WSL](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng →](../moodul-30-virtualiseerimine/index.md)
+[← Moodul 29. Linux töölaual ja WSL](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 29. Linux töölaual, Kali ja WSL →](labor.md)
 <!-- /navigatsioon -->

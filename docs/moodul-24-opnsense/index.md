@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
+[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Moodul 24. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 24. BSD praktikas: OPNsense tulemüür
@@ -337,7 +337,7 @@ Näed, et põhitööriistad (`ls`, `cd`, `grep`, `ps`, `top`, `tcpdump`, `ssh`) 
 | Varundus | *System* → *Configuration* → *Backups* |
 | FreeBSD | `ifconfig`, `netstat -rn`, `sockstat -4l`, `pfctl -sr` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. FreeBSD-d käsurealt serverina haldad valikmoodulis [25. FreeBSD server](../moodul-32-freebsd/index.md).
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). FreeBSD-d käsurealt serverina haldad valikmoodulis [32. FreeBSD server](../moodul-32-freebsd/index.md).
 
 ## Seosed teiste moodulitega
 
@@ -365,5 +365,5 @@ Näed, et põhitööriistad (`ls`, `cd`, `grep`, `ps`, `top`, `tcpdump`, `ssh`) 
 <!-- navigatsioon -->
 ---
 
-[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
+[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Moodul 24. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

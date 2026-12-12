@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 2. Logide analüüs ja failide haldus](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Kasutajad, grupid ja õigused →](../moodul-03-kasutajad-oigused/index.md)
+[← Moodul 2. Failid, tekst ja torud](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 2. Logide analüüs ja failide haldus →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 2. Enesekontroll
@@ -315,5 +315,5 @@ Privaatvõtmed (`ssh_host_*_key`) jäävad arhiivist välja, sest tavakasutajal 
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 2. Logide analüüs ja failide haldus](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Kasutajad, grupid ja õigused →](../moodul-03-kasutajad-oigused/index.md)
+[← Moodul 2. Failid, tekst ja torud](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 2. Logide analüüs ja failide haldus →](labor.md)
 <!-- /navigatsioon -->

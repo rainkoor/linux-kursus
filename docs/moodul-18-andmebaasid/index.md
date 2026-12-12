@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 17. Enesekontroll](../moodul-17-veebiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 18. Andmebaasid (kooli väikeserver, II osa) →](labor.md)
+[← Laboritöö 17. Veebiserverid (kooli väikeserver, I osa)](../moodul-17-veebiserverid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 18. Andmebaasid
@@ -440,7 +440,7 @@ Igaöine dump tähendab RPO-d kuni 24 tundi. Väiksema andmekao jaoks kasutataks
 | Valkey/Redis | `apt install valkey-server` | `valkey-cli` | RDB/AOF failid |
 | PHP | `apt install php-fpm php-mysql` | `fastcgi_pass` | - |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -468,5 +468,5 @@ Igaöine dump tähendab RPO-d kuni 24 tundi. Väiksema andmekao jaoks kasutataks
 <!-- navigatsioon -->
 ---
 
-[← Moodul 17. Enesekontroll](../moodul-17-veebiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 18. Andmebaasid (kooli väikeserver, II osa) →](labor.md)
+[← Laboritöö 17. Veebiserverid (kooli väikeserver, I osa)](../moodul-17-veebiserverid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

@@ -13,7 +13,7 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 **Veebilehe kasutamise mugavus**
 
 - Ülaribal on vahelehed (Põhiosa, Süvendusosa, Valikmoodulid, Lisad); külgmenüüs on ainult valitud osa.
-- Iga mooduli lehe ülaosas on riba **Teooria · Laboritöö · Enesekontroll** koos mahu ja eeldustega.
+- Iga mooduli lehe ülaosas on riba **Teooria · Enesekontroll · Laboritöö** koos mahu ja eeldustega. Enesekontroll on enne laboritööd, et õppija näeks enne laborit, mida korrata.
 - Brauseri sakkide pealkirjad näitavad moodulit ja lehte, nt „M6 Labor: Bashi skriptimine ja Git“.
 - Tekstis olevad viited („moodul 7“, „punkt 6.9“, „laboritöö 2“) on veebilehel lingid.
 - Laboritöö sammudele saab otse linkida (klõps sammu numbril, nt **1.2**).

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 11. Kernel ja systemd süvitsi](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Enesekontroll →](enesekontroll.md)
+[← Moodul 11. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 11. Kernel ja systemd süvitsi
@@ -476,5 +476,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 11. Kernel ja systemd süvitsi](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Enesekontroll →](enesekontroll.md)
+[← Moodul 11. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
 <!-- /navigatsioon -->

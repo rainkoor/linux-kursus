@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 25. Enesekontroll](../moodul-25-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
+[← Laboritöö 25. Ansible ja Vagrant](../moodul-25-automatiseerimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 26. E-posti server
@@ -412,7 +412,7 @@ Maildiri vorming (üks fail kirja kohta) on varundamiseks mugav: muutunud on ain
 | `opendkim-genkey`, `opendkim-testkey` | DKIM |
 | `swaks`, `openssl s_client -starttls smtp`, `curl imaps://` | Testimine |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -437,5 +437,5 @@ Maildiri vorming (üks fail kirja kohta) on varundamiseks mugav: muutunud on ain
 <!-- navigatsioon -->
 ---
 
-[← Moodul 25. Enesekontroll](../moodul-25-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
+[← Laboritöö 25. Ansible ja Vagrant](../moodul-25-automatiseerimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

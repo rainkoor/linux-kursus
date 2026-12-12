@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 15. Võrgu süvendus](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Konteinerid →](../moodul-16-konteinerid/index.md)
+[← Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 15. Võrgu süvendus →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 15. Enesekontroll
@@ -234,5 +234,5 @@ sudo tcpdump -i ens18 -n -w dns.pcap host 10.0.83.152 and port 53
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 15. Võrgu süvendus](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Konteinerid →](../moodul-16-konteinerid/index.md)
+[← Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 15. Võrgu süvendus →](labor.md)
 <!-- /navigatsioon -->

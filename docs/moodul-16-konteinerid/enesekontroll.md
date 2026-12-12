@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 16. Konteinerid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Veebiserverid →](../moodul-17-veebiserverid/index.md)
+[← Moodul 16. Konteinerid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 16. Konteinerid →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 16. Enesekontroll
@@ -265,5 +265,5 @@ Seejärel `sudo systemctl daemon-reload && sudo systemctl start whoami`.
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 16. Konteinerid](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 17. Veebiserverid →](../moodul-17-veebiserverid/index.md)
+[← Moodul 16. Konteinerid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 16. Konteinerid →](labor.md)
 <!-- /navigatsioon -->

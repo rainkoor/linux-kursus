@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 13. Enesekontroll](../moodul-13-turvalisus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 14. SELinux, AppArmor ja audit →](labor.md)
+[← Laboritöö 13. Turvalisus ja logid](../moodul-13-turvalisus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 14. SELinux, AppArmor ja audit
@@ -364,7 +364,7 @@ Pärast muudatust taaskäivita server (`sudo docker compose restart wazuh.manage
 | `auditctl -w`, `ausearch -k` | Audit |
 | `docker compose up -d` (wazuh-docker), `wazuh-agent` | Tsentraalne turvaseire (SIEM) |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -393,5 +393,5 @@ Pärast muudatust taaskäivita server (`sudo docker compose restart wazuh.manage
 <!-- navigatsioon -->
 ---
 
-[← Moodul 13. Enesekontroll](../moodul-13-turvalisus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 14. SELinux, AppArmor ja audit →](labor.md)
+[← Laboritöö 13. Turvalisus ja logid](../moodul-13-turvalisus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

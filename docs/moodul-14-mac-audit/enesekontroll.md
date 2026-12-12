@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 14. SELinux, AppArmor ja audit](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
+[← Moodul 14. SELinux, AppArmor ja audit](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 14. SELinux, AppArmor ja audit →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 14. Enesekontroll
@@ -187,5 +187,5 @@ sudo aa-status | grep -A1 -i tcpdump
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 14. SELinux, AppArmor ja audit](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
+[← Moodul 14. SELinux, AppArmor ja audit](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 14. SELinux, AppArmor ja audit →](labor.md)
 <!-- /navigatsioon -->

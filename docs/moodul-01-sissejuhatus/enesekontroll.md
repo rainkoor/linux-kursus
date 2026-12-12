@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 1. Esimesed sammud käsureal](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Failid, tekst ja torud →](../moodul-02-failid-tekst-torud/index.md)
+[← Moodul 1. Linux ja käsurida](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 1. Esimesed sammud käsureal →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 1. Enesekontroll
@@ -302,5 +302,5 @@ rm -r ~/test
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 1. Esimesed sammud käsureal](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Failid, tekst ja torud →](../moodul-02-failid-tekst-torud/index.md)
+[← Moodul 1. Linux ja käsurida](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 1. Esimesed sammud käsureal →](labor.md)
 <!-- /navigatsioon -->

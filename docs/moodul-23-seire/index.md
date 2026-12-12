@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 22. Enesekontroll](../moodul-22-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
+[← Laboritöö 22. PXE ja iSCSI](../moodul-22-pxe-iscsi/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 23. Seire ja jõudlus
@@ -546,7 +546,7 @@ ExecStart=/bin/sh -c 'journalctl -u varundus.service -n 30 --no-pager | mail -s 
 | `tuned-adm list/active/recommend/profile` | Jõudlusprofiilid |
 | `/etc/postfix/main.cf`, `/etc/aliases`, `mail`, `mailq` | E-posti teavitused (Postfix relee) |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Seejärel proovi [proovieksamit](../proovieksam.md) ja alusta [lõpuprojektiga](../lopuprojekt.md).
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). Seejärel proovi [proovieksamit](../proovieksam.md) ja alusta [lõpuprojektiga](../lopuprojekt.md).
 
 ## Seosed teiste moodulitega
 
@@ -574,5 +574,5 @@ ExecStart=/bin/sh -c 'journalctl -u varundus.service -n 30 --no-pager | mail -s 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 22. Enesekontroll](../moodul-22-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
+[← Laboritöö 22. PXE ja iSCSI](../moodul-22-pxe-iscsi/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

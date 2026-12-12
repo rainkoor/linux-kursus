@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 15. Enesekontroll](../moodul-15-vorgu-suvendus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 16. Konteinerid →](labor.md)
+[← Laboritöö 15. Võrgu süvendus](../moodul-15-vorgu-suvendus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 16. Konteinerid
@@ -405,7 +405,7 @@ sudo systemctl enable --now podman-auto-update.timer   # uuenda iga päev automa
 | `/etc/containers/systemd/*.container` | Konteiner teenusena (Quadlet) |
 | `AutoUpdate=registry`, `podman auto-update`, `podman-auto-update.timer` | Automaatsed pildiuuendused |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Konteinerite käitamine mitme serveri klastris on valikmoodulis [24. Kubernetes: k3s](../moodul-31-kubernetes/index.md).
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). Konteinerite käitamine mitme serveri klastris on valikmoodulis [31. Kubernetes: k3s](../moodul-31-kubernetes/index.md).
 
 ## Seosed teiste moodulitega
 
@@ -435,5 +435,5 @@ sudo systemctl enable --now podman-auto-update.timer   # uuenda iga päev automa
 <!-- navigatsioon -->
 ---
 
-[← Moodul 15. Enesekontroll](../moodul-15-vorgu-suvendus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 16. Konteinerid →](labor.md)
+[← Laboritöö 15. Võrgu süvendus](../moodul-15-vorgu-suvendus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

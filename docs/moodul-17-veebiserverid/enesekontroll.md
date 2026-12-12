@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 17. Veebiserverid (kooli väikeserver, I osa)](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Andmebaasid →](../moodul-18-andmebaasid/index.md)
+[← Moodul 17. Veebiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 17. Veebiserverid (kooli väikeserver, I osa) →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 17. Enesekontroll
@@ -318,5 +318,5 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 17. Veebiserverid (kooli väikeserver, I osa)](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Andmebaasid →](../moodul-18-andmebaasid/index.md)
+[← Moodul 17. Veebiserverid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 17. Veebiserverid (kooli väikeserver, I osa) →](labor.md)
 <!-- /navigatsioon -->

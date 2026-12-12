@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 7. Võrk ja SSH](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Enesekontroll →](enesekontroll.md)
+[← Moodul 7. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Kettad, failisüsteemid ja LVM →](../moodul-08-kettad-lvm/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 7. Võrk, SSH ja tulemüür
@@ -508,5 +508,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 7. Võrk ja SSH](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Enesekontroll →](enesekontroll.md)
+[← Moodul 7. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Kettad, failisüsteemid ja LVM →](../moodul-08-kettad-lvm/index.md)
 <!-- /navigatsioon -->

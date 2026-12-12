@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 2. Failid, tekst ja torud](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Enesekontroll →](enesekontroll.md)
+[← Moodul 2. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Kasutajad, grupid ja õigused →](../moodul-03-kasutajad-oigused/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 2. Logide analüüs ja failide haldus
@@ -306,5 +306,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 2. Failid, tekst ja torud](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Enesekontroll →](enesekontroll.md)
+[← Moodul 2. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Kasutajad, grupid ja õigused →](../moodul-03-kasutajad-oigused/index.md)
 <!-- /navigatsioon -->

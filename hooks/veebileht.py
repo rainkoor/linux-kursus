@@ -3,7 +3,7 @@
 GitHubis näeb õppija lähteteksti nagu varem; veebilehel lisatakse:
 
 - brauseri saki pealkiri kujul "M6 Labor: Bashi skriptimine ja Git";
-- mooduli lehtede ülaossa riba Teooria | Laboritöö | Enesekontroll (+ maht ja eeldused);
+- mooduli lehtede ülaossa riba Teooria | Enesekontroll | Laboritöö (+ maht ja eeldused);
 - automaatsed lingid: "moodul 7", "punkt 6.9", "teooria punkt 6.1", "laboritöö 2";
 - laboritöö sammudele ankrud (#s1-2), et õpetaja saaks jagada linki "tee siit edasi";
 - "(Vihje: ...)" muutub avatavaks vihjeks;
@@ -265,8 +265,8 @@ def _moodulriba(kat, nr, leht):
     m = MOODULID[nr]
     lingid = []
     for fail, nimi, ikoon in (("index", "Teooria", ":material-book-open-variant:"),
-                              ("labor", "Laboritöö", ":material-flask-outline:"),
-                              ("enesekontroll", "Enesekontroll", ":material-check-decagram-outline:")):
+                              ("enesekontroll", "Enesekontroll", ":material-check-decagram-outline:"),
+                              ("labor", "Laboritöö", ":material-flask-outline:")):
         klass = "{ .aktiivne }" if fail == leht else ""
         lingid.append(f"[{ikoon} {nimi}]({fail}.md){klass}")
     riba = '<div class="moodulriba" markdown>\n' + " ".join(lingid) + "\n</div>\n"

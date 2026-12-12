@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 10. Enesekontroll](../moodul-10-alglaadimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 11. Kernel ja systemd süvitsi →](labor.md)
+[← Laboritöö 10. Alglaadimine ja süsteemi taastamine](../moodul-10-alglaadimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 11. Kernel ja systemd süvitsi
@@ -605,7 +605,7 @@ sudo systemctl reset-failed teenus       # tühjenda `failed` olek ja käivitust
 | `systemd-analyze security`, `ProtectSystem=`, `DynamicUser=` | Teenuse karastamine |
 | `journalctl -xeu`, `systemd-analyze verify`, `reset-failed` | Teenuste tõrkeotsing |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -636,5 +636,5 @@ sudo systemctl reset-failed teenus       # tühjenda `failed` olek ja käivitust
 <!-- navigatsioon -->
 ---
 
-[← Moodul 10. Enesekontroll](../moodul-10-alglaadimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 11. Kernel ja systemd süvitsi →](labor.md)
+[← Laboritöö 10. Alglaadimine ja süsteemi taastamine](../moodul-10-alglaadimine/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 19. DNS ja nimelahendus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. Enesekontroll →](enesekontroll.md)
+[← Moodul 19. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. DHCP →](../moodul-20-dhcp/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 19. Kooli väikeserver, III osa: DNS
@@ -343,5 +343,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 19. DNS ja nimelahendus](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. Enesekontroll →](enesekontroll.md)
+[← Moodul 19. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 20. DHCP →](../moodul-20-dhcp/index.md)
 <!-- /navigatsioon -->

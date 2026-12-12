@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
+[← Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 33. Enesekontroll
@@ -195,5 +195,5 @@ systemctl list-timers 'cert-renewer@*'
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Laborikeskkond ja serverite paigaldus →](../lisad/paigaldus.md)
+[← Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](labor.md)
 <!-- /navigatsioon -->

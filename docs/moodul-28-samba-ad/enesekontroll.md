@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 28. Samba AD domeen](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Linux töölaual ja WSL →](../moodul-29-toolaud-wsl/index.md)
+[← Moodul 28. Active Directory Linuxis: Samba AD DC](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 28. Samba AD domeen →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 28. Enesekontroll
@@ -243,5 +243,5 @@ sudo realm join -U Administrator --computer-ou="OU=Linux,DC=ad,DC=lab,DC=example
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 28. Samba AD domeen](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Linux töölaual ja WSL →](../moodul-29-toolaud-wsl/index.md)
+[← Moodul 28. Active Directory Linuxis: Samba AD DC](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 28. Samba AD domeen →](labor.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 26. E-posti server](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. Enesekontroll →](enesekontroll.md)
+[← Moodul 26. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Kataloogiteenused: OpenLDAP →](../moodul-27-openldap/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 26. E-posti server
@@ -275,5 +275,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 26. E-posti server](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. Enesekontroll →](enesekontroll.md)
+[← Moodul 26. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 27. Kataloogiteenused: OpenLDAP →](../moodul-27-openldap/index.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 24. BSD praktikas: OPNsense tulemüür](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 24. Enesekontroll →](enesekontroll.md)
+[← Moodul 24. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-25-automatiseerimine/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 24. OPNsense laborivõrgu tulemüürina
@@ -251,5 +251,5 @@ tcpdump -ni vtnet1 icmp
 <!-- navigatsioon -->
 ---
 
-[← Moodul 24. BSD praktikas: OPNsense tulemüür](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 24. Enesekontroll →](enesekontroll.md)
+[← Moodul 24. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-25-automatiseerimine/index.md)
 <!-- /navigatsioon -->

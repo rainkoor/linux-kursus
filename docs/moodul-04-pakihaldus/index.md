@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 3. Enesekontroll](../moodul-03-kasutajad-oigused/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 4. Pakihaldus kolmel distrol →](labor.md)
+[← Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid](../moodul-03-kasutajad-oigused/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 4. Tarkvara ja pakihaldus
@@ -565,7 +565,7 @@ FreeBSD 15-s saab ka baassüsteemi paigaldada pakettidena (**pkgbase**); siis uu
 | Kompileerimine | `./configure && make && sudo make install` | sama |
 | Väljalaske uuendus | `apt full-upgrade` uute hoidlatega / `do-release-upgrade` | `leapp preupgrade`, `leapp upgrade` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -595,5 +595,5 @@ FreeBSD 15-s saab ka baassüsteemi paigaldada pakettidena (**pkgbase**); siis uu
 <!-- navigatsioon -->
 ---
 
-[← Moodul 3. Enesekontroll](../moodul-03-kasutajad-oigused/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 4. Pakihaldus kolmel distrol →](labor.md)
+[← Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid](../moodul-03-kasutajad-oigused/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

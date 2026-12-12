@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 28. Active Directory Linuxis: Samba AD DC](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Enesekontroll →](enesekontroll.md)
+[← Moodul 28. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Linux töölaual ja WSL →](../moodul-29-toolaud-wsl/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 28. Samba AD domeen
@@ -332,5 +332,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 28. Active Directory Linuxis: Samba AD DC](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 28. Enesekontroll →](enesekontroll.md)
+[← Moodul 28. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Linux töölaual ja WSL →](../moodul-29-toolaud-wsl/index.md)
 <!-- /navigatsioon -->

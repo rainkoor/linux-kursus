@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](labor.md)
+[← Laboritöö 32. FreeBSD server](../moodul-32-freebsd/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
@@ -457,7 +457,7 @@ GPO lisab sertifikaadi ka **hiljem domeeniga liituvatele** arvutitele - see ongi
 | `Import-Certificate … Cert:\LocalMachine\Root`, `certutil -addstore Root` | CA usaldamine Windowsis |
 | GPO → *Public Key Policies* → *Trusted Root Certification Authorities* | CA usaldamine kõigis domeeni arvutites |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -484,5 +484,5 @@ GPO lisab sertifikaadi ka **hiljem domeeniga liituvatele** arvutitele - see ongi
 <!-- navigatsioon -->
 ---
 
-[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine →](labor.md)
+[← Laboritöö 32. FreeBSD server](../moodul-32-freebsd/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 33. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

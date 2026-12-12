@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 18. Andmebaasid (kooli väikeserver, II osa)](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. DNS ja nimelahendus →](../moodul-19-dns/index.md)
+[← Moodul 18. Andmebaasid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 18. Andmebaasid (kooli väikeserver, II osa) →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 18. Enesekontroll
@@ -207,5 +207,5 @@ sqlite3 -csv -header kool.db "SELECT * FROM opilased;" > opilased.csv
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 18. Andmebaasid (kooli väikeserver, II osa)](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. DNS ja nimelahendus →](../moodul-19-dns/index.md)
+[← Moodul 18. Andmebaasid](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 18. Andmebaasid (kooli väikeserver, II osa) →](labor.md)
 <!-- /navigatsioon -->

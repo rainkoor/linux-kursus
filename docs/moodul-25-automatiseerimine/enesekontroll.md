@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 25. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
+[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 25. Enesekontroll
@@ -244,5 +244,5 @@ ansible all -a "df -h /"
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 25. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
+[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
 <!-- /navigatsioon -->

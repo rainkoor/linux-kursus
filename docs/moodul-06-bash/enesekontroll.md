@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 6. Halduskriptid ja Git](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Võrk ja SSH →](../moodul-07-vork-ssh/index.md)
+[← Moodul 6. Bashi skriptimine ja Git](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 6. Halduskriptid ja Git →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 6. Enesekontroll
@@ -450,5 +450,5 @@ echo "$PATH" | tr ':' '\n'
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 6. Halduskriptid ja Git](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Võrk ja SSH →](../moodul-07-vork-ssh/index.md)
+[← Moodul 6. Bashi skriptimine ja Git](index.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 6. Halduskriptid ja Git →](labor.md)
 <!-- /navigatsioon -->

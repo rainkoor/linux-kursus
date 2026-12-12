@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 1. Enesekontroll](../moodul-01-sissejuhatus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 2. Logide analüüs ja failide haldus →](labor.md)
+[← Laboritöö 1. Esimesed sammud käsureal](../moodul-01-sissejuhatus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 2. Failid, tekst ja torud
@@ -911,7 +911,7 @@ Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldise
 | `find … -print0 \| xargs -0 käsk` | Väljund argumentideks |
 | `mc`, `mcedit` | Failihaldur Midnight Commander ja selle redaktor |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -941,5 +941,5 @@ Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldise
 <!-- navigatsioon -->
 ---
 
-[← Moodul 1. Enesekontroll](../moodul-01-sissejuhatus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 2. Logide analüüs ja failide haldus →](labor.md)
+[← Laboritöö 1. Esimesed sammud käsureal](../moodul-01-sissejuhatus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 2. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

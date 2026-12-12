@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 5. Enesekontroll](../moodul-05-protsessid-teenused/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 6. Halduskriptid ja Git →](labor.md)
+[← Laboritöö 5. Protsessid, teenused ja ajastamine](../moodul-05-protsessid-teenused/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 6. Bashi skriptimine ja Git
@@ -1012,7 +1012,7 @@ Distro järgi hargnev skript saab FreeBSD ära tunda käsuga `uname -s` (väljun
 | Git | `git init`, `add`, `commit -m`, `status`, `log --oneline`, `diff` |
 | Giti harud ja kaughoidla | `git switch -c`, `merge`, `remote add`, `push`, `pull`, `clone` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -1046,5 +1046,5 @@ Distro järgi hargnev skript saab FreeBSD ära tunda käsuga `uname -s` (väljun
 <!-- navigatsioon -->
 ---
 
-[← Moodul 5. Enesekontroll](../moodul-05-protsessid-teenused/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 6. Halduskriptid ja Git →](labor.md)
+[← Laboritöö 5. Protsessid, teenused ja ajastamine](../moodul-05-protsessid-teenused/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 6. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

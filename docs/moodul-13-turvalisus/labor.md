@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 13. Turvalisus ja logid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Enesekontroll →](enesekontroll.md)
+[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 13. Turvalisus ja logid
@@ -266,5 +266,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 13. Turvalisus ja logid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 13. Enesekontroll →](enesekontroll.md)
+[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
 <!-- /navigatsioon -->

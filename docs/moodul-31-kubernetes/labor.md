@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 31. Kubernetes: k3s](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Enesekontroll →](enesekontroll.md)
+[← Moodul 31. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. FreeBSD server →](../moodul-32-freebsd/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 31. k3s klaster
@@ -452,5 +452,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 31. Kubernetes: k3s](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Enesekontroll →](enesekontroll.md)
+[← Moodul 31. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 32. FreeBSD server →](../moodul-32-freebsd/index.md)
 <!-- /navigatsioon -->

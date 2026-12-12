@@ -16,56 +16,56 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 
 ## Sisukord
 
-[Kursuse kava](docs/kava.md) kirjeldab iga mooduli teemasid ja õpiväljundeid; veebilehel on sama sisu menüüs. Iga mooduli juures on teooria, laboritöö ja enesekontroll.
+[Kursuse kava](docs/kava.md) kirjeldab iga mooduli teemasid ja õpiväljundeid; veebilehel on sama sisu menüüs. Iga mooduli juures on teooria, enesekontroll ja laboritöö.
 
 <!-- sisukord -->
 - [Kursuse kava](docs/kava.md)
 
 **Põhiosa (1. aasta)**
 
-- [Moodul 1. Linux ja käsurida](docs/moodul-01-sissejuhatus/index.md) - [laboritöö](docs/moodul-01-sissejuhatus/labor.md) · [enesekontroll](docs/moodul-01-sissejuhatus/enesekontroll.md)
-- [Moodul 2. Failid, tekst ja torud](docs/moodul-02-failid-tekst-torud/index.md) - [laboritöö](docs/moodul-02-failid-tekst-torud/labor.md) · [enesekontroll](docs/moodul-02-failid-tekst-torud/enesekontroll.md)
-- [Moodul 3. Kasutajad, grupid ja õigused](docs/moodul-03-kasutajad-oigused/index.md) - [laboritöö](docs/moodul-03-kasutajad-oigused/labor.md) · [enesekontroll](docs/moodul-03-kasutajad-oigused/enesekontroll.md)
-- [Moodul 4. Tarkvara ja pakihaldus](docs/moodul-04-pakihaldus/index.md) - [laboritöö](docs/moodul-04-pakihaldus/labor.md) · [enesekontroll](docs/moodul-04-pakihaldus/enesekontroll.md)
-- [Moodul 5. Protsessid, teenused ja systemd](docs/moodul-05-protsessid-teenused/index.md) - [laboritöö](docs/moodul-05-protsessid-teenused/labor.md) · [enesekontroll](docs/moodul-05-protsessid-teenused/enesekontroll.md)
-- [Moodul 6. Bashi skriptimine ja Git](docs/moodul-06-bash/index.md) - [laboritöö](docs/moodul-06-bash/labor.md) · [enesekontroll](docs/moodul-06-bash/enesekontroll.md)
-- [Moodul 7. Võrk ja SSH](docs/moodul-07-vork-ssh/index.md) - [laboritöö](docs/moodul-07-vork-ssh/labor.md) · [enesekontroll](docs/moodul-07-vork-ssh/enesekontroll.md)
-- [Moodul 8. Kettad, failisüsteemid ja LVM](docs/moodul-08-kettad-lvm/index.md) - [laboritöö](docs/moodul-08-kettad-lvm/labor.md) · [enesekontroll](docs/moodul-08-kettad-lvm/enesekontroll.md)
-- [Moodul 9. Varundus ja taastamine](docs/moodul-09-varundus/index.md) - [laboritöö](docs/moodul-09-varundus/labor.md) · [enesekontroll](docs/moodul-09-varundus/enesekontroll.md)
-- [Moodul 10. Alglaadimine ja süsteemi taastamine](docs/moodul-10-alglaadimine/index.md) - [laboritöö](docs/moodul-10-alglaadimine/labor.md) · [enesekontroll](docs/moodul-10-alglaadimine/enesekontroll.md)
-- [Moodul 11. Kernel ja systemd süvitsi](docs/moodul-11-kernel-systemd/index.md) - [laboritöö](docs/moodul-11-kernel-systemd/labor.md) · [enesekontroll](docs/moodul-11-kernel-systemd/enesekontroll.md)
+- [Moodul 1. Linux ja käsurida](docs/moodul-01-sissejuhatus/index.md) - [enesekontroll](docs/moodul-01-sissejuhatus/enesekontroll.md) · [laboritöö](docs/moodul-01-sissejuhatus/labor.md)
+- [Moodul 2. Failid, tekst ja torud](docs/moodul-02-failid-tekst-torud/index.md) - [enesekontroll](docs/moodul-02-failid-tekst-torud/enesekontroll.md) · [laboritöö](docs/moodul-02-failid-tekst-torud/labor.md)
+- [Moodul 3. Kasutajad, grupid ja õigused](docs/moodul-03-kasutajad-oigused/index.md) - [enesekontroll](docs/moodul-03-kasutajad-oigused/enesekontroll.md) · [laboritöö](docs/moodul-03-kasutajad-oigused/labor.md)
+- [Moodul 4. Tarkvara ja pakihaldus](docs/moodul-04-pakihaldus/index.md) - [enesekontroll](docs/moodul-04-pakihaldus/enesekontroll.md) · [laboritöö](docs/moodul-04-pakihaldus/labor.md)
+- [Moodul 5. Protsessid, teenused ja systemd](docs/moodul-05-protsessid-teenused/index.md) - [enesekontroll](docs/moodul-05-protsessid-teenused/enesekontroll.md) · [laboritöö](docs/moodul-05-protsessid-teenused/labor.md)
+- [Moodul 6. Bashi skriptimine ja Git](docs/moodul-06-bash/index.md) - [enesekontroll](docs/moodul-06-bash/enesekontroll.md) · [laboritöö](docs/moodul-06-bash/labor.md)
+- [Moodul 7. Võrk ja SSH](docs/moodul-07-vork-ssh/index.md) - [enesekontroll](docs/moodul-07-vork-ssh/enesekontroll.md) · [laboritöö](docs/moodul-07-vork-ssh/labor.md)
+- [Moodul 8. Kettad, failisüsteemid ja LVM](docs/moodul-08-kettad-lvm/index.md) - [enesekontroll](docs/moodul-08-kettad-lvm/enesekontroll.md) · [laboritöö](docs/moodul-08-kettad-lvm/labor.md)
+- [Moodul 9. Varundus ja taastamine](docs/moodul-09-varundus/index.md) - [enesekontroll](docs/moodul-09-varundus/enesekontroll.md) · [laboritöö](docs/moodul-09-varundus/labor.md)
+- [Moodul 10. Alglaadimine ja süsteemi taastamine](docs/moodul-10-alglaadimine/index.md) - [enesekontroll](docs/moodul-10-alglaadimine/enesekontroll.md) · [laboritöö](docs/moodul-10-alglaadimine/labor.md)
+- [Moodul 11. Kernel ja systemd süvitsi](docs/moodul-11-kernel-systemd/index.md) - [enesekontroll](docs/moodul-11-kernel-systemd/enesekontroll.md) · [laboritöö](docs/moodul-11-kernel-systemd/labor.md)
 - [Proovieksam: põhiosa](docs/proovieksam-pohiosa.md)
 - [Lõpuprojekt: põhiosa](docs/lopuprojekt-pohiosa.md)
 
 **Süvendusosa (2. aasta)**
 
-- [Moodul 12. Salvestuse süvendus: RAID ja ZFS](docs/moodul-12-raid-zfs/index.md) - [laboritöö](docs/moodul-12-raid-zfs/labor.md) · [enesekontroll](docs/moodul-12-raid-zfs/enesekontroll.md)
-- [Moodul 13. Turvalisus ja logid](docs/moodul-13-turvalisus/index.md) - [laboritöö](docs/moodul-13-turvalisus/labor.md) · [enesekontroll](docs/moodul-13-turvalisus/enesekontroll.md)
-- [Moodul 14. SELinux, AppArmor ja audit](docs/moodul-14-mac-audit/index.md) - [laboritöö](docs/moodul-14-mac-audit/labor.md) · [enesekontroll](docs/moodul-14-mac-audit/enesekontroll.md)
-- [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](docs/moodul-15-vorgu-suvendus/index.md) - [laboritöö](docs/moodul-15-vorgu-suvendus/labor.md) · [enesekontroll](docs/moodul-15-vorgu-suvendus/enesekontroll.md)
-- [Moodul 16. Konteinerid](docs/moodul-16-konteinerid/index.md) - [laboritöö](docs/moodul-16-konteinerid/labor.md) · [enesekontroll](docs/moodul-16-konteinerid/enesekontroll.md)
-- [Moodul 17. Veebiserverid](docs/moodul-17-veebiserverid/index.md) - [laboritöö](docs/moodul-17-veebiserverid/labor.md) · [enesekontroll](docs/moodul-17-veebiserverid/enesekontroll.md)
-- [Moodul 18. Andmebaasid](docs/moodul-18-andmebaasid/index.md) - [laboritöö](docs/moodul-18-andmebaasid/labor.md) · [enesekontroll](docs/moodul-18-andmebaasid/enesekontroll.md)
-- [Moodul 19. DNS ja nimelahendus](docs/moodul-19-dns/index.md) - [laboritööd](docs/moodul-19-dns/labor.md) · [enesekontroll](docs/moodul-19-dns/enesekontroll.md)
-- [Moodul 20. DHCP](docs/moodul-20-dhcp/index.md) - [laboritöö](docs/moodul-20-dhcp/labor.md) · [enesekontroll](docs/moodul-20-dhcp/enesekontroll.md)
-- [Moodul 21. Faili- ja prindiserverid](docs/moodul-21-failiserverid/index.md) - [laboritöö](docs/moodul-21-failiserverid/labor.md) · [enesekontroll](docs/moodul-21-failiserverid/enesekontroll.md)
-- [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](docs/moodul-22-pxe-iscsi/index.md) - [laboritöö](docs/moodul-22-pxe-iscsi/labor.md) · [enesekontroll](docs/moodul-22-pxe-iscsi/enesekontroll.md)
-- [Moodul 23. Seire ja jõudlus](docs/moodul-23-seire/index.md) - [laboritöö](docs/moodul-23-seire/labor.md) · [enesekontroll](docs/moodul-23-seire/enesekontroll.md)
+- [Moodul 12. Salvestuse süvendus: RAID ja ZFS](docs/moodul-12-raid-zfs/index.md) - [enesekontroll](docs/moodul-12-raid-zfs/enesekontroll.md) · [laboritöö](docs/moodul-12-raid-zfs/labor.md)
+- [Moodul 13. Turvalisus ja logid](docs/moodul-13-turvalisus/index.md) - [enesekontroll](docs/moodul-13-turvalisus/enesekontroll.md) · [laboritöö](docs/moodul-13-turvalisus/labor.md)
+- [Moodul 14. SELinux, AppArmor ja audit](docs/moodul-14-mac-audit/index.md) - [enesekontroll](docs/moodul-14-mac-audit/enesekontroll.md) · [laboritöö](docs/moodul-14-mac-audit/labor.md)
+- [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](docs/moodul-15-vorgu-suvendus/index.md) - [enesekontroll](docs/moodul-15-vorgu-suvendus/enesekontroll.md) · [laboritöö](docs/moodul-15-vorgu-suvendus/labor.md)
+- [Moodul 16. Konteinerid](docs/moodul-16-konteinerid/index.md) - [enesekontroll](docs/moodul-16-konteinerid/enesekontroll.md) · [laboritöö](docs/moodul-16-konteinerid/labor.md)
+- [Moodul 17. Veebiserverid](docs/moodul-17-veebiserverid/index.md) - [enesekontroll](docs/moodul-17-veebiserverid/enesekontroll.md) · [laboritöö](docs/moodul-17-veebiserverid/labor.md)
+- [Moodul 18. Andmebaasid](docs/moodul-18-andmebaasid/index.md) - [enesekontroll](docs/moodul-18-andmebaasid/enesekontroll.md) · [laboritöö](docs/moodul-18-andmebaasid/labor.md)
+- [Moodul 19. DNS ja nimelahendus](docs/moodul-19-dns/index.md) - [enesekontroll](docs/moodul-19-dns/enesekontroll.md) · [laboritööd](docs/moodul-19-dns/labor.md)
+- [Moodul 20. DHCP](docs/moodul-20-dhcp/index.md) - [enesekontroll](docs/moodul-20-dhcp/enesekontroll.md) · [laboritöö](docs/moodul-20-dhcp/labor.md)
+- [Moodul 21. Faili- ja prindiserverid](docs/moodul-21-failiserverid/index.md) - [enesekontroll](docs/moodul-21-failiserverid/enesekontroll.md) · [laboritöö](docs/moodul-21-failiserverid/labor.md)
+- [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](docs/moodul-22-pxe-iscsi/index.md) - [enesekontroll](docs/moodul-22-pxe-iscsi/enesekontroll.md) · [laboritöö](docs/moodul-22-pxe-iscsi/labor.md)
+- [Moodul 23. Seire ja jõudlus](docs/moodul-23-seire/index.md) - [enesekontroll](docs/moodul-23-seire/enesekontroll.md) · [laboritöö](docs/moodul-23-seire/labor.md)
 - [Proovieksam: süvendusosa](docs/proovieksam.md)
 - [Lõpuprojekt: süvendusosa](docs/lopuprojekt.md)
 
 **Valikmoodulid**
 
-- [Moodul 24. BSD praktikas: OPNsense tulemüür](docs/moodul-24-opnsense/index.md) - [laboritöö](docs/moodul-24-opnsense/labor.md) · [enesekontroll](docs/moodul-24-opnsense/enesekontroll.md)
-- [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](docs/moodul-25-automatiseerimine/index.md) - [laboritöö](docs/moodul-25-automatiseerimine/labor.md) · [enesekontroll](docs/moodul-25-automatiseerimine/enesekontroll.md)
-- [Moodul 26. E-posti server](docs/moodul-26-e-post/index.md) - [laboritöö](docs/moodul-26-e-post/labor.md) · [enesekontroll](docs/moodul-26-e-post/enesekontroll.md)
-- [Moodul 27. Kataloogiteenused: OpenLDAP](docs/moodul-27-openldap/index.md) - [laboritöö](docs/moodul-27-openldap/labor.md) · [enesekontroll](docs/moodul-27-openldap/enesekontroll.md)
-- [Moodul 28. Active Directory Linuxis: Samba AD DC](docs/moodul-28-samba-ad/index.md) - [laboritööd](docs/moodul-28-samba-ad/labor.md) · [enesekontroll](docs/moodul-28-samba-ad/enesekontroll.md)
-- [Moodul 29. Linux töölaual ja WSL](docs/moodul-29-toolaud-wsl/index.md) - [laboritöö](docs/moodul-29-toolaud-wsl/labor.md) · [enesekontroll](docs/moodul-29-toolaud-wsl/enesekontroll.md)
-- [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](docs/moodul-30-virtualiseerimine/index.md) - [laboritöö](docs/moodul-30-virtualiseerimine/labor.md) · [enesekontroll](docs/moodul-30-virtualiseerimine/enesekontroll.md)
-- [Moodul 31. Kubernetes: k3s](docs/moodul-31-kubernetes/index.md) - [laboritöö](docs/moodul-31-kubernetes/labor.md) · [enesekontroll](docs/moodul-31-kubernetes/enesekontroll.md)
-- [Moodul 32. FreeBSD server](docs/moodul-32-freebsd/index.md) - [laboritöö](docs/moodul-32-freebsd/labor.md) · [enesekontroll](docs/moodul-32-freebsd/enesekontroll.md)
-- [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](docs/moodul-33-sertifikaadikeskus/index.md) - [laboritöö](docs/moodul-33-sertifikaadikeskus/labor.md) · [enesekontroll](docs/moodul-33-sertifikaadikeskus/enesekontroll.md)
+- [Moodul 24. BSD praktikas: OPNsense tulemüür](docs/moodul-24-opnsense/index.md) - [enesekontroll](docs/moodul-24-opnsense/enesekontroll.md) · [laboritöö](docs/moodul-24-opnsense/labor.md)
+- [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](docs/moodul-25-automatiseerimine/index.md) - [enesekontroll](docs/moodul-25-automatiseerimine/enesekontroll.md) · [laboritöö](docs/moodul-25-automatiseerimine/labor.md)
+- [Moodul 26. E-posti server](docs/moodul-26-e-post/index.md) - [enesekontroll](docs/moodul-26-e-post/enesekontroll.md) · [laboritöö](docs/moodul-26-e-post/labor.md)
+- [Moodul 27. Kataloogiteenused: OpenLDAP](docs/moodul-27-openldap/index.md) - [enesekontroll](docs/moodul-27-openldap/enesekontroll.md) · [laboritöö](docs/moodul-27-openldap/labor.md)
+- [Moodul 28. Active Directory Linuxis: Samba AD DC](docs/moodul-28-samba-ad/index.md) - [enesekontroll](docs/moodul-28-samba-ad/enesekontroll.md) · [laboritööd](docs/moodul-28-samba-ad/labor.md)
+- [Moodul 29. Linux töölaual ja WSL](docs/moodul-29-toolaud-wsl/index.md) - [enesekontroll](docs/moodul-29-toolaud-wsl/enesekontroll.md) · [laboritöö](docs/moodul-29-toolaud-wsl/labor.md)
+- [Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](docs/moodul-30-virtualiseerimine/index.md) - [enesekontroll](docs/moodul-30-virtualiseerimine/enesekontroll.md) · [laboritöö](docs/moodul-30-virtualiseerimine/labor.md)
+- [Moodul 31. Kubernetes: k3s](docs/moodul-31-kubernetes/index.md) - [enesekontroll](docs/moodul-31-kubernetes/enesekontroll.md) · [laboritöö](docs/moodul-31-kubernetes/labor.md)
+- [Moodul 32. FreeBSD server](docs/moodul-32-freebsd/index.md) - [enesekontroll](docs/moodul-32-freebsd/enesekontroll.md) · [laboritöö](docs/moodul-32-freebsd/labor.md)
+- [Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](docs/moodul-33-sertifikaadikeskus/index.md) - [enesekontroll](docs/moodul-33-sertifikaadikeskus/enesekontroll.md) · [laboritöö](docs/moodul-33-sertifikaadikeskus/labor.md)
 
 **Lisad**
 
@@ -125,7 +125,7 @@ Need kolm katavad suurema osa reaalsetest Linuxi serveritest. Teiste distrode ü
 
 ## Kuidas materjali kasutada?
 
-**Õppijana:** loe moodulid järjest läbi, tee iga mooduli laboritöö ja kontrolli end enesekontrolli küsimustega. Ära ainult loe - kirjuta iga käsk ise läbi ja katseta. Iga moodul algab kastiga **Päriselust** (üks tegelik tööolukord, kus selle mooduli oskusi vaja läheb) ja lõpeb jaotisega **Seosed teiste moodulitega**, mis viitab varasematele teemadele, millele moodul toetub, ning hilisematele, kus seda kasutatakse - nii sobib kursus hiljem ka kiireks teatmikuks. Näidete jaoks on ühised [harjutusfailid](docs/lisad/harjutusfailid.md), mis luuakse moodulis 2. HKHK Proxmoxi laboris seadistate pärast kursuse sissejuhatust ja esimesi käske õpetaja ette näitamisel ning selgitamisel kolme esimese masina (Debian, Ubuntu, AlmaLinux) võrgu ([juhend](docs/lisad/paigaldus.md#oma-võrgu-leidmine)). Seda on vaja, sest laborivõrgus pole alguses DHCP-serverit. Õppijad teevad staatilise IP seadistamise juhendi järgi kaasa; seejärel algab moodul 1 ja võrgu seadistust õpitakse põhjalikult moodulis 7. Kõigis moodulites algab iga teema kastiga **Lühidalt**, kus on kõige tähtsam paari lausega. Pikemad taustaselgitused on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Kastiga **Lisaväljakutse** märgitud teemad (nt kerneli kompileerimine, kõrge kättesaadavus) on edasijõudnutele ega ole eksamil nõutud.
+**Õppijana:** loe moodulid järjest läbi. Pärast teooriat kontrolli end enesekontrolliga (kiirtest näitab kohe, mida veel korrata) ja tee siis laboritöö. Ära ainult loe - kirjuta iga käsk ise läbi ja katseta. Iga moodul algab kastiga **Päriselust** (üks tegelik tööolukord, kus selle mooduli oskusi vaja läheb) ja lõpeb jaotisega **Seosed teiste moodulitega**, mis viitab varasematele teemadele, millele moodul toetub, ning hilisematele, kus seda kasutatakse - nii sobib kursus hiljem ka kiireks teatmikuks. Näidete jaoks on ühised [harjutusfailid](docs/lisad/harjutusfailid.md), mis luuakse moodulis 2. HKHK Proxmoxi laboris seadistate pärast kursuse sissejuhatust ja esimesi käske õpetaja ette näitamisel ning selgitamisel kolme esimese masina (Debian, Ubuntu, AlmaLinux) võrgu ([juhend](docs/lisad/paigaldus.md#oma-võrgu-leidmine)). Seda on vaja, sest laborivõrgus pole alguses DHCP-serverit. Õppijad teevad staatilise IP seadistamise juhendi järgi kaasa; seejärel algab moodul 1 ja võrgu seadistust õpitakse põhjalikult moodulis 7. Kõigis moodulites algab iga teema kastiga **Lühidalt**, kus on kõige tähtsam paari lausega. Pikemad taustaselgitused on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Kastiga **Lisaväljakutse** märgitud teemad (nt kerneli kompileerimine, kõrge kättesaadavus) on edasijõudnutele ega ole eksamil nõutud.
 
 **Ilma internetita ja paberil:** kogu kursuse saab alla laadida võrguta versioonina ([linux-kursus-vorguta.zip](https://rainkoor.github.io/linux-kursus/linux-kursus-vorguta.zip) - paki lahti ja ava `index.html`), näiteks klassis, kus võrk on nõrk. Iga lehte saab printida või salvestada PDF-ina (printeri ikoon lehe ülaosas); avatavad plokid avanevad printimisel ise.
 

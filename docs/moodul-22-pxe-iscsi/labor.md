@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
+[← Moodul 22. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 22. PXE ja iSCSI
@@ -181,5 +181,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
+[← Moodul 22. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
 <!-- /navigatsioon -->

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 14. Enesekontroll](../moodul-14-mac-audit/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 15. Võrgu süvendus →](labor.md)
+[← Laboritöö 14. SELinux, AppArmor ja audit](../moodul-14-mac-audit/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
@@ -517,7 +517,7 @@ FreeBSD võrgupinu on tuntud jõudluse poolest. Selle peal töötavad OPNsense j
 | `wg genkey`, `wg-quick@wg0`, `wg show` | WireGuard VPN |
 | `tcpdump -i liides -n filter` | Pakettide püüdmine |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -548,5 +548,5 @@ FreeBSD võrgupinu on tuntud jõudluse poolest. Selle peal töötavad OPNsense j
 <!-- navigatsioon -->
 ---
 
-[← Moodul 14. Enesekontroll](../moodul-14-mac-audit/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 15. Võrgu süvendus →](labor.md)
+[← Laboritöö 14. SELinux, AppArmor ja audit](../moodul-14-mac-audit/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

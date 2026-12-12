@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 10. Alglaadimine ja süsteemi taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Enesekontroll →](enesekontroll.md)
+[← Moodul 10. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Kernel ja systemd süvitsi →](../moodul-11-kernel-systemd/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 10. Alglaadimine ja süsteemi taastamine
@@ -309,5 +309,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 10. Alglaadimine ja süsteemi taastamine](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Enesekontroll →](enesekontroll.md)
+[← Moodul 10. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 11. Kernel ja systemd süvitsi →](../moodul-11-kernel-systemd/index.md)
 <!-- /navigatsioon -->

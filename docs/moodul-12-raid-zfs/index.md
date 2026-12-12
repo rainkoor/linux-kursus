@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
+[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Moodul 12. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 12. Salvestuse süvendus: RAID ja ZFS
@@ -195,7 +195,7 @@ FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogu
 | `mdadm --create`, `--detail`, `--fail`, `--add`, `cat /proc/mdstat` | Tarkvaraline RAID |
 | `zpool create/status/scrub`, `zfs create/set/snapshot/rollback/send` | ZFS |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -223,5 +223,5 @@ FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogu
 <!-- navigatsioon -->
 ---
 
-[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
+[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Moodul 12. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

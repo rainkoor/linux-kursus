@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 28. Enesekontroll](../moodul-28-samba-ad/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 29. Linux töölaual, Kali ja WSL →](labor.md)
+[← Laboritöö 28. Samba AD domeen](../moodul-28-samba-ad/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 29. Linux töölaual ja WSL
@@ -423,7 +423,7 @@ Alternatiivid Windowsis: virtuaalmasin (Hyper-V, VirtualBox), Docker Desktop (ka
 | ID-kaart | id.ee paigaldusjuhend, `pcscd`, `pcsc_scan` |
 | WSL | `wsl --install -d`, `wsl -l -v`, `wsl --shutdown`, `/etc/wsl.conf`, `.wslconfig` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -450,5 +450,5 @@ Alternatiivid Windowsis: virtuaalmasin (Hyper-V, VirtualBox), Docker Desktop (ka
 <!-- navigatsioon -->
 ---
 
-[← Moodul 28. Enesekontroll](../moodul-28-samba-ad/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 29. Linux töölaual, Kali ja WSL →](labor.md)
+[← Laboritöö 28. Samba AD domeen](../moodul-28-samba-ad/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 29. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

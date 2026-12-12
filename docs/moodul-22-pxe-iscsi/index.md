@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
+[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
@@ -320,7 +320,7 @@ AlmaLinuxis lisandub SELinux: TFTP failid peavad asuma kataloogis `/var/lib/tftp
 | iSCSI sihtmärk | `targetcli`, `saveconfig` | `targetcli ls` |
 | iSCSI initsiaator | `iscsiadm -m discovery`, `-m node --login` | `iscsiadm -m session`, `lsblk` |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -349,5 +349,5 @@ AlmaLinuxis lisandub SELinux: TFTP failid peavad asuma kataloogis `/var/lib/tftp
 <!-- navigatsioon -->
 ---
 
-[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
+[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

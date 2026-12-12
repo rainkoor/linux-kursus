@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 3. Kasutajad, grupid ja õigused](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Enesekontroll →](enesekontroll.md)
+[← Moodul 3. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Tarkvara ja pakihaldus →](../moodul-04-pakihaldus/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 3. Kasutajad, grupid ja jagatud kataloogid
@@ -344,5 +344,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 3. Kasutajad, grupid ja õigused](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 3. Enesekontroll →](enesekontroll.md)
+[← Moodul 3. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 4. Tarkvara ja pakihaldus →](../moodul-04-pakihaldus/index.md)
 <!-- /navigatsioon -->

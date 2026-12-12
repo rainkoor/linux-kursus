@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 7. Enesekontroll](../moodul-07-vork-ssh/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 8. Kettad, failisüsteemid ja LVM →](labor.md)
+[← Laboritöö 7. Võrk, SSH ja tulemüür](../moodul-07-vork-ssh/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 8. Kettad, failisüsteemid ja LVM
@@ -801,7 +801,7 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 | `smartctl -H`, `smartctl -a`, `smartd` | Ketta tervis |
 | `testdisk`, `photorec`, `ddrescue` | Partitsioonide ja failide taastamine |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 ## Seosed teiste moodulitega
 
 <!-- seosed -->
@@ -833,5 +833,5 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 <!-- navigatsioon -->
 ---
 
-[← Moodul 7. Enesekontroll](../moodul-07-vork-ssh/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 8. Kettad, failisüsteemid ja LVM →](labor.md)
+[← Laboritöö 7. Võrk, SSH ja tulemüür](../moodul-07-vork-ssh/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 8. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

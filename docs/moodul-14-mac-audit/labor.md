@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 14. SELinux, AppArmor ja audit](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Enesekontroll →](enesekontroll.md)
+[← Moodul 14. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 14. SELinux, AppArmor ja audit
@@ -401,5 +401,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 14. SELinux, AppArmor ja audit](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Enesekontroll →](enesekontroll.md)
+[← Moodul 14. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
 <!-- /navigatsioon -->

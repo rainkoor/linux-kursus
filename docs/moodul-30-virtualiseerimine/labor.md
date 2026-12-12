@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Enesekontroll →](enesekontroll.md)
+[← Moodul 30. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Kubernetes: k3s →](../moodul-31-kubernetes/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 30. KVM, Proxmox VE ja XCP-ng
@@ -311,5 +311,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 30. Enesekontroll →](enesekontroll.md)
+[← Moodul 30. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 31. Kubernetes: k3s →](../moodul-31-kubernetes/index.md)
 <!-- /navigatsioon -->

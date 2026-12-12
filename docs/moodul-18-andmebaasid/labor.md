@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 18. Andmebaasid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Enesekontroll →](enesekontroll.md)
+[← Moodul 18. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. DNS ja nimelahendus →](../moodul-19-dns/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 18. Andmebaasid (kooli väikeserver, II osa)
@@ -332,5 +332,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 18. Andmebaasid](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 18. Enesekontroll →](enesekontroll.md)
+[← Moodul 18. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 19. DNS ja nimelahendus →](../moodul-19-dns/index.md)
 <!-- /navigatsioon -->

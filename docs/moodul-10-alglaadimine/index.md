@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 9. Enesekontroll](../moodul-09-varundus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 10. Alglaadimine ja süsteemi taastamine →](labor.md)
+[← Laboritöö 9. Varundus ja taastamine](../moodul-09-varundus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
 # Moodul 10. Alglaadimine ja süsteemi taastamine
@@ -405,7 +405,7 @@ sudo grubby --info=DEFAULT
 | `systemd.unit=rescue.target`, `init=/bin/bash`, `rd.break` | Taastamine |
 | *Rescue mode*, `mount --rbind`, `chroot`, `grub-install`, `update-grub` | GRUB-i parandamine taastemeedialt |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md).
 
 ## Seosed teiste moodulitega
 
@@ -435,5 +435,5 @@ sudo grubby --info=DEFAULT
 <!-- navigatsioon -->
 ---
 
-[← Moodul 9. Enesekontroll](../moodul-09-varundus/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 10. Alglaadimine ja süsteemi taastamine →](labor.md)
+[← Laboritöö 9. Varundus ja taastamine](../moodul-09-varundus/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

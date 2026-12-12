@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Enesekontroll →](enesekontroll.md)
+[← Moodul 15. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Konteinerid →](../moodul-16-konteinerid/index.md)
 <!-- /navigatsioon -->
 
 # Laboritöö 15. Võrgu süvendus
@@ -325,5 +325,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Enesekontroll →](enesekontroll.md)
+[← Moodul 15. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 16. Konteinerid →](../moodul-16-konteinerid/index.md)
 <!-- /navigatsioon -->
