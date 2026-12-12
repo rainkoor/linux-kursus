@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Eestikeelne Linuxi ja BSD kursus nullist süsteemihalduseni">
+        <meta name="description" content="Paljud tulemüürid (OPNsense, pfSense), salvestussüsteemid (TrueNAS) ja suured teenusepakkujad (Netflixi sisuedastus) töötavad FreeBSD peal. Kui oskad Linuxit, siis FreeBSD erinevuste mõistmine võta...">
       
       
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-32-freebsd/">
       
       
         <link rel="prev" href="../moodul-31-kubernetes/enesekontroll/">
@@ -24,10 +26,10 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
-      
-        <title>Teooria - Linuxi ja BSD kursus</title>
-      
-    
+  
+    <title>M32 Teooria: FreeBSD server - Linuxi ja BSD kursus</title>
+  
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
@@ -59,6 +61,23 @@
 
     
     
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M32 Teooria: FreeBSD server">
+  <meta property="og:description" content="Paljud tulemüürid (OPNsense, pfSense), salvestussüsteemid (TrueNAS) ja suured teenusepakkujad (Netflixi sisuedastus) töötavad FreeBSD peal. Kui oskad Linuxit, siis FreeBSD erinevuste mõistmine võta...">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-32-freebsd/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M32 Teooria: FreeBSD server">
+  <meta name="twitter:description" content="Paljud tulemüürid (OPNsense, pfSense), salvestussüsteemid (TrueNAS) ja suured teenusepakkujad (Netflixi sisuedastus) töötavad FreeBSD peal. Kui oskad Linuxit, siis FreeBSD erinevuste mõistmine võta...">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
   </head>
   
   
@@ -90,9 +109,7 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Päis">
     <a href=".." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
       
@@ -127,20 +144,30 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume režiim"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="Tume režiim" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele režiim"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="Hele režiim" for="__palette_0" hidden>
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
       </label>
     
   
@@ -171,11 +198,18 @@
       </label>
       <nav class="md-search__options" aria-label="Otsing">
         
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
         <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -193,6 +227,18 @@
       
     
     
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
   </nav>
   
 </header>
@@ -201,6 +247,167 @@
       
       
         
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
           
         
       
@@ -215,8 +422,10 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigatsioon" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
       
@@ -226,6 +435,18 @@
     </a>
     Linuxi ja BSD kursus
   </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
     
@@ -294,20 +515,26 @@
     
     
       
+      
+    
+    
+      
         
         
       
     
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
-            
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-01-sissejuhatus/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -321,1629 +548,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Põhiosa (1. aasta)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
       
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+        <span class="md-nav__icon md-icon"></span>
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
-            
+    </a>
   
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 1. Linux ja käsurida
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 1. Linux ja käsurida
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-01-sissejuhatus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-01-sissejuhatus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-01-sissejuhatus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 2. Failid, tekst ja torud
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 2. Failid, tekst ja torud
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-02-failid-tekst-torud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-02-failid-tekst-torud/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-02-failid-tekst-torud/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 3. Kasutajad, grupid ja õigused
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 3. Kasutajad, grupid ja õigused
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-03-kasutajad-oigused/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-03-kasutajad-oigused/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-03-kasutajad-oigused/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 4. Tarkvara ja pakihaldus
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 4. Tarkvara ja pakihaldus
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-04-pakihaldus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-04-pakihaldus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-04-pakihaldus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 5. Protsessid, teenused ja systemd
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 5. Protsessid, teenused ja systemd
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-05-protsessid-teenused/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-05-protsessid-teenused/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-05-protsessid-teenused/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 6. Bashi skriptimine ja Git
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 6. Bashi skriptimine ja Git
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-06-bash/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-06-bash/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-06-bash/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 7. Võrk ja SSH
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 7. Võrk ja SSH
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-07-vork-ssh/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-07-vork-ssh/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-07-vork-ssh/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 8. Kettad, failisüsteemid ja LVM
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 8. Kettad, failisüsteemid ja LVM
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-08-kettad-lvm/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-08-kettad-lvm/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-08-kettad-lvm/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 9. Varundus ja taastamine
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 9. Varundus ja taastamine
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-09-varundus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-09-varundus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-09-varundus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 10. Alglaadimine ja süsteemi taastamine
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 10. Alglaadimine ja süsteemi taastamine
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-10-alglaadimine/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-10-alglaadimine/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-10-alglaadimine/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
-        
-          
-          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 11. Kernel ja systemd süvitsi
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_11">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 11. Kernel ja systemd süvitsi
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-11-kernel-systemd/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-11-kernel-systemd/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-11-kernel-systemd/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../proovieksam-pohiosa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Proovieksam: põhiosa
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lõpuprojekt: põhiosa
-  
-
-    
-  </span>
-  
-  
 
-      </a>
-    </li>
   
 
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -1960,20 +572,26 @@
     
     
       
+      
+    
+    
+      
         
         
       
     
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-12-raid-zfs/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -1987,1770 +605,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Süvendusosa (2. aasta)
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
       
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+        <span class="md-nav__icon md-icon"></span>
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
-            
+    </a>
   
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 12. Salvestuse süvendus: RAID ja ZFS
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 12. Salvestuse süvendus: RAID ja ZFS
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-12-raid-zfs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-12-raid-zfs/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-12-raid-zfs/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 13. Turvalisus ja logid
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 13. Turvalisus ja logid
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-13-turvalisus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-13-turvalisus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-13-turvalisus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 14. SELinux, AppArmor ja audit
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 14. SELinux, AppArmor ja audit
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-14-mac-audit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-14-mac-audit/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-14-mac-audit/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-15-vorgu-suvendus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-15-vorgu-suvendus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-15-vorgu-suvendus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 16. Konteinerid
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 16. Konteinerid
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-16-konteinerid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-16-konteinerid/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-16-konteinerid/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 17. Veebiserverid
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 17. Veebiserverid
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-17-veebiserverid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-17-veebiserverid/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-17-veebiserverid/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 18. Andmebaasid
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 18. Andmebaasid
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-18-andmebaasid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-18-andmebaasid/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-18-andmebaasid/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 19. DNS ja nimelahendus
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 19. DNS ja nimelahendus
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-19-dns/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-19-dns/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritööd
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-19-dns/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 20. DHCP
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_9">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 20. DHCP
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-20-dhcp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-20-dhcp/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-20-dhcp/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 21. Faili- ja prindiserverid
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 21. Faili- ja prindiserverid
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-21-failiserverid/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-21-failiserverid/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-21-failiserverid/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_11">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12" >
-        
-          
-          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Moodul 23. Seire ja jõudlus
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_12">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 23. Seire ja jõudlus
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-23-seire/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-23-seire/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-23-seire/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../proovieksam/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Proovieksam: süvendusosa
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lopuprojekt/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lõpuprojekt: süvendusosa
-  
-
-    
-  </span>
-  
-  
 
-      </a>
-    </li>
   
 
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -3772,7 +634,10 @@
         
         
       
+      
     
+    
+      
     
     <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
@@ -3821,17 +686,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-24-opnsense/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -3845,106 +715,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_1">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 24. BSD praktikas: OPNsense tulemüür
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-24-opnsense/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-24-opnsense/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-24-opnsense/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -3962,17 +738,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -3986,106 +767,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4103,17 +790,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-26-e-post/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4127,106 +819,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 26. E-posti server
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-26-e-post/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-26-e-post/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-26-e-post/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4244,17 +842,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-27-openldap/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4268,106 +871,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 27. Kataloogiteenused: OpenLDAP
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-27-openldap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-27-openldap/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-27-openldap/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4385,17 +894,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-28-samba-ad/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4409,106 +923,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 28. Active Directory Linuxis: Samba AD DC
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-28-samba-ad/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-28-samba-ad/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritööd
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-28-samba-ad/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4526,17 +946,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-29-toolaud-wsl/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4550,106 +975,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 29. Linux töölaual ja WSL
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-29-toolaud-wsl/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-29-toolaud-wsl/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-29-toolaud-wsl/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4667,17 +998,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-30-virtualiseerimine/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4691,106 +1027,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-30-virtualiseerimine/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-30-virtualiseerimine/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-30-virtualiseerimine/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4808,17 +1050,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-31-kubernetes/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -4832,106 +1079,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 31. Kubernetes: k3s
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-31-kubernetes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-31-kubernetes/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-31-kubernetes/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -4951,7 +1104,10 @@
     
     
       
+      
     
+    
+      
     
     <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
@@ -5249,6 +1405,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lisamaterjal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5343,17 +1510,22 @@
     
     
       
+      
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_10" >
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
         
-          
-          <label class="md-nav__link" for="__nav_5_10" id="__nav_5_10_label" tabindex="0">
-            
+  
+  
+  
+    <a href="../moodul-33-sertifikaadikeskus/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -5367,106 +1539,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-33-sertifikaadikeskus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Teooria
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-33-sertifikaadikeskus/labor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laboritöö
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../moodul-33-sertifikaadikeskus/enesekontroll/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Enesekontroll
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -5491,20 +1569,22 @@
     
     
       
+      
+    
+    
+      
         
         
       
     
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
-        
-          
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
-            
+  
+  
+  
+    <a href="../lisad/paigaldus/" class="md-nav__link">
+      
   
   
   <span class="md-ellipsis">
@@ -5518,190 +1598,12 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Lisad
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
   
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/paigaldus/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Laborikeskkond ja paigaldus
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/torkeotsing/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tõrkeotsingu töövoog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/distrod/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Distrode ülevaade
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/ajalugu/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    UNIX-i ja Linuxi ajalugu
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/sonastik/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Sõnastik
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lisad/kasud/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Käskude loend
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -5927,6 +1829,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lisamaterjal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5948,44 +1861,136 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../moodul-24-opnsense/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Valikmoodulid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 32. FreeBSD server
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-32-freebsd/index.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
 
 <h1 id="moodul-32-freebsd-server">Moodul 32. FreeBSD server<a class="headerlink" href="#moodul-32-freebsd-server" title="Permanent link">&para;</a></h1>
-<p><strong>Maht:</strong> 10 tundi · <strong>Laboritöö:</strong> FreeBSD 15 · <strong>Eeldused:</strong> moodulid 1–11, soovitatavalt 12 (ZFS) ja 24 · <strong>Valikmoodul</strong></p>
+<div class="moodulriba">
+<p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a></p>
+</div>
+<p><strong>Maht:</strong> 10 tundi · <strong>Laboritöö:</strong> FreeBSD 15 · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-11-kernel-systemd/">11</a>, soovitatavalt <a href="../moodul-12-raid-zfs/">12</a> (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>) ja <a href="../moodul-24-opnsense/">24</a> · <strong>Valikmoodul</strong></p>
 <div class="admonition note">
 <p class="admonition-title">HKHK õppijale</p>
-<p>BSD-d näeb põhi- ja süvendusosas igas põhiteemas võrdlusplokkides „Kuidas on see FreeBSD-s?“. Põhjalikumalt käsitletakse BSD-d HKHK-s teistes ainetes või eriprojektides. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.</p>
+<p><abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>-d näeb põhi- ja süvendusosas igas põhiteemas võrdlusplokkides „Kuidas on see FreeBSD-s?“. Põhjalikumalt käsitletakse <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>-d HKHK-s teistes ainetes või eriprojektides. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.</p>
 </div>
-<p>Kogu kursus on seni olnud Linuxi keskne. Moodulis 24 kasutasid FreeBSD-d OPNsense'i sees, kus seda hallatakse veebiliidesest. Selles moodulis haldad <strong>puhast FreeBSD serverit</strong> käsurealt: paigaldus, paketid ja uuendused, teenused, kasutajad, võrk, ZFS ja alglaadimiskeskkonnad, tulemüür pf ning jailid. Moodul näitab, millised oskused on kõigis UNIX-i laadsetes süsteemides ühised ja mis on Linuxi omapära.</p>
+<p>Kogu kursus on seni olnud Linuxi keskne. Moodulis <a href="../moodul-24-opnsense/">24</a> kasutasid FreeBSD-d OPNsense'i sees, kus seda hallatakse veebiliidesest. Selles moodulis haldad <strong>puhast FreeBSD serverit</strong> käsurealt: paigaldus, paketid ja uuendused, teenused, kasutajad, võrk, <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> ja alglaadimiskeskkonnad, tulemüür pf ning jailid. Moodul näitab, millised oskused on kõigis <abbr title="1969. aastal Bell Labsis loodud operatsioonisüsteem, Linuxi ja BSD eeskuju">UNIX</abbr>-i laadsetes süsteemides ühised ja mis on Linuxi omapära.</p>
+<div class="admonition quote">
+<p class="admonition-title">Päriselust</p>
+<p>Paljud tulemüürid (OPNsense, pfSense), salvestussüsteemid (TrueNAS) ja suured teenusepakkujad (Netflixi sisuedastus) töötavad FreeBSD peal. Kui oskad Linuxit, siis FreeBSD erinevuste mõistmine võtab päeva, mitte kuid.</p>
+</div>
 <h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
 <p>Mooduli läbinud õppija:</p>
 <ul>
-<li>selgitab, mis on BSD ja FreeBSD ning mille poolest erineb <strong>baassüsteemi</strong> ja kolmanda osapoole tarkvara käsitlus Linuxist;</li>
-<li>paigaldab FreeBSD virtuaalmasinasse ZFS juurfailisüsteemiga;</li>
+<li>selgitab, mis on <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja FreeBSD ning mille poolest erineb <strong>baassüsteemi</strong> ja kolmanda osapoole tarkvara käsitlus Linuxist;</li>
+<li>paigaldab FreeBSD virtuaalmasinasse <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> juurfailisüsteemiga;</li>
 <li>haldab tarkvara <code>pkg</code>-ga ning uuendab baassüsteemi (<code>freebsd-update</code>), teab portide ja pkgbase'i põhimõtet;</li>
 <li>haldab teenuseid rc.d süsteemiga (<code>/etc/rc.conf</code>, <code>sysrc</code>, <code>service</code>) ja leiab logid;</li>
 <li>haldab kasutajaid ja gruppe (<code>adduser</code>, <code>pw</code>) ning annab halduriõigused (<code>wheel</code>, <code>doas</code>/<code>sudo</code>);</li>
 <li>seadistab võrgu (<code>ifconfig</code>, <code>rc.conf</code>) ja diagnoosib seda;</li>
-<li>kasutab ZFS-i hetktõmmiseid ja <strong>alglaadimiskeskkondi</strong> (<code>bectl</code>) turvaliseks uuendamiseks;</li>
+<li>kasutab <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i hetktõmmiseid ja <strong>alglaadimiskeskkondi</strong> (<code>bectl</code>) turvaliseks uuendamiseks;</li>
 <li>seadistab tulemüüri pf;</li>
 <li>loob jaili ja käivitab selles teenuse;</li>
 <li>võrdleb FreeBSD ja Linuxi haldust.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Kuidas seda lehte lugeda</p>
-<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis <strong>Seosed teiste moodulitega</strong> näitab, millele teema toetub ja kus seda hiljem vaja läheb.</p>
 </div>
 <hr />
-<h2 id="321-bsd-ja-freebsd">32.1 BSD ja FreeBSD<a class="headerlink" href="#321-bsd-ja-freebsd" title="Permanent link">&para;</a></h2>
+<h2 id="321-bsd-ja-freebsd">32.1 <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja FreeBSD<a class="headerlink" href="#321-bsd-ja-freebsd" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
 <p><strong>FreeBSD</strong> on terviklik operatsioonisüsteem: kernel ja baassüsteem arendatakse koos, kolmanda osapoole tarkvara on eraldi (<code>/usr/local</code>). Sellel põhinevad OPNsense ja pfSense ning seda kasutavad näiteks Netflix ja Sony.</p>
 </div>
-<p><strong>BSD</strong> (<em>Berkeley Software Distribution</em>) sai alguse 1970. aastate lõpus California Berkeley ülikoolis UNIX-i täiendustena. Sellest on välja kasvanud mitu vaba operatsioonisüsteemi (ajalugu vt <a href="../lisad/distrod/#bsd-ja-linux">BSD ja Linux</a>):</p>
+<p><strong><abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr></strong> (<em>Berkeley Software Distribution</em>) sai alguse 1970. aastate lõpus California Berkeley ülikoolis <abbr title="1969. aastal Bell Labsis loodud operatsioonisüsteem, Linuxi ja BSD eeskuju">UNIX</abbr>-i täiendustena. Sellest on välja kasvanud mitu vaba operatsioonisüsteemi (ajalugu vt <a href="../lisad/distrod/#bsd-ja-linux"><abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja Linux</a>):</p>
 <table>
 <thead>
 <tr>
@@ -5996,7 +2001,7 @@
 <tbody>
 <tr>
 <td><strong>FreeBSD</strong></td>
-<td>üldotstarbeline server, jõudlus, ZFS, võrk - levinuim</td>
+<td>üldotstarbeline server, jõudlus, <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>, võrk - levinuim</td>
 </tr>
 <tr>
 <td><strong>OpenBSD</strong></td>
@@ -6007,7 +2012,7 @@
 <td>kaasaskantavus - töötab väga paljudel riistvaraplatvormidel</td>
 </tr>
 <tr>
-<td><strong>DragonFly BSD</strong></td>
+<td><strong>DragonFly <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr></strong></td>
 <td>HAMMER2 failisüsteem, mitmetuumaline jõudlus</td>
 </tr>
 </tbody>
@@ -6040,8 +2045,8 @@
 </tr>
 <tr>
 <td>Litsents</td>
-<td>GPL (kernel)</td>
-<td>BSD litsents (lubab kasutada ka suletud toodetes)</td>
+<td><abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr> (kernel)</td>
+<td><abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> litsents (lubab kasutada ka suletud toodetes)</td>
 </tr>
 <tr>
 <td>Init</td>
@@ -6064,7 +2069,7 @@
 <h2 id="322-paigaldus">32.2 Paigaldus<a class="headerlink" href="#322-paigaldus" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Paigaldaja <strong>bsdinstall</strong> on lühike tekstipõhine viisard; vali failisüsteemiks <strong>ZFS</strong>. Juurkasutajaks saavad <code>su -</code> abil ainult grupi <code>wheel</code> liikmed.</p>
+<p>Paigaldaja <strong>bsdinstall</strong> on lühike tekstipõhine viisard; vali failisüsteemiks <strong><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></strong>. Juurkasutajaks saavad <code>su -</code> abil ainult grupi <code>wheel</code> liikmed.</p>
 </div>
 <p>FreeBSD paigaldaja <strong>bsdinstall</strong> on tekstipõhine ja lühike. Proxmoxis: tüüp <em>Other</em>, ketas VirtIO SCSI, võrk VirtIO (FreeBSD-s <code>vtnet0</code>), 2 vCPU, 2 GiB RAM, 20 GiB ketas. Paigalduspilt <code>FreeBSD-15.x-RELEASE-amd64-disc1.iso</code> (download.freebsd.org).</p>
 <table>
@@ -6093,11 +2098,11 @@
 </tr>
 <tr>
 <td>Partitsioonid</td>
-<td><strong>Auto (ZFS)</strong>, <em>stripe</em> ühe kettaga, GPT (BIOS + UEFI)</td>
+<td><strong>Auto (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>)</strong>, <em>stripe</em> ühe kettaga, GPT (<abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr> + <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr>)</td>
 </tr>
 <tr>
 <td>Võrk</td>
-<td><code>vtnet0</code>, IPv4 DHCP (staatiline aadress hiljem, 25.8)</td>
+<td><code>vtnet0</code>, IPv4 <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (staatiline aadress hiljem, 25.8)</td>
 </tr>
 <tr>
 <td>Ajavöönd</td>
@@ -6123,9 +2128,9 @@
 <h2 id="323-esimesed-sammud">32.3 Esimesed sammud<a class="headerlink" href="#323-esimesed-sammud" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Uuri süsteemi: <code>freebsd-version -kru</code> (versioon), <code>sysctl</code> (riistvara ja kerneli info), <code>top</code>, <code>ps</code>, <code>dmesg</code>. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (BSD tööriistad, mitte GNU).</p>
+<p>Uuri süsteemi: <code>freebsd-version -kru</code> (versioon), <code>sysctl</code> (riistvara ja kerneli info), <code>top</code>, <code>ps</code>, <code>dmesg</code>. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (<abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> tööriistad, mitte <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr>).</p>
 </div>
-<div class="highlight"><pre><span></span><code>freebsd-version<span class="w"> </span>-kru<span class="w">     </span><span class="c1"># kerneli, töötava kerneli ja kasutajaruumi versioon</span>
+<div class="language-sh highlight"><pre><span></span><code>freebsd-version<span class="w"> </span>-kru<span class="w">     </span><span class="c1"># kerneli, töötava kerneli ja kasutajaruumi versioon</span>
 uname<span class="w"> </span>-a
 sysctl<span class="w"> </span>hw.model<span class="w"> </span>hw.ncpu<span class="w"> </span>hw.physmem
 geom<span class="w"> </span>disk<span class="w"> </span>list<span class="w">           </span><span class="c1"># kettad</span>
@@ -6134,8 +2139,8 @@ zpool<span class="w"> </span>status<span class="w"> </span><span class="o">&amp;
 df<span class="w"> </span>-h
 top
 </code></pre></div>
-<p>Enamik moodulites 1–3 õpitud käske töötab samamoodi (<code>ls</code>, <code>cd</code>, <code>grep</code>, <code>find</code>, <code>ps</code>, <code>chmod</code>, <code>ssh</code>), kuid <strong>võtmed võivad erineda</strong>, sest FreeBSD käsud ei ole GNU tööriistad: näiteks <code>sed -i ''</code> (tühi laiend), <code>ls --color</code> puudub (<code>ls -G</code>), <code>grep -P</code> puudub. Kahtluse korral vaata <code>man</code>-lehte - FreeBSD man-lehed on täpsed ja näidetega.</p>
-<p><strong>Kest.</strong> Juurkasutaja ja uute kasutajate kest on <code>sh</code> (POSIX-kest, mitte bash). Bash on paigaldatav paketina ja asub <code>/usr/local/bin/bash</code> - seepärast kirjutatakse FreeBSD-s skriptide algusesse <code>#!/bin/sh</code> või <code>#!/usr/bin/env bash</code>, mitte <code>#!/bin/bash</code>.</p>
+<p>Enamik moodulites 1–3 õpitud käske töötab samamoodi (<code>ls</code>, <code>cd</code>, <code>grep</code>, <code>find</code>, <code>ps</code>, <code>chmod</code>, <code>ssh</code>), kuid <strong>võtmed võivad erineda</strong>, sest FreeBSD käsud ei ole <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr> tööriistad: näiteks <code>sed -i ''</code> (tühi laiend), <code>ls --color</code> puudub (<code>ls -G</code>), <code>grep -P</code> puudub. Kahtluse korral vaata <code>man</code>-lehte - FreeBSD man-lehed on täpsed ja näidetega.</p>
+<p><strong>Kest.</strong> Juurkasutaja ja uute kasutajate kest on <code>sh</code> (<abbr title="Portable Operating System Interface - Standard, mis kirjeldab Unixi-laadse süsteemi käske, kesta ja liideseid; POSIX-ile vastav skript töötab eri süsteemides">POSIX</abbr>-kest, mitte bash). Bash on paigaldatav paketina ja asub <code>/usr/local/bin/bash</code> - seepärast kirjutatakse FreeBSD-s skriptide algusesse <code>#!/bin/sh</code> või <code>#!/usr/bin/env bash</code>, mitte <code>#!/bin/bash</code>.</p>
 <p><strong>Abi:</strong> <code>man hier</code> (kataloogide tähendus), <code>man rc.conf</code>, <code>man 7 security</code>, FreeBSD Handbook (docs.freebsd.org).</p>
 <h2 id="324-olulised-failid-ja-kataloogid">32.4 Olulised failid ja kataloogid<a class="headerlink" href="#324-olulised-failid-ja-kataloogid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -6168,7 +2173,7 @@ top
 </tr>
 <tr>
 <td><code>/etc/fstab</code></td>
-<td>haakimised (ZFS-i andmekogumid haagib ZFS ise)</td>
+<td>haakimised (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i andmekogumid haagib <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> ise)</td>
 </tr>
 <tr>
 <td><code>/usr/local/etc/</code></td>
@@ -6198,7 +2203,7 @@ top
 <p>Lisatarkvara paigaldatakse <strong><code>pkg</code></strong>-iga, baassüsteemi turva- ja versiooniuuendused käivad <strong><code>freebsd-update</code></strong>-iga. Need on kaks eraldi asja.</p>
 </div>
 <h3 id="pkg---kolmanda-osapoole-paketid">pkg - kolmanda osapoole paketid<a class="headerlink" href="#pkg---kolmanda-osapoole-paketid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pkg<span class="w"> </span>bootstrap<span class="w"> </span>-y<span class="w">          </span><span class="c1"># esimesel korral paigaldab pkg enda</span>
+<div class="language-sh highlight"><pre><span></span><code>pkg<span class="w"> </span>bootstrap<span class="w"> </span>-y<span class="w">          </span><span class="c1"># esimesel korral paigaldab pkg enda</span>
 pkg<span class="w"> </span>update<span class="w">                </span><span class="c1"># värskenda pakettide loendit</span>
 pkg<span class="w"> </span>search<span class="w"> </span>nginx
 pkg<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>nginx<span class="w"> </span>bash<span class="w"> </span>doas<span class="w"> </span>tmux
@@ -6213,7 +2218,7 @@ pkg<span class="w"> </span>audit<span class="w"> </span>-F<span class="w">      
 <p><strong>Pordid</strong> (<em>ports</em>) on kogum retsepte (~36 000 programmi), millest pkg paketid ehitatakse. Pordist saab programmi ise kompileerida, kui on vaja teistsuguseid kompileerimisvalikuid (<code>make config</code>). Tavaliselt piisab pakettidest; pakette ja porte ei ole soovitatav segi kasutada.</p>
 <h3 id="baassüsteemi-uuendamine">Baassüsteemi uuendamine<a class="headerlink" href="#baassüsteemi-uuendamine" title="Permanent link">&para;</a></h3>
 <p>Traditsioonilise paigalduse (<em>distribution sets</em>) baassüsteemi ja kerneli uuendab <strong>freebsd-update</strong>:</p>
-<div class="highlight"><pre><span></span><code>freebsd-update<span class="w"> </span>fetch<span class="w">      </span><span class="c1"># laadi turva- ja veaparandused</span>
+<div class="language-sh highlight"><pre><span></span><code>freebsd-update<span class="w"> </span>fetch<span class="w">      </span><span class="c1"># laadi turva- ja veaparandused</span>
 freebsd-update<span class="w"> </span>install<span class="w">    </span><span class="c1"># paigalda</span>
 <span class="c1"># põhiversiooni uuendus (nt 15.0 → 15.1):</span>
 freebsd-update<span class="w"> </span>upgrade<span class="w"> </span>-r<span class="w"> </span><span class="m">15</span>.1-RELEASE
@@ -6230,7 +2235,7 @@ pkg<span class="w"> </span>upgrade<span class="w">               </span><span cl
 <p>FreeBSD-s pole systemd-d: teenuseid käivitavad <strong>rc.d</strong> skriptid ja alglaadimisel lubatakse need failis <code>rc.conf</code> (<code>sysrc nginx_enable=YES</code>). Teenust juhitakse käsuga <code>service</code>.</p>
 </div>
 <p>FreeBSD-s pole systemd-d. Teenuste käivitusskriptid on kataloogides <code>/etc/rc.d/</code> (baassüsteem) ja <code>/usr/local/etc/rc.d/</code> (paketid). Teenus käivitub alglaadimisel, kui failis <code>/etc/rc.conf</code> on rida <code>&lt;teenus&gt;_enable="YES"</code>.</p>
-<div class="highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">nginx_enable</span><span class="o">=</span>YES<span class="w">          </span><span class="c1"># kirjuta rc.conf-i (turvalisem kui käsitsi muutmine)</span>
+<div class="language-sh highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">nginx_enable</span><span class="o">=</span>YES<span class="w">          </span><span class="c1"># kirjuta rc.conf-i (turvalisem kui käsitsi muutmine)</span>
 sysrc<span class="w"> </span>-a<span class="w">                        </span><span class="c1"># kõik rc.conf seaded</span>
 service<span class="w"> </span>nginx<span class="w"> </span>start<span class="w">             </span><span class="c1"># käivita</span>
 service<span class="w"> </span>nginx<span class="w"> </span>status
@@ -6279,7 +2284,7 @@ sysrc<span class="w"> </span>-x<span class="w"> </span>nginx_enable<span class="
 <p class="admonition-title">Lühidalt</p>
 <p>Kasutajaid hallatakse käsuga <strong><code>pw</code></strong> (või interaktiivse <code>adduser</code>-iga). Halduriõigused annab grupp <strong><code>wheel</code></strong> (<code>su</code>) või paketist paigaldatud <code>doas</code>/<code>sudo</code>.</p>
 </div>
-<div class="highlight"><pre><span></span><code>adduser<span class="w">                          </span><span class="c1"># interaktiivne kasutaja loomine</span>
+<div class="language-sh highlight"><pre><span></span><code>adduser<span class="w">                          </span><span class="c1"># interaktiivne kasutaja loomine</span>
 pw<span class="w"> </span>groupadd<span class="w"> </span>opetajad<span class="w"> </span>-g<span class="w"> </span><span class="m">4000</span>
 pw<span class="w"> </span>useradd<span class="w"> </span>mari<span class="w"> </span>-m<span class="w"> </span>-s<span class="w"> </span>/bin/sh<span class="w"> </span>-G<span class="w"> </span>opetajad,wheel<span class="w"> </span>-c<span class="w"> </span><span class="s2">"Mari Maasikas"</span>
 passwd<span class="w"> </span>mari
@@ -6290,7 +2295,7 @@ id<span class="w"> </span>mari
 </code></pre></div>
 <p>Paroolid ja kontoinfo on failis <code>/etc/master.passwd</code> (Linuxi <code>/etc/shadow</code> vaste); sellest genereeritakse <code>/etc/passwd</code> ja andmebaasid. Käsitsi muutmiseks kasuta <code>vipw</code> - see lukustab faili ja uuendab andmebaasid (<code>pwd_mkdb</code>).</p>
 <p><strong>Halduriõigused.</strong> <code>su</code> lubab juurkasutajaks saada ainult grupi <code>wheel</code> liikmetele. <code>sudo</code> ei ole baassüsteemis - paigalda see (<code>pkg install sudo</code>) või kasuta lihtsamat <strong>doas</strong>-i (OpenBSD-st):</p>
-<div class="highlight"><pre><span></span><code>pkg<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>doas
+<div class="language-sh highlight"><pre><span></span><code>pkg<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>doas
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'permit persist :wheel'</span><span class="w"> </span>&gt;<span class="w"> </span>/usr/local/etc/doas.conf
 doas<span class="w"> </span>pkg<span class="w"> </span>update<span class="w">                  </span><span class="c1"># tavakasutajana</span>
 </code></pre></div>
@@ -6299,13 +2304,13 @@ doas<span class="w"> </span>pkg<span class="w"> </span>update<span class="w">   
 <p class="admonition-title">Lühidalt</p>
 <p>Võrku vaadatakse ja seadistatakse ajutiselt <code>ifconfig</code>-iga, püsivalt failis <code>rc.conf</code>. Kuulavad pordid näitab <code>sockstat</code>.</p>
 </div>
-<div class="highlight"><pre><span></span><code>ifconfig<span class="w">                         </span><span class="c1"># liidesed (nagu ip a)</span>
+<div class="language-sh highlight"><pre><span></span><code>ifconfig<span class="w">                         </span><span class="c1"># liidesed (nagu ip a)</span>
 netstat<span class="w"> </span>-rn<span class="w">                      </span><span class="c1"># marsruudid (nagu ip r)</span>
 sockstat<span class="w"> </span>-4l<span class="w">                     </span><span class="c1"># kuulavad pordid (nagu ss -tlnp)</span>
 host<span class="w"> </span>www.freebsd.org<span class="w">             </span><span class="c1"># DNS</span>
 </code></pre></div>
 <p>Staatiline aadress kirjutatakse <code>/etc/rc.conf</code>-i:</p>
-<div class="highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">hostname</span><span class="o">=</span><span class="s2">"fbsd.lab.example"</span>
+<div class="language-sh highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">hostname</span><span class="o">=</span><span class="s2">"fbsd.lab.example"</span>
 sysrc<span class="w"> </span><span class="nv">ifconfig_vtnet0</span><span class="o">=</span><span class="s2">"inet 10.0.83.166/24"</span>
 sysrc<span class="w"> </span><span class="nv">defaultrouter</span><span class="o">=</span><span class="s2">"10.0.83.1"</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"nameserver 10.0.83.1"</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/resolv.conf
@@ -6315,14 +2320,14 @@ service<span class="w"> </span>netif<span class="w"> </span>restart<span class="
 <p class="admonition-title">Hoiatus</p>
 <p>Võrgu taaskäivitamine SSH kaudu katkestab ühenduse, kui aadress muutub. Tee seda <strong>Proxmoxi konsoolist</strong> või ole valmis uue aadressiga uuesti ühenduma.</p>
 </div>
-<p>IPv6, VLAN (<code>vlans_vtnet0</code>), liitliides (<code>lagg</code>) ja sild (<code>bridge</code>) seadistatakse samuti <code>rc.conf</code>-is (vt <code>man rc.conf</code>).</p>
-<h2 id="329-zfs-ja-alglaadimiskeskkonnad">32.9 ZFS ja alglaadimiskeskkonnad<a class="headerlink" href="#329-zfs-ja-alglaadimiskeskkonnad" title="Permanent link">&para;</a></h2>
+<p>IPv6, <abbr title="Virtual LAN - Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus">VLAN</abbr> (<code>vlans_vtnet0</code>), liitliides (<code>lagg</code>) ja sild (<code>bridge</code>) seadistatakse samuti <code>rc.conf</code>-is (vt <code>man rc.conf</code>).</p>
+<h2 id="329-zfs-ja-alglaadimiskeskkonnad">32.9 <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> ja alglaadimiskeskkonnad<a class="headerlink" href="#329-zfs-ja-alglaadimiskeskkonnad" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>ZFS on FreeBSD-s esmaklassiline. <strong>Alglaadimiskeskkonnad</strong> (<code>bectl</code>) teevad süsteemist enne uuendust koopia, mille saab vea korral alglaadimisel valida.</p>
+<p><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> on FreeBSD-s esmaklassiline. <strong>Alglaadimiskeskkonnad</strong> (<code>bectl</code>) teevad süsteemist enne uuendust koopia, mille saab vea korral alglaadimisel valida.</p>
 </div>
-<p>FreeBSD on üks vanimaid ja küpsemaid ZFS-i platvorme (OpenZFS on mõlemas sama, vt moodul 12). Paigaldaja <em>Auto (ZFS)</em> loob kogumi <code>zroot</code> ja andmekogumid:</p>
-<div class="highlight"><pre><span></span><code>zfs<span class="w"> </span>list
+<p>FreeBSD on üks vanimaid ja küpsemaid <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i platvorme (OpenZFS on mõlemas sama, vt moodul <a href="../moodul-12-raid-zfs/">12</a>). Paigaldaja <em>Auto (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>)</em> loob kogumi <code>zroot</code> ja andmekogumid:</p>
+<div class="language-sh highlight"><pre><span></span><code>zfs<span class="w"> </span>list
 <span class="c1"># zroot/ROOT/default   - juurfailisüsteem (aktiivne alglaadimiskeskkond)</span>
 <span class="c1"># zroot/usr/home       - kodukataloogid</span>
 <span class="c1"># zroot/var/log        - logid</span>
@@ -6330,14 +2335,14 @@ zfs<span class="w"> </span>snapshot<span class="w"> </span>-r<span class="w"> </
 zfs<span class="w"> </span>list<span class="w"> </span>-t<span class="w"> </span>snapshot
 </code></pre></div>
 <p><strong>Alglaadimiskeskkond</strong> (<em>boot environment</em>, BE) on juurfailisüsteemi kloon, millest saab alglaadida. Kui uuendus või seadistusmuudatus rikub süsteemi, saab alglaadija menüüs või käsuga valida eelmise keskkonna ja olla sekunditega tagasi töötavas olekus.</p>
-<div class="highlight"><pre><span></span><code>bectl<span class="w"> </span>list<span class="w">                       </span><span class="c1"># keskkonnad; N = praegu aktiivne, R = järgmisel alglaadimisel</span>
+<div class="language-sh highlight"><pre><span></span><code>bectl<span class="w"> </span>list<span class="w">                       </span><span class="c1"># keskkonnad; N = praegu aktiivne, R = järgmisel alglaadimisel</span>
 bectl<span class="w"> </span>create<span class="w"> </span>enne-uuendust<span class="w">       </span><span class="c1"># tee enne riskantset muudatust</span>
 <span class="c1"># … uuendus, mis läks valesti …</span>
 bectl<span class="w"> </span>activate<span class="w"> </span>enne-uuendust<span class="w">     </span><span class="c1"># järgmine alglaadimine vanast keskkonnast</span>
 shutdown<span class="w"> </span>-r<span class="w"> </span>now
 bectl<span class="w"> </span>destroy<span class="w"> </span>vana-keskkond<span class="w">      </span><span class="c1"># kustuta, kui pole enam vaja</span>
 </code></pre></div>
-<p>Uuemad <code>freebsd-update</code> versioonid loovad ZFS-i juurfailisüsteemi korral enne paigaldust ise alglaadimiskeskkonna - kontrolli <code>bectl list</code>-iga ja kui seda ei tekkinud, loo see enne uuendust käsitsi. Kodukataloogid ja <code>/var/log</code> on eraldi andmekogumid ega lähe alglaadimiskeskkonnaga tagasi - nii ei kao kasutajate andmed ega logid.</p>
+<p>Uuemad <code>freebsd-update</code> versioonid loovad <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i juurfailisüsteemi korral enne paigaldust ise alglaadimiskeskkonna - kontrolli <code>bectl list</code>-iga ja kui seda ei tekkinud, loo see enne uuendust käsitsi. Kodukataloogid ja <code>/var/log</code> on eraldi andmekogumid ega lähe alglaadimiskeskkonnaga tagasi - nii ei kao kasutajate andmed ega logid.</p>
 <!-- PILT: ../pildid/m32-alglaadija-be.png | FreeBSD alglaadija menüü, *Boot Environments* valik -->
 
 <h2 id="3210-tulemüür-pf">32.10 Tulemüür pf<a class="headerlink" href="#3210-tulemüür-pf" title="Permanent link">&para;</a></h2>
@@ -6345,8 +2350,8 @@ bectl<span class="w"> </span>destroy<span class="w"> </span>vana-keskkond<span c
 <p class="admonition-title">Lühidalt</p>
 <p><strong>pf</strong> on OpenBSD-st pärit tulemüür (sama, mis OPNsense'is). Reeglid on failis <code>/etc/pf.conf</code>; erinevalt nftables-ist kehtib <strong>viimane sobiv</strong> reegel, kui ei kasutata võtmesõna <code>quick</code>.</p>
 </div>
-<p><strong>pf</strong> (<em>packet filter</em>) pärineb OpenBSD-st ja on sama tulemüür, mida kasutab OPNsense (moodul 24). Reeglid on failis <code>/etc/pf.conf</code>. Erinevalt <code>nftables</code>-ist kehtib pf-is <strong>viimane sobiv reegel</strong>, kui reeglil pole võtmesõna <code>quick</code>.</p>
-<div class="highlight"><pre><span></span><code># /etc/pf.conf
+<p><strong>pf</strong> (<em>packet filter</em>) pärineb OpenBSD-st ja on sama tulemüür, mida kasutab OPNsense (moodul <a href="../moodul-24-opnsense/">24</a>). Reeglid on failis <code>/etc/pf.conf</code>. Erinevalt <code>nftables</code>-ist kehtib pf-is <strong>viimane sobiv reegel</strong>, kui reeglil pole võtmesõna <code>quick</code>.</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/pf.conf
 ext_if = "vtnet0"
 haldus = "10.0.83.0/24"
 
@@ -6362,7 +2367,7 @@ pass in on $ext_if proto tcp from $haldus to port ssh keep state \
 pass in on $ext_if proto tcp to port { http, https } keep state
 </code></pre></div>
 <p><code>log</code> saadab blokeeritud paketid liidesele <code>pflog0</code> (vaata <code>tcpdump -n -e -i pflog0</code>). SSH-reegel paneb aadressi, mis avab 30 sekundi jooksul üle 5 ühenduse, tabelisse <code>&lt;ryndajad&gt;</code> ja katkestab tema ühendused - fail2ban-i sarnane kaitse ilma lisatarkvarata.</p>
-<div class="highlight"><pre><span></span><code>pfctl<span class="w"> </span>-nf<span class="w"> </span>/etc/pf.conf<span class="w">           </span><span class="c1"># kontrolli süntaksit ilma laadimata</span>
+<div class="language-sh highlight"><pre><span></span><code>pfctl<span class="w"> </span>-nf<span class="w"> </span>/etc/pf.conf<span class="w">           </span><span class="c1"># kontrolli süntaksit ilma laadimata</span>
 sysrc<span class="w"> </span><span class="nv">pf_enable</span><span class="o">=</span>YES<span class="w"> </span><span class="nv">pflog_enable</span><span class="o">=</span>YES
 service<span class="w"> </span>pf<span class="w"> </span>start<span class="w">                 </span><span class="c1"># NB! võib katkestada olemasoleva SSH-seansi</span>
 pfctl<span class="w"> </span>-sr<span class="w">                        </span><span class="c1"># aktiivsed reeglid</span>
@@ -6373,15 +2378,15 @@ pfctl<span class="w"> </span>-f<span class="w"> </span>/etc/pf.conf<span class="
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
-<p><strong>Lülita pf esimest korda sisse Proxmoxi konsoolist.</strong> Olemasoleva SSH-ühenduse pakettidel pole pf-i olekutabelis kirjet ja <code>block in all</code> võib seansi katkestada. Turvanõks kaugtööks: <code>pfctl -f /etc/pf.conf; sleep 60; pfctl -d</code> - kui sa ühendust ei kaota, katkesta <code>sleep</code> (Ctrl+C) enne tulemüüri väljalülitamist.</p>
+<p><strong>Lülita pf esimest korda sisse Proxmoxi konsoolist.</strong> Olemasoleva SSH-ühenduse pakettidel pole pf-i olekutabelis kirjet ja <code>block in all</code> võib seansi katkestada. Turvanõks kaugtööks: <code>pfctl -f /etc/pf.conf; sleep 60; pfctl -d</code> - kui sa ühendust ei kaota, katkesta <code>sleep</code> (<span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span>) enne tulemüüri väljalülitamist.</p>
 </div>
 <h2 id="3211-jailid">32.11 Jailid<a class="headerlink" href="#3211-jailid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
 <p><strong>Jail</strong> on isoleeritud keskkond oma failisüsteemi, IP-aadressi, kasutajate ja protsessidega, kuid sama kerneliga - FreeBSD vaste Linuxi konteineritele.</p>
 </div>
-<p><strong>Jail</strong> on FreeBSD isoleeritud keskkond (aastast 2000 - üks konteinerite eelkäijaid). See sündis <code>chroot</code>-i (moodul 16) täiendusena: <code>chroot</code> eraldab ainult failisüsteemi, jail lisab eraldi protsessid, võrgu ja kasutajad. Jailil on oma failisüsteemi juur, oma IP-aadress, oma kasutajad ja protsessid, kuid <strong>sama kernel</strong>. Jaili protsessid ei näe hosti ega teiste jailide protsesse. Jailis töötab tavaliselt üks teenus (veebiserver, andmebaas).</p>
-<pre class="mermaid"><code>flowchart TB
+<p><strong>Jail</strong> on FreeBSD isoleeritud keskkond (aastast 2000 - üks konteinerite eelkäijaid). See sündis <code>chroot</code>-i (moodul <a href="../moodul-16-konteinerid/">16</a>) täiendusena: <code>chroot</code> eraldab ainult failisüsteemi, jail lisab eraldi protsessid, võrgu ja kasutajad. Jailil on oma failisüsteemi juur, oma IP-aadress, oma kasutajad ja protsessid, kuid <strong>sama kernel</strong>. Jaili protsessid ei näe hosti ega teiste jailide protsesse. Jailis töötab tavaliselt üks teenus (veebiserver, andmebaas).</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart TB
     subgraph H ["FreeBSD host - üks kernel"]
         direction LR
         J1["jail www&lt;br&gt;10.0.83.167&lt;br&gt;nginx"]
@@ -6390,11 +2395,12 @@ pfctl<span class="w"> </span>-f<span class="w"> </span>/etc/pf.conf<span class="
         J1 ~~~ J2 ~~~ HS
     end
     H --- Z[("ZFS&lt;br&gt;zroot/jails/www&lt;br&gt;zroot/jails/db")]</code></pre>
+<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Jailid: ühel FreeBSD kernelil töötavad host (sshd, pf) ja eraldatud jailid oma IP-aadresside ja teenustega (nginx, PostgreSQL); iga jaili failid on oma <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i andmekogumis.</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>Linuxi konteiner (moodul 16)</th>
+<th>Linuxi konteiner (moodul <a href="../moodul-16-konteinerid/">16</a>)</th>
 <th>FreeBSD jail</th>
 </tr>
 </thead>
@@ -6407,7 +2413,7 @@ pfctl<span class="w"> </span>-f<span class="w"> </span>/etc/pf.conf<span class="
 <tr>
 <td>Pilt</td>
 <td>konteinerpilt registrist</td>
-<td>baassüsteemi arhiiv (<code>base.txz</code>) või ZFS-i kloon</td>
+<td>baassüsteemi arhiiv (<code>base.txz</code>) või <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i kloon</td>
 </tr>
 <tr>
 <td>Haldus</td>
@@ -6416,19 +2422,19 @@ pfctl<span class="w"> </span>-f<span class="w"> </span>/etc/pf.conf<span class="
 </tr>
 <tr>
 <td>Võrk</td>
-<td>sild, NAT</td>
+<td>sild, <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></td>
 <td>jagatud IP hosti liidesel või oma võrgupinu (<strong>VNET</strong>)</td>
 </tr>
 </tbody>
 </table>
 <p>Lihtne jail käsitsi:</p>
-<div class="highlight"><pre><span></span><code>zfs<span class="w"> </span>create<span class="w"> </span>-o<span class="w"> </span><span class="nv">mountpoint</span><span class="o">=</span>/usr/local/jails<span class="w"> </span>zroot/jails
+<div class="language-sh highlight"><pre><span></span><code>zfs<span class="w"> </span>create<span class="w"> </span>-o<span class="w"> </span><span class="nv">mountpoint</span><span class="o">=</span>/usr/local/jails<span class="w"> </span>zroot/jails
 zfs<span class="w"> </span>create<span class="w"> </span>zroot/jails/www
 fetch<span class="w"> </span>https://download.freebsd.org/releases/amd64/<span class="k">$(</span>freebsd-version<span class="w"> </span>-u<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d-<span class="w"> </span>-f1-2<span class="k">)</span>/base.txz<span class="w"> </span>-o<span class="w"> </span>/tmp/base.txz
 tar<span class="w"> </span>-xf<span class="w"> </span>/tmp/base.txz<span class="w"> </span>-C<span class="w"> </span>/usr/local/jails/www
 cp<span class="w"> </span>/etc/resolv.conf<span class="w"> </span>/etc/localtime<span class="w"> </span>/usr/local/jails/www/etc/
 </code></pre></div>
-<div class="highlight"><pre><span></span><code># /etc/jail.conf
+<div class="language-text highlight"><pre><span></span><code># /etc/jail.conf
 www {
     host.hostname = "www.lab.example";
     path = "/usr/local/jails/$name";
@@ -6439,7 +2445,7 @@ www {
     exec.stop = "/bin/sh /etc/rc.shutdown";
 }
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">jail_enable</span><span class="o">=</span>YES<span class="w"> </span><span class="nv">jail_list</span><span class="o">=</span><span class="s2">"www"</span>
+<div class="language-sh highlight"><pre><span></span><code>sysrc<span class="w"> </span><span class="nv">jail_enable</span><span class="o">=</span>YES<span class="w"> </span><span class="nv">jail_list</span><span class="o">=</span><span class="s2">"www"</span>
 service<span class="w"> </span>jail<span class="w"> </span>start<span class="w"> </span>www
 jls<span class="w">                              </span><span class="c1"># töötavad jailid</span>
 jexec<span class="w"> </span>www<span class="w"> </span>sh<span class="w">                     </span><span class="c1"># kest jaili sees (exit väljub)</span>
@@ -6447,7 +2453,7 @@ pkg<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </span>
 sysrc<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </span><span class="nv">nginx_enable</span><span class="o">=</span>YES
 service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </span>nginx<span class="w"> </span>start
 </code></pre></div>
-<p>Jaili uuendatakse nagu tavalist süsteemi (<code>freebsd-update -b /usr/local/jails/www …</code>, <code>pkg -j www upgrade</code>) ja see on ZFS-i andmekogum - hetktõmmis enne muudatust annab kiire tagasivõtu. Suurema hulga jailide puhul kasuta haldurit (nt <strong>Bastille</strong>: <code>bastille create</code>, <code>bastille pkg</code>, mallid).</p>
+<p>Jaili uuendatakse nagu tavalist süsteemi (<code>freebsd-update -b /usr/local/jails/www …</code>, <code>pkg -j www upgrade</code>) ja see on <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i andmekogum - hetktõmmis enne muudatust annab kiire tagasivõtu. Suurema hulga jailide puhul kasuta haldurit (nt <strong>Bastille</strong>: <code>bastille create</code>, <code>bastille pkg</code>, mallid).</p>
 <h2 id="3212-freebsd-ja-linux-halduse-kokkuvõte">32.12 FreeBSD ja Linux: halduse kokkuvõte<a class="headerlink" href="#3212-freebsd-ja-linux-halduse-kokkuvõte" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -6540,7 +2546,7 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
 </tbody>
 </table>
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
-<p>Moodulis on üks süsteem - FreeBSD. Linuxi distrodega võrdlus on punktis 32.12. OPNsense'is (moodul 24) on sama FreeBSD, kuid seda hallatakse veebiliidesest ja käsitsi muudetud failid kirjutatakse üle; puhtas FreeBSD-s on kõik selle mooduli käsud sinu kontrolli all.</p>
+<p>Moodulis on üks süsteem - FreeBSD. Linuxi distrodega võrdlus on punktis <a href="./#3212-freebsd-ja-linux-halduse-kokkuvõte">32.12</a>. OPNsense'is (moodul <a href="../moodul-24-opnsense/">24</a>) on sama FreeBSD, kuid seda hallatakse veebiliidesest ja käsitsi muudetud failid kirjutatakse üle; puhtas FreeBSD-s on kõik selle mooduli käsud sinu kontrolli all.</p>
 <hr />
 <h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
 <table>
@@ -6576,7 +2582,7 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
 <td><code>ifconfig</code>, <code>netstat -rn</code>, <code>sockstat -4l</code>, <code>rc.conf</code> (<code>ifconfig_vtnet0</code>, <code>defaultrouter</code>)</td>
 </tr>
 <tr>
-<td>ZFS</td>
+<td><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></td>
 <td><code>zfs list</code>, <code>zfs snapshot</code>, <code>bectl list/create/activate</code></td>
 </tr>
 <tr>
@@ -6594,20 +2600,40 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
 </tbody>
 </table>
 <p><strong>Järgmised sammud:</strong> tee <a href="labor/">laboritöö</a> ja kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil.</p>
+<h2 id="seosed-teiste-moodulitega">Seosed teiste moodulitega<a class="headerlink" href="#seosed-teiste-moodulitega" title="Permanent link">&para;</a></h2>
+<!-- seosed -->
+<p><strong>Toetub</strong> (vajadusel korda üle):</p>
+<ul>
+<li><a href="../moodul-01-sissejuhatus/#12-distributsioonid">1.2 Distributsioonid</a> - <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja Linux</li>
+<li><a href="../moodul-07-vork-ssh/#78-tulemüür">7.8 Tulemüür</a> - tulemüür</li>
+<li><a href="../moodul-12-raid-zfs/#122-zfs">12.2 <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></a> - <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></li>
+<li><a href="../moodul-16-konteinerid/#161-konteinerid">16.1 Konteinerid</a> - konteinerid ja jailid</li>
+<li><a href="../moodul-24-opnsense/#247-freebsd-käsurida">24.7 FreeBSD käsurida</a> - FreeBSD käsurida OPNsense'is</li>
+</ul>
+<p><strong>Kasutatakse edasi:</strong> see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.</p>
+<!-- /seosed -->
+
 <h2 id="lisamaterjal">Lisamaterjal<a class="headerlink" href="#lisamaterjal" title="Permanent link">&para;</a></h2>
 <ul>
-<li>FreeBSD Handbook (docs.freebsd.org/en/books/handbook) - eriti peatükid „Installing FreeBSD“, „Installing Applications“, „Updating and Upgrading“, „Jails“, „Firewalls“, „ZFS“</li>
+<li>FreeBSD Handbook (docs.freebsd.org/en/books/handbook) - eriti peatükid „Installing FreeBSD“, „Installing Applications“, „Updating and Upgrading“, „Jails“, „Firewalls“, „<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>“</li>
 <li><code>man hier</code>, <code>man rc.conf</code>, <code>man pf.conf</code>, <code>man jail.conf</code>, <code>man bectl</code></li>
 <li>„Absolute FreeBSD“ (M. W. Lucas) - põhjalik halduse raamat</li>
 <li>BastilleBSD (bastillebsd.org) - jailide haldur</li>
 <li>FreeBSD Forums (forums.freebsd.org)</li>
 </ul>
+<div class="lehe-info">
+<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M32%20Teooria%3A%20FreeBSD%20server&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-32-freebsd/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 
 
 
 
 
 
+
+  
+  
 
 
 
@@ -6621,6 +2647,12 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
           
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
         
       </main>
       
@@ -6695,7 +2727,7 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
@@ -6703,6 +2735,12 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
         <script src="../javascripts/sorditav.js"></script>
       
         <script src="../javascripts/vidinad.js"></script>
+      
+        <script src="../javascripts/kopeeri.js"></script>
+      
+        <script src="../javascripts/kiirtest.js"></script>
+      
+        <script src="../javascripts/prindi.js"></script>
       
     
   </body>

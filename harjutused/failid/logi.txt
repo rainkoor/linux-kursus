@@ -1,0 +1,12 @@
+2026-11-03 08:00:01 INFO  teenus kaivitus
+2026-11-03 08:00:02 INFO  andmebaasiga uhendatud
+2026-11-03 08:15:44 WARNING ketas on 81% tais
+2026-11-03 09:02:10 ERROR ei saa kirjutada faili /var/lib/rakendus/puhver
+2026-11-03 09:02:11 INFO  proovin uuesti
+2026-11-03 09:02:12 error kirjutamine ebaonnestus teist korda
+2026-11-03 10:30:00 INFO  varundus algas
+2026-11-03 10:31:27 INFO  varundus lopetatud
+2026-11-03 12:45:03 WARNING aeglane paring: 2,4 s
+2026-11-03 13:00:00 INFO  login fail: kasutaja jtamm, vale parool
+2026-11-03 13:00:05 INFO  kasutaja jtamm logis sisse
+2026-11-03 16:59:59 ERROR uhendus andmebaasiga katkes
