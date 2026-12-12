@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-22-automatiseerimine/index.md)
+[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
 <!-- /navigatsioon -->
 
 # Moodul 21. Enesekontroll
@@ -125,6 +125,33 @@ Printer ja draiver seadistatakse ühes kohas, kliendid saavad valmis järjekorra
 
 </details>
 
+**14.** Kuidas haagid Linuxi kliendis Samba jagamise püsivalt nii, et parool ei ole failis `/etc/fstab`? Kelle omanduses paistavad failid kliendis?
+
+<details>
+<summary>Vastus</summary>
+
+Paroolifail (nt `/etc/samba/mari.cred` õigustega `600`, read `username=`, `password=`, `domain=`) ja fstab-rida `//server/jagatud /mnt/smb cifs credentials=/etc/samba/mari.cred,uid=mari,gid=mari,_netdev,nofail 0 0`. Kliendis paistavad failid valikutes `uid=` ja `gid=` määratud kasutaja omandis; serveris kuuluvad need Samba kasutajale, kellena ühenduti.
+
+</details>
+
+**15.** Mida tähendavad NFS-i haakimisvalikud `hard`, `_netdev` ja `nofail`?
+
+<details>
+<summary>Vastus</summary>
+
+`hard` (vaikimisi): kui server kaob, ootavad programmid, kuni see tagasi tuleb - andmed ei rikne, kuid programm võib „hanguda“. `_netdev`: failisüsteem vajab võrku, systemd haagib selle pärast võrgu tulekut. `nofail`: kui jagamist ei saa haakida, jätkub alglaadimine ilma selleta.
+
+</details>
+
+**16.** Millal kasutaksid Windowsis NFS-klienti ja millised on selle piirangud?
+
+<details>
+<summary>Vastus</summary>
+
+Kui Windowsi masin peab kasutama olemasolevat NFS-salvestust (NAS, Linuxi server), kuhu Sambat lisada ei saa. Piirangud: ainult Windowsi Pro/Enterprise/Education, ainult NFSv3 (vajab ka `rpcbind`-i ja `mountd` porte), Windowsi kasutajatel pole UID-d - tavaliselt kasutatakse serveris `all_squash` ja `anonuid` või registris `AnonymousUid`/`AnonymousGid`. Segakeskkonnas on Samba enamasti parem valik.
+
+</details>
+
 ## Praktilised miniülesanded
 
 **1.** Kirjuta `/etc/exports` rida, mis jagab kataloogi `/srv/iso` kogu võrgule `10.0.0.0/8` ainult lugemiseks.
@@ -204,5 +231,5 @@ lp -d kontor /etc/hostname
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina →](../moodul-22-automatiseerimine/index.md)
+[← Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI →](../moodul-22-pxe-iscsi/index.md)
 <!-- /navigatsioon -->

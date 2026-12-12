@@ -31,10 +31,10 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | 19 | [DNS ja nimelahendus](../moodul-19-dns/index.md) |
 | 20 | [DHCP](../moodul-20-dhcp/index.md) |
 | 21 | [Faili- ja prindiserverid](../moodul-21-failiserverid/index.md) |
-| 22 | [Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](../moodul-22-automatiseerimine/index.md) |
+| 22 | [Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](../moodul-25-automatiseerimine/index.md) |
 | 23 | [Seire ja jõudlus](../moodul-23-seire/index.md) |
 | 24 | [BSD praktikas: OPNsense tulemüür](../moodul-24-opnsense/index.md) |
-| 25 | [Võrgu infrastruktuur: PXE ja iSCSI](../moodul-25-pxe-iscsi/index.md) |
+| 25 | [Võrgu infrastruktuur: PXE ja iSCSI](../moodul-22-pxe-iscsi/index.md) |
 | 26 | [E-posti server](../moodul-26-e-post/index.md) |
 | 27 | [Kataloogiteenused: OpenLDAP](../moodul-27-openldap/index.md) |
 | 28 | [Active Directory Linuxis: Samba AD DC](../moodul-28-samba-ad/index.md) |
@@ -53,11 +53,11 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `aa-status` | AppArmori profiilid ja režiimid | [14](../moodul-14-mac-audit/index.md) |
 | `ab` | Apache Bench koormustest | [17](../moodul-17-veebiserverid/index.md) |
 | `alias` | Lühinimi käsule | [6](../moodul-06-bash/index.md) |
-| `ansible` | Ansible'i ad-hoc käsud | [22](../moodul-22-automatiseerimine/index.md) |
-| `ansible-galaxy` | Rollid ja kollektsioonid | [22](../moodul-22-automatiseerimine/index.md) |
-| `ansible-lint` | Ansible'i koodi kontroll | [22](../moodul-22-automatiseerimine/index.md) |
-| `ansible-playbook` | Mänguraamatu käivitamine (`--check`, `--diff`) | [22](../moodul-22-automatiseerimine/index.md) |
-| `ansible-vault` | Saladuste krüpteerimine | [22](../moodul-22-automatiseerimine/index.md) |
+| `ansible` | Ansible'i ad-hoc käsud | [22](../moodul-25-automatiseerimine/index.md) |
+| `ansible-galaxy` | Rollid ja kollektsioonid | [22](../moodul-25-automatiseerimine/index.md) |
+| `ansible-lint` | Ansible'i koodi kontroll | [22](../moodul-25-automatiseerimine/index.md) |
+| `ansible-playbook` | Mänguraamatu käivitamine (`--check`, `--diff`) | [22](../moodul-25-automatiseerimine/index.md) |
+| `ansible-vault` | Saladuste krüpteerimine | [22](../moodul-25-automatiseerimine/index.md) |
 | `apache2ctl` | Apache'i juhtimine ja `configtest` | [17](../moodul-17-veebiserverid/index.md) |
 | `apt` | Debiani ja Ubuntu pakihaldur (`update`, `upgrade`, `install`, `remove`, `search`) | [4](../moodul-04-pakihaldus/index.md) |
 | `apt-mark` | Lukustab paketi versiooni (`hold`, `unhold`, `showhold`) | [4](../moodul-04-pakihaldus/index.md) |
@@ -96,7 +96,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `chronyc` | chrony ajasünkroonimise olek (`sources`, `tracking`) | [7](../moodul-07-vork-ssh/index.md) |
 | `chroot` | Käivitab käsud teise juurkataloogi sees (süsteemi parandamine) | [10](../moodul-10-alglaadimine/index.md), [16](../moodul-16-konteinerid/index.md) |
 | `chsh` | Muudab kasutaja sisselogimiskesta (`-s /usr/bin/zsh`) | [6](../moodul-06-bash/index.md) |
-| `cloud-init` | VM-i esmase seadistuse olek (`status --long`) | [22](../moodul-22-automatiseerimine/index.md) |
+| `cloud-init` | VM-i esmase seadistuse olek (`status --long`) | [22](../moodul-25-automatiseerimine/index.md) |
 | `conntrack` | Aktiivsed ühendused ja NAT-kirjed | [15](../moodul-15-vorgu-suvendus/index.md) |
 | `cp` | Kopeerib faile ja katalooge (`-r` rekursiivselt) | [1](../moodul-01-sissejuhatus/index.md) |
 | `crictl` | Konteinerikäituri (containerd) konteinerid sõlmes | [31](../moodul-31-kubernetes/index.md) |
@@ -202,7 +202,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `iostat` | Ketaste koormus ja ooteajad | [8](../moodul-08-kettad-lvm/index.md) |
 | `ip` | Võrguliidesed, aadressid ja marsruudid (`ip a`, `ip r`) | [7](../moodul-07-vork-ssh/index.md) |
 | `iperf3` | Mõõdab võrgu läbilaskevõimet kahe masina vahel | [23](../moodul-23-seire/index.md) |
-| `iscsiadm` | iSCSI initsiaator: avastamine ja sisselogimine | [25](../moodul-25-pxe-iscsi/index.md) |
+| `iscsiadm` | iSCSI initsiaator: avastamine ja sisselogimine | [25](../moodul-22-pxe-iscsi/index.md) |
 
 ## J
 
@@ -224,7 +224,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `killall` | Lõpetab kõik sama nimega protsessid | [5](../moodul-05-protsessid-teenused/index.md) |
 | `kinit` | Kerberose pileti hankimine | [28](../moodul-28-samba-ad/index.md) |
 | `klist` | Kerberose piletid | [28](../moodul-28-samba-ad/index.md) |
-| `ksvalidator` | Kickstarti faili kontroll | [25](../moodul-25-pxe-iscsi/index.md) |
+| `ksvalidator` | Kickstarti faili kontroll | [25](../moodul-22-pxe-iscsi/index.md) |
 | `kubectl` | Kubernetese klastri haldus | [31](../moodul-31-kubernetes/index.md) |
 
 ## L
@@ -282,7 +282,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 | `mktemp` | Loob turvalise ajutise faili või kataloogi | [6](../moodul-06-bash/index.md) |
 | `modinfo` | Kerneli mooduli info | [11](../moodul-11-kernel-systemd/index.md) |
 | `modprobe` | Laadib või eemaldab kerneli mooduli | [11](../moodul-11-kernel-systemd/index.md) |
-| `molecule` | Ansible'i rollide testimine | [22](../moodul-22-automatiseerimine/index.md) |
+| `molecule` | Ansible'i rollide testimine | [22](../moodul-25-automatiseerimine/index.md) |
 | `mount` | Haagib failisüsteemi | [8](../moodul-08-kettad-lvm/index.md) |
 | `mpstat` | Protsessori koormus tuumade kaupa | [23](../moodul-23-seire/index.md) |
 | `mtr` | Pidev teekonna ja kadude mõõtmine | [7](../moodul-07-vork-ssh/index.md) |
@@ -429,16 +429,16 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 |---|---|---|
 | `tail` | Faili viimased read (`-f` jälgib jooksvalt) | [1](../moodul-01-sissejuhatus/index.md) |
 | `tar` | Arhiveerib ja pakib (`-czf` loo, `-xzf` paki lahti, `-tzf` vaata) | [2](../moodul-02-failid-tekst-torud/index.md) |
-| `targetcli` | iSCSI sihtmärgi seadistus (LIO) | [25](../moodul-25-pxe-iscsi/index.md) |
+| `targetcli` | iSCSI sihtmärgi seadistus (LIO) | [25](../moodul-22-pxe-iscsi/index.md) |
 | `tcpdump` | Võrguliikluse pealtkuulamine ja analüüs | [7](../moodul-07-vork-ssh/index.md) |
 | `tee` | Kirjutab sisendi nii ekraanile kui ka faili | [2](../moodul-02-failid-tekst-torud/index.md) |
 | `test` | Tingimuse kontroll (`[ ]`) | [6](../moodul-06-bash/index.md) |
 | `testdisk` | Kadunud partitsioonide taastamine | [8](../moodul-08-kettad-lvm/index.md) |
 | `testparm` | Samba seadistuse kontroll | [21](../moodul-21-failiserverid/index.md) |
-| `tftp` | TFTP klient testimiseks | [25](../moodul-25-pxe-iscsi/index.md) |
+| `tftp` | TFTP klient testimiseks | [25](../moodul-22-pxe-iscsi/index.md) |
 | `timedatectl` | Kellaaeg, ajavöönd ja NTP olek | [7](../moodul-07-vork-ssh/index.md) |
 | `tmux` | Terminali multiplekser: seansid jäävad alles ka pärast lahtiühendamist | [5](../moodul-05-protsessid-teenused/index.md) |
-| `tofu` | OpenTofu: infrastruktuur koodina (`plan`, `apply`) | [22](../moodul-22-automatiseerimine/index.md) |
+| `tofu` | OpenTofu: infrastruktuur koodina (`plan`, `apply`) | [22](../moodul-25-automatiseerimine/index.md) |
 | `top` | Protsesside ja koormuse reaalajas vaade | [5](../moodul-05-protsessid-teenused/index.md) |
 | `touch` | Loob tühja faili või uuendab muutmisaega | [1](../moodul-01-sissejuhatus/index.md) |
 | `tr` | Asendab või kustutab märke | [2](../moodul-02-failid-tekst-torud/index.md) |
@@ -471,7 +471,7 @@ Moodulite kokkuvõtetes on samad käsud teemade kaupa. Mõisteid selgitab [sõna
 
 | Käsk | Mida teeb | Moodul |
 |---|---|---|
-| `vagrant` | Laborimasinad Vagrantfile'i järgi | [22](../moodul-22-automatiseerimine/index.md) |
+| `vagrant` | Laborimasinad Vagrantfile'i järgi | [22](../moodul-25-automatiseerimine/index.md) |
 | `valkey-cli` | Valkey/Redise klient | [18](../moodul-18-andmebaasid/index.md) |
 | `vgcreate` | Loob köitegrupi | [8](../moodul-08-kettad-lvm/index.md) |
 | `vgextend` | Lisab köitegrupile ketta | [8](../moodul-08-kettad-lvm/index.md) |

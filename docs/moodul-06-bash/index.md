@@ -4,7 +4,7 @@
 
 # Moodul 6. Bashi skriptimine ja Git
 
-**Maht:** 16 tundi · **Laboritöö:** Debian · **Eeldused:** moodulid 1–5
+**Maht:** 14 tundi (12 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid 1–5
 
 > [!NOTE]
 > **Süsteemihalduri vaade skriptimisele.** See moodul õpetab Bashi skriptimist nii palju, kui süsteemihaldur igapäevatöös vajab: korduvate tegevuste automatiseerimine, töökindlad hooldus- ja varundusskriptid, nende ajastamine ning skriptide ja seadistusfailide hoidmine Gitis. Eesmärk on kirjutada lühikesi praktilisi skripte ja lugeda teiste omi - mitte programmeerimise ega skriptimise täielik valdamine.
@@ -39,7 +39,7 @@ Mooduli läbinud õppija:
 **Skript** on tekstifail, mis sisaldab kesta käske, mida täidetakse järjest. Kõik, mida saad kirjutada käsureale, saad panna ka skripti. Skriptid on süsteemiadministraatori põhitööriist korduvate tööde automatiseerimiseks: varundus, kasutajate loomine, logide analüüs, seire.
 
 > [!TIP]
-> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 22).
+> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 25).
 
 ### Kest: kes skripti käivitab
 

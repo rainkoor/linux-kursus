@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Lõpuprojekt](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
+[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 24. BSD praktikas: OPNsense tulemüür
@@ -25,7 +25,7 @@ Mooduli läbinud õppija:
 Seni oleme kõike teinud Linuxis. Selles moodulis kasutame **BSD**-põhist süsteemi, sest:
 
 - **tulemüürid ja ruuterid** on valdkond, kus BSD on väga levinud (OPNsense, pfSense) - neid kohtab koolides, väikeettevõtetes ja kodudes;
-- OPNsense loob **isoleeritud laborivõrgu**, mida saavad kasutada ka moodulid 20 ja 25–28 (oma DHCP-server, PXE, domeenikontroller), ilma et need segaksid kooli võrku;
+- OPNsense loob **isoleeritud laborivõrgu**, mida saavad kasutada ka moodulid 20, 22 ja 26–28 (oma DHCP-server, PXE, domeenikontroller), ilma et need segaksid kooli võrku;
 - BSD-ga töötamine näitab, millised oskused on **UNIX-i-laadsetes süsteemides ühised** ja millised Linuxi-spetsiifilised (vt [BSD ja Linux](../lisad/distrod.md#bsd-ja-linux)).
 
 **OPNsense** on avatud lähtekoodiga **FreeBSD**-l põhinev tulemüüri- ja marsruutimistarkvara. Seda arendab Hollandi ettevõte Deciso alates 2015. aastast. OPNsense on hargnenud **pfSense**'ist, mis omakorda põhines projektil m0n0wall.
@@ -155,7 +155,7 @@ Olulised seaded (nimetused võivad versiooniti veidi erineda):
 | Domeen | DNS-i järelliide, mida klientidele jagatakse |
 | Rendiaeg | Kui kauaks aadress antakse |
 | Staatilised vastendused (*host / static mapping*) | Kindel MAC-aadress saab alati sama IP-aadressi |
-| Võrgualglaadimine | PXE-serveri aadress ja alglaadimisfail (vt moodul 25) |
+| Võrgualglaadimine | PXE-serveri aadress ja alglaadimisfail (vt moodul 22) |
 
 Antud rendid näed DHCP-teenuse lehel *Leases*.
 
@@ -314,5 +314,5 @@ Näed, et põhitööriistad (`ls`, `cd`, `grep`, `ps`, `top`, `tcpdump`, `ssh`) 
 <!-- navigatsioon -->
 ---
 
-[← Lõpuprojekt](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
+[← Lõpuprojekt: süvendusosa (2. aasta)](../lopuprojekt.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 24. OPNsense laborivõrgu tulemüürina →](labor.md)
 <!-- /navigatsioon -->

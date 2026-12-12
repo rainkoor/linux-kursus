@@ -35,6 +35,7 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 - [Moodul 10. Alglaadimine ja süsteemi taastamine](docs/moodul-10-alglaadimine/index.md) - [laboritöö](docs/moodul-10-alglaadimine/labor.md) · [enesekontroll](docs/moodul-10-alglaadimine/enesekontroll.md)
 - [Moodul 11. Kernel ja systemd süvitsi](docs/moodul-11-kernel-systemd/index.md) - [laboritöö](docs/moodul-11-kernel-systemd/labor.md) · [enesekontroll](docs/moodul-11-kernel-systemd/enesekontroll.md)
 - [Proovieksam: põhiosa](docs/proovieksam-pohiosa.md)
+- [Lõpuprojekt: põhiosa](docs/lopuprojekt-pohiosa.md)
 
 **Süvendusosa (2. aasta)**
 
@@ -48,15 +49,15 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 - [Moodul 19. DNS ja nimelahendus](docs/moodul-19-dns/index.md) - [laboritööd](docs/moodul-19-dns/labor.md) · [enesekontroll](docs/moodul-19-dns/enesekontroll.md)
 - [Moodul 20. DHCP](docs/moodul-20-dhcp/index.md) - [laboritöö](docs/moodul-20-dhcp/labor.md) · [enesekontroll](docs/moodul-20-dhcp/enesekontroll.md)
 - [Moodul 21. Faili- ja prindiserverid](docs/moodul-21-failiserverid/index.md) - [laboritöö](docs/moodul-21-failiserverid/labor.md) · [enesekontroll](docs/moodul-21-failiserverid/enesekontroll.md)
-- [Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](docs/moodul-22-automatiseerimine/index.md) - [laboritöö](docs/moodul-22-automatiseerimine/labor.md) · [enesekontroll](docs/moodul-22-automatiseerimine/enesekontroll.md)
+- [Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](docs/moodul-22-pxe-iscsi/index.md) - [laboritöö](docs/moodul-22-pxe-iscsi/labor.md) · [enesekontroll](docs/moodul-22-pxe-iscsi/enesekontroll.md)
 - [Moodul 23. Seire ja jõudlus](docs/moodul-23-seire/index.md) - [laboritöö](docs/moodul-23-seire/labor.md) · [enesekontroll](docs/moodul-23-seire/enesekontroll.md)
 - [Proovieksam: süvendusosa](docs/proovieksam.md)
-- [Lõpuprojekt](docs/lopuprojekt.md)
+- [Lõpuprojekt: süvendusosa](docs/lopuprojekt.md)
 
 **Valikmoodulid**
 
 - [Moodul 24. BSD praktikas: OPNsense tulemüür](docs/moodul-24-opnsense/index.md) - [laboritöö](docs/moodul-24-opnsense/labor.md) · [enesekontroll](docs/moodul-24-opnsense/enesekontroll.md)
-- [Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI](docs/moodul-25-pxe-iscsi/index.md) - [laboritöö](docs/moodul-25-pxe-iscsi/labor.md) · [enesekontroll](docs/moodul-25-pxe-iscsi/enesekontroll.md)
+- [Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](docs/moodul-25-automatiseerimine/index.md) - [laboritöö](docs/moodul-25-automatiseerimine/labor.md) · [enesekontroll](docs/moodul-25-automatiseerimine/enesekontroll.md)
 - [Moodul 26. E-posti server](docs/moodul-26-e-post/index.md) - [laboritöö](docs/moodul-26-e-post/labor.md) · [enesekontroll](docs/moodul-26-e-post/enesekontroll.md)
 - [Moodul 27. Kataloogiteenused: OpenLDAP](docs/moodul-27-openldap/index.md) - [laboritöö](docs/moodul-27-openldap/labor.md) · [enesekontroll](docs/moodul-27-openldap/enesekontroll.md)
 - [Moodul 28. Active Directory Linuxis: Samba AD DC](docs/moodul-28-samba-ad/index.md) - [laboritööd](docs/moodul-28-samba-ad/labor.md) · [enesekontroll](docs/moodul-28-samba-ad/enesekontroll.md)
@@ -87,17 +88,17 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 
 | Osa | Kellele | Mida õppija pärast oskab |
 |---|---|---|
-| **Põhiosa** (1. aasta)<br>moodulid 1–11, ~104 h | Kõigile IT-õppijatele, kes alustavad Linuxiga nullist: kutseõppe esimese kursuse õppijad, iseõppijad, aga ka tugispetsialistid, võrguhaldurid ja arendajad, kes vajavad töös käsurida. Eeldab ainult arvuti tavakasutaja oskusi. | Kasutab käsurida enesekindlalt ja haldab iseseisvalt üht Linuxi serverit: kasutajad ja õigused, paketid, teenused, lihtsad skriptid, võrk, SSH, kettad, varundus ja taastamine ning alglaadimine ja süsteemi taastamine. Teemad katavad suures osas algtaseme sertifikaadi LPI Linux Essentials nõuded. |
-| **Süvendusosa** (2. aasta)<br>moodulid 12–23, ~98 h + lõpuprojekt | Süsteemihalduse eriala õppijatele (nt IT-süsteemide nooremspetsialist) ja iseõppijatele, kes tahavad töötada Linuxi administraatorina. Eeldab põhiosa läbimist või samaväärset kogemust. | Paigaldab, turvab ja hooldab tüüpilisi serveriteenuseid (veeb, andmebaasid, DNS, failiserver), seadistab keerukamaid võrke (IPv6, VLAN, VPN), ehitab töökindla salvestuse (RAID, ZFS), kasutab SELinuxit ja AppArmorit, lahendab jõudluse probleeme ning tunneb automatiseerimise ja seire põhimõtteid. Teemad ja tase on lähedased tuntud Linuxi sertifikaatide nõuetele: Red Hat RHCSA, Linux Foundation LFCS, CompTIA Linux+ ja LPI LPIC-1. Eksamiks valmistudes võrdle kursust sertifikaadi ametliku teemade loendiga. |
-| **Valikmoodulid**<br>moodulid 24–32 | Edasijõudnutele ja huvilistele, kes on süvendusosa (või selle vajalikud moodulid) läbinud ja tahavad mõnda valdkonda lähemalt tundma õppida. Õpetaja saab valida moodulid rühma vajaduste järgi; kiiremad õppijad saavad neid teha iseseisvalt. | Sõltub moodulist: tulemüür, võrgust paigaldus, e-posti server, kataloogiteenused ja domeen, töölaua Linux, virtualiseerimine, Kubernetes või FreeBSD. Osa mooduleid (nt Kubernetes) on sissejuhatavad: teema põhjalikum käsitlus on HKHK õppijal teistes erialaainetes. HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides - vt [kursuse kava](docs/kava.md#maht-ja-ülesehitus). |
+| **Põhiosa** (1. aasta)<br>moodulid 1–11, 104 h (80 kontakttundi + 24 h iseseisvat tööd) | Kõigile IT-õppijatele, kes alustavad Linuxiga nullist: kutseõppe esimese kursuse õppijad, iseõppijad, aga ka tugispetsialistid, võrguhaldurid ja arendajad, kes vajavad töös käsurida. Eeldab ainult arvuti tavakasutaja oskusi. | Kasutab käsurida enesekindlalt ja haldab iseseisvalt üht Linuxi serverit: kasutajad ja õigused, paketid, teenused, lihtsad skriptid, võrk, SSH, kettad, varundus ja taastamine ning alglaadimine ja süsteemi taastamine. Teemad katavad suures osas algtaseme sertifikaadi LPI Linux Essentials nõuded. |
+| **Süvendusosa** (2. aasta)<br>moodulid 12–23, 104 h (80 kontakttundi + 24 h iseseisvat tööd) | Süsteemihalduse eriala õppijatele (nt IT-süsteemide nooremspetsialist) ja iseõppijatele, kes tahavad töötada Linuxi administraatorina. Eeldab põhiosa läbimist või samaväärset kogemust. | Paigaldab, turvab ja hooldab tüüpilisi serveriteenuseid (veeb, andmebaasid, DNS, failiserver), seadistab keerukamaid võrke (IPv6, VLAN, VPN), ehitab töökindla salvestuse (RAID, ZFS), kasutab SELinuxit ja AppArmorit, lahendab jõudluse probleeme, paigaldab süsteeme võrgust ning tunneb seire põhimõtteid. Teemad ja tase on lähedased tuntud Linuxi sertifikaatide nõuetele: Red Hat RHCSA, Linux Foundation LFCS, CompTIA Linux+ ja LPI LPIC-1. Eksamiks valmistudes võrdle kursust sertifikaadi ametliku teemade loendiga. |
+| **Valikmoodulid**<br>moodulid 24–32 | Edasijõudnutele ja huvilistele, kes on süvendusosa (või selle vajalikud moodulid) läbinud ja tahavad mõnda valdkonda lähemalt tundma õppida. Õpetaja saab valida moodulid rühma vajaduste järgi; kiiremad õppijad saavad neid teha iseseisvalt. | Sõltub moodulist: tulemüür, automatiseerimine (Ansible), e-posti server, kataloogiteenused ja domeen, töölaua Linux, virtualiseerimine, Kubernetes või FreeBSD. Osa mooduleid (nt Kubernetes) on sissejuhatavad: teema põhjalikum käsitlus on HKHK õppijal teistes erialaainetes. HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides - vt [kursuse kava](docs/kava.md#maht-ja-ülesehitus). |
 
-**HKHK õppes** on Linuxi ja BSD halduse aines kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd: 1. aastal põhiosa, 2. aastal süvendusosa (moodulid 22–23 on HKHK-s eraldi ainetes).
+**HKHK õppes** on Linuxi ja BSD halduse aines kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd: 1. aastal põhiosa, 2. aastal süvendusosa (seire, moodul 23, ja automatiseerimine, valikmoodul 25, on HKHK-s eraldi ainetes).
 
 Iga mooduli alguses on kirjas tema **eeldused**, nii et valikmooduleid ei pea tegema järjest.
 
 ## Ülesehitus
 
-Kursus koosneb **21 moodulist** (põhiosa 1–9 ja süvendusosa 10–21), kahest proovieksamist ([põhiosa](docs/proovieksam-pohiosa.md) ja [süvendusosa](docs/proovieksam.md)), [lõpuprojektist](docs/lopuprojekt.md) ning **9 valikmoodulist** (21–29: OPNsense, DHCP/PXE/iSCSI, e-posti server, OpenLDAP, Samba AD, töölaua Linux ja WSL, virtualiseerimine, Kubernetes, FreeBSD server). Iga moodul sisaldab kolme osa:
+Kursus koosneb **23 moodulist** (põhiosa 1–11 ja süvendusosa 12–23), kahest proovieksamist ([põhiosa](docs/proovieksam-pohiosa.md) ja [süvendusosa](docs/proovieksam.md)), kahest lõpuprojektist ([põhiosa](docs/lopuprojekt-pohiosa.md) ja [süvendusosa](docs/lopuprojekt.md)) ning **9 valikmoodulist** (24–32: OPNsense, automatiseerimine, e-posti server, OpenLDAP, Samba AD, töölaua Linux ja WSL, virtualiseerimine, Kubernetes, FreeBSD server). Iga moodul sisaldab kolme osa:
 
 | Fail | Sisu |
 |---|---|

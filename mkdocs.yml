@@ -102,6 +102,7 @@ nav:
           - Laboritöö: moodul-11-kernel-systemd/labor.md
           - Enesekontroll: moodul-11-kernel-systemd/enesekontroll.md
       - "Proovieksam: põhiosa": proovieksam-pohiosa.md
+      - "Lõpuprojekt: põhiosa": lopuprojekt-pohiosa.md
   - "Süvendusosa (2. aasta)":
       - "Moodul 12. Salvestuse süvendus: RAID ja ZFS":
           - Teooria: moodul-12-raid-zfs/index.md
@@ -143,25 +144,25 @@ nav:
           - Teooria: moodul-21-failiserverid/index.md
           - Laboritöö: moodul-21-failiserverid/labor.md
           - Enesekontroll: moodul-21-failiserverid/enesekontroll.md
-      - "Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina":
-          - Teooria: moodul-22-automatiseerimine/index.md
-          - Laboritöö: moodul-22-automatiseerimine/labor.md
-          - Enesekontroll: moodul-22-automatiseerimine/enesekontroll.md
+      - "Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI":
+          - Teooria: moodul-22-pxe-iscsi/index.md
+          - Laboritöö: moodul-22-pxe-iscsi/labor.md
+          - Enesekontroll: moodul-22-pxe-iscsi/enesekontroll.md
       - "Moodul 23. Seire ja jõudlus":
           - Teooria: moodul-23-seire/index.md
           - Laboritöö: moodul-23-seire/labor.md
           - Enesekontroll: moodul-23-seire/enesekontroll.md
       - "Proovieksam: süvendusosa": proovieksam.md
-      - Lõpuprojekt: lopuprojekt.md
+      - "Lõpuprojekt: süvendusosa": lopuprojekt.md
   - Valikmoodulid:
       - "Moodul 24. BSD praktikas: OPNsense tulemüür":
           - Teooria: moodul-24-opnsense/index.md
           - Laboritöö: moodul-24-opnsense/labor.md
           - Enesekontroll: moodul-24-opnsense/enesekontroll.md
-      - "Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI":
-          - Teooria: moodul-25-pxe-iscsi/index.md
-          - Laboritöö: moodul-25-pxe-iscsi/labor.md
-          - Enesekontroll: moodul-25-pxe-iscsi/enesekontroll.md
+      - "Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina":
+          - Teooria: moodul-25-automatiseerimine/index.md
+          - Laboritöö: moodul-25-automatiseerimine/labor.md
+          - Enesekontroll: moodul-25-automatiseerimine/enesekontroll.md
       - "Moodul 26. E-posti server":
           - Teooria: moodul-26-e-post/index.md
           - Laboritöö: moodul-26-e-post/labor.md

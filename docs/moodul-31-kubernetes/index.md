@@ -74,7 +74,7 @@ flowchart TB
 | **kube-proxy** | suunab teenuse aadressile tulnud liikluse õigetele podidele (nftables/iptables reeglid) |
 | **CNI** | võrgulisa, mis annab igale podile IP-aadressi ja ühendab sõlmede podid (k3s-is Flannel, VXLAN) |
 
-**Deklaratiivne haldus.** Kubernetesele ei öelda „käivita konteiner“, vaid kirjeldatakse YAML-failis (**manifest**), milline olek peab olema: „rakendus `kool`, pilt `nginx:1.27-alpine`, 3 koopiat“. Kontrollerid jälgivad olekut pidevalt ja parandavad kõrvalekalded: kui pod kustub, luuakse uus; kui sõlm kaob, käivitatakse podid mujal. Sama põhimõte on Ansible'il (moodul 22) - kirjeldad olekut, mitte samme.
+**Deklaratiivne haldus.** Kubernetesele ei öelda „käivita konteiner“, vaid kirjeldatakse YAML-failis (**manifest**), milline olek peab olema: „rakendus `kool`, pilt `nginx:1.27-alpine`, 3 koopiat“. Kontrollerid jälgivad olekut pidevalt ja parandavad kõrvalekalded: kui pod kustub, luuakse uus; kui sõlm kaob, käivitatakse podid mujal. Sama põhimõte on Ansible'il (moodul 25) - kirjeldad olekut, mitte samme.
 
 ### Põhiobjektid
 
@@ -380,7 +380,7 @@ kubectl get secret db-parool -n kool -o jsonpath='{.data.parool}' | base64 -d
 ```
 
 > [!WARNING]
-> **Secret ei ole krüpteeritud** - väärtus on ainult base64-kodeeritud ja seda näeb igaüks, kellel on õigus Secret'eid lugeda. Kaitse tuleb õigustest (RBAC) ja andmebaasi krüpteerimisest (k3s: `secrets-encryption: true`). Secret'eid **ei panda Giti** avatekstina - selleks on vahendid nagu Sealed Secrets, SOPS või External Secrets (sarnaselt Ansible Vaultiga, moodul 22).
+> **Secret ei ole krüpteeritud** - väärtus on ainult base64-kodeeritud ja seda näeb igaüks, kellel on õigus Secret'eid lugeda. Kaitse tuleb õigustest (RBAC) ja andmebaasi krüpteerimisest (k3s: `secrets-encryption: true`). Secret'eid **ei panda Giti** avatekstina - selleks on vahendid nagu Sealed Secrets, SOPS või External Secrets (sarnaselt Ansible Vaultiga, moodul 25).
 
 ## 31.8 Väljast ligipääs: Ingress ja TLS
 
@@ -460,7 +460,7 @@ Podis: `volumes: - name: andmed, persistentVolumeClaim: { claimName: andmed }` j
 | `local-path` (k3s vaikimisi) | sõlme kataloogis `/var/lib/rancher/k3s/storage` | lihtne ja kiire, kuid pod on **seotud selle sõlmega**: kui sõlm rikneb, pole andmed kättesaadavad |
 | NFS (`nfs-subdir-external-provisioner`) | NFS-serveris (moodul 21) | pod võib liikuda sõlmede vahel; NFS-server on üksik rikkepunkt |
 | **Longhorn** | replitseeritakse mitme sõlme ketastele | rikkekindel, Rancheri projekt, sobib k3s-iga |
-| Ceph (Rook), iSCSI (moodul 25) | välises või klastrisiseses salvestuses | suuremad paigaldused |
+| Ceph (Rook), iSCSI (moodul 22) | välises või klastrisiseses salvestuses | suuremad paigaldused |
 
 Andmebaase käivitatakse Kubernetesis tavaliselt **StatefulSet**-iga, mis annab igale podile püsiva nime ja oma ketta. Väiksemas asutuses on sageli mõistlikum hoida andmebaas eraldi VM-is (moodul 18) ja Kubernetesis ainult rakendusi.
 
@@ -557,7 +557,7 @@ Agendid ühendatakse samuti **virtuaalse IP** või DNS-nime kaudu, mitte ühe se
 
 ### GitOps
 
-**GitOps** tähendab, et klastri soovitud olek on **Gitis** ja klastris töötav kontroller (**Argo CD** või **Flux**) rakendab iga muudatuse automaatselt. Rakenduse uuendamiseks tehakse sissekanne Giti (moodul 6), mitte `kubectl`-käsk; Git on muudatuste logi ja tagasivõtt on `git revert`. See on infrastruktuuri koodina (moodul 22) põhimõte Kubernetese maailmas.
+**GitOps** tähendab, et klastri soovitud olek on **Gitis** ja klastris töötav kontroller (**Argo CD** või **Flux**) rakendab iga muudatuse automaatselt. Rakenduse uuendamiseks tehakse sissekanne Giti (moodul 6), mitte `kubectl`-käsk; Git on muudatuste logi ja tagasivõtt on `git revert`. See on infrastruktuuri koodina (moodul 25) põhimõte Kubernetese maailmas.
 
 ## Distrode erinevused
 

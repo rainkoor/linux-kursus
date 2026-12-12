@@ -4,7 +4,7 @@
 
 # Moodul 19. DNS ja nimelahendus
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (19), Ubuntu (19B) · **Eeldused:** moodulid 1–18 (eriti 7 ja 16)
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Debian (19), Ubuntu (19B) · **Eeldused:** moodulid 1–18 (eriti 7 ja 16)
 
 Iga võrguteenus algab nimest: veebisait, e-post, failiserver, Active Directory ja Kubernetes vajavad töötavat DNS-i. Kui DNS ei tööta, „ei tööta internet“, kuigi võrk on korras. Moodulis 7 kasutasid DNS-i kliendina. Selles moodulis vaatame, kuidas nimelahendus Linuxis ja DNS tervikuna töötab, ning seadistame oma DNS-serverid: primaar- ja sekundaarserveri, pöördtsooni ning kergemad alternatiivid.
 
@@ -445,7 +445,7 @@ services:
     restart: unless-stopped
 ```
 
-**Näide päriselust: HKHK Proxmoxi labori DNS.** Kooli laboris teenindavad sisevõrgu tsooni kaks CoreDNS-serverit (`ns1` ja `ns2`), mis töötavad Dockeris Compose'iga. Mõlemal on identne tsoonifail ja kogu seadistus (`Corefile` ja tsoonid, ka pöördtsoonid) on **Giti hoidlas**. Kumbki server tõmbab ajastatud tööga iga paari minuti järel hoidlast muudatused (`git pull`). Kirje lisamiseks muudetakse tsoonifaili ja suurendatakse seerianumbrit Gitis. Mõne minuti pärast on muudatus mõlemas serveris ja ajalugu näitab, kes ja millal kirjet muutis. See on lihtne **infrastruktuur koodina** (moodul 22) - ilma eraldi primaar-sekundaar-replikatsioonita.
+**Näide päriselust: HKHK Proxmoxi labori DNS.** Kooli laboris teenindavad sisevõrgu tsooni kaks CoreDNS-serverit (`ns1` ja `ns2`), mis töötavad Dockeris Compose'iga. Mõlemal on identne tsoonifail ja kogu seadistus (`Corefile` ja tsoonid, ka pöördtsoonid) on **Giti hoidlas**. Kumbki server tõmbab ajastatud tööga iga paari minuti järel hoidlast muudatused (`git pull`). Kirje lisamiseks muudetakse tsoonifaili ja suurendatakse seerianumbrit Gitis. Mõne minuti pärast on muudatus mõlemas serveris ja ajalugu näitab, kes ja millal kirjet muutis. See on lihtne **infrastruktuur koodina** (moodul 25) - ilma eraldi primaar-sekundaar-replikatsioonita.
 
 ### Pi-hole
 

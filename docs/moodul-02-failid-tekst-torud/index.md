@@ -4,7 +4,7 @@
 
 # Moodul 2. Failid, tekst ja torud
 
-**Maht:** 10 tundi · **Laboritöö:** Debian · **Eeldused:** moodul 1
+**Maht:** 9 tundi (8 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodul 1
 
 ## Õpiväljundid
 

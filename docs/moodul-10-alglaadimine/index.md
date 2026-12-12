@@ -4,7 +4,7 @@
 
 # Moodul 10. Alglaadimine ja süsteemi taastamine
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (AlmaLinux lisaülesandes) · **Eeldused:** moodulid 1–9
+**Maht:** 7 tundi (6 kontakttundi + 1 h iseseisvat tööd) · **Laboritöö:** Debian (AlmaLinux lisaülesandes) · **Eeldused:** moodulid 1–9
 
 ## Õpiväljundid
 
@@ -347,7 +347,7 @@ sudo mount /dev/sda2 /mnt/boot                       # /boot on LVM-ist väljas
 **AlmaLinux** kasutab käske `grub2-install` ja `grub2-mkconfig -o /boot/grub2/grub.cfg`. UEFI-süsteemis ei käivitata RHEL-i perekonnas `grub2-install`-i, vaid paigaldatakse alglaadija paketid uuesti: `dnf reinstall grub2-efi-x64 shim-x64`.
 
 > [!NOTE]
-> **Märkus:** püsivara saab süsteemi käivitada ka **võrgust** (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt valikmoodul 25.
+> **Märkus:** püsivara saab süsteemi käivitada ka **võrgust** (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt moodul 22.
 
 ---
 

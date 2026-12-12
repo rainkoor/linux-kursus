@@ -1,8 +1,8 @@
 <!-- navigatsioon -->
-[← Laboritöö 25. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
+[← Laboritöö 22. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
 <!-- /navigatsioon -->
 
-# Moodul 25. Enesekontroll
+# Moodul 22. Enesekontroll
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
@@ -135,5 +135,5 @@ sudo iscsiadm -m node --logoutall=all
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 25. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
+[← Laboritöö 22. PXE ja iSCSI](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
 <!-- /navigatsioon -->

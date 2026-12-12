@@ -4,7 +4,7 @@
 
 # Moodul 16. Konteinerid
 
-**Maht:** 8 tundi · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–14
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–14
 
 ## Õpiväljundid
 

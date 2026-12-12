@@ -1,15 +1,15 @@
 <!-- navigatsioon -->
-[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. Ansible ja Vagrant →](labor.md)
+[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
 <!-- /navigatsioon -->
 
-# Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+# Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
 
-**Maht:** 10 tundi · **Laboritöö:** AlmaLinux (juhtmasin), Debian ja Ubuntu (hallatavad) · **Eeldused:** moodulid 1–21
+**Maht:** 10 tundi · **Laboritöö:** AlmaLinux (juhtmasin), Debian ja Ubuntu (hallatavad) · **Eeldused:** moodulid 1–21 · **Valikmoodul**
 
 > [!NOTE]
 > **Sissejuhatav moodul.** See moodul annab automatiseerimisest **ülevaate ja alused**: alates lihtsatest vahenditest (Bashi skriptid, cron ja systemd taimerid) kuni infrastruktuurini koodina, ning kuidas Ansible, Vagrant, cloud-init ja OpenTofu omavahel sobituvad. Eesmärk on, et oskaksid kursuse servereid korratavalt seadistada ja tunneksid vahendeid ära - mitte veel nende täielik valdamine.
 >
-> **HKHK õppijale:** automatiseerimist käsitletakse põhjalikult eraldi aines „IT-süsteemide automatiseerimine“, mis läbitakse pärast Linuxi ja BSD halduse moodulit. See moodul valmistab sind selleks ette.
+> **HKHK õppijale:** automatiseerimist käsitletakse põhjalikult eraldi aines „IT-süsteemide automatiseerimine“, mis läbitakse pärast Linuxi ja BSD halduse ainet. See valikmoodul sobib selleks ettevalmistuseks või iseseisvaks süvenemiseks.
 
 ## Õpiväljundid
 
@@ -29,7 +29,7 @@ Mooduli läbinud õppija:
 
 ---
 
-## 22.1 Miks automatiseerida?
+## 25.1 Miks automatiseerida?
 
 > [!TIP]
 > **Lühidalt:** Käsitsi seadistamine on aeglane ja vigaderohke. Automatiseerimine algab skriptist ja taimerist; Ansible ja infrastruktuur koodina teevad sama serveri sekunditega uuesti.
@@ -50,7 +50,7 @@ Bash ja cron on endiselt vajalikud - lihtne skript koos taimeriga on sageli pari
 
 Ühine põhimõte on **infrastruktuur koodina** (*Infrastructure as Code*, IaC): serverite seadistus kirjeldatakse tekstifailides, mida hoitakse Gitis, vaadatakse üle nagu programmikoodi ja rakendatakse automaatselt.
 
-## 22.2 Ansible
+## 25.2 Ansible
 
 > [!TIP]
 > **Lühidalt:** Ansible seadistab servereid üle SSH ilma agendita. Inventuur (`inventuur.ini`) ütleb, millised masinad, **mänguraamat** (YAML) kirjeldab soovitud oleku. `ansible-playbook veebiserver.yml --check --diff` näitab enne, mida muudetaks.
@@ -222,12 +222,12 @@ ansible-playbook mänguraamat.yml --ask-vault-pass
 | **Puppet**, **Chef**, **Salt** | Samuti serverite seadistamine. Puppetis ja Chefis töötab igas serveris **agent**, mis küsib keskserverist regulaarselt oma seadistust ja rakendab selle (*pull*); Ansible saadab muudatused SSH kaudu ise (*push*) ega vaja agenti |
 | **Terraform**/**OpenTofu** | Infrastruktuuri loomine (virtuaalmasinad, võrgud, pilveressursid - ka Proxmoxis) |
 | **cloud-init** | Virtuaalmasina esmane seadistus esimesel käivitusel |
-| **Vagrant** | Arenduse ja labori virtuaalmasinad oma arvutis (punkt 22.3) |
+| **Vagrant** | Arenduse ja labori virtuaalmasinad oma arvutis (punkt 25.3) |
 | **Kubernetes** | Konteinerite käitamine paljudes serverites korraga (valikmoodul 31) |
 
 </details>
 
-## 22.3 Laborikeskkond koodina: Vagrant
+## 25.3 Laborikeskkond koodina: Vagrant
 
 > [!TIP]
 > **Lühidalt:** Vagrant loob `Vagrantfile`'i järgi sinu arvutisse virtuaalmasinad: `vagrant up` loob, `vagrant ssh` ühendub, `vagrant destroy` kustutab.
@@ -294,7 +294,7 @@ Vagrant loob igale masinale NAT-võrguliidese (internet ja `vagrant ssh`) ning V
 
 ### Vagrant ja Ansible
 
-Provisioneriks võib panna otse laboritöö 22 mänguraamatu:
+Provisioneriks võib panna otse laboritöö 25 mänguraamatu:
 
 ```ruby
 config.vm.provision "ansible" do |a|
@@ -304,7 +304,7 @@ end
 
 Nii on kogu labor - masinad ja nende seadistus - kirjas Giti hoidlas ning iga õppija saab sama keskkonna käskudega `git clone` ja `vagrant up`.
 
-## 22.4 Suurem projekt: rollid, muutujad ja testimine
+## 25.4 Suurem projekt: rollid, muutujad ja testimine
 
 > [!TIP]
 > **Lühidalt:** Suurem projekt jagatakse **rollideks** (`roles/veebiserver/tasks/main.yml`) ja muutujafailideks. Testi proovirežiimiga (`--check --diff`), korduskäivitusega (idempotentsus) ja `ansible-lint`-iga.
@@ -408,7 +408,7 @@ Molecule'i stsenaariumi loomise käsk ja failide täpne kuju sõltuvad versiooni
 > [!NOTE]
 > **Konteiner ei ole päris server:** konteineris pole tavaliselt systemd-d ega kernelit. Teenuste käivitamise test vajab systemd-ga pilti või virtuaalmasinat (Vagrant). Seepärast testitakse Molecule'iga sageli just paigaldust ja seadistusfaile, teenuseid aga päris testmasinas.
 
-## 22.5 Virtuaalmasinad koodina: cloud-init ja OpenTofu
+## 25.5 Virtuaalmasinad koodina: cloud-init ja OpenTofu
 
 > [!TIP]
 > **Lühidalt:** **cloud-init** seadistab uue VM-i esimesel alglaadimisel (hostinimi, kasutaja, SSH-võti). **OpenTofu** loob virtuaalmasinad koodi järgi (`tofu plan`, `tofu apply`).
@@ -545,5 +545,5 @@ OpenTofu peab **olekufaili** `terraform.tfstate`, kus on kirjas, mida ta on loon
 <!-- navigatsioon -->
 ---
 
-[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. Ansible ja Vagrant →](labor.md)
+[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. Ansible ja Vagrant →](labor.md)
 <!-- /navigatsioon -->

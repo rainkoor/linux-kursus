@@ -4,7 +4,7 @@
 
 # Moodul 20. DHCP
 
-**Maht:** 6 tundi · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid 1–11, 15 ja 19
+**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian (server), Ubuntu ja AlmaLinux (kliendid) · **Eeldused:** moodulid 1–11, 15 ja 19
 
 ## Õpiväljundid
 
@@ -313,7 +313,7 @@ Seadistusfail sobib hästi Gitisse (moodul 6): iga uus reserveering on üks comm
 | `networkctl renew`, `nmcli connection up`, `dhclient` | Kliendi rendi uuendamine |
 | `tcpdump -ni ens18 port 67 or port 68` | DHCP-liikluse püüdmine |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Võrgu kaudu alglaadimist (PXE), mis kasutab DHCP-d, käsitleb valikmoodul 25.
+**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. Võrgu kaudu alglaadimist (PXE), mis kasutab DHCP-d, käsitleb moodul 22.
 
 ## Lisamaterjal
 

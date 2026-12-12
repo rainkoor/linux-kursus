@@ -36,7 +36,7 @@ Pilt on siis nähtav nii GitHubis kui ka veebilehel. Skripti võib käivitada ni
 | `m24-armatuurlaud.png` | OPNsense'i veebiliidese armatuurlaud (*Lobby → Dashboard*) | `docs/moodul-24-opnsense/index.md`, Veebiliides |
 | `m24-tulemuurireeglid.png` | *Firewall → Rules → LAN* reeglite loend | `docs/moodul-24-opnsense/index.md`, Reegli osad |
 | `m24-pordisuunamine.png` | *Firewall → NAT → Port Forward* reegli vorm | `docs/moodul-24-opnsense/index.md`, NAT ja pordisuunamine |
-| `m25-netbootxyz-menuu.png` | netboot.xyz menüü võrgust alglaadimisel | `docs/moodul-25-pxe-iscsi/index.md`, Automaatne paigaldus: kickstart, preseed ja autoinstall |
+| `m22-netbootxyz-menuu.png` | netboot.xyz menüü võrgust alglaadimisel | `docs/moodul-22-pxe-iscsi/index.md`, Automaatne paigaldus: kickstart, preseed ja autoinstall |
 | `m27-lam-kasutajad.png` | LAM-i kasutajate loend (`ou=kasutajad`) | `docs/moodul-27-openldap/index.md`, 24.4 LDIF ja kirjete haldus |
 | `m28-aduc.png` | *Active Directory Users and Computers* Samba domeeniga | `docs/moodul-28-samba-ad/index.md`, RSAT - haldus Windowsist |
 | `m28-gpo-haldus.png` | *Group Policy Management* - lingitud rühmapoliitika | `docs/moodul-28-samba-ad/index.md`, Rühmapoliitika näide |

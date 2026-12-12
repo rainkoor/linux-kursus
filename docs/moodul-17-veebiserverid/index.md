@@ -4,7 +4,7 @@
 
 # Moodul 17. Veebiserverid
 
-**Maht:** 10 tundi · **Laboritöö:** Debian, AlmaLinux, Ubuntu · **Eeldused:** moodulid 1–8, 13–16
+**Maht:** 11 tundi (9 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, AlmaLinux, Ubuntu · **Eeldused:** moodulid 1–8, 13–16
 
 > [!NOTE]
 > **Süsteemihalduri vaade veebiserveritele.** See moodul õpetab veebiserverit paigaldama, seadistama ja hoidma nii, nagu Linuxi serveri haldur seda vajab: nginx ja Apache saidid, HTTPS ja sertifikaadid, koormuse jaotus ja varundus. Eesmärk on töötav ja turvaline veebiserver laboris - mitte veebirakenduste arendus ega suurte veebiplatvormide täielik valdamine.
@@ -614,7 +614,7 @@ journalctl -u keepalived -f          # oleku muutused: Entering MASTER/BACKUP ST
 | **Tulemüür** | VRRP ei ole TCP ega UDP, vaid IP-protokoll 112. firewalld: `firewall-cmd --permanent --add-rich-rule='rule protocol value="vrrp" accept'`; ufw: lisa faili `/etc/ufw/before.rules` rida `-A ufw-before-input -p 112 -j ACCEPT` |
 | **Teenus peab kuulama VIP-il** | `bind *:80` kuulab kõigil aadressidel ja sobib. Kui seod teenuse otse VIP-iga, vajab varumasin `sysctl net.ipv4.ip_nonlocal_bind=1`, sest aadressi tal veel ei ole |
 | **Multicast** | VRRP kasutab vaikimisi multicast-aadressi `224.0.0.18`. Kui võrk seda ei luba (osa pilvi ja SDN-võrke), kasuta `unicast_src_ip` ja `unicast_peer { teise-masina-IP }` |
-| **Seadistuse sünkroon** | keepalived ei kopeeri HAProxy seadistust - mõlemas masinas peab see olema sama (sobib hästi Ansible'iga, moodul 22) |
+| **Seadistuse sünkroon** | keepalived ei kopeeri HAProxy seadistust - mõlemas masinas peab see olema sama (sobib hästi Ansible'iga, moodul 25) |
 | **Lõhestunud aju** (*split brain*) | kui masinad üksteist ei näe (nt tulemüür blokeerib VRRP), arvavad mõlemad, et on MASTER, ja VIP on kahes kohas. Kontrolli alati `ip -br a` mõlemas masinas |
 
 Sama põhimõtet (VIP + VRRP) kasutavad ka ruuterid ja tulemüürid (OPNsense'is ja FreeBSD-s sarnane protokoll CARP) ning andmebaaside ülevõtt (moodul 18).

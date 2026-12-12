@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
+[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: süvendusosa
@@ -77,13 +77,18 @@ Kasuta lisaketast (nt `/dev/sdb` või `/dev/vdb`).
 ### 7. Ajastamine ja kernel (5 p)
 
 1. Loo systemd teenus `varunda-etc.service` ja taimer `varunda-etc.timer`, mis käivitab iga päev kell 01:30 käsu `tar -czf /var/tmp/etc-$(date +%F).tar.gz /etc` (vihje: teenuses kasuta `/bin/bash -c '…'`). Taimer peab olema lubatud ja aktiivne.
-2. Sea kerneli parameeter `vm.swappiness` väärtusele `10` püsivalt (fail kataloogis `/etc/sysctl.d/`).
+2. Luba IPv4 pakettide edastamine (`net.ipv4.ip_forward = 1`) püsivalt (fail kataloogis `/etc/sysctl.d/`).
 
 ### 8. Konteiner (3 p)
 
 1. Käivita Podmaniga juurkasutaja konteiner pildist `docker.io/library/nginx` nimega `eksamiveeb`, mis on kättesaadav hosti pordil `8080`. Konteiner peab olema systemd teenus `eksamiveeb.service` (Quadlet) ja käivituma alglaadimisel.
 
-**Kokku: 58 punkti.**
+### 9. Failijagamine (4 p)
+
+1. Jaga kataloog `/srv/nfs/eksam` NFS-iga **ainult masinale endale** (`127.0.0.1`) lugemis- ja kirjutusõigusega. Teenus peab käivituma alglaadimisel.
+2. Haagi see jagamine püsivalt (fstab) kataloogi `/mnt/eksam` nii, et kättesaamatu server ei takista alglaadimist.
+
+**Kokku: 62 punkti.**
 
 ## Kontroll
 
@@ -106,5 +111,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ku
 <!-- navigatsioon -->
 ---
 
-[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
+[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
 <!-- /navigatsioon -->

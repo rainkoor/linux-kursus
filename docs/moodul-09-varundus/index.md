@@ -4,7 +4,7 @@
 
 # Moodul 9. Varundus ja taastamine
 
-**Maht:** 8 tundi · **Laboritöö:** Debian, Ubuntu · **Eeldused:** moodulid 1–8
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu · **Eeldused:** moodulid 1–8
 
 > [!WARNING]
 > **Varukoopia, mida ei ole proovitud taastada, ei ole varukoopia.**
@@ -100,7 +100,7 @@ Väiksem RPO ja RTO maksavad rohkem (sagedasem varundus, rohkem salvestust, dubl
 | Paigaldatud pakettide loend | `dpkg --get-selections`, `rpm -qa` | Süsteemi kiiremaks taastamiseks |
 | Võtmed ja sertifikaadid | `/root/ca`, `/etc/ssl/private`, `/etc/ssh` | Hoia krüpteeritult |
 
-**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 30) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 22).
+**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 30) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 25).
 
 ## 9.5 Täis-, juurdekasvu- ja diferentsiaalvarundus
 

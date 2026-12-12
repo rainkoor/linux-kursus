@@ -1,10 +1,10 @@
 <!-- navigatsioon -->
-[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. PXE ja iSCSI →](labor.md)
+[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
 <!-- /navigatsioon -->
 
-# Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+# Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (serverid), AlmaLinux (klient) · **Eeldused:** moodulid 1–10 ja 20 · **Valikmoodul**
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian (serverid), AlmaLinux (klient) · **Eeldused:** moodulid 1–10 ja 20
 
 ## Õpiväljundid
 
@@ -22,7 +22,7 @@ Mooduli läbinud õppija:
 
 ---
 
-## 25.1 PXE - alglaadimine üle võrgu
+## 22.1 PXE - alglaadimine üle võrgu
 
 **PXE** (*Preboot eXecution Environment*) võimaldab arvutil käivituda ilma kõvaketta või USB-mäluta - alglaadimisprogramm laaditakse võrgust. Seda kasutatakse:
 
@@ -171,11 +171,11 @@ Täielik näide koos kõigi partitsioneerimise kinnitustega on Debiani paigaldus
 **Autoinstall (Ubuntu)** kasutab YAML-faili, mille algus on `#cloud-config` ja võti `autoinstall:` (identiteet, SSH, paketid, salvestus). Ubuntu paigaldaja kirjutab käsitsi paigalduse järel valmis näite faili `/var/log/installer/autoinstall-user-data`.
 
 > [!NOTE]
-> **Domeeniga liitmine** (moodulid 27-28) vajab domeeni parooli, mida vastustefaili avatekstina panna ei tohi. Tavaline lahendus: vastustefail paigaldab paketid (`sssd`, `realmd`) ja SSH-võtme, liitmise teeb pärast esimest käivitust Ansible (moodul 22) koos Vaultis hoitud parooliga.
+> **Domeeniga liitmine** (moodulid 27-28) vajab domeeni parooli, mida vastustefaili avatekstina panna ei tohi. Tavaline lahendus: vastustefail paigaldab paketid (`sssd`, `realmd`) ja SSH-võtme, liitmise teeb pärast esimest käivitust Ansible (moodul 25) koos Vaultis hoitud parooliga.
 
-<!-- PILT: ../pildid/m25-netbootxyz-menuu.png | netboot.xyz menüü võrgust alglaadimisel -->
+<!-- PILT: ../pildid/m22-netbootxyz-menuu.png | netboot.xyz menüü võrgust alglaadimisel -->
 
-## 25.2 iSCSI
+## 22.2 iSCSI
 
 **iSCSI** (*Internet Small Computer System Interface*) jagab **plokkseadmeid** (kettaid) üle IP-võrgu. Erinevalt NFS-ist ja Sambast (failitasemel jagamine) näeb klient iSCSI ketast nagu oma kohalikku ketast - selle saab partitsioneerida, vormindada ja haakida.
 
@@ -315,5 +315,5 @@ AlmaLinuxis lisandub SELinux: TFTP failid peavad asuma kataloogis `/var/lib/tftp
 <!-- navigatsioon -->
 ---
 
-[← Moodul 24. Enesekontroll](../moodul-24-opnsense/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 25. PXE ja iSCSI →](labor.md)
+[← Moodul 21. Enesekontroll](../moodul-21-failiserverid/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 22. PXE ja iSCSI →](labor.md)
 <!-- /navigatsioon -->

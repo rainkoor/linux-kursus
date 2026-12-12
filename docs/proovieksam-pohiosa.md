@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 12. Salvestuse süvendus: RAID ja ZFS →](moodul-12-raid-zfs/index.md)
+[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: põhiosa
@@ -8,7 +8,7 @@
 
 See proovieksam kontrollib **põhiosa** oskusi: käsurida, failid ja tekst, kasutajad ja õigused, pakihaldus, teenused ja ajastamine, lihtne skript, võrk ja SSH, kettad ja LVM, varundus ja taastamine ning alglaadimine ja kernel. Tühjas virtuaalmasinas tuleb piiratud aja jooksul täita haldusülesanded. Hinnatakse **tulemust** - süsteemi olekut pärast taaskäivitust -, mitte käskude kirjutamise viisi. Tulemust kontrollib automaatne skript.
 
-Eksam sobib tegemiseks põhiosa lõpus (1. aasta lõpus pärast moodulit 11) ja enne [lõpuprojekti algtaset](lopuprojekt.md). Süvendusosa järel on [teine proovieksam](proovieksam.md) AlmaLinuxis.
+Eksam sobib tegemiseks põhiosa lõpus (1. aasta lõpus pärast moodulit 11) ja enne [põhiosa lõpuprojekti](lopuprojekt-pohiosa.md). Süvendusosa järel on [teine proovieksam](proovieksam.md) AlmaLinuxis.
 
 ## Reeglid
 
@@ -114,5 +114,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ar
 <!-- navigatsioon -->
 ---
 
-[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 12. Salvestuse süvendus: RAID ja ZFS →](moodul-12-raid-zfs/index.md)
+[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: põhiosa (1. aasta) →](lopuprojekt-pohiosa.md)
 <!-- /navigatsioon -->

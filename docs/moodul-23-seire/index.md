@@ -1,10 +1,10 @@
 <!-- navigatsioon -->
-[← Moodul 22. Enesekontroll](../moodul-22-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
+[← Moodul 22. Enesekontroll](../moodul-22-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 23. Seire ja jõudlus
 
-**Maht:** 8 tundi · **Laboritöö:** Debian ja Ubuntu (Docker) · **Eeldused:** moodulid 1–22
+**Maht:** 5 tundi (kontakttunnid) · **Laboritöö:** Debian ja Ubuntu (Docker) · **Eeldused:** moodulid 1–21
 
 > [!NOTE]
 > **Sissejuhatav moodul.** See moodul annab seirest ja jõudluse analüüsist **ülevaate ja alused**: kuidas leida ühe serveri jõudlusprobleemi põhjus käsurea tööriistadega ning kuidas on üles ehitatud seiresüsteemid (Prometheus, Grafana, Uptime Kuma, Zabbix). Eesmärk on mõista põhimõtteid ja ehitada laborile lihtne seire - mitte veel suurte seirelahenduste täielik valdamine.
@@ -553,5 +553,5 @@ ExecStart=/bin/sh -c 'journalctl -u varundus.service -n 30 --no-pager | mail -s 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 22. Enesekontroll](../moodul-22-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
+[← Moodul 22. Enesekontroll](../moodul-22-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 23. Seire ja jõudlus →](labor.md)
 <!-- /navigatsioon -->

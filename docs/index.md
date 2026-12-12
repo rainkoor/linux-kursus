@@ -26,17 +26,17 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 
 | Osa | Kellele | Mida õppija pärast oskab |
 |---|---|---|
-| **Põhiosa** (1. aasta)<br>moodulid 1–11, ~104 h | Kõigile IT-õppijatele, kes alustavad Linuxiga nullist: kutseõppe esimese kursuse õppijad, iseõppijad, aga ka tugispetsialistid, võrguhaldurid ja arendajad, kes vajavad töös käsurida. Eeldab ainult arvuti tavakasutaja oskusi. | Kasutab käsurida enesekindlalt ja haldab iseseisvalt üht Linuxi serverit: kasutajad ja õigused, paketid, teenused, lihtsad skriptid, võrk, SSH, kettad, varundus ja taastamine ning alglaadimine ja süsteemi taastamine. Teemad katavad suures osas algtaseme sertifikaadi LPI Linux Essentials nõuded. |
-| **Süvendusosa** (2. aasta)<br>moodulid 12–23, ~98 h + lõpuprojekt | Süsteemihalduse eriala õppijatele (nt IT-süsteemide nooremspetsialist) ja iseõppijatele, kes tahavad töötada Linuxi administraatorina. Eeldab põhiosa läbimist või samaväärset kogemust. | Paigaldab, turvab ja hooldab tüüpilisi serveriteenuseid (veeb, andmebaasid, DNS, failiserver), seadistab keerukamaid võrke (IPv6, VLAN, VPN), ehitab töökindla salvestuse (RAID, ZFS), kasutab SELinuxit ja AppArmorit, lahendab jõudluse probleeme ning tunneb automatiseerimise ja seire põhimõtteid. Teemad ja tase on lähedased tuntud Linuxi sertifikaatide nõuetele: Red Hat RHCSA, Linux Foundation LFCS, CompTIA Linux+ ja LPI LPIC-1. Eksamiks valmistudes võrdle kursust sertifikaadi ametliku teemade loendiga. |
-| **Valikmoodulid**<br>moodulid 24–32 | Edasijõudnutele ja huvilistele, kes on süvendusosa (või selle vajalikud moodulid) läbinud ja tahavad mõnda valdkonda lähemalt tundma õppida. Õpetaja saab valida moodulid rühma vajaduste järgi; kiiremad õppijad saavad neid teha iseseisvalt. | Sõltub moodulist: tulemüür, võrgust paigaldus, e-posti server, kataloogiteenused ja domeen, töölaua Linux, virtualiseerimine, Kubernetes või FreeBSD. Osa mooduleid (nt Kubernetes) on sissejuhatavad: teema põhjalikum käsitlus on HKHK õppijal teistes erialaainetes. HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides - vt [kursuse kava](kava.md#maht-ja-ülesehitus). |
+| **Põhiosa** (1. aasta)<br>moodulid 1–11, 104 h (80 kontakttundi + 24 h iseseisvat tööd) | Kõigile IT-õppijatele, kes alustavad Linuxiga nullist: kutseõppe esimese kursuse õppijad, iseõppijad, aga ka tugispetsialistid, võrguhaldurid ja arendajad, kes vajavad töös käsurida. Eeldab ainult arvuti tavakasutaja oskusi. | Kasutab käsurida enesekindlalt ja haldab iseseisvalt üht Linuxi serverit: kasutajad ja õigused, paketid, teenused, lihtsad skriptid, võrk, SSH, kettad, varundus ja taastamine ning alglaadimine ja süsteemi taastamine. Teemad katavad suures osas algtaseme sertifikaadi LPI Linux Essentials nõuded. |
+| **Süvendusosa** (2. aasta)<br>moodulid 12–23, 104 h (80 kontakttundi + 24 h iseseisvat tööd) | Süsteemihalduse eriala õppijatele (nt IT-süsteemide nooremspetsialist) ja iseõppijatele, kes tahavad töötada Linuxi administraatorina. Eeldab põhiosa läbimist või samaväärset kogemust. | Paigaldab, turvab ja hooldab tüüpilisi serveriteenuseid (veeb, andmebaasid, DNS, failiserver), seadistab keerukamaid võrke (IPv6, VLAN, VPN), ehitab töökindla salvestuse (RAID, ZFS), kasutab SELinuxit ja AppArmorit, lahendab jõudluse probleeme, paigaldab süsteeme võrgust ning tunneb seire põhimõtteid. Teemad ja tase on lähedased tuntud Linuxi sertifikaatide nõuetele: Red Hat RHCSA, Linux Foundation LFCS, CompTIA Linux+ ja LPI LPIC-1. Eksamiks valmistudes võrdle kursust sertifikaadi ametliku teemade loendiga. |
+| **Valikmoodulid**<br>moodulid 24–32 | Edasijõudnutele ja huvilistele, kes on süvendusosa (või selle vajalikud moodulid) läbinud ja tahavad mõnda valdkonda lähemalt tundma õppida. Õpetaja saab valida moodulid rühma vajaduste järgi; kiiremad õppijad saavad neid teha iseseisvalt. | Sõltub moodulist: tulemüür, automatiseerimine (Ansible), e-posti server, kataloogiteenused ja domeen, töölaua Linux, virtualiseerimine, Kubernetes või FreeBSD. Osa mooduleid (nt Kubernetes) on sissejuhatavad: teema põhjalikum käsitlus on HKHK õppijal teistes erialaainetes. HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides - vt [kursuse kava](kava.md#maht-ja-ülesehitus). |
 
-**HKHK õppes** on Linuxi ja BSD halduse aines kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd: 1. aastal põhiosa, 2. aastal süvendusosa (moodulid 22–23 on HKHK-s eraldi ainetes).
+**HKHK õppes** on Linuxi ja BSD halduse aines kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd: 1. aastal põhiosa, 2. aastal süvendusosa (seire, moodul 23, ja automatiseerimine, valikmoodul 25, on HKHK-s eraldi ainetes).
 
 Iga mooduli alguses on kirjas tema **eeldused**, nii et valikmooduleid ei pea tegema järjest.
 
 ## Ülesehitus
 
-Kursus koosneb **21 moodulist** (põhiosa 1–9 ja süvendusosa 10–21), kahest proovieksamist ([põhiosa](proovieksam-pohiosa.md) ja [süvendusosa](proovieksam.md)), [lõpuprojektist](lopuprojekt.md) ning **9 valikmoodulist** (21–29: OPNsense, DHCP/PXE/iSCSI, e-posti server, OpenLDAP, Samba AD, töölaua Linux ja WSL, virtualiseerimine, Kubernetes, FreeBSD server). Iga moodul sisaldab kolme osa:
+Kursus koosneb **23 moodulist** (põhiosa 1–11 ja süvendusosa 12–23), kahest proovieksamist ([põhiosa](proovieksam-pohiosa.md) ja [süvendusosa](proovieksam.md)), kahest lõpuprojektist ([põhiosa](lopuprojekt-pohiosa.md) ja [süvendusosa](lopuprojekt.md)) ning **9 valikmoodulist** (24–32: OPNsense, automatiseerimine, e-posti server, OpenLDAP, Samba AD, töölaua Linux ja WSL, virtualiseerimine, Kubernetes, FreeBSD server). Iga moodul sisaldab kolme osa:
 
 | Fail | Sisu |
 |---|---|
@@ -58,7 +58,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Mis on Linux, esimesed käsud, failisüsteemis liikumine ja abi leidmine.
 
-    *8 h · Debian*
+    *6 h · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-01-sissejuhatus/index.md) · [Labor](moodul-01-sissejuhatus/labor.md) · [Enesekontroll](moodul-01-sissejuhatus/enesekontroll.md)
 
@@ -68,7 +68,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Redaktorid, ümbersuunamine, `grep`, `awk`, `sed`, `find` ja arhiivid.
 
-    *10 h · Debian*
+    *9 h · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-02-failid-tekst-torud/index.md) · [Labor](moodul-02-failid-tekst-torud/labor.md) · [Enesekontroll](moodul-02-failid-tekst-torud/enesekontroll.md)
 
@@ -78,7 +78,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Kasutajad, `sudo`, failiõigused, SGID, ACL ja paroolipoliitika.
 
-    *8 h · Ubuntu*
+    *6 h · Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-03-kasutajad-oigused/index.md) · [Labor](moodul-03-kasutajad-oigused/labor.md) · [Enesekontroll](moodul-03-kasutajad-oigused/enesekontroll.md)
 
@@ -88,7 +88,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     `apt` ja `dnf`, hoidlad, uuendused, Snap ja Flatpak.
 
-    *8 h · Debian, Ubuntu, AlmaLinux*
+    *6 h · Debian, Ubuntu, AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-04-pakihaldus/index.md) · [Labor](moodul-04-pakihaldus/labor.md) · [Enesekontroll](moodul-04-pakihaldus/enesekontroll.md)
 
@@ -98,7 +98,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Protsessid, systemd teenused, logid, ajastamine ja ressursipiirangud.
 
-    *8 h · AlmaLinux*
+    *6 h · AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-05-protsessid-teenused/index.md) · [Labor](moodul-05-protsessid-teenused/labor.md) · [Enesekontroll](moodul-05-protsessid-teenused/enesekontroll.md)
 
@@ -108,7 +108,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Muutujad, tingimused, tsüklid, funktsioonid, ShellCheck ja Git.
 
-    *16 h · Debian*
+    *14 h · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-06-bash/index.md) · [Labor](moodul-06-bash/labor.md) · [Enesekontroll](moodul-06-bash/enesekontroll.md)
 
@@ -148,7 +148,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     UEFI, GRUB, initramfs, alglaadimise analüüs ja mittekäivituva süsteemi päästmine.
 
-    *8 h · Debian*
+    *7 h · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-10-alglaadimine/index.md) · [Labor](moodul-10-alglaadimine/labor.md) · [Enesekontroll](moodul-10-alglaadimine/enesekontroll.md)
 
@@ -174,7 +174,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Tarkvaraline RAID, rikkis ketta vahetus, ZFS-i kogumid, hetktõmmised ja scrub.
 
-    *6 h · AlmaLinux, Ubuntu*
+    *4 h · AlmaLinux, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-12-raid-zfs/index.md) · [Labor](moodul-12-raid-zfs/labor.md) · [Enesekontroll](moodul-12-raid-zfs/enesekontroll.md)
 
@@ -204,7 +204,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     IPv6, sild, VLAN, bond, NAT, WireGuard VPN ja tcpdump.
 
-    *8 h · Ubuntu, AlmaLinux, Debian*
+    *7 h · Ubuntu, AlmaLinux, Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-15-vorgu-suvendus/index.md) · [Labor](moodul-15-vorgu-suvendus/labor.md) · [Enesekontroll](moodul-15-vorgu-suvendus/enesekontroll.md)
 
@@ -214,7 +214,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Podman ja Docker, oma pilt, Compose ja Quadlet.
 
-    *8 h · AlmaLinux*
+    *7 h · AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-16-konteinerid/index.md) · [Labor](moodul-16-konteinerid/labor.md) · [Enesekontroll](moodul-16-konteinerid/enesekontroll.md)
 
@@ -224,7 +224,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     nginx, Apache, Caddy, TLS, pöördpuhver, HAProxy ja keepalived.
 
-    *10 h · Debian, AlmaLinux, Ubuntu*
+    *11 h · Debian, AlmaLinux, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-17-veebiserverid/index.md) · [Labor](moodul-17-veebiserverid/labor.md) · [Enesekontroll](moodul-17-veebiserverid/enesekontroll.md)
 
@@ -234,7 +234,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     MariaDB, PostgreSQL, SQLite, Valkey, varundus ja replikatsioon.
 
-    *8 h · Debian, AlmaLinux*
+    *6 h · Debian, AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-18-andmebaasid/index.md) · [Labor](moodul-18-andmebaasid/labor.md) · [Enesekontroll](moodul-18-andmebaasid/enesekontroll.md)
 
@@ -244,7 +244,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Nimelahendus Linuxis, BIND9 primaar ja sekundaar, pöördtsoon, CoreDNS, Pi-hole, tõrkeotsing.
 
-    *8 h · Debian, Ubuntu*
+    *7 h · Debian, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-19-dns/index.md) · [Labor](moodul-19-dns/labor.md) · [Enesekontroll](moodul-19-dns/enesekontroll.md)
 
@@ -254,7 +254,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     DHCP toimimine, Kea DHCP-server, reserveeringud, kliendid ja rendid, tõrkeotsing.
 
-    *6 h · Debian, Ubuntu, AlmaLinux*
+    *5 h · Debian, Ubuntu, AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-20-dhcp/index.md) · [Labor](moodul-20-dhcp/labor.md) · [Enesekontroll](moodul-20-dhcp/enesekontroll.md)
 
@@ -264,19 +264,19 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     NFS, autofs, Samba, ühiskaustade õigused, prindiserver (CUPS), TrueNAS, varundus ja dokumenteerimine.
 
-    *8 h · Debian, Ubuntu, Windows*
+    *10 h · Debian, Ubuntu, Windows*
 
     [:octicons-arrow-right-24: Teooria](moodul-21-failiserverid/index.md) · [Labor](moodul-21-failiserverid/labor.md) · [Enesekontroll](moodul-21-failiserverid/enesekontroll.md)
 
--   :material-robot-industrial:{ .lg .middle } **22. Automatiseerimine**
+-   :material-lan-pending:{ .lg .middle } **22. PXE ja iSCSI**
 
     ---
 
-    Ansible, rollid ja testimine, Vagrant, cloud-init ja OpenTofu.
+    Võrgust alglaadimine (PXE), automaatne paigaldus ja iSCSI.
 
-    *10 h · AlmaLinux, Debian, Ubuntu*
+    *8 h · Debian, AlmaLinux*
 
-    [:octicons-arrow-right-24: Teooria](moodul-22-automatiseerimine/index.md) · [Labor](moodul-22-automatiseerimine/labor.md) · [Enesekontroll](moodul-22-automatiseerimine/enesekontroll.md)
+    [:octicons-arrow-right-24: Teooria](moodul-22-pxe-iscsi/index.md) · [Labor](moodul-22-pxe-iscsi/labor.md) · [Enesekontroll](moodul-22-pxe-iscsi/enesekontroll.md)
 
 -   :material-chart-line:{ .lg .middle } **23. Seire ja jõudlus**
 
@@ -284,7 +284,7 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     Jõudluse analüüs, Prometheus, Grafana ja Uptime Kuma.
 
-    *8 h · Debian, Ubuntu*
+    *5 h · Debian, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-23-seire/index.md) · [Labor](moodul-23-seire/labor.md) · [Enesekontroll](moodul-23-seire/enesekontroll.md)
 
@@ -302,11 +302,19 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     [:octicons-arrow-right-24: Ava](proovieksam-pohiosa.md)
 
--   :material-flag-checkered:{ .lg .middle } **Lõpuprojekt**
+-   :material-flag-outline:{ .lg .middle } **Lõpuprojekt: põhiosa**
 
     ---
 
-    Terviklik lahendus kolmel tasemel: algtase, edasijõudnud ja meister.
+    1. aasta lõpus: üks seadistatud, turvatud, varundatud ja taastatav server.
+
+    [:octicons-arrow-right-24: Ava](lopuprojekt-pohiosa.md)
+
+-   :material-flag-checkered:{ .lg .middle } **Lõpuprojekt: süvendusosa**
+
+    ---
+
+    2. aasta lõpus: mitme masinaga terviklahendus kahel tasemel, edasijõudnud ja meister.
 
     [:octicons-arrow-right-24: Ava](lopuprojekt.md)
 
@@ -326,15 +334,15 @@ Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](
 
     [:octicons-arrow-right-24: Teooria](moodul-24-opnsense/index.md) · [Labor](moodul-24-opnsense/labor.md) · [Enesekontroll](moodul-24-opnsense/enesekontroll.md)
 
--   :material-lan-pending:{ .lg .middle } **25. PXE ja iSCSI**
+-   :material-robot-industrial:{ .lg .middle } **25. Automatiseerimine**
 
     ---
 
-    Võrgust alglaadimine (PXE), automaatne paigaldus ja iSCSI.
+    Ansible, rollid ja testimine, Vagrant, cloud-init ja OpenTofu.
 
-    *8 h · Debian, AlmaLinux*
+    *10 h · AlmaLinux, Debian, Ubuntu*
 
-    [:octicons-arrow-right-24: Teooria](moodul-25-pxe-iscsi/index.md) · [Labor](moodul-25-pxe-iscsi/labor.md) · [Enesekontroll](moodul-25-pxe-iscsi/enesekontroll.md)
+    [:octicons-arrow-right-24: Teooria](moodul-25-automatiseerimine/index.md) · [Labor](moodul-25-automatiseerimine/labor.md) · [Enesekontroll](moodul-25-automatiseerimine/enesekontroll.md)
 
 -   :material-email-outline:{ .lg .middle } **26. E-posti server**
 

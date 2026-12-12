@@ -13,7 +13,7 @@
 
 > **Aruanne:** vasta küsimustele **K1–K16** ja lisa oma võrguplaan (vt [paigalduslisa](../lisad/paigaldus.md), punkt 2). Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
-**Tulemus:** pärast seda laborit on sinu masinad isoleeritud võrgus OPNsense'i taga. Seda võrku kasutavad ka moodulid 25–28.
+**Tulemus:** pärast seda laborit on sinu masinad isoleeritud võrgus OPNsense'i taga. Seda võrku kasutavad ka moodulid 22 ja 26–28.
 
 Tähised: `WAN_IP` - OPNsense'i WAN-aadress (saad kooli DHCP-st), `LAN_VORK` - sinu laborivõrk võrguplaanist (nt `10.0.83.0/24`, ruuter `10.0.83.1`).
 

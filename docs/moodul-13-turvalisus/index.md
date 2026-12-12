@@ -4,7 +4,7 @@
 
 # Moodul 13. Turvalisus ja logid
 
-**Maht:** 6 tundi · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–12
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–12
 
 ## Õpiväljundid
 

@@ -8,7 +8,7 @@
 |---|---|
 | **Distro** | Debian 13 (kolm sõlme: `k3s1`, `k3s2`, `k3s3`) |
 | **Kestus** | 4 × 90 minutit |
-| **Vajalik** | Kolm Debiani VM-i (igaüks 2 vCPU, 2 GiB RAM, 20 GiB ketas; `k3s1`-le soovitatavalt 3 GiB). Kõige kiiremini saab need cloud-init mallist (moodul 30) või OpenTofuga (moodul 22). Laboritöö 17 labori CA (`debian1`, `/root/ca`). Ubuntu klient (`ubuntuklient`) |
+| **Vajalik** | Kolm Debiani VM-i (igaüks 2 vCPU, 2 GiB RAM, 20 GiB ketas; `k3s1`-le soovitatavalt 3 GiB). Kõige kiiremini saab need cloud-init mallist (moodul 30) või OpenTofuga (moodul 25). Laboritöö 17 labori CA (`debian1`, `/root/ca`). Ubuntu klient (`ubuntuklient`) |
 | **Eesmärk** | Ehitada mitmesõlmeline Kubernetese klaster, käivitada sellel rakendus koos TLS-i ja püsiandmetega ning harjutada uuendamist ja hooldust |
 
 > **Aruanne:** vasta küsimustele **K1–K14**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).

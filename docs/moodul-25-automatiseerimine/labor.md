@@ -1,8 +1,8 @@
 <!-- navigatsioon -->
-[← Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
+[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
-# Laboritöö 22. Ansible ja Vagrant
+# Laboritöö 25. Ansible ja Vagrant
 
 | | |
 |---|---|
@@ -219,7 +219,7 @@ git push
 
 ## 2. osa. Vagrant (valikuline, oma arvutis)
 
-**2.1** Paigalda oma arvutisse VirtualBox ja Vagrant ning loo teooria punkti 22.3 Vagrantfile'iga kolm masinat:
+**2.1** Paigalda oma arvutisse VirtualBox ja Vagrant ning loo teooria punkti 25.3 Vagrantfile'iga kolm masinat:
 
 ```bash
 vagrant up
@@ -235,7 +235,7 @@ vagrant ssh debian -c "hostnamectl"
 
 ## 3. osa. Rollid ja testimine
 
-Teed 1. osa mänguraamatust rolli, viid muutujad õigetesse failidesse ja testid koodi (teooria punkt 22.4).
+Teed 1. osa mänguraamatust rolli, viid muutujad õigetesse failidesse ja testid koodi (teooria punkt 25.4).
 
 **3.1** Loo roll ja tõsta failid sinna:
 
@@ -326,7 +326,7 @@ ja käivita idempotentsuse kontroll uuesti. Seejärel paranda ülesanne nii, et 
 
 ## Lisaülesanne (valikuline)
 
-1. **Molecule:** loo rollile `veebiserver` Molecule'i stsenaarium, mis testib rolli Podmani konteineris (Debian 13 ja AlmaLinux 10 pildiga). Lisa `verify.yml`, mis kontrollib, et fail `/var/www/ansible/index.html` on olemas ja sisaldab kooli nime. Käivita `molecule test`. Millised sammud (create, converge, idempotence, verify, destroy) läbiti? Miks ei saa konteineris nginx-i teenust tavapäraselt testida (teooria punkt 22.4)?
+1. **Molecule:** loo rollile `veebiserver` Molecule'i stsenaarium, mis testib rolli Podmani konteineris (Debian 13 ja AlmaLinux 10 pildiga). Lisa `verify.yml`, mis kontrollib, et fail `/var/www/ansible/index.html` on olemas ja sisaldab kooli nime. Käivita `molecule test`. Millised sammud (create, converge, idempotence, verify, destroy) läbiti? Miks ei saa konteineris nginx-i teenust tavapäraselt testida (teooria punkt 25.4)?
 2. **Kasutajad:** lisa mänguraamatusse ülesanne, mis loob kõigisse serveritesse laboritöö 6 CSV-faili põhjal kasutajad (`ansible.builtin.read_csv` ja `ansible.builtin.user` koos `loop`-iga).
 3. **Ansible + konteinerid:** kirjuta mänguraamat, mis paigaldab hallatavatele masinatele Podmani ja käivitab seal laboritöö 16 kooli saidi konteineri Quadleti abil.
 4. **Laboritöö 17 automaatselt:** kirjuta mänguraamat, mis ehitab tühjast Debiani masinast laboritöö 17 veebiserveri (nginx, saidid, sertifikaat, MariaDB).
@@ -359,5 +359,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
+[← Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

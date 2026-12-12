@@ -4,7 +4,7 @@
 
 # Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
 
-**Maht:** 8 tundi · **Laboritöö:** Ubuntu, AlmaLinux, Debian · **Eeldused:** moodulid 1–14 (eriti 7 ja 13)
+**Maht:** 7 tundi (kontakttunnid) · **Laboritöö:** Ubuntu, AlmaLinux, Debian · **Eeldused:** moodulid 1–14 (eriti 7 ja 13)
 
 Moodulis 7 seadistasid ühe võrguliidese, aadressi, nimelahenduse ja tulemüüri. Päris serveriruumis on aga sageli mitu võrgukaarti, mitu loogilist võrku samas kaablis, IPv6 kõrvuti IPv4-ga ning kaugühendused üle interneti. Selles moodulis vaatame neid tehnikaid Linuxi administraatori vaatest: kuidas need töötavad ja kuidas neid kolmes distros seadistada.
 

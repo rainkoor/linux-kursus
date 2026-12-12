@@ -4,7 +4,7 @@
 
 # Moodul 21. Faili- ja prindiserverid
 
-**Maht:** 8 tundi · **Laboritöö:** Debian, Ubuntu, Windows · **Eeldused:** moodulid 1–19 (eriti 3, 9 ja 12)
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian, Ubuntu, Windows · **Eeldused:** moodulid 1–19 (eriti 3, 9 ja 12)
 
 Failiserver on üks vanimaid ja levinumaid serveriülesandeid: ühised kaustad õpetajatele, kodukataloogid kesksel serveril, tarkvara paigaldusfailid, varukoopiate hoidla. Selles moodulis jagame faile Linuxile (NFS) ja Windowsile (Samba), haagime neid automaatselt, seadistame ühiskaustade õigused ja varunduse ning võrdleme isehallatavat serverit valmis NAS-lahendusega. Mooduli lõpus on kooli väikeserver valmis ja dokumenteerime selle.
 
@@ -14,7 +14,7 @@ Mooduli läbinud õppija:
 
 - valib olukorrale sobiva failijagamise viisi (NFS, SMB, SFTP, iSCSI);
 - jagab faile NFS-iga ja selgitab ekspordi valikuid ning kasutajate vastendamist (`root_squash`, UID);
-- haagib võrgukettad vajadusel automaatselt (autofs, `x-systemd.automount`);
+- ühendab NFS- ja SMB-jagamisi Linuxi ja Windowsi klientides ning haagib need püsivalt või vajadusel automaatselt (fstab, autofs, `x-systemd.automount`);
 - jagab faile Samba abil Windowsi ja Linuxi klientidele ning seadistab jagamise õigused;
 - seadistab ühiskausta õigused SGID-i ja ACL-idega nii, et grupi liikmed saavad kõik faile muuta;
 - seadistab prindiserveri (CUPS), jagab printeri võrku ja haldab prinditööde järjekorda;
@@ -37,54 +37,71 @@ Mooduli läbinud õppija:
 | **SMB** (Samba) | SMB3, TCP 445 | Windows, macOS, Linux | Kontori ühiskaustad, Windowsi kodukataloogid |
 | **SFTP** | SSH, TCP 22 | kõik | Turvaline failiedastus üksikutele kasutajatele (moodul 7) |
 | **WebDAV**, Nextcloud | HTTPS | brauser, telefon | Pilvelaadne failijagamine, ka väljastpoolt asutust |
-| **iSCSI** | TCP 3260 | serverid | Võrgu**plokk**seade - klient teeb sellele ise failisüsteemi (valikmoodul 25) |
+| **iSCSI** | TCP 3260 | serverid | Võrgu**plokk**seade - klient teeb sellele ise failisüsteemi (moodul 22) |
 
 NFS ja SMB on **failitasandi** jagamised: server haldab failisüsteemi ja mitu klienti saavad sama kausta korraga kasutada. iSCSI jagab **plokkseadet** nagu võrgu kaudu ühendatud ketast - sama ketast tohib üldjuhul kasutada ainult üks klient korraga.
 
 ## 21.2 NFS: failide jagamine Linuxile
 
 > [!TIP]
-> **Lühidalt:** NFS: serveris kirjuta jagamine faili `/etc/exports` ja rakenda `exportfs -ra`, kliendis `mount -t nfs server:/kataloog /mnt/…`. Kasutajad tuvastatakse UID-numbri järgi.
+> **Lühidalt:** NFS-i server jagab kataloogi failis `/etc/exports` (`exportfs -ra`), klient haagib selle käsuga `mount -t nfs server:/kataloog /haakepunkt` ja püsivalt fstab-is. Kasutajad tuvastatakse **UID-numbri** järgi, mitte parooliga - NFS usaldab klientmasinat. Tänapäeval kasutatakse NFSv4, mis vajab tulemüüris ainult porti 2049/tcp.
 
-**NFS** (*Network File System*) võimaldab haakida teise Linuxi masina kataloogi üle võrgu nagu kohaliku ketta.
+**NFS** (*Network File System*) võimaldab haakida teise Linuxi masina kataloogi üle võrgu nii, et see paistab kohaliku kataloogina: `ls`, `cp`, `nano` ja kõik programmid töötavad sellega nagu tavaliste failidega. Seda kasutatakse Linuxi serverite ühiste kataloogide, kodukataloogide ja hüperviisorite (Proxmox, VMware) salvestuse jaoks.
 
-**Server:**
+```mermaid
+flowchart LR
+    subgraph S["Server debian1"]
+        E["/etc/exports<br>/srv/nfs/jagatud"] --> N["nfsd (kernel)<br>port 2049/tcp"]
+    end
+    subgraph K["Klient ubuntuklient"]
+        P["programm: ls, cp"] --> M["/mnt/nfs<br>(mount -t nfs)"]
+    end
+    M <-- "NFSv4 üle TCP" --> N
+```
+
+<details>
+<summary>Loe lähemalt: NFS-i versioonid</summary>
+
+| Versioon | Omadused | Kus kohtad |
+|---|---|---|
+| **NFSv3** | olekuta; lisaks pordile 2049 vajab teenuseid `rpcbind` (111) ja `mountd` (muutuv port); kasutaja tuvastus ainult UID järgi | vanemad NAS-id, **Windowsi NFS-klient**, VMware |
+| **NFSv4.0–4.2** | üks port 2049/tcp, olekuga (lukud ja seansid on protokolli osa), ühine juurkataloog (*pseudo-root*), Kerberose tugi; 4.2 lisab serveripoolse kopeerimise ja hõredad failid | Linuxi vaikimisi valik |
+
+Linuxi klient proovib vaikimisi kõige uuemat versiooni, mida server toetab, ja langeb vajadusel tagasi. Versiooni saab määrata haakimisvalikuga `vers=4.2` või `vers=3`.
+
+</details>
+
+### Server
+
+Debianis ja Ubuntus on serveri pakett `nfs-kernel-server` (AlmaLinuxis `nfs-utils` ja teenus `nfs-server`, mis tuleb ise käivitada: `sudo systemctl enable --now nfs-server`).
 
 ```bash
 sudo apt install nfs-kernel-server
 sudo mkdir -p /srv/nfs/jagatud
 ```
 
-`/etc/exports`:
+Iga jagamine on üks rida failis `/etc/exports`: **kataloog**, seejärel **kliendid** ja kohe nende järel (ilma tühikuta) sulgudes **valikud**:
 
 ```text
 /srv/nfs/jagatud  10.0.83.0/24(rw,sync,no_subtree_check)
 ```
 
 ```bash
-sudo exportfs -ra              # rakenda
-sudo exportfs -v               # vaata jagamisi
+sudo exportfs -ra              # loe /etc/exports uuesti ja rakenda
+sudo exportfs -v               # millised jagamised ja valikud kehtivad
 ```
 
-**Klient:**
+Klientide määramisel võib kasutada IP-aadressi (`10.0.83.153`), võrku (`10.0.83.0/24`), masina nime (`ubuntuklient.lab.example`) või metamärki (`*.lab.example`).
+
+**Tulemüür:** NFSv4 vajab ainult porti **2049/tcp** ja ainult nendelt masinatelt, kes jagamist kasutavad:
 
 ```bash
-sudo apt install nfs-common
-showmount -e 10.0.83.152
-sudo mkdir -p /mnt/nfs
-sudo mount -t nfs 10.0.83.152:/srv/nfs/jagatud /mnt/nfs
+sudo ufw allow from 10.0.83.0/24 to any port nfs        # Debian, Ubuntu
+sudo firewall-cmd --permanent --add-service=nfs         # AlmaLinux
+sudo firewall-cmd --reload
 ```
 
-Püsivalt (`/etc/fstab`):
-
-```text
-10.0.83.152:/srv/nfs/jagatud  /mnt/nfs  nfs  defaults,_netdev,nofail  0  0
-```
-
-`_netdev` ütleb, et failisüsteem vajab võrku.
-
-> [!NOTE]
-> **NFS ja kasutajad:** lihtsas NFS-is tuvastatakse kasutajad **UID-numbri järgi**. Kui kasutaja `mari` on serveris UID 1001 ja kliendis 1002, ei klapi failide omanikud. Suuremates keskkondades kasutatakse kesksest kataloogist (LDAP, Active Directory - valikmoodulid 27 ja 28) pärit kasutajaid ja Kerberost. Lisaks muudetakse kliendi juurkasutaja serveris vaikimisi õigusteta kasutajaks `nobody` (**root_squash**), et kliendi juurkasutaja ei saaks serveris kõike teha.
+Vana NFSv3 (sh Windowsi NFS-klient ja `showmount`) vajab lisaks porte 111 (`rpcbind`) ja `mountd` (firewalldis teenused `rpc-bind` ja `mountd`).
 
 ### Ekspordi valikud
 
@@ -93,13 +110,88 @@ Püsivalt (`/etc/fstab`):
 | `rw` / `ro` | Lugemis- ja kirjutusõigus / ainult lugemine |
 | `sync` | Server kinnitab kirjutamise alles siis, kui andmed on kettal (turvalisem; `async` on kiirem, kuid elektrikatkestusel võib andmeid kaduda) |
 | `root_squash` | Kliendi `root` muudetakse serveris kasutajaks `nobody` (vaikimisi) |
-| `no_root_squash` | Kliendi `root` on serveris samuti `root` - ainult usaldusväärsetele masinatele (nt varundusserver) |
-| `all_squash`, `anonuid=1500`, `anongid=1500` | Kõik kliendi kasutajad muudetakse ühe kindla kasutajana - avalikud jagamised |
+| `no_root_squash` | Kliendi `root` on serveris samuti `root` - ainult usaldusväärsetele masinatele (nt varundusserver, hüperviisor) |
+| `all_squash`, `anonuid=1500`, `anongid=1500` | Kõik kliendi kasutajad muudetakse üheks kindlaks kasutajaks - avalikud jagamised ja Windowsi kliendid |
 | `no_subtree_check` | Lülitab välja aeglase alamkataloogi kontrolli (soovitatav) |
+| `sec=krb5p` | Kerberose autentimine ja krüpteerimine (vajab kataloogiteenust, valikmoodulid 27–28) |
 
 Mitu klienti eri õigustega: `/srv/nfs/jagatud  10.0.83.0/24(ro,sync) 10.0.83.153(rw,sync,no_root_squash)`. Tühikud on olulised: `10.0.83.0/24 (rw)` (tühikuga) annaks `rw` **kõigile**!
 
-**Tulemüür:** NFSv4 vajab ainult porti **2049/tcp** (`sudo ufw allow from 10.0.83.0/24 to any port nfs`, `sudo firewall-cmd --permanent --add-service=nfs`). Vana NFSv3 ja `showmount` kasutavad lisaks `rpcbind`-i ja muutuvaid porte (`--add-service=rpc-bind --add-service=mountd`).
+### Kliendi ühendamine samm-sammult
+
+**1. Paigalda klient** - Debian ja Ubuntu `nfs-common`, AlmaLinux `nfs-utils`:
+
+```bash
+sudo apt install nfs-common
+```
+
+**2. Vaata, mida server jagab:**
+
+```bash
+showmount -e debian1.lab.example     # loend (kasutab NFSv3 teenust mountd)
+```
+
+Kui server lubab ainult NFSv4 või tulemüür lubab ainult porti 2049, `showmount` ei vasta. Siis haagi serveri juurkataloog ja vaata seda: `sudo mount -t nfs4 debian1.lab.example:/ /mnt && ls /mnt`.
+
+**3. Loo haakepunkt ja haagi ajutiselt:**
+
+```bash
+sudo mkdir -p /mnt/nfs
+sudo mount -t nfs debian1.lab.example:/srv/nfs/jagatud /mnt/nfs
+```
+
+**4. Kontrolli tulemust:**
+
+```bash
+findmnt /mnt/nfs            # kust, kuhu, millise versiooni ja valikutega
+nfsstat -m                  # kõik NFS-haakimised ja nende valikud
+df -h /mnt/nfs
+touch /mnt/nfs/proov && ls -l /mnt/nfs
+```
+
+**5. Haagi püsivalt** - lisa rida faili `/etc/fstab` ja kontrolli see enne taaskäivitust (moodul 8):
+
+```text
+debian1.lab.example:/srv/nfs/jagatud  /mnt/nfs  nfs  defaults,_netdev,nofail  0  0
+```
+
+```bash
+sudo findmnt --verify
+sudo systemctl daemon-reload
+sudo mount -a
+```
+
+**6. Haagi lahti:** `sudo umount /mnt/nfs`. Kui saad teate `target is busy`, vaata, kes kataloogi kasutab (`sudo fuser -vm /mnt/nfs`), ja sulge see programm või terminal.
+
+| Haakimisvalik | Tähendus |
+|---|---|
+| `_netdev` | Failisüsteem vajab võrku - systemd haagib selle alles siis, kui võrk on üleval |
+| `nofail` | Kui server ei vasta, jätkub alglaadimine ilma selle jagamiseta |
+| `x-systemd.automount` | Haagitakse alles esimesel pöördumisel (vt punkt 21.3) |
+| `vers=4.2` / `vers=3` | Kindel protokolli versioon |
+| `hard` (vaikimisi) / `soft` | Kui server kaob, `hard` ootab, kuni server tagasi tuleb (andmed ei kao, programm „hangub“), `soft` annab mõne katse järel vea (programm saab vea, kuid pooleli kirjutamine võib rikkuda faili) |
+| `ro`, `noexec`, `nosuid` | Ainult lugemiseks; ära käivita programme; ära arvesta SUID-bitti - turvalisem, kui jagamisel on ainult andmed |
+
+### NFS ja kasutajad
+
+Lihtsas NFS-is (`sec=sys`) usaldab server klienti: klient saadab iga päringuga kaasa kasutaja **UID ja GID numbri** ning server kontrollib õigusi nende numbrite järgi. Kui kasutaja `mari` on serveris UID 1001 ja kliendis 1002, ei klapi failide omanikud - kliendis paistab fail kuuluvat kellelegi teisele või numbrile. Seepärast:
+
+- väikeses võrgus loo kasutajad kõigis masinates samade numbritega (`useradd -u 1001 mari`);
+- suuremas keskkonnas tulevad kasutajad kesksest kataloogist (LDAP, Active Directory - valikmoodulid 27 ja 28) ja NFS kasutab Kerberost (`sec=krb5`, `krb5i`, `krb5p`) - siis tõendab kasutaja end parooli või piletiga, mitte ainult numbriga;
+- kliendi juurkasutaja muudetakse serveris vaikimisi kasutajaks `nobody` (**root_squash**), et kliendi `root` ei saaks serveris kõike teha.
+
+NFSv4 näitab omanikke nimedega (`mari@lab.example`). Kui kliendis on kõigi failide omanik `nobody`, ei klapi serveri ja kliendi NFSv4 domeen: vaata mõlemas faili `/etc/idmapd.conf` rida `Domain =`.
+
+### Levinud vead
+
+| Sümptom | Põhjus ja kontroll |
+|---|---|
+| `mount.nfs: access denied by server` | Kliendi aadress ei ole `/etc/exports` reas või muudatust ei rakendatud: `sudo exportfs -v` serveris |
+| `Connection timed out`, `No route to host` | Tulemüür või võrk: `nc -zv server 2049`; serveris `ufw status` / `firewall-cmd --list-all` |
+| `Permission denied` kirjutamisel | Failiõigused serveris, `ro` eksport, `root_squash` (`sudo` kliendis) või erinev UID: `ls -ln` mõlemas masinas |
+| Omanik on `nobody` | NFSv4 domeen ei klapi (`/etc/idmapd.conf`) või kasutajat pole serveris |
+| `Stale file handle` | Serveris kustutati või asendati jagatud kataloog: haagi uuesti (`umount -f`, siis `mount`) |
+| Alglaadimine ootab pikalt | fstab-is puudub `nofail` või `_netdev`; kaalu `x-systemd.automount` või autofs-i |
 
 ## 21.3 autofs: haakimine vajadusel
 
@@ -135,10 +227,10 @@ Kodukataloogide jaoks kasutatakse metamärki: `* -rw,sync server:/srv/kodu/&` (`
 
 Lihtsam systemd alternatiiv: fstab-is valik `x-systemd.automount` (nt `debian1:/srv/nfs/jagatud /mnt/nfs nfs defaults,_netdev,x-systemd.automount 0 0`).
 
-## 21.4 Samba: failide jagamine Windowsile
+## 21.4 Samba: failide jagamine Windowsile ja Linuxile
 
 > [!TIP]
-> **Lühidalt:** Samba jagamine kirjeldatakse failis `/etc/samba/smb.conf`. Kasutajal peab olema Samba parool (`smbpasswd -a`). Kontrolli seadistust `testparm` ja ühendust `smbclient -L`.
+> **Lühidalt:** Samba jagamine kirjeldatakse failis `/etc/samba/smb.conf`. Kasutajal peab olema Samba parool (`smbpasswd -a`). Kontrolli seadistust `testparm` ja ühendust `smbclient -L`. Windows ühendub aadressiga `\\server\jagamine`, Linux käsuga `mount -t cifs` - Samba sobib mõlemale. NFS-i saab kasutada ka Windowsis, kuid ainult Pro/Enterprise väljaandes ja NFSv3-ga.
 
 **Samba** rakendab Windowsi failijagamise protokolli **SMB**. Sellega saab Linuxi server jagada kaustu Windowsi arvutitele (ja vastupidi). Samba võib olla ka Active Directory domeenikontroller (valikmoodul 28).
 
@@ -171,10 +263,112 @@ testparm                              # kontrolli seadistust
 sudo systemctl restart smbd
 ```
 
-Ühendamine:
+### Ühendumine Windowsist
 
-- **Windows:** Exploreris `\\10.0.83.152\jagatud`;
-- **Linux:** `smbclient //10.0.83.152/jagatud -U mari` või haakimine `mount -t cifs` (pakett `cifs-utils`).
+- **Exploreris:** aadressiribale `\\10.0.83.152\jagatud` (või `\\debian1.lab.example\jagatud`), seejärel küsitakse Samba kasutajanime ja parooli.
+- **Võrgukettana:** Exploreris *See arvuti* → *Ühenda võrgudraiv* (*Map network drive*), vali täht (nt `S:`) ja märgi *Ühenda sisselogimisel uuesti*. Käsurealt:
+
+    ```powershell
+    net use S: \\debian1.lab.example\jagatud /user:mari /persistent:yes
+    net use                        # ühendatud võrgukettad
+    net use S: /delete             # ühenduse eemaldamine
+    ```
+
+Kui Windows ei luba ühenduda („*You can't access this shared folder because your organization's security policies block unauthenticated guest access*“), on jagamine seadistatud külalisele - Windows 11 keelab külalisena ühendumise. Kasuta päris kasutajat ja `smbpasswd -a`.
+
+### Ühendumine Linuxist
+
+Samba ei ole ainult Windowsi jaoks. Linuxi klient saab SMB-jagamist kasutada sama hästi kui NFS-i ja sellel on mõned eelised: kasutaja tõendab end **parooliga** (NFS usaldab ainult UID-numbrit), ühendus võib olla **krüpteeritud** (SMB3) ja segakeskkonnas piisab ühest jagamisest kõigile klientidele.
+
+**Proovi ühendust `smbclient`-iga** (pakett `smbclient`) - see töötab nagu FTP-klient:
+
+```bash
+smbclient -L //debian1.lab.example -U mari             # milliseid jagamisi server pakub
+smbclient //debian1.lab.example/jagatud -U mari        # interaktiivne: ls, get, put, cd, exit
+smbclient //debian1.lab.example/jagatud -U mari -c "put aruanne.pdf; ls"
+```
+
+**Töölaual** (GNOME Files, Dolphin): failihalduri aadressiribale `smb://debian1.lab.example/jagatud`. Töölaud haagib jagamise kasutaja nimel (GNOME-is paistab see kataloogis `/run/user/<UID>/gvfs/`).
+
+**Haagi kataloogi** käsuga `mount -t cifs` (pakett `cifs-utils`; CIFS on SMB vana nimi). Parool hoitakse eraldi failis, mida saab lugeda ainult juurkasutaja:
+
+```bash
+sudo apt install cifs-utils                # AlmaLinux: sudo dnf install cifs-utils
+sudo install -m 600 /dev/null /etc/samba/mari.cred
+sudoedit /etc/samba/mari.cred
+```
+
+```text
+username=mari
+password=SinuSambaParool
+domain=WORKGROUP
+```
+
+```bash
+sudo mkdir -p /mnt/smb
+sudo mount -t cifs //debian1.lab.example/jagatud /mnt/smb \
+    -o credentials=/etc/samba/mari.cred,uid=mari,gid=mari,vers=3.1.1
+findmnt /mnt/smb
+```
+
+Püsivalt (`/etc/fstab`):
+
+```text
+//debian1.lab.example/jagatud  /mnt/smb  cifs  credentials=/etc/samba/mari.cred,uid=mari,gid=mari,file_mode=0660,dir_mode=0770,_netdev,nofail,x-systemd.automount  0  0
+```
+
+| Valik | Tähendus |
+|---|---|
+| `credentials=` | fail kasutajanime ja parooliga - parool ei ole fstab-is ega käsuajaloos |
+| `uid=`, `gid=` | kelle omanduses paistavad failid **kliendis**; serveris kuuluvad need sisselogitud Samba kasutajale |
+| `file_mode=`, `dir_mode=` | õigused, mida klient näitab |
+| `vers=3.1.1` | SMB versioon; vana SMB1 on turvaprobleemide tõttu keelatud |
+| `seal` | krüpteeri liiklus ka siis, kui server seda ei nõua |
+| `multiuser` | iga kliendi kasutaja kasutab oma Samba kontot (koos `cifscreds add`) - mitme kasutajaga masinale |
+
+Sama käsuga haagid ka **Windowsi serveri** või NAS-i jagatud kausta: `mount -t cifs //windowsserver/Kaust /mnt/win -o credentials=…`.
+
+### NFS Windowsi kliendis
+
+Windowsis on olemas ka NFS-klient (*Client for NFS*), kuid ainult **Pro, Enterprise ja Education** väljaannetes ning see oskab ainult **NFSv3**-e. Seda kasutatakse, kui Windowsi masinal on vaja ligipääsu olemasolevale NFS-i salvestusele (nt NAS, Linuxi server), kuhu Sambat lisada ei saa.
+
+**1. Lülita klient sisse** (PowerShell administraatorina või *Windowsi funktsioonid* → *Services for NFS*):
+
+```powershell
+Enable-WindowsOptionalFeature -Online -FeatureName ServicesForNFS-ClientOnly, ClientForNFS-Infrastructure -NoRestart
+```
+
+**2. Luba serveris NFSv3** - Windows vajab lisaks pordile 2049 ka porte 111 (`rpcbind`) ja `mountd`. Debianis on NFSv3 vaikimisi sees; tulemüüris ava need ainult Windowsi masinale.
+
+**3. Lahenda kasutajate küsimus.** Windowsi kasutajatel ei ole UID-numbreid, seega saadab klient vaikimisi UID ja GID väärtusega `-2` (anonüümne). Lihtsaim lahendus on serveris eraldi eksport, mis muudab kõik kliendid üheks kasutajaks:
+
+```text
+/srv/nfs/windows  10.0.83.199(rw,sync,all_squash,anonuid=1001,anongid=1001,no_subtree_check)
+```
+
+Teine võimalus on määrata Windowsi registris NFS-kliendi vaikimisi UID ja GID (`HKLM\SOFTWARE\Microsoft\ClientForNFS\CurrentVersion\Default`, väärtused `AnonymousUid` ja `AnonymousGid`) ning käivitada klient uuesti (`nfsadmin client stop`, `nfsadmin client start`).
+
+**4. Haagi** käsureal (`cmd`, mitte PowerShell, sest PowerShellis on `mount` teise käsu nimi; PowerShellis kirjuta `mount.exe`):
+
+```text
+mount -o anon \\10.0.83.152\srv\nfs\windows N:
+mount                                     :: NFS-haakimised ja nende UID/GID
+umount N:
+```
+
+Tee on Windowsi kujul ja koos kogu serveripoolse teega (`\\server\srv\nfs\windows`). Kui failide lukustamisega on probleeme, lisa valik `nolock`.
+
+### Kumba valida?
+
+| Olukord | Soovitus |
+|---|---|
+| Ainult Linuxi serverid ja kliendid usaldusväärses võrgus | **NFS** - lihtne ja kiire |
+| Linuxi ja Windowsi kliendid samas kaustas | **Samba** kõigile - üks protokoll, kasutajad paroolidega |
+| Linuxi töölauad, iga kasutaja oma õigustega | Samba (`multiuser`) või NFS koos Kerberosega |
+| Hüperviisori salvestus (Proxmox, VMware) | NFS |
+| Windowsi masin peab kasutama olemasolevat NFS-salvestust | Windowsi NFS-klient (Pro/Enterprise, NFSv3, `all_squash`) |
+
+Sama kataloogi võib jagada korraga nii NFS-i kui ka Sambaga, kuid siis peavad mõlema teenuse kasutajad ja õigused klappima ning **samaaegne muutmine** (Linux NFS-i kaudu, Windows SMB kaudu) võib lukustuse erinevuste tõttu faile rikkuda. Parem on ühe kausta jaoks valida üks protokoll.
 
 ## 21.5 Ühiskausta õigused: SGID ja ACL
 
@@ -391,6 +585,7 @@ Suuremate süsteemide juurde kuuluvad veel kaks dokumenti:
 | NFS server | `nfs-kernel-server` | `nfs-kernel-server` | `nfs-utils`, teenus `nfs-server` |
 | NFS klient | `nfs-common` | `nfs-common` | `nfs-utils` |
 | Samba | `samba`, teenus `smbd` | sama | `samba`, teenus `smb`, SELinux `samba_share_t` |
+| SMB klient | `smbclient`, `cifs-utils` | sama | `samba-client`, `cifs-utils` |
 | autofs | `autofs` | `autofs` | `autofs` |
 | Teenus käivitub paigaldamisel | Jah | Jah | Ei (`enable --now`), avada ka `firewall-cmd --add-service=nfs/samba` |
 
@@ -405,6 +600,7 @@ AlmaLinuxis tuleb lisaks arvestada SELinuxiga (moodul 14): Samba jagamised (`sam
 | NFS | `apt install nfs-kernel-server` | `/etc/exports` | `exportfs -v`, `showmount -e`, `findmnt` |
 | autofs | `apt install autofs` | `/etc/auto.master`, `/etc/auto.*` | `ls` haakepunktis, `findmnt` |
 | Samba | `apt install samba` | `/etc/samba/smb.conf`, `smbpasswd -a` | `testparm`, `smbclient`, `smbstatus` |
+| NFS ja SMB klient | `nfs-common`, `cifs-utils` | `/etc/fstab` (`nfs`, `cifs` + `credentials=`) | `findmnt`, `nfsstat -m`, `smbclient -L` |
 | Prindiserver | `apt install cups` | `lpadmin`, `cupsctl --share-printers`, `https://server:631` | `lpstat -p -o`, `lp`, `/var/log/cups/` |
 | Ühiskaust | - | `chmod 2770`, `setfacl -d -m g:grupp:rwx` | `getfacl` |
 | TrueNAS | ISO, eraldi masin/VM | veebiliides: *Storage*, *Datasets*, *Shares*, *Data Protection* | `zpool status`, Windowsi *Previous Versions* |

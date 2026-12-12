@@ -356,7 +356,7 @@ Muudatused jõustuvad pärast `wsl --shutdown`.
 | käsurida, failid, torud (moodulid 1–2) | alglaadimine, GRUB, kernel (moodulid 10 ja 11) |
 | kasutajad ja õigused (moodul 3) | kettad, partitsioonid, LVM (moodul 8) |
 | pakihaldus (moodul 4) | võrguseadistus, Netplan (moodul 7) |
-| Bash ja Git (moodul 6), Docker/Podman (moodul 16), Ansible'i juhtmasin (moodul 22) | tulemüür, SELinux/AppArmor (moodul 14) |
+| Bash ja Git (moodul 6), Docker/Podman (moodul 16), Ansible'i juhtmasin (moodul 25) | tulemüür, SELinux/AppArmor (moodul 14) |
 | SSH klient, arendustööriistad | teenused, mis peavad olema võrgust kättesaadavad 24/7 |
 
 > [!NOTE]

@@ -204,7 +204,7 @@ Vanemat versiooni uuendatakse **üks põhiversioon korraga**.
 | **LVM-thin** (`local-lvm`) | VM-ide kettad | õhukesed köited, hetktõmmised |
 | **ZFS** (`local-zfs`) | VM-ide kettad (zvol), konteinerid | hetktõmmised, replikatsioon (moodul 12) |
 | NFS, SMB/CIFS | ISO-d, varukoopiad, kettad | jagatud kõigile sõlmedele |
-| iSCSI (moodul 25), Ceph | kettad | jagatud salvestus klastrile |
+| iSCSI (moodul 22), Ceph | kettad | jagatud salvestus klastrile |
 | Proxmox Backup Server | varukoopiad | inkrementaalsed, deduplitseeritud |
 
 ISO-failid laaditakse *storage* → *ISO Images* → *Upload* (oma arvutist) või *Download from URL* (otse tootja peeglist). Kui sõlmi on palju, on mugavam ühendada võrgu failiserver: *Datacenter* → *Storage* → *Add* → *SMB/CIFS* (või NFS). Proxmox loob sinna alamkataloogid (`template/iso` jt) ja salvestus on kohe nähtav kõigile klastri sõlmedele.
@@ -347,7 +347,7 @@ proxmox-backup-client snapshot list
 
 ### Cloud-init mall
 
-Distrode pilvetõmmistes on cloud-init (moodul 22, punkt 22.5) juba sees. Neist tehtud malli kloonid saavad esimesel käivitusel nime, IP-aadressi, kasutaja ja SSH-võtme Proxmoxi seadetest - ilma paigaldajata ja mõne sekundiga.
+Distrode pilvetõmmistes on cloud-init (moodul 25, punkt 25.5) juba sees. Neist tehtud malli kloonid saavad esimesel käivitusel nime, IP-aadressi, kasutaja ja SSH-võtme Proxmoxi seadetest - ilma paigaldajata ja mõne sekundiga.
 
 ```bash
 # Proxmoxi sõlmes juurkasutajana
@@ -366,7 +366,7 @@ qm resize 201 scsi0 20G
 qm start 201
 ```
 
-Pilvetõmmise ketas on väike (ca 3 GiB) - suurenda seda kloonimisel (`qm resize`), cloud-init laiendab failisüsteemi ise. Veebiliideses on samad seaded VM-i vahekaardil *Cloud-Init*. Sama malli kasutavad ka OpenTofu ja Ansible'i `proxmox_kvm` (moodul 22).
+Pilvetõmmise ketas on väike (ca 3 GiB) - suurenda seda kloonimisel (`qm resize`), cloud-init laiendab failisüsteemi ise. Veebiliideses on samad seaded VM-i vahekaardil *Cloud-Init*. Sama malli kasutavad ka OpenTofu ja Ansible'i `proxmox_kvm` (moodul 25).
 
 <!-- PILT: ../pildid/m30-cloud-init.png | VM-i vahekaart *Cloud-Init* (kasutaja, SSH-võti, IP) -->
 
@@ -425,7 +425,7 @@ iface vmbr0.20 inet static
 
 ### API ja skriptid
 
-Kõik, mida veebiliides teeb, käib **REST API** kaudu (`https://<sõlm>:8006/api2/json/…`) - seda saab kasutada ka skriptides (moodul 6), Ansible'is ja OpenTofus (moodul 22). Sõlmes endas on API käsurea klient `pvesh`:
+Kõik, mida veebiliides teeb, käib **REST API** kaudu (`https://<sõlm>:8006/api2/json/…`) - seda saab kasutada ka skriptides (moodul 6), Ansible'is ja OpenTofus (moodul 25). Sõlmes endas on API käsurea klient `pvesh`:
 
 ```bash
 pvesh get /cluster/resources --type vm --output-format json-pretty

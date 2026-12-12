@@ -4,7 +4,7 @@
 
 # Moodul 3. Kasutajad, grupid ja õigused
 
-**Maht:** 8 tundi · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–2
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid 1–2
 
 ## Õpiväljundid
 

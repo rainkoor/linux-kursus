@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 25. Enesekontroll](../moodul-25-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
+[← Moodul 25. Enesekontroll](../moodul-25-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 26. E-posti server
@@ -385,5 +385,5 @@ Maildiri vorming (üks fail kirja kohta) on varundamiseks mugav: muutunud on ain
 <!-- navigatsioon -->
 ---
 
-[← Moodul 25. Enesekontroll](../moodul-25-pxe-iscsi/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
+[← Moodul 25. Enesekontroll](../moodul-25-automatiseerimine/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 26. E-posti server →](labor.md)
 <!-- /navigatsioon -->

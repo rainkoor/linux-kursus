@@ -1,8 +1,8 @@
 <!-- navigatsioon -->
-[← Laboritöö 22. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
+[← Laboritöö 25. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
 <!-- /navigatsioon -->
 
-# Moodul 22. Enesekontroll
+# Moodul 25. Enesekontroll
 
 Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
 
@@ -205,5 +205,5 @@ ansible all -a "df -h /"
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 22. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 23. Seire ja jõudlus →](../moodul-23-seire/index.md)
+[← Laboritöö 25. Ansible ja Vagrant](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 26. E-posti server →](../moodul-26-e-post/index.md)
 <!-- /navigatsioon -->

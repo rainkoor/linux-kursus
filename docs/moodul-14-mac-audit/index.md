@@ -4,7 +4,7 @@
 
 # Moodul 14. SELinux, AppArmor ja audit
 
-**Maht:** 8 tundi · **Laboritöö:** AlmaLinux (SELinux) ja Ubuntu (AppArmor) · **Eeldused:** moodulid 1–13
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux (SELinux) ja Ubuntu (AppArmor) · **Eeldused:** moodulid 1–13
 
 ## Õpiväljundid
 

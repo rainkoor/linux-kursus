@@ -298,7 +298,7 @@ Linuxi kliendist: `curl http://10.0.83.167` ja `curl http://10.0.83.166`. Lisa v
 2. **Põhiversiooni uuendus:** kui on uuem *RELEASE*, uuenda `freebsd-update upgrade -r`-iga. Kontrolli enne ja pärast `bectl list`.
 3. **Pordid:** paigalda mõni väike programm pordist (`git clone https://git.FreeBSD.org/ports.git /usr/ports`, `cd /usr/ports/sysutils/tree && make install clean`). Mida küsis `make config`?
 4. **pkgbase:** paigalda teine FreeBSD VM, vali paigaldajas baassüsteem pakettidena ja võrdle uuendamist (`pkg upgrade`) traditsioonilisega.
-5. **Ansible ja FreeBSD:** halda FreeBSD-d mooduli 22 Ansible'iga (`ansible_python_interpreter=/usr/local/bin/python3`, moodulid `community.general.pkgng` ja `community.general.sysrc`).
+5. **Ansible ja FreeBSD:** halda FreeBSD-d mooduli 25 Ansible'iga (`ansible_python_interpreter=/usr/local/bin/python3`, moodulid `community.general.pkgng` ja `community.general.sysrc`).
 
 ---
 

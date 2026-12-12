@@ -4,7 +4,7 @@
 
 # Moodul 1. Linux ja käsurida
 
-**Maht:** 8 tundi · **Laboritöö:** Debian · **Eeldused:** puuduvad
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian · **Eeldused:** puuduvad
 
 ## Õpiväljundid
 
@@ -551,17 +551,7 @@ df -h /                # kui palju juurfailisüsteemis ruumi on
 ip -br link            # võrguliidesed
 ```
 
-**Mille järgi riistvara valida?**
-
-| Roll | Mis on kõige tähtsam |
-|---|---|
-| Kontoritöö tööjaam | 8 GiB mälu, SSD, toetatud graafika- ja WiFi-kiip |
-| Failiserver | ketaste maht ja töökindlus (RAID või ZFS, moodul 12), võrgukiirus |
-| Veebi- ja rakendusserver | mälu ja protsessorituumad vastavalt koormusele |
-| Andmebaasiserver | palju mälu ja kiire ketas (SSD/NVMe) |
-| Virtualiseerimisserver | palju mälu ja tuumi, protsessori virtualiseerimise tugi (VT-x/AMD-V), ECC-mälu |
-
-Küsi alati kolm küsimust: **kui palju kasutajaid**, **kui palju andmeid** (ja kui kiiresti see kasvab) ning **mis juhtub, kui masin on tund aega maas**. Vastustest sõltub, kas piisab vanast lauaarvutist või on vaja serveririistvara koos varutoite ja peegeldatud ketastega. Kontrolli ka, et riistvara on Linuxis toetatud - probleeme teevad kõige sagedamini WiFi-kaardid, väga uus riistvara ja mõned RAID-kontrollerid.
+Kontrolli ka, et riistvara on Linuxis toetatud - probleeme teevad kõige sagedamini WiFi-kaardid, väga uus riistvara ja mõned RAID-kontrollerid. Riistvara valikut ja serverite dimensioneerimist käsitletakse põhjalikumalt riistvara aines (HKHK-s „Majutuskeskkonna riistvara“).
 
 ### Paigaldusviisid ja kujutisfailid
 
@@ -570,8 +560,8 @@ Küsi alati kolm küsimust: **kui palju kasutajaid**, **kui palju andmeid** (ja 
 | **ISO-fail** USB-pulgal või virtuaalses CD-seadmes | käivita paigaldaja ja vasta küsimustele | üksik arvuti või VM; vt [paigalduslisa](../lisad/paigaldus.md) |
 | **Võrgupaigaldus** (*netinst*) | väike ISO, paketid laaditakse internetist | Debiani tavaline viis |
 | **Mall ja kloon** | valmis paigaldatud VM-ist tehakse koopiad | laborid ja virtualiseerimisplatvormid (HKHK Proxmox) |
-| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 22) |
-| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (valikmoodul 25) |
+| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 25) |
+| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (moodul 22) |
 
 **Kujutisfail** on terve ketta või andmekandja sisu ühes failis:
 

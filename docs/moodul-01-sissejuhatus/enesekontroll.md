@@ -152,16 +152,7 @@ Linuxis on laiend lihtsalt osa failinimest ega määra faili tüüpi. Tüüpi sa
 
 </details>
 
-**17.** Miks ei piisa riistvara valimisel distro miinimumnõuete vaatamisest?
-
-<details>
-<summary>Vastus</summary>
-
-Miinimumnõuded ütlevad ainult, et süsteem käivitub. Tegelik vajadus sõltub masina rollist: kasutajate arvust, andmete mahust ja kasvust, teenustest ning sellest, kui kaua tohib masin maas olla.
-
-</details>
-
-**18.** Mille poolest erinevad vastastikune (GPL) ja lubav (MIT, BSD, Apache) litsents?
+**17.** Mille poolest erinevad vastastikune (GPL) ja lubav (MIT, BSD, Apache) litsents?
 
 <details>
 <summary>Vastus</summary>
@@ -170,7 +161,7 @@ GPL nõuab, et muudetud versiooni levitamisel avaldatakse ka lähtekood sama lit
 
 </details>
 
-**19.** Mis vahe on failidel `.iso`, `.img` ja `.qcow2`? Miks kontrollitakse allalaaditud kujutise kontrollsummat?
+**18.** Mis vahe on failidel `.iso`, `.img` ja `.qcow2`? Miks kontrollitakse allalaaditud kujutise kontrollsummat?
 
 <details>
 <summary>Vastus</summary>

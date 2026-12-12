@@ -4,7 +4,7 @@
 
 # Moodul 11. Kernel ja systemd süvitsi
 
-**Maht:** 8 tundi · **Laboritöö:** Debian · **Eeldused:** moodulid 1–10
+**Maht:** 8 tundi (6 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Debian · **Eeldused:** moodulid 1–10
 
 ## Õpiväljundid
 

@@ -1,8 +1,8 @@
 <!-- navigatsioon -->
-[← Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
+[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
-# Laboritöö 25. PXE ja iSCSI
+# Laboritöö 22. PXE ja iSCSI
 
 | | |
 |---|---|
@@ -38,7 +38,7 @@ sudo apt install tftp-hpa
 tftp 10.0.83.152 -c get netboot.xyz.kpxe && ls -l netboot.xyz.kpxe
 ```
 
-**1.3** Lisa Kea alamvõrgu seadistusse PXE valikud (teooria punkt 25.1) - `next-server` = `debian1` aadress, `boot-file-name` = `netboot.xyz.kpxe`. Kontrolli ja taaskäivita Kea.
+**1.3** Lisa Kea alamvõrgu seadistusse PXE valikud (teooria punkt 22.1) - `next-server` = `debian1` aadress, `boot-file-name` = `netboot.xyz.kpxe`. Kontrolli ja taaskäivita Kea.
 
 **1.4** Loo Proxmoxis tühi virtuaalmasin ilma kettata (või väikese kettaga), võrk sinu laborivõrgu silda, BIOS **SeaBIOS**, *Options* → *Boot Order*: `net0` esimeseks. Käivita see ja jälgi konsooli.
 
@@ -58,7 +58,7 @@ sudo mkdir -p /srv/iscsi
 sudo targetcli
 ```
 
-Loo `targetcli`-s (teooria punkt 25.2):
+Loo `targetcli`-s (teooria punkt 22.2):
 
 - failipõhine taust `disk01`, 5G, fail `/srv/iscsi/disk01.img`;
 - sihtmärk `iqn.2026-11.example.lab:debian2.disk01`;
@@ -111,7 +111,7 @@ sudo mkdir -p /mnt/iscsi
 sudo blkid /dev/sdX
 ```
 
-Lisa faili `/etc/fstab` rida (UUID ja `_netdev`) ning sea automaatne sisselogimine (teooria punkt 25.2). Kontrolli:
+Lisa faili `/etc/fstab` rida (UUID ja `_netdev`) ning sea automaatne sisselogimine (teooria punkt 22.2). Kontrolli:
 
 ```bash
 sudo findmnt --verify
@@ -143,7 +143,7 @@ Pärast taaskäivitust: `df -h /mnt/iscsi && cat /mnt/iscsi/test.txt`.
 1. **UEFI PXE:** lisa Kea seadistusse kliendiklassid, mis jagavad BIOS-klientidele `netboot.xyz.kpxe` ja UEFI-klientidele `netboot.xyz.efi` (vihje: valik 93, `client-classes`, `test` avaldis `option[93].hex == 0x0007`).
 2. **FOG:** paigalda FOG eraldi Debiani masinasse (vähemalt 100 GiB ketast) ja salvesta ning paigalda ühe kliendi kettatõmmis. Seadista Kea `next-server` FOG-i serverile.
 3. **Proxmox ja iSCSI:** lisa õpetaja loal `debian2` iSCSI sihtmärk Proxmoxi salvestuseks (*Datacenter* → *Storage* → *Add* → *iSCSI*) ja vaata, kuidas Proxmox seda kasutab.
-4. **Automaatne paigaldus kickstartiga:** pane `debian2` veebiserverisse `ks.cfg` ja `boot.ipxe` (teooria punkt 25.1), lisa Kea seadistusse iPXE kliendiklass ning käivita uus tühi VM (vähemalt 2 GiB RAM, 20 GiB ketas) võrgust. Mõõda, kui kaua võttis paigaldus nupuvajutusest sisselogimiseni. Kontrolli, et SSH-võtmega saab kohe sisse.
+4. **Automaatne paigaldus kickstartiga:** pane `debian2` veebiserverisse `ks.cfg` ja `boot.ipxe` (teooria punkt 22.1), lisa Kea seadistusse iPXE kliendiklass ning käivita uus tühi VM (vähemalt 2 GiB RAM, 20 GiB ketas) võrgust. Mõõda, kui kaua võttis paigaldus nupuvajutusest sisselogimiseni. Kontrolli, et SSH-võtmega saab kohe sisse.
 
 ---
 
@@ -171,5 +171,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 25. Enesekontroll →](enesekontroll.md)
+[← Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI](index.md) · [Sisukord](../../README.md#sisukord) · [Moodul 22. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->

@@ -4,7 +4,7 @@
 
 # Moodul 8. Kettad, failisüsteemid ja LVM
 
-**Maht:** 10 tundi · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–7
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–7
 ## Õpiväljundid
 
 Mooduli läbinud õppija:
@@ -598,7 +598,7 @@ Süsteemiketta krüpteerimine valitakse tavaliselt **paigaldamisel** (Debian ja 
 > [!TIP]
 > **Lühidalt:** Ketta kiirust mõõdetakse **läbilaskevõime** (MB/s) ja **IOPS**-i järgi. `dd` annab kiire hinnangu, `fio` täpse mõõtmise, `iostat -xz` näitab koormust töö ajal.
 
-Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik SSD, Proxmoxi Ceph, iSCSI - moodul 25) või kui kahtlustatakse riistvara riket. Olulised näitajad:
+Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik SSD, Proxmoxi Ceph, iSCSI - moodul 22) või kui kahtlustatakse riistvara riket. Olulised näitajad:
 
 | Näitaja | Tähendus | Kus oluline |
 |---|---|---|

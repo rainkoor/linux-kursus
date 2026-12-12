@@ -7,7 +7,7 @@
 Kursuse laboritööd eeldavad, et sul on olemas **Debiani**, **Ubuntu** ja **AlmaLinuxi** virtuaalmasinad, millele saad SSH kaudu ligi. See lisa kirjeldab, kuidas laborikeskkond planeerida, virtuaalmasinad luua ja kõik kolm distrot serveriks paigaldada.
 
 > [!NOTE]
-> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 25 PXE-paigaldus, moodul 30, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.
+> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 22 PXE-paigaldus, moodul 30, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.
 
 Juhend on kirjutatud eelkõige **Proxmox VE** jaoks (HKHK labor), kuid lisatud on ka märkused **VirtualBoxi** ja **WSL-i** kasutajatele.
 
@@ -317,7 +317,7 @@ sudo hostnamectl set-hostname uusnimi
 
 Kui masina-ID on sama, saavad kloonid DHCP-serverilt (mis kasutab masina-ID-st tuletatud tunnust) **sama IP-aadressi** - see on klassikaline laboriprobleem.
 
-Suuremas mahus kasutatakse **cloud-init**-i (Proxmoxis *Cloud-Init* vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning **Vagrantit** või **Ansible'it** (moodul 22).
+Suuremas mahus kasutatakse **cloud-init**-i (Proxmoxis *Cloud-Init* vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning **Vagrantit** või **Ansible'it** (moodul 25).
 
 ---
 
@@ -410,10 +410,10 @@ Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfail
 | [17. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) | Debian, klient Ubuntu | | | |
 | [18. DHCP-server](../moodul-20-dhcp/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
 | [19. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) | Debian, klient Ubuntu, Windows | | | |
-| [20. Ansible ja Vagrant](../moodul-22-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
+| [20. Ansible ja Vagrant](../moodul-25-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
 | [21. Seire ja jõudlus](../moodul-23-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
 | [22. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) | OPNsense | | | |
-| [23. PXE ja iSCSI](../moodul-25-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
+| [23. PXE ja iSCSI](../moodul-22-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
 | [24. E-posti server](../moodul-26-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
 | [25. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
 | [26. Samba AD domeen](../moodul-28-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |

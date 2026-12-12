@@ -256,7 +256,7 @@ Kustuta testmasinad (`virsh undefine test1 --remove-all-storage`, `qm destroy`, 
 1. **PBS-i krüpteerimine ja teine koopia:** loo PBS-i salvestusele krüpteerimisvõti, tee krüpteeritud varukoopia ja proovi seda taastada. Paigalda teine PBS, lisa esimene sinna *Remote*'iks ja seadista *Sync Job*. Varunda `proxmox-backup-client`-iga ka üks tavaline Linuxi server (nt `debian1` kataloog `/etc`).
 2. **Cloud-init mall:** tee Debiani pilvetõmmisest Proxmoxi mall koos cloud-initiga (teooria punkt 30.3, *Cloud-init mall*) ja klooni sellest kolm masinat, mis saavad kohe õige nime, IP ja SSH-võtme.
 3. **Proxmoxi API:** loo API-võti ja küsi `curl`-iga masinate loetelu (teooria punkt 30.3, *API ja skriptid*). Kirjuta Bashi skript (moodul 6), mis käivitab kõik ühe kogumi (*pool*) masinad.
-4. **Ansible ja Proxmox:** kasuta Ansible'i kogumit `community.general` (moodulid `proxmox_kvm` ja `proxmox`), et luua masinaid koodina (moodul 22).
+4. **Ansible ja Proxmox:** kasuta Ansible'i kogumit `community.general` (moodulid `proxmox_kvm` ja `proxmox`), et luua masinaid koodina (moodul 25).
 
 ---
 

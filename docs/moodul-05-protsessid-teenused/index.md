@@ -4,7 +4,7 @@
 
 # Moodul 5. Protsessid, teenused ja systemd
 
-**Maht:** 8 tundi · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–4
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–4
 
 ## Õpiväljundid
 

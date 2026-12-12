@@ -4,7 +4,7 @@
 
 # Moodul 18. Andmebaasid
 
-**Maht:** 8 tundi · **Laboritöö:** Debian (ja AlmaLinux kliendina) · **Eeldused:** moodul 17
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian (ja AlmaLinux kliendina) · **Eeldused:** moodul 17
 
 > [!NOTE]
 > **Süsteemihalduri vaade andmebaasidele.** See moodul õpetab andmebaasiserverit paigaldama ja hoidma: kasutajad ja õigused, turvaline ligipääs, varundus ja taastamine ning replikatsiooni põhimõte. Eesmärk on, et oskaksid rakendusele andmebaasi valmis seada ja seda hallata - mitte SQL-i ega andmebaaside disaini põhjalik õppimine.

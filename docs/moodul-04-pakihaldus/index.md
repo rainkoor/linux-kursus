@@ -4,7 +4,7 @@
 
 # Moodul 4. Tarkvara ja pakihaldus
 
-**Maht:** 8 tundi · **Laboritöö:** Debian, Ubuntu ja AlmaLinux · **Eeldused:** moodulid 1–3
+**Maht:** 6 tundi (kontakttunnid) · **Laboritöö:** Debian, Ubuntu ja AlmaLinux · **Eeldused:** moodulid 1–3
 
 ## Õpiväljundid
 

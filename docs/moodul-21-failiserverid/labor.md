@@ -11,7 +11,7 @@
 | **Vajalik** | Laboritööde 17-19 server ja Ubuntu klient, oma arvuti Windowsi failihalduriga, varunduseks teine Debiani masin `debian2` (lisaülesanne) |
 | **Eesmärk** | Lisada serverile failijagamine Linuxile ja Windowsile, seadistada ühiskaust ja varundus ning dokumenteerida valmis server |
 
-> **Aruanne:** vasta küsimustele **K1–K13** ja esita 7. osas koostatud serveri dokumentatsioon. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
+> **Aruanne:** vasta küsimustele **K1–K15** ja esita 7. osas koostatud serveri dokumentatsioon. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 Tähised on samad mis laboritöös 17 (`SERVER_IP`, `KLIENT_IP`, `VORK`, `lab.example`).
 
@@ -55,7 +55,19 @@ sudo touch /mnt/nfs/root.txt
 
 > **K2.** Mis numbriline omanik (UID) on kliendis loodud failidel serveris? Kas see vastab serveris samale kasutajale? Miks võib see olla probleem?
 
-**1.4** Lisa haakimine kliendi faili `/etc/fstab` (vt teooria punkt 21.2) ja kontrolli `sudo mount -a`.
+**1.4** Lisa haakimine kliendi faili `/etc/fstab` (vt teooria punkt 21.2, „Kliendi ühendamine samm-sammult“) ja kontrolli enne taaskäivitust:
+
+```bash
+sudo findmnt --verify
+sudo systemctl daemon-reload
+sudo umount /mnt/nfs && sudo mount -a
+findmnt /mnt/nfs
+nfsstat -m
+```
+
+**1.5** Taaskäivita klient ja kontrolli, et jagamine haagiti automaatselt (`findmnt /mnt/nfs`).
+
+> **K3.** Milline NFS-i versioon ja millised haakimisvalikud (`vers`, `hard`/`soft`, `proto`) on kasutusel? Mida tähendab `hard` ja mis juhtub `ls /mnt/nfs`-iga, kui server on maas? Milleks on fstab-reas `_netdev` ja `nofail`?
 
 
 ---
@@ -77,7 +89,7 @@ findmnt /mnt/kool/jagatud
 sleep 70; findmnt /mnt/kool/jagatud
 ```
 
-> **K3.** Mida näitas `ls /mnt/kool` enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?
+> **K4.** Mida näitas `ls /mnt/kool` enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?
 
 ---
 
@@ -100,7 +112,25 @@ smbclient //debian1.lab.example/jagatud -U <kasutaja> -c "put /etc/hostname klie
 
 **3.3** Ühenda jagamine oma **Windowsi arvutist**: Exploreri aadressiribale `\\SERVER_IP\jagatud`. Loo seal fail ja vaata serveris: `ls -l /srv/samba/jagatud`.
 
-> **K4.** Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised `smb.conf` valikud seda mõjutasid?
+> **K5.** Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised `smb.conf` valikud seda mõjutasid?
+
+**3.4** Haagi Samba jagamine Ubuntu kliendis püsivalt (teooria punkt 21.4, „Ühendumine Linuxist“). Asenda `<kasutaja>` oma kasutajanimega:
+
+```bash
+sudo apt install cifs-utils
+sudo install -m 600 /dev/null /etc/samba/<kasutaja>.cred
+sudoedit /etc/samba/<kasutaja>.cred         # read username=, password=, domain=WORKGROUP
+sudo mkdir -p /mnt/smb
+echo "//debian1.lab.example/jagatud  /mnt/smb  cifs  credentials=/etc/samba/<kasutaja>.cred,uid=<kasutaja>,gid=<kasutaja>,_netdev,nofail,x-systemd.automount  0  0" | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo mount -a
+ls -l /mnt/smb
+echo "Linuxist SMB kaudu" > /mnt/smb/linux-smb.txt
+```
+
+Vaata serveris faili omanikku: `ls -l /srv/samba/jagatud/linux-smb.txt`.
+
+> **K6.** Kellele kuulub fail kliendis ja kellele serveris? Miks need võivad erineda (`uid=` valik, Samba kasutaja)? Miks hoitakse parooli eraldi failis õigustega `600`, mitte fstab-is? Mis eelis on Linuxi kliendil SMB-l NFS-i ees ja mis puudus?
 
 
 ---
@@ -119,7 +149,7 @@ getfacl /srv/jagatud/opetajad/ain.txt
 ls -la /srv/jagatud/opetajad/.prugikast/
 ```
 
-> **K5.** Millised olid Aini loodud faili grupp ja ACL? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi ACL-ita, kui Aini `umask` on `022`?
+> **K7.** Millised olid Aini loodud faili grupp ja ACL? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi ACL-ita, kui Aini `umask` on `022`?
 
 ---
 
@@ -156,7 +186,7 @@ lpstat -p
 lp -d kool-pdf /etc/os-release
 ```
 
-> **K6.** Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail `/var/log/cups/page_log` (või `access_log`)? Miks on see haldurile kasulik?
+> **K8.** Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail `/var/log/cups/page_log` (või `access_log`)? Miks on see haldurile kasulik?
 
 **5.4** Peata serveris järjekord, prindi kliendist kaks faili, vaata järjekorda, tühista üks töö ja käivita järjekord uuesti:
 
@@ -167,7 +197,7 @@ cancel <töö-ID>
 sudo cupsenable PDF
 ```
 
-> **K7.** Mida näitas `lpstat -o` peatatud järjekorra ajal? Mis sai tühistamata tööst pärast `cupsenable`-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.
+> **K9.** Mida näitas `lpstat -o` peatatud järjekorra ajal? Mis sai tühistamata tööst pärast `cupsenable`-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.
 
 **5.5** (Kui sul on Windowsi klient) lisa printer Windowsis aadressiga `http://debian1.lab.example:631/printers/PDF` ja prindi proovileht.
 
@@ -209,7 +239,7 @@ sudo /usr/local/sbin/varunda-debian1
 
 **6.3** Ajasta varundus systemd taimeriga iga päev kell 02:00 (moodul 9). Kontrolli `systemctl list-timers`.
 
-> **K8.** Miks varundatakse andmebaas `mariadb-dump`-iga, mitte kataloogi `/var/lib/mysql` kopeerides? Miks varundatakse ka `/root/ca`?
+> **K10.** Miks varundatakse andmebaas `mariadb-dump`-iga, mitte kataloogi `/var/lib/mysql` kopeerides? Miks varundatakse ka `/root/ca`?
 
 **6.4** **Katastroof!** Simuleeri õnnetust:
 
@@ -232,9 +262,9 @@ sudo mariadb < /tmp/taaste/var/backups/mariadb/koik.sql
 curl https://kool.lab.example/opilased.php
 ```
 
-> **K9.** Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?
+> **K11.** Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?
 
-> **K10.** Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)
+> **K12.** Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)
 
 
 ---
@@ -274,11 +304,11 @@ curl https://kool.lab.example/opilased.php
 |---|---|---|
 ```
 
-> **K11.** Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?
+> **K13.** Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?
 
-> **K12.** Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
+> **K14.** Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
 
-> **K13.** Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 22.)
+> **K15.** Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 25.)
 
 
 ---
@@ -297,7 +327,8 @@ curl https://kool.lab.example/opilased.php
     Võrdle: mis oli TrueNASis lihtsam ja mis keerulisem kui käsitsi seadistatud Debianis? Mida näitab TrueNASi shellis `zpool status` ja `zfs list -t snapshot`?
 
 4. **Kodukataloogid autofs-iga:** jaga serverist `/srv/kodu` ja seadista kliendis autofs metamärgiga (`* -rw,sync debian1:/srv/kodu/&`), nii et iga kasutaja kodukataloog haagitakse failiserverist.
-5. **AlmaLinux ja SELinux:** korda 3. osa Samba jagamine AlmaLinuxis. Mis veateate saad enne `samba_share_t` konteksti lisamist ja kust selle põhjuse leiad (`ausearch -m AVC -ts recent`)?
+5. **NFS Windowsis:** kui sinu Windows on Pro või Enterprise, lülita sisse *Client for NFS* ja haagi serveri eraldi eksport `all_squash`-iga (teooria punkt 21.4, „NFS Windowsi kliendis“). Millise omanikuga failid serveris tekkisid? Mida pidid tulemüüris lisaks lubama?
+6. **AlmaLinux ja SELinux:** korda 3. osa Samba jagamine AlmaLinuxis. Mis veateate saad enne `samba_share_t` konteksti lisamist ja kust selle põhjuse leiad (`ausearch -m AVC -ts recent`)?
 
 ---
 
@@ -308,17 +339,19 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 
 - **K1.** *(punkt 1.2)* Kas tavakasutaja sai faili luua? Mis juhtus juurkasutajana (`sudo touch`)? Miks? (Vihje: `root_squash`.)
 - **K2.** *(punkt 1.3)* Mis numbriline omanik (UID) on kliendis loodud failidel serveris? Kas see vastab serveris samale kasutajale? Miks võib see olla probleem?
-- **K3.** *(punkt 2.2)* Mida näitas `ls /mnt/kool` enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?
-- **K4.** *(punkt 3.3)* Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised `smb.conf` valikud seda mõjutasid?
-- **K5.** *(punkt 4.3)* Millised olid Aini loodud faili grupp ja ACL? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi ACL-ita, kui Aini `umask` on `022`?
-- **K6.** *(punkt 5.3)* Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail `/var/log/cups/page_log` (või `access_log`)? Miks on see haldurile kasulik?
-- **K7.** *(punkt 5.4)* Mida näitas `lpstat -o` peatatud järjekorra ajal? Mis sai tühistamata tööst pärast `cupsenable`-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.
-- **K8.** *(punkt 6.3)* Miks varundatakse andmebaas `mariadb-dump`-iga, mitte kataloogi `/var/lib/mysql` kopeerides? Miks varundatakse ka `/root/ca`?
-- **K9.** *(punkt 6.5)* Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?
-- **K10.** *(punkt 6.5)* Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)
-- **K11.** *(punkt 7.1)* Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?
-- **K12.** *(punkt 7.1)* Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
-- **K13.** *(punkt 7.1)* Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 22.)
+- **K3.** *(punkt 1.5)* Milline NFS-i versioon ja millised haakimisvalikud (`vers`, `hard`/`soft`, `proto`) on kasutusel? Mida tähendab `hard` ja mis juhtub `ls /mnt/nfs`-iga, kui server on maas? Milleks on fstab-reas `_netdev` ja `nofail`?
+- **K4.** *(punkt 2.2)* Mida näitas `ls /mnt/kool` enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?
+- **K5.** *(punkt 3.3)* Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised `smb.conf` valikud seda mõjutasid?
+- **K6.** *(punkt 3.4)* Kellele kuulub fail kliendis ja kellele serveris? Miks need võivad erineda (`uid=` valik, Samba kasutaja)? Miks hoitakse parooli eraldi failis õigustega `600`, mitte fstab-is? Mis eelis on Linuxi kliendil SMB-l NFS-i ees ja mis puudus?
+- **K7.** *(punkt 4.3)* Millised olid Aini loodud faili grupp ja ACL? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi ACL-ita, kui Aini `umask` on `022`?
+- **K8.** *(punkt 5.3)* Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail `/var/log/cups/page_log` (või `access_log`)? Miks on see haldurile kasulik?
+- **K9.** *(punkt 5.4)* Mida näitas `lpstat -o` peatatud järjekorra ajal? Mis sai tühistamata tööst pärast `cupsenable`-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.
+- **K10.** *(punkt 6.3)* Miks varundatakse andmebaas `mariadb-dump`-iga, mitte kataloogi `/var/lib/mysql` kopeerides? Miks varundatakse ka `/root/ca`?
+- **K11.** *(punkt 6.5)* Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?
+- **K12.** *(punkt 6.5)* Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)
+- **K13.** *(punkt 7.1)* Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?
+- **K14.** *(punkt 7.1)* Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?
+- **K15.** *(punkt 7.1)* Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus moodulisse 25.)
 <!-- /kysimused -->
 
 ---

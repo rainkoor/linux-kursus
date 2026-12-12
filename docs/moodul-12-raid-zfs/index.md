@@ -1,10 +1,10 @@
 <!-- navigatsioon -->
-[← Proovieksam: põhiosa](../proovieksam-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
+[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
 <!-- /navigatsioon -->
 
 # Moodul 12. Salvestuse süvendus: RAID ja ZFS
 
-**Maht:** 6 tundi · **Laboritöö:** AlmaLinux (RAID) ja Ubuntu (ZFS) · **Eeldused:** moodulid 1–11
+**Maht:** 4 tundi (kontakttunnid) · **Laboritöö:** AlmaLinux (RAID) ja Ubuntu (ZFS) · **Eeldused:** moodulid 1–11
 
 ## Õpiväljundid
 
@@ -197,5 +197,5 @@ FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogu
 <!-- navigatsioon -->
 ---
 
-[← Proovieksam: põhiosa](../proovieksam-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
+[← Lõpuprojekt: põhiosa (1. aasta)](../lopuprojekt-pohiosa.md) · [Sisukord](../../README.md#sisukord) · [Laboritöö 12. Salvestuse süvendus: RAID ja ZFS →](labor.md)
 <!-- /navigatsioon -->
