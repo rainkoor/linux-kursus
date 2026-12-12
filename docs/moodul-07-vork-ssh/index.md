@@ -956,7 +956,7 @@ Soovi korral saab ka Debianis kasutada `ufw`-d (`sudo apt install ufw`). **Kasut
 
 - logide sündmusi ei saa eri masinate vahel ajaliselt kõrvutada;
 - TLS-sertifikaate peetakse kehtetuks („not yet valid“ või „expired“);
-- Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul 26);
+- Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul 28);
 - ajastatud tööd (cron, systemd taimerid) käivituvad valel ajal;
 - failide muutmisajad, varundus ja replikatsioon lähevad sassi.
 
@@ -1041,7 +1041,7 @@ sudo ufw allow from 10.0.83.0/24 to any port 123 proto udp
 chronyc clients             # kes on aega küsinud
 ```
 
-Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 18).
+Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 20).
 
 > **Virtuaalmasinad:** Proxmoxi VM-ides tuleb NTP klient hoida tööl ka siis, kui kasutatakse QEMU agenti. Pärast hetktõmmise taastamist võib kell olla väga vale - chrony parandab selle (`makestep` seadistusfailis lubab suure hüppe esimestel uuendustel).
 
@@ -1066,7 +1066,7 @@ Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 18).
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul 30, punktid 30.8 ja 29.10):
+Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul 32, punktid 32.8 ja 29.10):
 
 | | Linux | FreeBSD |
 |---|---|---|
@@ -1080,7 +1080,7 @@ Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s
 | Tulemüür | nftables, ufw, firewalld | **pf** (OpenBSD-st) või ipfw |
 | Ajasünkroonimine | `chronyd`, `systemd-timesyncd` | `ntpd` baassüsteemis (`sysrc ntpd_enable=YES`) |
 
-pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reegel**, kui reeglil pole võtmesõna `quick`. Sama pf on OPNsense'i tulemüüri aluseks (moodul 22).
+pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reegel**, kui reeglil pole võtmesõna `quick`. Sama pf on OPNsense'i tulemüüri aluseks (moodul 24).
 
 </details>
 
@@ -1104,7 +1104,7 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 | `timedatectl`, `chronyc sources`, `chronyc tracking` | Kellaaeg ja NTP |
 | `ssh -J`, `ProxyJump` | Hüppeserver |
 
-**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 13; lokaat ja klaviatuur moodulis 3.
+**Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil. IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 15; lokaat ja klaviatuur moodulis 3.
 
 ## Lisamaterjal
 

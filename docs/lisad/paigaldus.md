@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Moodul 30. Enesekontroll](../moodul-30-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->
 
 # Laborikeskkond ja serverite paigaldus
@@ -7,7 +7,7 @@
 Kursuse laboritööd eeldavad, et sul on olemas **Debiani**, **Ubuntu** ja **AlmaLinuxi** virtuaalmasinad, millele saad SSH kaudu ligi. See lisa kirjeldab, kuidas laborikeskkond planeerida, virtuaalmasinad luua ja kõik kolm distrot serveriks paigaldada.
 
 > [!NOTE]
-> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 23 PXE-paigaldus, moodul 28, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.
+> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 25 PXE-paigaldus, moodul 30, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.
 
 Juhend on kirjutatud eelkõige **Proxmox VE** jaoks (HKHK labor), kuid lisatud on ka märkused **VirtualBoxi** ja **WSL-i** kasutajatele.
 
@@ -52,7 +52,7 @@ Vaata oma mõne virtuaalmasina *Hardware* → *Network Device*:
 | `vmbrX` (nt `vmbr208`) | `10.0.X.0/24` (nt `10.0.208.0/24`) | `10.0.X.1` |
 | `vnetX` (SDN) | `192.168.X.0/24` | `192.168.X.1` |
 
-**Alguses ei ole võrgus DHCP-serverit**, sest õppija seadistab selle ise (moodul 18). Värskelt loodud masinal seega **võrku ei ole**: ei saa uuendada, pakette paigaldada ega SSH-ga ühenduda.
+**Alguses ei ole võrgus DHCP-serverit**, sest õppija seadistab selle ise (moodul 20). Värskelt loodud masinal seega **võrku ei ole**: ei saa uuendada, pakette paigaldada ega SSH-ga ühenduda.
 
 > [!IMPORTANT]
 > **HKHK õppes seadistame võrgu kohe alguses, enne moodulit 1.** Pärast kursuse sissejuhatust ja esimesi käske (sisselogimine virtuaalmasina konsoolis, `ip -br a`, tekstiredaktor `nano`) näitab ja selgitab õpetaja Proxmoxi konsoolis ette, kuidas staatiline IP-aadress seadistada. Õppijad teevad sama juhendi järgi kaasa kõigis kolmes esimeses masinas (Debian, Ubuntu, AlmaLinux). Eesmärk on saada masinatele võrk, et saaks hiljem kasutada SSH-d, paigaldada uuendusi ja teha laboritöid; praegu ei pea võrgu seadistuse kõiki üksikasju iseseisvalt mõistma. Võrgu põhimõtteid ja eri distrode seadistusi õpime põhjalikult moodulis 7.
@@ -92,26 +92,26 @@ Enne virtuaalmasinate loomist tee **võrguplaan**. See hoiab ära IP-aadresside 
 
 ### IP-aadresside plaan
 
-Kursuse laboritööd kasutavad seda plaani. Sama masin teenib mitut laboritööd: nt `debian1` on veebi-, andmebaasi-, DNS- ja failiserver (laboritööd 15–19), DHCP-server (18) ja LDAP-server (25).
+Kursuse laboritööd kasutavad seda plaani. Sama masin teenib mitut laboritööd: nt `debian1` on veebi-, andmebaasi-, DNS- ja failiserver (laboritööd 17–21), DHCP-server (20) ja LDAP-server (27).
 
 | Virtuaalmasina nimi | Hostinimi | IP-aadress | Teenused (laboritööd) |
 |---|---|---|---|
-| `debian1-IT24-MariMaasikas` | `debian1` | `10.0.83.152` | SSH, varundus (9), veeb (15), andmebaasid (16), DNS (17), DHCP (18), failiserver (19), PXE (23), LDAP (25) |
-| `debian2-IT24-MariMaasikas` | `debian2` | `10.0.83.153` | SSH, DNS-i sekundaarserver (17), kaugvarundus (19), iSCSI (23) |
-| `ubuntu-IT24-MariMaasikas` | `ubuntusrv` (ka `mail`) | `10.0.83.154` | SSH, tulemüür (7, 12), varuserver (9), võrgu süvendus (13), konteinerid (14), Pi-hole (17B), seire (21), e-post (24) |
-| `alma-IT24-MariMaasikas` | `alma` | `10.0.83.155` | SSH, SELinux (12), võrgu süvendus (13), konteinerid ja Ansible'i juhtmasin (14, 20), Apache (15) |
-| `dc1-IT24-MariMaasikas` | `dc1` | `10.0.83.156` | Samba AD DC (26) |
-| `ubuntuklient-IT24-MariMaasikas` | `ubuntuklient` | DHCP (`10.0.83.198` reserveeritud) | töölaud (27), domeeni liige (25–26) |
-| `winklient-IT24-MariMaasikas` | `winklient` | DHCP (`10.0.83.199` reserveeritud) | Windowsi klient (19, 26, 27) |
-| `k3s1-IT24-MariMaasikas` … `k3s3-…` | `k3s1`, `k3s2`, `k3s3` | `10.0.83.161`–`10.0.83.163` | Kubernetese klaster (29) |
-| `pbs-IT24-MariMaasikas` | `pbs` | `10.0.83.165` | Proxmox Backup Server (28) |
-| `fbsd-IT24-MariMaasikas` | `fbsd` | `10.0.83.166` (jail `www`: `10.0.83.167`) | FreeBSD server (30) |
-| - | - | `10.0.83.150` | virtuaalne IP (keepalived, 15) |
-| - | - | `10.0.83.164` | k3s klastri virtuaalne IP (29, lisaülesanne) |
+| `debian1-IT24-MariMaasikas` | `debian1` | `10.0.83.152` | SSH, varundus (9), veeb (17), andmebaasid (18), DNS (19), DHCP (20), failiserver (21), PXE (25), LDAP (27) |
+| `debian2-IT24-MariMaasikas` | `debian2` | `10.0.83.153` | SSH, DNS-i sekundaarserver (19), kaugvarundus (21), iSCSI (25) |
+| `ubuntu-IT24-MariMaasikas` | `ubuntusrv` (ka `mail`) | `10.0.83.154` | SSH, tulemüür (7, 13), varuserver (9), võrgu süvendus (15), konteinerid (16), Pi-hole (19B), seire (23), e-post (26) |
+| `alma-IT24-MariMaasikas` | `alma` | `10.0.83.155` | SSH, SELinux (14), võrgu süvendus (15), konteinerid ja Ansible'i juhtmasin (16, 22), Apache (17) |
+| `dc1-IT24-MariMaasikas` | `dc1` | `10.0.83.156` | Samba AD DC (28) |
+| `ubuntuklient-IT24-MariMaasikas` | `ubuntuklient` | DHCP (`10.0.83.198` reserveeritud) | töölaud (29), domeeni liige (27–28) |
+| `winklient-IT24-MariMaasikas` | `winklient` | DHCP (`10.0.83.199` reserveeritud) | Windowsi klient (21, 28, 29) |
+| `k3s1-IT24-MariMaasikas` … `k3s3-…` | `k3s1`, `k3s2`, `k3s3` | `10.0.83.161`–`10.0.83.163` | Kubernetese klaster (31) |
+| `pbs-IT24-MariMaasikas` | `pbs` | `10.0.83.165` | Proxmox Backup Server (30) |
+| `fbsd-IT24-MariMaasikas` | `fbsd` | `10.0.83.166` (jail `www`: `10.0.83.167`) | FreeBSD server (32) |
+| - | - | `10.0.83.150` | virtuaalne IP (keepalived, 17) |
+| - | - | `10.0.83.164` | k3s klastri virtuaalne IP (31, lisaülesanne) |
 
-Võrgu süvenduse laboris (13) kasutatakse lisaks IPv6 ULA-võrku `fd83::/64` (masina number nagu IPv4-s) ning lisavõrke `10.20.0.0/24`, `10.30.0.0/24`, `10.40.0.0/24` ja `10.99.0.0/24` (WireGuard).
+Võrgu süvenduse laboris (15) kasutatakse lisaks IPv6 ULA-võrku `fd83::/64` (masina number nagu IPv4-s) ning lisavõrke `10.20.0.0/24`, `10.30.0.0/24`, `10.40.0.0/24` ja `10.99.0.0/24` (WireGuard).
 
-Ruuteriks (`.1`) on Proxmoxi sild või moodulis 22 sinu enda OPNsense. DHCP vahemikku hakkab jagama sinu enda DHCP-server (moodul 18).
+Ruuteriks (`.1`) on Proxmoxi sild või moodulis 24 sinu enda OPNsense. DHCP vahemikku hakkab jagama sinu enda DHCP-server (moodul 20).
 
 Head tavad:
 
@@ -279,7 +279,7 @@ Kui võtmega sisselogimine töötab, keela paroolid (vt moodul 7, punkt 7.7). **
 | Ubuntu | `ufw` | `sudo ufw default deny incoming && sudo ufw allow ssh && sudo ufw enable` |
 | AlmaLinux | `firewalld` | Juba sees, SSH lubatud: `sudo firewall-cmd --list-all` |
 
-Täpsemalt moodulis 7. Avalikult kättesaadavatele serveritele lisa `fail2ban` (moodul 12).
+Täpsemalt moodulis 7. Avalikult kättesaadavatele serveritele lisa `fail2ban` (moodul 13).
 
 ### 7.5 Hetktõmmis
 
@@ -317,7 +317,7 @@ sudo hostnamectl set-hostname uusnimi
 
 Kui masina-ID on sama, saavad kloonid DHCP-serverilt (mis kasutab masina-ID-st tuletatud tunnust) **sama IP-aadressi** - see on klassikaline laboriprobleem.
 
-Suuremas mahus kasutatakse **cloud-init**-i (Proxmoxis *Cloud-Init* vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning **Vagrantit** või **Ansible'it** (moodul 20).
+Suuremas mahus kasutatakse **cloud-init**-i (Proxmoxis *Cloud-Init* vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning **Vagrantit** või **Ansible'it** (moodul 22).
 
 ---
 
@@ -365,9 +365,9 @@ wsl -d Debian                    # käivita distro
 wsl --shutdown                   # peata kõik
 ```
 
-Windowsi kettad on Linuxis kataloogis `/mnt/c`, Linuxi failid Windowsis aadressil `\\wsl.localhost\Debian`. Täpsemalt (seadistus, systemd, failid, varundus) vt valikmoodul 27, punkt 27.9.
+Windowsi kettad on Linuxis kataloogis `/mnt/c`, Linuxi failid Windowsis aadressil `\\wsl.localhost\Debian`. Täpsemalt (seadistus, systemd, failid, varundus) vt valikmoodul 29, punkt 29.9.
 
-**Piirangud:** WSL sobib moodulitele 1–4 ja 6 (osaliselt 14 ja 19), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi NAT-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad (punktid 3–7) - VirtualBoxis (punkt 9) või oma Proxmoxis.
+**Piirangud:** WSL sobib moodulitele 1–4 ja 6 (osaliselt 16 ja 22), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi NAT-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad (punktid 3–7) - VirtualBoxis (punkt 9) või oma Proxmoxis.
 
 ---
 
@@ -398,28 +398,29 @@ Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfail
 | [7. Võrk, SSH ja tulemüür](../moodul-07-vork-ssh/labor.md) | Ubuntu Server | | | |
 | [8. Kettad, failisüsteemid ja LVM](../moodul-08-kettad-lvm/labor.md) | AlmaLinux | | | |
 | [9. Varundus ja taastamine](../moodul-09-varundus/labor.md) | Debian, Ubuntu | | | |
-| [10. Salvestus: RAID, jõudlus, taastamine ja ZFS](../moodul-10-salvestus/labor.md) | AlmaLinux, Ubuntu | | | |
-| [11A. Alglaadimine, kernel ja taastamine](../moodul-11-alglaadimine-kernel/labor.md) | Debian | | | |
-| [11B. systemd süvitsi](../moodul-11-alglaadimine-kernel/labor.md#1-osa-systemd-süvitsi) | Debian | | | |
-| [12. Turvalisus ja logid](../moodul-12-turvalisus-logid/labor.md) | AlmaLinux | | | |
-| [13. Võrgu süvendus](../moodul-13-vorgu-suvendus/labor.md) | Ubuntu, AlmaLinux, Debian | | | |
-| [14. Konteinerid](../moodul-14-konteinerid/labor.md) | AlmaLinux | | | |
-| [15. Veebiserverid](../moodul-15-veebiserverid/labor.md) | Debian, AlmaLinux, Ubuntu | | | |
-| [16. Andmebaasid](../moodul-16-andmebaasid/labor.md) | Debian, AlmaLinux | | | |
-| [17. Kooli väikeserver, III osa: DNS](../moodul-17-dns/labor.md) | Debian, klient Ubuntu | | | |
-| [18. DHCP-server](../moodul-18-dhcp/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
-| [19. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-19-failiserverid/labor.md) | Debian, klient Ubuntu, Windows | | | |
-| [20. Ansible ja Vagrant](../moodul-20-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
-| [21. Seire ja jõudlus](../moodul-21-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
-| [22. OPNsense laborivõrgu tulemüürina](../moodul-22-opnsense/labor.md) | OPNsense | | | |
-| [23. PXE ja iSCSI](../moodul-23-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
-| [24. E-posti server](../moodul-24-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
-| [25. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-25-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
-| [26. Samba AD domeen](../moodul-26-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |
-| [27. Linux töölaual, Kali ja WSL](../moodul-27-toolaud-wsl/labor.md) | Ubuntu Desktop 24.04, Kali Linux, Windows 11 | | | |
-| [28. KVM, Proxmox VE ja XCP-ng](../moodul-28-virtualiseerimine/labor.md) | Proxmox VE, XCP-ng | | | |
-| [29. k3s klaster](../moodul-29-kubernetes/labor.md) | Debian 13 | | | |
-| [30. FreeBSD server](../moodul-30-freebsd/labor.md) | FreeBSD 15 | | | |
+| [10. Alglaadimine ja süsteemi taastamine](../moodul-10-alglaadimine/labor.md) | Debian | | | |
+| [11. Kernel ja systemd süvitsi](../moodul-11-kernel-systemd/labor.md) | Debian | | | |
+| [12. Salvestuse süvendus: RAID ja ZFS](../moodul-12-raid-zfs/labor.md) | AlmaLinux, Ubuntu | | | |
+| [13. Turvalisus ja logid](../moodul-13-turvalisus/labor.md) | Ubuntu, AlmaLinux | | | |
+| [14. SELinux, AppArmor ja audit](../moodul-14-mac-audit/labor.md) | AlmaLinux, Ubuntu | | | |
+| [13. Võrgu süvendus](../moodul-15-vorgu-suvendus/labor.md) | Ubuntu, AlmaLinux, Debian | | | |
+| [14. Konteinerid](../moodul-16-konteinerid/labor.md) | AlmaLinux | | | |
+| [15. Veebiserverid](../moodul-17-veebiserverid/labor.md) | Debian, AlmaLinux, Ubuntu | | | |
+| [16. Andmebaasid](../moodul-18-andmebaasid/labor.md) | Debian, AlmaLinux | | | |
+| [17. Kooli väikeserver, III osa: DNS](../moodul-19-dns/labor.md) | Debian, klient Ubuntu | | | |
+| [18. DHCP-server](../moodul-20-dhcp/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
+| [19. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon](../moodul-21-failiserverid/labor.md) | Debian, klient Ubuntu, Windows | | | |
+| [20. Ansible ja Vagrant](../moodul-22-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
+| [21. Seire ja jõudlus](../moodul-23-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
+| [22. OPNsense laborivõrgu tulemüürina](../moodul-24-opnsense/labor.md) | OPNsense | | | |
+| [23. PXE ja iSCSI](../moodul-25-pxe-iscsi/labor.md) | Debian, AlmaLinux | | | |
+| [24. E-posti server](../moodul-26-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
+| [25. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-27-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
+| [26. Samba AD domeen](../moodul-28-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |
+| [27. Linux töölaual, Kali ja WSL](../moodul-29-toolaud-wsl/labor.md) | Ubuntu Desktop 24.04, Kali Linux, Windows 11 | | | |
+| [28. KVM, Proxmox VE ja XCP-ng](../moodul-30-virtualiseerimine/labor.md) | Proxmox VE, XCP-ng | | | |
+| [29. k3s klaster](../moodul-31-kubernetes/labor.md) | Debian 13 | | | |
+| [30. FreeBSD server](../moodul-32-freebsd/labor.md) | FreeBSD 15 | | | |
 | [Proovieksam: põhiosa](../proovieksam-pohiosa.md) + kontrollskript | Debian | | | |
 | [Proovieksam: süvendusosa](../proovieksam.md) + kontrollskript | AlmaLinux | | | |
 
@@ -428,5 +429,5 @@ Tühi rida tähendab, et laboritöö on kirjutatud dokumentatsiooni ja kogemuse 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 30. Enesekontroll](../moodul-30-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
+[← Moodul 32. Enesekontroll](../moodul-32-freebsd/enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu töövoog →](torkeotsing.md)
 <!-- /navigatsioon -->

@@ -161,6 +161,60 @@ Näiteks kustutatud fail, mida mõni protsess veel avatuna hoiab (`lsof +L1`); i
 
 </details>
 
+**18.** Mis vahe on läbilaskevõimel, IOPS-il ja latentsusel?
+
+<details>
+<summary>Vastus</summary>
+
+Läbilaskevõime - MB/s; IOPS - operatsioone sekundis; latentsus - ühe operatsiooni ooteaeg.
+
+</details>
+
+**19.** Millise `fio` testiga mõõdad andmebaasiserveri ketast? Mida teeb valik `--direct=1`?
+
+<details>
+<summary>Vastus</summary>
+
+Juhuslik 4 KiB lugemine-kirjutamine (`--rw=randrw --bs=4k --iodepth=32 --numjobs=4 --direct=1`). `--direct=1` möödub lehevahemälust, et mõõdetaks ketast, mitte RAM-i.
+
+</details>
+
+**20.** Miks võib `dd if=/dev/zero` anda ebarealistlikult häid tulemusi?
+
+<details>
+<summary>Vastus</summary>
+
+Nullid on hästi pakitavad (ZFS, mõned SSD-d) ja ilma `oflag=dsync`/`conv=fdatasync`-ita mõõdetakse vahemälu.
+
+</details>
+
+**21.** Millised SMART-i atribuudid viitavad ketta peatsele rikkele?
+
+<details>
+<summary>Vastus</summary>
+
+`Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable`; NVMe-l `Media and Data Integrity Errors` ja `Percentage Used`.
+
+</details>
+
+**22.** Kogemata kustutati kettalt partitsioonitabel. Mida teed ja mida kindlasti ei tee?
+
+<details>
+<summary>Vastus</summary>
+
+Ei kirjuta kettale midagi (ei loo uut partitsiooni ega failisüsteemi); võimalusel teen kettast koopia; taastan partitsioonitabeli TestDiskiga (*Analyse* → *Quick Search* → kontroll **P** → *Write*); faile taastades salvestan need teisele kettale.
+
+</details>
+
+**23.** Mis vahe on TestDiskil ja PhotoRecil?
+
+<details>
+<summary>Vastus</summary>
+
+TestDisk taastab partitsioonitabeli ja failisüsteemide asukohad; PhotoRec taastab üksikuid faile nende sisu järgi ka rikutud failisüsteemist.
+
+</details>
+
 ## Praktilised miniülesanded
 
 **1.** Loo kettale `/dev/sdd` GPT-tabel ja üks partitsioon, mis võtab kogu ketta.
@@ -234,6 +288,30 @@ sudo lvextend -r -l +100%FREE /dev/vg_andmed/lv_logid
 
 ```bash
 df -i /
+```
+
+</details>
+
+**7.** Kirjuta `fio` käsk, mis mõõdab 60 sekundit 4 KiB juhuslikku lugemist failiga `/srv/test.fio` (1 GiB).
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+fio --name=lugemine --filename=/srv/test.fio --size=1G --rw=randread --bs=4k \
+    --iodepth=32 --ioengine=libaio --direct=1 --runtime=60 --time_based
+```
+
+</details>
+
+**8.** Kontrolli ketta `/dev/sda` SMART-i üldist tervist ja käivita lühike enesetest.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo smartctl -H /dev/sda
+sudo smartctl -t short /dev/sda
 ```
 
 </details>

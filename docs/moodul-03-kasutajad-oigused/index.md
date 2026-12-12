@@ -556,7 +556,7 @@ flowchart LR
     A4 -.- M4["pam_mkhomedir<br>pam_limits"]
 ```
 
-Näiteks moodulid: `pam_unix` (tavaline parool), `pam_pwquality` (parooli tugevus), `pam_faillock` (lukustamine valede katsete järel), `pam_limits` (ressursipiirangud, moodul 5), `pam_mkhomedir` (kodukataloog, moodulid 25–26), `pam_sss` (LDAP/AD).
+Näiteks moodulid: `pam_unix` (tavaline parool), `pam_pwquality` (parooli tugevus), `pam_faillock` (lukustamine valede katsete järel), `pam_limits` (ressursipiirangud, moodul 5), `pam_mkhomedir` (kodukataloog, moodulid 27–28), `pam_sss` (LDAP/AD).
 
 > **Hoiatus:** vigane PAM-i seadistus võib takistada **kõigil** sisselogimist, ka `sudo`-t. Hoia muutmise ajal teises aknas juurkasutaja kest lahti ja testi uues aknas. Debianis ja Ubuntus muuda PAM-i võimalusel käsuga `pam-auth-update`, AlmaLinuxis käsuga `authselect`, mitte faile käsitsi.
 
@@ -597,7 +597,7 @@ sudo faillock --user mari --reset                # ava lukk
 ```
 
 > [!NOTE]
-> SSH-ga võtmepõhise autentimise korral (moodul 7) PAM-i parooliseadeid ei kasutata; võrgust tulevate rünnakute vastu kasutatakse lisaks fail2ban-i (moodul 12).
+> SSH-ga võtmepõhise autentimise korral (moodul 7) PAM-i parooliseadeid ei kasutata; võrgust tulevate rünnakute vastu kasutatakse lisaks fail2ban-i (moodul 13).
 
 ## 3.14 Keel, lokaat ja klaviatuur
 
@@ -651,7 +651,7 @@ sudo localectl set-x11-keymap ee               # graafiline (X11) paigutus
 | Lisaturvalisus | AppArmor | AppArmor | SELinux |
 | Lokaadid | `dpkg-reconfigure locales` | `locale-gen et_EE.UTF-8` | `glibc-langpack-et` |
 
-Seepärast kasuta skriptides ja juhendites alati täielikku kuju `useradd -m -s /bin/bash`, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis 12.
+Seepärast kasuta skriptides ja juhendites alati täielikku kuju `useradd -m -s /bin/bash`, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis 14.
 
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
@@ -666,7 +666,7 @@ Kasutajate ja õiguste põhimõtted (omanik, grupp, `rwx`, `chmod`, `chown`, `um
 | Halduriõigus | `sudo` (grupp `sudo` või `wheel`) | `su` ainult grupi `wheel` liikmetele; `sudo` või `doas` paigalda paketina |
 | ACL | `setfacl`, `getfacl` | samad käsud, UFS-il tuleb ACL haakimisel lubada, ZFS-il on NFSv4 ACL-id |
 
-Lähemalt vt moodul 30, punkt 30.7.
+Lähemalt vt moodul 32, punkt 32.7.
 
 </details>
 

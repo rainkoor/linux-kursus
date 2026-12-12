@@ -112,6 +112,14 @@ kontroll 2 "Arhiivist on taastatud ainult /root/taaste/etc/hostname" \
 kontroll 2 "/home on kopeeritud kataloogi /var/backups/home koos omanikega" \
     bash -c '[[ -d /var/backups/home/anna && "$(stat -c %U /var/backups/home/anna)" == anna && "$(stat -c %U /var/backups/home/peeter)" == peeter ]]'
 
+pealkiri "9. Alglaadimine ja kernel"
+kontroll 2 "GRUB-i ooteaeg on 10 sekundit ja menüü on uuendatud" \
+    bash -c 'grep -Eq "^GRUB_TIMEOUT=\"?10\"?$" /etc/default/grub && grep -Eq "set timeout=10" /boot/grub/grub.cfg'
+kontroll 2 "vm.swappiness on 10 ja seadistus on failis /etc/sysctl.d/" \
+    bash -c '[[ "$(sysctl -n vm.swappiness)" == 10 ]] && grep -Ersq "^\s*vm\.swappiness\s*=\s*10\s*$" /etc/sysctl.d/'
+kontroll 2 "Moodul dummy on laaditud ja laaditakse alglaadimisel" \
+    bash -c 'lsmod | grep -qw "^dummy" && grep -Ersqx "\s*dummy\s*" /etc/modules-load.d/'
+
 printf '\nKokku: %d / %d punkti (%d%%)\n' "$punkte" "$kokku" $(( punkte * 100 / kokku ))
 if (( punkte * 100 / kokku >= 70 )); then
     echo "Tulemus: SOORITATUD (vähemalt 70%)"

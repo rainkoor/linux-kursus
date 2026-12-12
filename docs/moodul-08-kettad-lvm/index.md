@@ -4,7 +4,7 @@
 
 # Moodul 8. Kettad, failisüsteemid ja LVM
 
-**Maht:** 8 tundi · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–7
+**Maht:** 10 tundi · **Laboritöö:** AlmaLinux · **Eeldused:** moodulid 1–7
 ## Õpiväljundid
 
 Mooduli läbinud õppija:
@@ -17,7 +17,10 @@ Mooduli läbinud õppija:
 - selgitab LVM-i ülesehitust ning loob, laiendab ja haldab loogilisi köiteid;
 - jälgib kettakasutust ja leiab, mis ketast täidab;
 - suurendab virtuaalmasina ketast ja failisüsteemi;
-- krüpteerib ketta LUKS-iga ja seadistab selle püsiva avamise.
+- krüpteerib ketta LUKS-iga ja seadistab selle püsiva avamise;
+- mõõdab ketta jõudlust tööriistadega `dd` ja `fio` ning tõlgendab tulemusi;
+- jälgib ketaste tervist SMART-iga;
+- taastab kadunud partitsioonitabeli TestDiskiga ja kirjeldab andmete taastamise reegleid.
 
 > [!NOTE]
 > **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu.
@@ -590,12 +593,140 @@ Süsteemiketta krüpteerimine valitakse tavaliselt **paigaldamisel** (Debian ja 
 
 ---
 
-## 8.11 Edasi: RAID, ZFS ja salvestuse süvendus
+## 8.11 Ketta kiiruse mõõtmine
 
 > [!TIP]
-> **Lühidalt:** RAID, ZFS ja salvestuse süvendus on moodulis 10.
+> **Lühidalt:** Ketta kiirust mõõdetakse **läbilaskevõime** (MB/s) ja **IOPS**-i järgi. `dd` annab kiire hinnangu, `fio` täpse mõõtmise, `iostat -xz` näitab koormust töö ajal.
 
-Mitme ketta ühendamine töökindluseks (RAID, `mdadm`), ZFS, ketaste jõudluse ja tervise mõõtmine ning andmete taastamine on **moodulis 10**.
+Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik SSD, Proxmoxi Ceph, iSCSI - moodul 25) või kui kahtlustatakse riistvara riket. Olulised näitajad:
+
+| Näitaja | Tähendus | Kus oluline |
+|---|---|---|
+| **Läbilaskevõime** (MB/s) | järjestikune lugemine ja kirjutamine | suured failid, varukoopiad, video |
+| **IOPS** | väikeste (4 KiB) juhuslike operatsioonide arv sekundis | andmebaasid, virtuaalmasinad |
+| **Latentsus** (ms) | ühe operatsiooni ooteaeg | andmebaasid, interaktiivsed teenused |
+
+### Kiire test: `dd`
+
+```bash
+# kirjutamine: 1 GiB, iga plokk sünkroonselt kettale (ei mõõda vahemälu)
+dd if=/dev/zero of=/srv/testfail bs=1M count=1024 oflag=dsync status=progress
+
+# kirjutamine: puhvri tühjendamine lõpus (realistlikum järjestikune kirjutus)
+dd if=/dev/zero of=/srv/testfail bs=1M count=1024 conv=fdatasync
+
+# lugemine: tühjenda enne lehevahemälu, muidu loetakse mälust
+sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
+dd if=/srv/testfail of=/dev/null bs=1M status=progress
+
+rm /srv/testfail
+```
+
+`dd` on igal pool olemas, kuid mõõdab ainult järjestikust kirjutamist ja lugemist ühe lõimega. `/dev/zero` andmed võivad pakkivas salvestuses (ZFS, mõned SSD-d) anda ebarealistlikult häid tulemusi.
+
+> [!WARNING]
+> **Hoiatus:** ära kunagi kasuta `dd` väljundiks seadet (`of=/dev/sdb`), kui sa ei taha selle sisu hävitada. Testi alati **faili** haagitud failisüsteemis.
+
+### Põhjalik test: `fio`
+
+`fio` (*Flexible I/O Tester*) on standardne tööriist, mis oskab simuleerida erinevaid koormusi.
+
+```bash
+sudo apt install fio        # AlmaLinux: sudo dnf install fio
+
+# 4 KiB juhuslik lugemine ja kirjutamine (andmebaasilaadne koormus)
+fio --name=juhuslik --filename=/srv/fio.test --size=1G \
+    --rw=randrw --rwmixread=70 --bs=4k --iodepth=32 --numjobs=4 \
+    --ioengine=libaio --direct=1 --runtime=60 --time_based --group_reporting
+
+# järjestikune kirjutamine 1 MiB plokkidega
+fio --name=jarjestikune --filename=/srv/fio.test --size=1G \
+    --rw=write --bs=1M --iodepth=8 --ioengine=libaio --direct=1 --group_reporting
+
+rm /srv/fio.test
+```
+
+| Valik | Tähendus |
+|---|---|
+| `--rw` | `read`, `write`, `randread`, `randwrite`, `randrw` |
+| `--bs` | ploki suurus |
+| `--iodepth` | samaaegsete päringute arv järjekorras |
+| `--numjobs` | paralleelsete protsesside arv |
+| `--direct=1` | möödub lehevahemälust (mõõdab ketast, mitte mälu) |
+| `--ioengine=libaio` | Linuxi asünkroonne I/O |
+
+Väljundis vaata ridu `read: IOPS=…, BW=…` ja `write: IOPS=…` ning latentsuse jaotust (`clat percentiles`).
+
+### Jälgimine töö ajal
+
+```bash
+iostat -xz 2          # pakett sysstat: %util, r/s, w/s, await
+sudo iotop            # millised protsessid kirjutavad
+```
+
+Tulemusi võrreldes kasuta **samu parameetreid**, korda testi mitu korda ja pane kirja keskkond (VM-i ketta seaded, vahemälu režiim Proxmoxis, failisüsteem).
+
+## 8.12 Ketta tervis: SMART
+
+> [!TIP]
+> **Lühidalt:** SMART näitab ketta tervist: `smartctl -H` - üldhinnang, `smartctl -a` - kõik näitajad. Ümberpaigutatud ja ootel sektorid tähendavad, et ketas tuleb vahetada. `smartd` jälgib kettaid pidevalt.
+
+Kettad annavad oma tervise kohta infot tehnoloogiaga **S.M.A.R.T.** Riknev ketas hakkab sageli enne lõplikku riket vigu näitama.
+
+```bash
+sudo apt install smartmontools            # AlmaLinux: sudo dnf install smartmontools
+sudo smartctl -i /dev/sda                 # mudel, seerianumber, kas SMART on toetatud
+sudo smartctl -H /dev/sda                 # kokkuvõte: PASSED / FAILED
+sudo smartctl -a /dev/sda                 # kõik atribuudid ja vealogi
+sudo smartctl -t short /dev/sda           # lühike enesetest (paar minutit)
+sudo smartctl -a /dev/nvme0               # NVMe kettad
+```
+
+Olulised atribuudid (HDD/SATA SSD): `Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable` - kui need kasvavad, tuleb ketas vahetada. NVMe puhul vaata `Percentage Used` ja `Media and Data Integrity Errors`.
+
+Teenus `smartd` jälgib kettaid pidevalt ja saadab probleemist teate (`/etc/smartd.conf`, e-post - moodul 23). Proxmox ja TrueNAS näitavad SMART-i olekut veebiliideses.
+
+> [!NOTE]
+> **Virtuaalmasinas** ei ole SMART-i infot - virtuaalne ketas ei ole füüsiline seade. Ketaste tervist jälgitakse hüperviisori (Proxmoxi sõlme) tasemel.
+
+## 8.13 Partitsioonide ja failide taastamine: TestDisk
+
+> [!TIP]
+> **Lühidalt:** Kustutatud partitsioonitabeli taastab **TestDisk**, üksikuid faile **PhotoRec**. Rikkis kettast tee enne kõike koopia (`ddrescue`) ja tööta koopiaga - iga kirjutamine algsele kettale võib andmed hävitada.
+
+Kui partitsioonitabel on kogemata kustutatud või üle kirjutatud (nt valele kettale tehtud `fdisk`), on andmed kettal tavaliselt veel alles - kadunud on ainult „sisukord“. **TestDisk** otsib kettalt failisüsteemide algusi ja taastab partitsioonitabeli. Sama projekti **PhotoRec** taastab üksikuid faile (pildid, dokumendid) ka siis, kui failisüsteem on rikutud.
+
+```bash
+sudo apt install testdisk      # AlmaLinux: EPEL-ist, sudo dnf install testdisk
+sudo testdisk /dev/sdb
+```
+
+TestDiski töökäik (tekstimenüü):
+
+1. **Create** - loo logifail `testdisk.log`;
+2. vali ketas;
+3. vali partitsioonitabeli tüüp (TestDisk pakub tavaliselt õige: *Intel* = MBR, *EFI GPT*);
+4. **Analyse** → **Quick Search** - otsib partitsioone;
+5. leitud partitsioonil vajuta **P**, et näha faile ja kontrollida, kas see on õige;
+6. vajadusel **Deeper Search**;
+7. **Write** - kirjuta taastatud partitsioonitabel kettale; taaskäivita või käivita `sudo partprobe`.
+
+Andmete taastamise kuldreeglid:
+
+- **ära kirjuta kahjustatud kettale midagi** - ei uut failisüsteemi, ei paigaldust, ei taastatud faile;
+- võimalusel tee esmalt kettast koopia (`ddrescue` või VM-i puhul ketta kloon/hetktõmmis) ja tööta koopiaga;
+- taastatud failid salvesta **teisele kettale**;
+- TestDisk ei aita, kui andmed on üle kirjutatud või ketas on füüsiliselt rikkis - siis on abi ainult varukoopiast (moodul 9).
+
+> [!NOTE]
+> **Märkus:** TestDisk ja PhotoRec on olemas ka paljudel taastekettal (nt SystemRescue), sest süsteemiketta taastamisel ei tohi sellelt ketastelt süsteemi käivitada.
+
+## 8.14 Edasi: RAID, ZFS ja salvestuse süvendus
+
+> [!TIP]
+> **Lühidalt:** RAID ja ZFS on 2. aasta moodulis 12.
+
+Mitme ketta ühendamine töökindluseks (RAID, `mdadm`) ja failisüsteem ZFS koos hetktõmmiste ja kontrollsummadega on **moodulis 12**.
 
 ---
 
@@ -606,6 +737,7 @@ Mitme ketta ühendamine töökindluseks (RAID, `mdadm`), ZFS, ketaste jõudluse 
 | Vaikimisi failisüsteem | ext4 | ext4 | XFS |
 | LVM vaikepaigaldusel | Ei (valikuline) | Jah (`ubuntu-vg/ubuntu-lv`) | Jah (`almalinux/root`, `almalinux/swap`) |
 | Saaleala vaikimisi | Partitsioon | Saalefail `/swap.img` | LVM-i köide |
+| `fio`, `smartmontools`, `testdisk` | põhihoidlas | põhihoidlas | `fio`, `smartmontools` põhihoidlas, `testdisk` EPEL-is |
 | `growpart` pakett | `cloud-guest-utils` | `cloud-guest-utils` | `cloud-utils-growpart` |
 | Krüpteerimine paigaldusel | „encrypted LVM“ | „encrypted LVM“ | „Encrypt my data“ |
 
@@ -615,7 +747,7 @@ Mitme ketta ühendamine töökindluseks (RAID, `mdadm`), ZFS, ketaste jõudluse 
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc/fstab`, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht **GEOM** ja eelkõige **ZFS**, mida paigaldaja pakub vaikimisi (vt moodul 30, punkt 30.9).
+FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc/fstab`, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht **GEOM** ja eelkõige **ZFS**, mida paigaldaja pakub vaikimisi (vt moodul 32, punkt 32.9).
 
 | | Linux | FreeBSD |
 |---|---|---|
@@ -648,6 +780,9 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 | `df -h`, `du -sh`, `ncdu` | Kettakasutus |
 | `growpart`, `pvresize`, `xfs_growfs`, `resize2fs` | Suurendamine |
 | `cryptsetup luksFormat/open/close`, `/etc/crypttab` | Ketta krüpteerimine |
+| `dd … oflag=dsync`, `fio`, `iostat -xz` | Jõudluse mõõtmine |
+| `smartctl -H`, `smartctl -a`, `smartd` | Ketta tervis |
+| `testdisk`, `photorec`, `ddrescue` | Partitsioonide ja failide taastamine |
 
 **Järgmised sammud:** tee [laboritöö](labor.md) ja kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil.
 ## Lisamaterjal
@@ -655,6 +790,9 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 - Red Hat Enterprise Linux dokumentatsioon - „Managing file systems“, „Configuring and managing logical volumes“ (docs.redhat.com)
 - Arch Wiki - Partitioning, Fstab, LVM, Swap (wiki.archlinux.org)
 - Brian Ward, „How Linux Works“ - ketaste ja failisüsteemide peatükk
+- Arch Wiki - S.M.A.R.T., Benchmarking (wiki.archlinux.org)
+- TestDiski dokumentatsioon (cgsecurity.org)
+- `man fio`, `man smartctl`
 
 <!-- navigatsioon -->
 ---

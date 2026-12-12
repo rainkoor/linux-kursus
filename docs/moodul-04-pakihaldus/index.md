@@ -365,7 +365,7 @@ Serverites eelistatakse üldjuhul distro tavapakette. Ubuntu serveris on Snap va
 - loe enne uuenduse kinnitamist, mida pakihaldur teha kavatseb, eriti kui midagi **eemaldatakse**;
 - tee olulisest serverist enne suurt uuendust **varukoopia või hetktõmmis** (nt Proxmoxis *snapshot*);
 - pärast kerneli uuendust on vaja **taaskäivitust**. Ubuntu loob sel juhul faili `/var/run/reboot-required`, AlmaLinuxis aitab käsk `dnf needs-restarting -r`, Debianis tasub pärast kerneli uuendust võrrelda töötavat kernelit (`uname -r`) paigaldatutega;
-- automaatseid turvauuendusi (`unattended-upgrades`, `dnf-automatic`) käsitleme moodulis 12;
+- automaatseid turvauuendusi (`unattended-upgrades`, `dnf-automatic`) käsitleme moodulis 13;
 - väljalaske uuendus (nt Debian 12 → 13) on eraldi protsess, vt punkt 4.10.
 
 ### Pärast uuendust: millised teenused vajavad taaskäivitust?
@@ -429,7 +429,7 @@ Mõnikord ei tohi paketti uuendada: uus versioon ei ühildu rakendusega või oot
 | Näita lukustatuid | `apt-mark showhold` | `dnf versionlock list` |
 | Eemalda lukk | `sudo apt-mark unhold nginx` | `sudo dnf versionlock delete nginx` |
 
-AlmaLinuxis vajab `versionlock` paketti `python3-dnf-plugin-versionlock`. Kerneli uuendamist ei ole tavaliselt vaja lukustada: alles jäetakse mitu vana kerneli versiooni ja alglaadimisel saab valida eelmise (moodul 11).
+AlmaLinuxis vajab `versionlock` paketti `python3-dnf-plugin-versionlock`. Kerneli uuendamist ei ole tavaliselt vaja lukustada: alles jäetakse mitu vana kerneli versiooni ja alglaadimisel saab valida eelmise (moodulid 10 ja 11).
 
 ## 4.10 Väljalaske uuendamine
 
@@ -524,7 +524,7 @@ sudo reboot
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-FreeBSD-s on tarkvara jagatud kaheks (vt moodul 30, punkt 30.5):
+FreeBSD-s on tarkvara jagatud kaheks (vt moodul 32, punkt 32.5):
 
 - **Baassüsteem** (kernel, põhikäsud, `/etc`) arendatakse ühes projektis ja seda uuendab `freebsd-update`.
 - **Lisatarkvara** (nginx, bash, Python) paigaldab pakihaldur `pkg` ja see läheb kataloogi `/usr/local`, seadistus `/usr/local/etc`.

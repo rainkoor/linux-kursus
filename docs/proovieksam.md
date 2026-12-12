@@ -1,14 +1,14 @@
 <!-- navigatsioon -->
-[← Moodul 21. Enesekontroll](moodul-21-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
+[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: süvendusosa
 
-**Maht:** 4 tundi (eksam 2,5 h + arutelu) · **Distro:** AlmaLinux 10 · **Eeldused:** moodulid 1–21
+**Maht:** 4 tundi (eksam 2,5 h + arutelu) · **Distro:** AlmaLinux 10 · **Eeldused:** moodulid 1–21 (eksam ei nõua moodulite 22–23 teemasid)
 
 Proovieksam on RHCSA eksami stiilis praktiline töö: tühjas virtuaalmasinas tuleb piiratud aja jooksul täita hulk haldusülesandeid. Hinnatakse **tulemust** (kas süsteem on õiges olekus, ka pärast taaskäivitust), mitte käskude kirjutamise viisi. Pärast eksamit kontrollib tulemust automaatne skript.
 
-Põhiosa (moodulid 1–9) järel on lühem [proovieksam Debianis](proovieksam-pohiosa.md).
+Põhiosa (1. aasta, moodulid 1–11) järel on lühem [proovieksam Debianis](proovieksam-pohiosa.md).
 
 Eksam aitab õppijal näha, milliseid teemasid ta valdab iseseisvalt, ja õpetajal, mida enne lõpuprojekti korrata.
 
@@ -106,5 +106,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ku
 <!-- navigatsioon -->
 ---
 
-[← Moodul 21. Enesekontroll](moodul-21-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
+[← Moodul 23. Enesekontroll](moodul-23-seire/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt →](lopuprojekt.md)
 <!-- /navigatsioon -->

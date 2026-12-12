@@ -1,14 +1,14 @@
 <!-- navigatsioon -->
-[← Moodul 9. Enesekontroll](moodul-09-varundus/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 10. Salvestus: RAID, ZFS, jõudlus ja taastamine →](moodul-10-salvestus/index.md)
+[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 12. Salvestuse süvendus: RAID ja ZFS →](moodul-12-raid-zfs/index.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: põhiosa
 
-**Maht:** 2 tundi (eksam 1,5 h + arutelu) · **Distro:** Debian 13 · **Eeldused:** moodulid 1–9
+**Maht:** 2 tundi (eksam 1,5 h + arutelu) · **Distro:** Debian 13 · **Eeldused:** moodulid 1–11
 
-See proovieksam kontrollib **põhiosa** oskusi: käsurida, failid ja tekst, kasutajad ja õigused, pakihaldus, teenused ja ajastamine, lihtne skript, võrk ja SSH, kettad ja LVM ning varundus ja taastamine. Tühjas virtuaalmasinas tuleb piiratud aja jooksul täita haldusülesanded. Hinnatakse **tulemust** - süsteemi olekut pärast taaskäivitust -, mitte käskude kirjutamise viisi. Tulemust kontrollib automaatne skript.
+See proovieksam kontrollib **põhiosa** oskusi: käsurida, failid ja tekst, kasutajad ja õigused, pakihaldus, teenused ja ajastamine, lihtne skript, võrk ja SSH, kettad ja LVM, varundus ja taastamine ning alglaadimine ja kernel. Tühjas virtuaalmasinas tuleb piiratud aja jooksul täita haldusülesanded. Hinnatakse **tulemust** - süsteemi olekut pärast taaskäivitust -, mitte käskude kirjutamise viisi. Tulemust kontrollib automaatne skript.
 
-Eksam sobib tegemiseks põhiosa lõpus (pärast moodulit 9) ja enne [lõpuprojekti algtaset](lopuprojekt.md). Süvendusosa järel on [teine proovieksam](proovieksam.md) AlmaLinuxis.
+Eksam sobib tegemiseks põhiosa lõpus (1. aasta lõpus pärast moodulit 11) ja enne [lõpuprojekti algtaset](lopuprojekt.md). Süvendusosa järel on [teine proovieksam](proovieksam.md) AlmaLinuxis.
 
 ## Reeglid
 
@@ -85,7 +85,13 @@ Skript peab olema käivitatav kõigile.
 2. Taasta sellest arhiivist **ainult** fail `etc/hostname` kataloogi `/root/taaste` (tulemus: `/root/taaste/etc/hostname`). Teisi faile sinna taastada ei tohi.
 3. Kopeeri `rsync`-iga kogu kataloogi `/home` sisu kataloogi `/var/backups/home` nii, et failide omanikud ja õigused säilivad (nt `/var/backups/home/anna` kuulub kasutajale `anna`).
 
-**Kokku: 56 punkti.**
+### 9. Alglaadimine ja kernel (6 p)
+
+1. Sea GRUB-i menüü ooteajaks 10 sekundit ja rakenda muudatus nii, et see kehtib järgmisel alglaadimisel.
+2. Sea kerneli parameeter `vm.swappiness` väärtusele `10` püsivalt (failina kataloogis `/etc/sysctl.d/`) ja rakenda see kohe.
+3. Seadista kerneli moodul `dummy` laadima igal alglaadimisel automaatselt (failina kataloogis `/etc/modules-load.d/`) ja laadi see kohe.
+
+**Kokku: 62 punkti.**
 
 ## Kontroll
 
@@ -108,5 +114,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ar
 <!-- navigatsioon -->
 ---
 
-[← Moodul 9. Enesekontroll](moodul-09-varundus/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 10. Salvestus: RAID, ZFS, jõudlus ja taastamine →](moodul-10-salvestus/index.md)
+[← Moodul 11. Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Sisukord](../README.md#sisukord) · [Moodul 12. Salvestuse süvendus: RAID ja ZFS →](moodul-12-raid-zfs/index.md)
 <!-- /navigatsioon -->

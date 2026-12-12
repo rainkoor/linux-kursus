@@ -39,7 +39,7 @@ Mooduli läbinud õppija:
 **Skript** on tekstifail, mis sisaldab kesta käske, mida täidetakse järjest. Kõik, mida saad kirjutada käsureale, saad panna ka skripti. Skriptid on süsteemiadministraatori põhitööriist korduvate tööde automatiseerimiseks: varundus, kasutajate loomine, logide analüüs, seire.
 
 > [!TIP]
-> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 20).
+> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 22).
 
 ### Kest: kes skripti käivitab
 
@@ -213,7 +213,7 @@ export PATH="$HOME/bin:$PATH"   # oma kataloog ette, vana loend alles
 | `~/.profile` (või `~/.bash_profile`) | sinu sisselogimine (ka graafiline) | `PATH` laiendamine |
 | `/etc/environment` | kõik kasutajad; ainult `NIMI=väärtus` read, ilma kesta süntaksita | `LANG=en_US.UTF-8` |
 | `/etc/profile.d/*.sh` | kõigi kasutajate sisselogimiskestad | asutuse ühised seaded |
-| systemd teenus: `Environment=`, `EnvironmentFile=` | ainult see teenus | moodul 11, punkt 11.11 |
+| systemd teenus: `Environment=`, `EnvironmentFile=` | ainult see teenus | moodul 11, punkt 11.5 |
 | crontab'i algus: `PATH=…`, `MAILTO=…` | selle kasutaja cron'i tööd | moodul 5, punkt 5.8 |
 
 Kesta seadistusfailidest (millal millist loetakse) on juttu punktis 6.1.

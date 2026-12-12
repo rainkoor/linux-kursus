@@ -81,6 +81,8 @@ Linux on **UNIX-i-laadne** operatsioonisüsteem: see järgib 1969. aastal loodud
 
 **Debian, Ubuntu ja AlmaLinux on Haapsalu Kutsehariduskeskuse Proxmoxi labori põhilised distrod ning kogu selle kursuse materjal on üles ehitatud nende kolme põhjal.** Iga laboritöö on kirjutatud ühe kindla distro jaoks ja teoorias on nende erinevused välja toodud lõikudes „Distrode erinevused“.
 
+Miks kolm, mitte üks? Töökohtades kasutatakse erinevaid distrosid: ühes ettevõttes on serverid Ubuntul, teises Red Hat Enterprise Linuxil (RHEL), sageli on kasutusel mõlemad. Kursuse lõpetaja peab saama hakkama mõlemaga. Kui näed sama asja mitmes süsteemis, saad ka paremini aru, mis on Linuxis ühine ja mis on konkreetse distro valik. Algul võib kolm distrot tunduda keeruline, kuid käsurea põhitõed on kõigis samad ja iga laboritöö kasutab korraga ainult üht. Põhjalikumalt: [kursuse kava](../kava.md#miks-kolm-distrot).
+
 <details>
 <summary>Loe lähemalt: distrode võrdlus</summary>
 
@@ -112,8 +114,8 @@ HKHK õppijal on laborimasinad Proxmoxis olemas. Iseõppija saab kasutada oma ar
 
 - **HKHK Proxmoxi labor** - õppija saab oma virtuaalmasinad (Debian, Ubuntu, AlmaLinux) ja need on kursuse laboritööde põhikeskkond. Masinate loomine, paigaldus ja võrguplaan on kirjeldatud lisas [Laborikeskkond ja paigaldus](../lisad/paigaldus.md).
 - **Oma arvuti virtuaalmasin** - VirtualBox, VMware Workstation, Hyper-V või macOS-is UTM. Sobib iseõppijale ja koduseks tööks.
-- **WSL** (*Windows Subsystem for Linux*) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): `wsl --install -d Debian` (või `Ubuntu`, `AlmaLinux-10`; valikud näitab `wsl --list --online`). WSL sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–4 ja 6, osaliselt 14 ja 19), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.
-- **Pilveserver** - väike virtuaalserver mõne teenusepakkuja juures. Arvesta, et see on kohe internetis ja vajab algusest peale turvalist seadistust (moodulid 7 ja 12).
+- **WSL** (*Windows Subsystem for Linux*) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): `wsl --install -d Debian` (või `Ubuntu`, `AlmaLinux-10`; valikud näitab `wsl --list --online`). WSL sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–4 ja 6, osaliselt 16 ja 22), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.
+- **Pilveserver** - väike virtuaalserver mõne teenusepakkuja juures. Arvesta, et see on kohe internetis ja vajab algusest peale turvalist seadistust (moodulid 7 ja 13).
 
 </details>
 
@@ -554,7 +556,7 @@ ip -br link            # võrguliidesed
 | Roll | Mis on kõige tähtsam |
 |---|---|
 | Kontoritöö tööjaam | 8 GiB mälu, SSD, toetatud graafika- ja WiFi-kiip |
-| Failiserver | ketaste maht ja töökindlus (RAID või ZFS, moodul 10), võrgukiirus |
+| Failiserver | ketaste maht ja töökindlus (RAID või ZFS, moodul 12), võrgukiirus |
 | Veebi- ja rakendusserver | mälu ja protsessorituumad vastavalt koormusele |
 | Andmebaasiserver | palju mälu ja kiire ketas (SSD/NVMe) |
 | Virtualiseerimisserver | palju mälu ja tuumi, protsessori virtualiseerimise tugi (VT-x/AMD-V), ECC-mälu |
@@ -568,8 +570,8 @@ Küsi alati kolm küsimust: **kui palju kasutajaid**, **kui palju andmeid** (ja 
 | **ISO-fail** USB-pulgal või virtuaalses CD-seadmes | käivita paigaldaja ja vasta küsimustele | üksik arvuti või VM; vt [paigalduslisa](../lisad/paigaldus.md) |
 | **Võrgupaigaldus** (*netinst*) | väike ISO, paketid laaditakse internetist | Debiani tavaline viis |
 | **Mall ja kloon** | valmis paigaldatud VM-ist tehakse koopiad | laborid ja virtualiseerimisplatvormid (HKHK Proxmox) |
-| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 20) |
-| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (valikmoodul 23) |
+| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 22) |
+| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (valikmoodul 25) |
 
 **Kujutisfail** on terve ketta või andmekandja sisu ühes failis:
 
@@ -579,7 +581,7 @@ Küsi alati kolm küsimust: **kui palju kasutajaid**, **kui palju andmeid** (ja 
 | `.img` | toorkujutis kettast või mälupulgast | Raspberry Pi, sardseadmed, USB-kujutised |
 | `.qcow2`, `.vmdk`, `.vhdx` | virtuaalmasina ketas | Proxmox/KVM, VMware, Hyper-V |
 
-Enne kasutamist **kontrolli allalaaditud faili kontrollsummat** - nii tead, et fail ei ole allalaadimisel rikutud ega kellegi poolt muudetud (lähemalt moodulis 12):
+Enne kasutamist **kontrolli allalaaditud faili kontrollsummat** - nii tead, et fail ei ole allalaadimisel rikutud ega kellegi poolt muudetud (lähemalt moodulis 13):
 
 ```bash
 sha256sum debian-13.1.0-amd64-netinst.iso      # võrdle distro kodulehel avaldatud väärtusega

@@ -421,7 +421,7 @@ sleep 6; systemctl status minuteenus      # systemd käivitas teenuse uuesti
 > [!NOTE]
 > **Programmi väljund läheb logisse.** Kõik, mida teenus kirjutab standardväljundisse või veaväljundisse, salvestab systemd journal'isse. Eraldi logifaili pole vaja.
 
-Sõltuvused, teenuse tüübid, mallid, pesa- ja teeüksused, kasutajateenused ning teenuste karastamine on põhjalikumalt [moodulis 11, punkt 11.11](../moodul-11-alglaadimine-kernel/index.md#1111-systemd-süvitsi).
+Sõltuvused, teenuse tüübid, mallid, pesa- ja teeüksused, kasutajateenused ning teenuste karastamine on põhjalikumalt [moodulis 11, punkt 11.5](../moodul-11-kernel-systemd/index.md#115-systemd-süvitsi).
 
 ## 5.7 Logid: journalctl
 
@@ -460,7 +460,7 @@ sudo mkdir -p /var/log/journal
 sudo systemctl restart systemd-journald
 ```
 
-Lisaks journal'ile kirjutab mõnes distros **rsyslog** logisid ka tavalistesse tekstifailidesse (`/var/log/messages`, `/var/log/syslog`). Logide haldusest räägime täpsemalt moodulis 12.
+Lisaks journal'ile kirjutab mõnes distros **rsyslog** logisid ka tavalistesse tekstifailidesse (`/var/log/messages`, `/var/log/syslog`). Logide haldusest räägime täpsemalt moodulis 13.
 
 ## 5.8 Ülesannete ajastamine
 
@@ -574,7 +574,7 @@ at -c 3                             # töö nr 3 sisu
 atrm 3                              # kustuta
 ```
 
-Väljund saadetakse kasutajale e-postiga (moodul 21). systemd alternatiiv: `sudo systemd-run --on-active=30min systemctl restart nginx`.
+Väljund saadetakse kasutajale e-postiga (moodul 23). systemd alternatiiv: `sudo systemd-run --on-active=30min systemctl restart nginx`.
 
 ## 5.10 Ressursipiirangud: ulimit ja systemd
 
@@ -623,7 +623,7 @@ systemd-cgtop                                                # ressursikasutus c
 sudo systemd-run --scope -p MemoryMax=200M -p CPUQuota=20% stress-ng --vm 1 --vm-bytes 500M   # piiratud ühekordne käsk
 ```
 
-Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid saab seada ka neile (`systemctl set-property user-1000.slice MemoryMax=2G`). Samal mehhanismil põhinevad konteinerite piirangud (moodul 14).
+Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid saab seada ka neile (`systemctl set-property user-1000.slice MemoryMax=2G`). Samal mehhanismil põhinevad konteinerite piirangud (moodul 16).
 
 ---
 
@@ -640,12 +640,12 @@ Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid s
 | SELinux mõjutab teenuseid | Ei (AppArmor) | Ei (AppArmor) | **Jah** - vt märkust allpool |
 
 > [!NOTE]
-> **AlmaLinux ja SELinux:** SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga `mv` kausta `/usr/local/bin` teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga `sudo restorecon -v /usr/local/bin/skript.sh`. SELinuxit käsitleme lähemalt moodulis 12.
+> **AlmaLinux ja SELinux:** SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga `mv` kausta `/usr/local/bin` teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga `sudo restorecon -v /usr/local/bin/skript.sh`. SELinuxit käsitleme lähemalt moodulis 14.
 
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Protsessid, signaalid, `ps`, `top`, `kill`, `nice`, esi- ja taustatööd ning `cron` töötavad FreeBSD-s samamoodi. Käsu `ps aux` võtmed ongi pärit BSD-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid **rc.d** ja üks seadistusfail `/etc/rc.conf` (vt moodul 30, punkt 30.6):
+Protsessid, signaalid, `ps`, `top`, `kill`, `nice`, esi- ja taustatööd ning `cron` töötavad FreeBSD-s samamoodi. Käsu `ps aux` võtmed ongi pärit BSD-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid **rc.d** ja üks seadistusfail `/etc/rc.conf` (vt moodul 32, punkt 32.6):
 
 | Linux (systemd) | FreeBSD (rc.d) |
 |---|---|

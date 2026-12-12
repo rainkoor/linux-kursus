@@ -1,0 +1,152 @@
+<!-- navigatsioon -->
+[← Laboritöö 14. SELinux, AppArmor ja audit](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
+<!-- /navigatsioon -->
+
+# Moodul 14. Enesekontroll
+
+Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev **Vastus** ja võrdle.
+
+## Küsimused
+
+**1.** Mis vahe on valikulisel (DAC) ja kohustuslikul (MAC) juurdepääsukontrollil?
+
+<details>
+<summary>Vastus</summary>
+
+DAC-is otsustab faili omanik, kes faili kasutada tohib, ja juurkasutajale piirangud ei kehti. MAC-is kehtib süsteemne poliitika, millest ei saa mööda ka juurkasutaja õigustes töötav programm.
+
+</details>
+
+**2.** Mis vahe on SELinuxi režiimidel enforcing, permissive ja disabled?
+
+<details>
+<summary>Vastus</summary>
+
+Enforcing - poliitika kehtib ja keelud blokeeritakse; permissive - keelud ainult logitakse; disabled - SELinux on välja lülitatud.
+
+</details>
+
+**3.** Fail on SELinuxiga süsteemis teisaldatud kodukataloogist veebikataloogi ja veebiserver annab vea `403`. Miks? Kuidas parandada?
+
+<details>
+<summary>Vastus</summary>
+
+`mv` säilitas faili SELinuxi konteksti (`user_home_t`), mida veebiserver (`httpd_t`) ei tohi lugeda. Parandus: `restorecon -v fail`.
+
+</details>
+
+**4.** Kuidas lubada veebiserveril kasutada mittestandardset kataloogi püsivalt?
+
+<details>
+<summary>Vastus</summary>
+
+`semanage fcontext -a -t httpd_sys_content_t "/kataloog(/.*)?"` ja seejärel `restorecon -Rv /kataloog`.
+
+</details>
+
+**5.** Kuidas leida, mida SELinux keelas?
+
+<details>
+<summary>Vastus</summary>
+
+`ausearch -m AVC -ts recent` (selgitusega `| audit2why`) või `journalctl -t setroubleshoot`.
+
+</details>
+
+**6.** Mille poolest erineb AppArmor SELinuxist?
+
+<details>
+<summary>Vastus</summary>
+
+SELinux kasutab märgiseid, mis on kõigil failidel, protsessidel ja portidel, ning hõlmab kogu süsteemi. AppArmor kasutab failiteede põhiseid profiile ja piirab ainult neid programme, millel on profiil. AppArmor on lihtsam, SELinux võimsam.
+
+</details>
+
+**7.** Mis vahe on AppArmori enforce- ja complain-režiimil?
+
+<details>
+<summary>Vastus</summary>
+
+Enforce-režiimis keelatud tegevused blokeeritakse ja logitakse, complain-režiimis ainult logitakse.
+
+</details>
+
+**8.** Mida teeb käsk `auditctl -w /etc/shadow -p wa -k shadow`? Kuidas sündmusi hiljem leida?
+
+<details>
+<summary>Vastus</summary>
+
+Jälgib faili `/etc/shadow` kirjutamist (`w`) ja atribuutide muutmist (`a`) ning märgib sündmused võtmega `shadow`. Sündmused leiab käsuga `ausearch -k shadow -i`.
+
+</details>
+
+**9.** Mis on SIEM ja mille poolest erineb see igas serveris eraldi töötavast fail2ban-ist ja `auditd`-st?
+
+<details>
+<summary>Vastus</summary>
+
+SIEM (nt Wazuh) kogub kõigi masinate logid ja sündmused ühte kohta, analüüsib neid reeglitega, seostab sündmusi eri masinatest ja annab häireid. Logid on alles ka siis, kui ründaja kohalikud logid kustutab; lisaks haavatavuste ja seadistuse kontroll.
+
+</details>
+
+**10.** Mis on Wazuhi automaatne reageerimine (*active response*) ja millist ohtu see endaga kaasa toob?
+
+<details>
+<summary>Vastus</summary>
+
+Server käivitab reegli peale agendis käsu, nt `firewall-drop` blokeerib ründaja IP mõneks ajaks. Oht: valepositiivne sündmus võib blokeerida administraatori või partneri - haldusvõrk tuleb lisada erandiks ja reaktsiooni enne testida.
+
+</details>
+
+## Praktilised miniülesanded
+
+**1.** (AlmaLinux) Leia, millised SELinuxi tõeväärtused on seotud Samba (`samba`) teenusega.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+getsebool -a | grep samba
+```
+
+</details>
+
+**2.** (AlmaLinux) Luba SSH-serveril SELinuxi poolt kuulata porti 2222.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo semanage port -a -t ssh_port_t -p tcp 2222
+```
+
+</details>
+
+**3.** (Kõik) Lisa püsiv auditireegel, mis jälgib kataloogi `/etc/ssh/` muutmist võtmega `ssh-seadistus`.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+echo "-w /etc/ssh/ -p wa -k ssh-seadistus" | sudo tee /etc/audit/rules.d/91-ssh.rules
+sudo augenrules --load
+```
+
+</details>
+
+**4.** (Ubuntu) Leia, millises režiimis on profiil `tcpdump` jaoks.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo aa-status | grep -A1 -i tcpdump
+```
+
+</details>
+
+<!-- navigatsioon -->
+---
+
+[← Laboritöö 14. SELinux, AppArmor ja audit](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN →](../moodul-15-vorgu-suvendus/index.md)
+<!-- /navigatsioon -->

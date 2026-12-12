@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laboritöö 9. Varundus ja taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
+[← Laboritöö 9. Varundus ja taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Alglaadimine ja süsteemi taastamine →](../moodul-10-alglaadimine/index.md)
 <!-- /navigatsioon -->
 
 # Moodul 9. Enesekontroll
@@ -177,5 +177,5 @@ sudo -E restic restore <eelviimase ID> --target /tmp/taaste --include /etc/nginx
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 9. Varundus ja taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Proovieksam: põhiosa →](../proovieksam-pohiosa.md)
+[← Laboritöö 9. Varundus ja taastamine](labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 10. Alglaadimine ja süsteemi taastamine →](../moodul-10-alglaadimine/index.md)
 <!-- /navigatsioon -->

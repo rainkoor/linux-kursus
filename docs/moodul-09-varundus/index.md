@@ -11,7 +11,7 @@
 
 Iga süsteemihaldur kaotab kunagi andmeid: ketas rikneb, keegi kustutab vale kataloogi, uuendus rikub seadistuse või lunavara krüpteerib serveri. Vahe on selles, kas see on ebameeldiv pärastlõuna või asutuse katastroof. Selles moodulis paneme kokku varem õpitu - `tar` (moodul 2), `rsync` ja SSH (moodul 7), skriptid (moodul 6), taimerid (moodul 5) ja kettad (moodul 8) - ning ehitame töökindla varunduse, mida oskame ka **taastada**.
 
-Teenuste (veebisait, andmebaas, DNS, failiserver) eripärad on süvendusosa moodulites 15-19 - igaühes on oma alalõik varunduse kohta.
+Teenuste (veebisait, andmebaas, DNS, failiserver) eripärad on süvendusosa moodulites 17-21 - igaühes on oma alalõik varunduse kohta.
 
 ## Õpiväljundid
 
@@ -46,7 +46,7 @@ Mooduli läbinud õppija:
 
 Varukoopia on **andmete eraldi koopia, mis on originaalist sõltumatu** ja millest saab taastada **varasema seisu**. Seetõttu ei ole varukoopia:
 
-- **RAID** (moodul 10) - kaitseb ketta rikke eest, kuid kustutamine ja krüpteerimine jõuavad kohe kõigile ketastele;
+- **RAID** (moodul 12) - kaitseb ketta rikke eest, kuid kustutamine ja krüpteerimine jõuavad kohe kõigile ketastele;
 - **hetktõmmis** (LVM, ZFS, VM-i *snapshot*) - väga kasulik kiireks tagasivõtuks, kuid asub **samas masinas** ja kaob koos sellega;
 - **sünkroonimine** (`rsync --delete`, pilvekaust) - kustutatud või rikutud fail kopeeritakse ka teise kohta;
 - **sama masina teine kataloog** - masina või ketta kaotusel kaovad mõlemad.
@@ -95,12 +95,12 @@ Väiksem RPO ja RTO maksavad rohkem (sagedasem varundus, rohkem salvestust, dubl
 | Seadistus | `/etc` | Väike, kuid selle taastamine käsitsi võtab tunde |
 | Kasutajate andmed | `/home` | |
 | Teenuste andmed | `/srv`, `/var/www`, `/opt` | Veebisaidid, failijagamised |
-| Andmebaasid | `mariadb-dump`, `pg_dump` | **Mitte** andmefailid otse töötava serveri alt (moodul 16) |
+| Andmebaasid | `mariadb-dump`, `pg_dump` | **Mitte** andmefailid otse töötava serveri alt (moodul 18) |
 | Ajastatud tööd | `crontab -l`, `/etc/systemd/system`, `/var/spool/cron` | |
 | Paigaldatud pakettide loend | `dpkg --get-selections`, `rpm -qa` | Süsteemi kiiremaks taastamiseks |
 | Võtmed ja sertifikaadid | `/root/ca`, `/etc/ssl/private`, `/etc/ssh` | Hoia krüpteeritult |
 
-**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 28) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 20).
+**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 30) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 22).
 
 ## 9.5 Täis-, juurdekasvu- ja diferentsiaalvarundus
 
@@ -245,7 +245,7 @@ journalctl -t varundus                       # skripti logi
 
 - `Persistent=true` - kui masin oli kell 02:30 väljas, tehakse varundus kohe pärast käivitust;
 - `Nice` ja `IOSchedulingClass=idle` - varundus ei aeglusta teenuseid;
-- `OnFailure=` käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis 21).
+- `OnFailure=` käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis 23).
 
 **Kontrolli varundust regulaarselt:** taimer, mis on pool aastat vaikselt vigadega töötanud, on halvem kui varunduse puudumine, sest see annab vale kindlustunde.
 
@@ -297,7 +297,7 @@ Taastamise kohta tuleb ette teada:
 
 1. **Mida** taastada: üks fail, kataloog, terve server?
 2. **Kust**: milline koopia (kuupäev) ja kus see asub?
-3. **Kuidas**: sammud, mida saab järgida ka keegi teine (moodul 19, käsiraamat);
+3. **Kuidas**: sammud, mida saab järgida ka keegi teine (moodul 21, käsiraamat);
 4. **Kui kaua** see võtab - kas mahub RTO sisse?
 
 Taastamise reeglid:
@@ -319,8 +319,8 @@ Taastamise reeglid:
 | `tar`, `rsync` | Lihtsad, igal pool olemas |
 | **restic** | Krüpteeritud, deduplitseeriv; sihtkohaks kataloog, SFTP, S3, Backblaze jt |
 | **borg** (BorgBackup) | Sarnane restic'uga, väga tõhus; vajab sihtmasinas samuti borg'i |
-| **Proxmox Backup Server** | Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul 28) |
-| LVM ja ZFS hetktõmmised | Järjepidev seis varundamise ajaks (moodulid 8, 10); ZFS `send/receive` teise masinasse |
+| **Proxmox Backup Server** | Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul 30) |
+| LVM ja ZFS hetktõmmised | Järjepidev seis varundamise ajaks (moodulid 8, 12); ZFS `send/receive` teise masinasse |
 | Bacula, Bareos, Veeam | Suurte asutuste tsentraalsed varunduslahendused |
 
 **Lunavara vastu:** varundusserver ei tohiks olla varundatavast masinast kirjutatav ega kustutatav. Võimalused: varundusserver tõmbab andmed ise (*pull*), `restic`-u *append-only* režiim (`rest-server --append-only`), muudetamatud hoidlad (S3 *Object Lock*), võrgust eraldatud kettad.
@@ -341,7 +341,7 @@ Varundustööriistad töötavad kõigis distrodes ühtemoodi; erinevus on peamis
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Varunduse põhimõtted (3-2-1, RPO/RTO, taastamise test) ei sõltu süsteemist. `tar` (FreeBSD-s bsdtar), `rsync` ja `restic` (`pkg install rsync restic`) töötavad samamoodi. FreeBSD-s on lisaks kaks ZFS-i võimalust (vt moodul 30, punkt 30.9):
+Varunduse põhimõtted (3-2-1, RPO/RTO, taastamise test) ei sõltu süsteemist. `tar` (FreeBSD-s bsdtar), `rsync` ja `restic` (`pkg install rsync restic`) töötavad samamoodi. FreeBSD-s on lisaks kaks ZFS-i võimalust (vt moodul 32, punkt 32.9):
 
 ```sh
 zfs snapshot -r zroot/usr/home@2026-11-10        # hetktõmmis kõigist kodukataloogidest
@@ -350,7 +350,7 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 ```
 
 - **ZFS-i hetktõmmis** on kohe olemas ega võta alguses ruumi. Samas masinas on see ikkagi ainult tagasivõtu võimalus, mitte varukoopia (punkt 9.1).
-- **`zfs send`** kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (`zfs send -i`). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid 10 ja 19).
+- **`zfs send`** kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (`zfs send -i`). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid 12 ja 21).
 - **Alglaadimiskeskkond** (`bectl`) on süsteemiketta kloon, kuhu saab ebaõnnestunud uuenduse järel tagasi minna. See ei asenda andmete varundust.
 
 </details>

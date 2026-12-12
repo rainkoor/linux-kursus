@@ -7,11 +7,11 @@
 | | |
 |---|---|
 | **Distro** | AlmaLinux |
-| **Kestus** | 2 × 90 minutit |
+| **Kestus** | 3 × 90 minutit |
 | **Vajalik** | AlmaLinuxi virtuaalmasin `sudo` õigusega kasutajaga, **kaks lisaketast** (soovitatavalt 5 GiB ja 3 GiB), ligipääs masina konsoolile |
-| **Eesmärk** | Harjutada partitsioneerimist, failisüsteeme, püsivat haakimist, saaleala ja LVM-i |
+| **Eesmärk** | Harjutada partitsioneerimist, failisüsteeme, püsivat haakimist, saaleala ja LVM-i; mõõta ketta kiirust, jälgida ketta tervist ja taastada partitsioonitabel |
 
-> **Aruanne:** vasta küsimustele **K1–K18**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
+> **Aruanne:** vasta küsimustele **K1–K23**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ### Lisaketaste lisamine
 
@@ -397,6 +397,100 @@ rm /var/tmp/salajane.img
 
 ---
 
+## 8. osa. Ketta kiirus
+
+**8.1** Mõõda `dd`-ga köite `lv_veeb` (haagitud `/srv/veeb`) kirjutamise kiirust kahel viisil ja seejärel lugemiskiirust (teooria punkt 8.11):
+
+```bash
+sudo dd if=/dev/zero of=/srv/veeb/test bs=1M count=512 oflag=dsync status=progress
+sudo dd if=/dev/zero of=/srv/veeb/test bs=1M count=512 conv=fdatasync status=progress
+sudo dd if=/srv/veeb/test of=/dev/null bs=1M
+sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
+sudo dd if=/srv/veeb/test of=/dev/null bs=1M
+sudo rm /srv/veeb/test
+```
+
+> **K19.** Pane tulemused tabelisse. Miks oli `oflag=dsync` kiirus väiksem? Miks erinesid kaks lugemise tulemust?
+
+**8.2** Paigalda `fio` ja mõõda 4 KiB juhuslikku lugemist-kirjutamist ning 1 MiB järjestikust kirjutamist (failiga `/srv/veeb/fio.test`, suurus 512M, kestus 30 s). Ava teises terminalis samal ajal `iostat -xz 2` (pakett `sysstat`).
+
+> **K20.** Mitu IOPS-i ja MB/s said kummagi testiga? Miks on 4 KiB juhusliku testi MB/s palju väiksem? Mida näitas `iostat` veerg `%util`?
+
+Kustuta testfail: `sudo rm /srv/veeb/fio.test`.
+
+---
+
+## 9. osa. Ketta tervis
+
+**9.1** Paigalda `smartmontools` ja uuri virtuaalset ketast:
+
+```bash
+sudo dnf install -y smartmontools
+sudo smartctl -i /dev/sda
+sudo smartctl -H /dev/sda
+```
+
+> **K21.** Mida `smartctl` virtuaalse ketta kohta näitas? Kus tuleks virtuaalmasinate puhul ketaste tervist jälgida? Kui sul on ligipääs mõnele füüsilisele Linuxi arvutile, vaata seal `smartctl -a` väljundist atribuute `Reallocated_Sector_Ct` ja `Power_On_Hours`.
+
+---
+
+## 10. osa. Partitsioonitabeli taastamine TestDiskiga
+
+Harjutame tõmmisfailiga, et päris kettaid mitte ohustada.
+
+**10.1** Loo tõmmisfail, sellele partitsioon, failisüsteem ja failid:
+
+```bash
+sudo dnf install testdisk                 # EPEL (moodul 4)
+truncate -s 300M /var/tmp/taaste.img
+sudo losetup -fP --show /var/tmp/taaste.img      # nt /dev/loop0
+sudo parted -s /dev/loop0 mklabel gpt mkpart andmed ext4 1MiB 100%
+sudo mkfs.ext4 -L TAASTE /dev/loop0p1
+sudo mkdir -p /mnt/taaste
+sudo mount /dev/loop0p1 /mnt/taaste
+echo "Väga olulised andmed" | sudo tee /mnt/taaste/oluline.txt
+sudo cp -r /etc/ssh /mnt/taaste/
+sudo umount /mnt/taaste
+```
+
+**10.2** „Õnnetus“: kustuta partitsioonitabel.
+
+```bash
+sudo wipefs -a /dev/loop0
+sudo losetup -d /dev/loop0
+sudo losetup -fP --show /var/tmp/taaste.img
+lsblk /dev/loop0
+```
+
+> **K22.** Kas `loop0p1` on alles? Kas andmed on kustutatud?
+
+**10.3** Taasta partitsioonitabel:
+
+```bash
+sudo testdisk /dev/loop0
+```
+
+Vali *Create* → ketas → *EFI GPT* → *Analyse* → *Quick Search*. Leitud partitsioonil vajuta **P** ja kontrolli, kas fail `oluline.txt` on näha (**q** - tagasi). Vali *Enter* → *Write* → kinnita **Y**.
+
+```bash
+sudo partprobe /dev/loop0
+lsblk -f /dev/loop0
+sudo mount /dev/loop0p1 /mnt/taaste
+cat /mnt/taaste/oluline.txt
+```
+
+> **K23.** Kas andmed taastusid? Milline oli taastatud partitsiooni algus ja nimi? Miks ei tohi kahjustatud kettale enne taastamist midagi kirjutada?
+
+**10.4** Koristamine:
+
+```bash
+sudo umount /mnt/taaste
+sudo losetup -d /dev/loop0
+rm /var/tmp/taaste.img
+```
+
+---
+
 ## Koristamine
 
 Kui õpetaja ei ole teisiti öelnud, jäta LVM-i seadistus alles. Iseõppija võib eemaldada:
@@ -443,6 +537,11 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 - **K16.** *(punkt 6.2)* Millal ruum vabanes - pärast `rm`-i või pärast protsessi lõpetamist? Miks?
 - **K17.** *(punkt 7.2)* Kas teksti leidus krüpteeritud seadmest? Milline krüpteerimisalgoritm ja mitu võtmepesa on kasutusel?
 - **K18.** *(punkt 7.3)* Miks on päise varukoopia oluline? Kus tohib seda hoida ja kus mitte?
+- **K19.** *(punkt 8.1)* Pane tulemused tabelisse. Miks oli `oflag=dsync` kiirus väiksem? Miks erinesid kaks lugemise tulemust?
+- **K20.** *(punkt 8.2)* Mitu IOPS-i ja MB/s said kummagi testiga? Miks on 4 KiB juhusliku testi MB/s palju väiksem? Mida näitas `iostat` veerg `%util`?
+- **K21.** *(punkt 9.1)* Mida `smartctl` virtuaalse ketta kohta näitas? Kus tuleks virtuaalmasinate puhul ketaste tervist jälgida? Kui sul on ligipääs mõnele füüsilisele Linuxi arvutile, vaata seal `smartctl -a` väljundist atribuute `Reallocated_Sector_Ct` ja `Power_On_Hours`.
+- **K22.** *(punkt 10.2)* Kas `loop0p1` on alles? Kas andmed on kustutatud?
+- **K23.** *(punkt 10.3)* Kas andmed taastusid? Milline oli taastatud partitsiooni algus ja nimi? Miks ei tohi kahjustatud kettale enne taastamist midagi kirjutada?
 <!-- /kysimused -->
 
 ---
