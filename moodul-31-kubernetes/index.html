@@ -1914,6 +1914,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3410,7 +3438,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3426,7 +3454,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3439,7 +3467,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3467,7 +3495,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3495,7 +3523,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -3707,7 +3735,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -3950,7 +3978,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -3966,7 +3994,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -3979,7 +4007,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4007,7 +4035,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4035,7 +4063,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -6199,7 +6227,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Deklaratiivne haldus.</strong> Kubernetesele ei öelda „käivita konteiner“, vaid kirjeldatakse YAML-failis (<strong>manifest</strong>), milline olek peab olema: „rakendus <code>kool</code>, pilt <code>nginx:1.27-alpine</code>, 3 koopiat“. Kontrollerid jälgivad olekut pidevalt ja parandavad kõrvalekalded: kui pod kustub, luuakse uus; kui sõlm kaob, käivitatakse podid mujal. Sama põhimõte on Ansible'il (moodul 22) - kirjeldad olekut, mitte samme.</p>
+<p><strong>Deklaratiivne haldus.</strong> Kubernetesele ei öelda „käivita konteiner“, vaid kirjeldatakse YAML-failis (<strong>manifest</strong>), milline olek peab olema: „rakendus <code>kool</code>, pilt <code>nginx:1.27-alpine</code>, 3 koopiat“. Kontrollerid jälgivad olekut pidevalt ja parandavad kõrvalekalded: kui pod kustub, luuakse uus; kui sõlm kaob, käivitatakse podid mujal. Sama põhimõte on Ansible'il (moodul 25) - kirjeldad olekut, mitte samme.</p>
 <h3 id="põhiobjektid">Põhiobjektid<a class="headerlink" href="#põhiobjektid" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6667,7 +6695,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
-<p><strong>Secret ei ole krüpteeritud</strong> - väärtus on ainult base64-kodeeritud ja seda näeb igaüks, kellel on õigus Secret'eid lugeda. Kaitse tuleb õigustest (RBAC) ja andmebaasi krüpteerimisest (k3s: <code>secrets-encryption: true</code>). Secret'eid <strong>ei panda Giti</strong> avatekstina - selleks on vahendid nagu Sealed Secrets, SOPS või External Secrets (sarnaselt Ansible Vaultiga, moodul 22).</p>
+<p><strong>Secret ei ole krüpteeritud</strong> - väärtus on ainult base64-kodeeritud ja seda näeb igaüks, kellel on õigus Secret'eid lugeda. Kaitse tuleb õigustest (RBAC) ja andmebaasi krüpteerimisest (k3s: <code>secrets-encryption: true</code>). Secret'eid <strong>ei panda Giti</strong> avatekstina - selleks on vahendid nagu Sealed Secrets, SOPS või External Secrets (sarnaselt Ansible Vaultiga, moodul 25).</p>
 </div>
 <h2 id="318-väljast-ligipääs-ingress-ja-tls">31.8 Väljast ligipääs: Ingress ja TLS<a class="headerlink" href="#318-väljast-ligipääs-ingress-ja-tls" title="Permanent link">&para;</a></h2>
 <p><strong>Ingress</strong> kirjeldab, milline nimi ja tee suunatakse millisele teenusele. Seda täidab <strong>Ingressi kontroller</strong> - k3s-is Traefik (moodul 17), mis kuulab kõigil sõlmedel porte 80 ja 443.</p>
@@ -6751,7 +6779,7 @@ kubectl<span class="w"> </span>get<span class="w"> </span>secret<span class="w">
 <td>rikkekindel, Rancheri projekt, sobib k3s-iga</td>
 </tr>
 <tr>
-<td>Ceph (Rook), iSCSI (moodul 25)</td>
+<td>Ceph (Rook), iSCSI (moodul 22)</td>
 <td>välises või klastrisiseses salvestuses</td>
 <td>suuremad paigaldused</td>
 </tr>
@@ -6873,7 +6901,7 @@ kubectl<span class="w"> </span>uncordon<span class="w"> </span>k3s2
 <li>konteinerite logid kogutakse tsentraalselt nt Grafana Loki või Wazuhiga (moodul 14).</li>
 </ul>
 <h3 id="gitops">GitOps<a class="headerlink" href="#gitops" title="Permanent link">&para;</a></h3>
-<p><strong>GitOps</strong> tähendab, et klastri soovitud olek on <strong>Gitis</strong> ja klastris töötav kontroller (<strong>Argo CD</strong> või <strong>Flux</strong>) rakendab iga muudatuse automaatselt. Rakenduse uuendamiseks tehakse sissekanne Giti (moodul 6), mitte <code>kubectl</code>-käsk; Git on muudatuste logi ja tagasivõtt on <code>git revert</code>. See on infrastruktuuri koodina (moodul 22) põhimõte Kubernetese maailmas.</p>
+<p><strong>GitOps</strong> tähendab, et klastri soovitud olek on <strong>Gitis</strong> ja klastris töötav kontroller (<strong>Argo CD</strong> või <strong>Flux</strong>) rakendab iga muudatuse automaatselt. Rakenduse uuendamiseks tehakse sissekanne Giti (moodul 6), mitte <code>kubectl</code>-käsk; Git on muudatuste logi ja tagasivõtt on <code>git revert</code>. See on infrastruktuuri koodina (moodul 25) põhimõte Kubernetese maailmas.</p>
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

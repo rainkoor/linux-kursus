@@ -1987,6 +1987,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3483,7 +3511,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3499,7 +3527,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3512,7 +3540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3540,7 +3568,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3568,7 +3596,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -3780,7 +3808,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -4021,7 +4049,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -4037,7 +4065,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -4050,7 +4078,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4078,7 +4106,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4106,7 +4134,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -5504,17 +5532,12 @@
 <summary>Vastus</summary>
 <p><code>lscpu</code> (protsessor), <code>free -h</code> (mälu), <code>lsblk</code> ja <code>df -h</code> (kettad ja vaba ruum).</p>
 </details>
-<p><strong>17.</strong> Miks ei piisa riistvara valimisel distro miinimumnõuete vaatamisest?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Miinimumnõuded ütlevad ainult, et süsteem käivitub. Tegelik vajadus sõltub masina rollist: kasutajate arvust, andmete mahust ja kasvust, teenustest ning sellest, kui kaua tohib masin maas olla.</p>
-</details>
-<p><strong>18.</strong> Mille poolest erinevad vastastikune (GPL) ja lubav (MIT, BSD, Apache) litsents?</p>
+<p><strong>17.</strong> Mille poolest erinevad vastastikune (GPL) ja lubav (MIT, BSD, Apache) litsents?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>GPL nõuab, et muudetud versiooni levitamisel avaldatakse ka lähtekood sama litsentsiga. Lubav litsents lubab koodi kasutada ka kinnises tootes, kui autoriõiguse märge säilib.</p>
 </details>
-<p><strong>19.</strong> Mis vahe on failidel <code>.iso</code>, <code>.img</code> ja <code>.qcow2</code>? Miks kontrollitakse allalaaditud kujutise kontrollsummat?</p>
+<p><strong>18.</strong> Mis vahe on failidel <code>.iso</code>, <code>.img</code> ja <code>.qcow2</code>? Miks kontrollitakse allalaaditud kujutise kontrollsummat?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>.iso</code> on CD/DVD kujutis (paigaldusmeedia), <code>.img</code> ketta või mälupulga toorkujutis, <code>.qcow2</code> virtuaalmasina ketas (KVM/Proxmox). Kontrollsumma (<code>sha256sum</code>) näitab, et fail ei ole allalaadimisel rikutud ega muudetud.</p>

@@ -1914,6 +1914,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3410,7 +3438,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3426,7 +3454,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3439,7 +3467,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3467,7 +3495,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3495,7 +3523,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -3707,7 +3735,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -3950,7 +3978,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -3966,7 +3994,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -3979,7 +4007,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4007,7 +4035,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4035,7 +4063,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -6425,7 +6453,7 @@ apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&a
 <td>jagatud kõigile sõlmedele</td>
 </tr>
 <tr>
-<td>iSCSI (moodul 25), Ceph</td>
+<td>iSCSI (moodul 22), Ceph</td>
 <td>kettad</td>
 <td>jagatud salvestus klastrile</td>
 </tr>
@@ -6592,7 +6620,7 @@ proxmox-backup-client<span class="w"> </span>snapshot<span class="w"> </span>lis
 <!-- PILT: ../pildid/m30-pbs-andmehoidla.png | PBS-i andmehoidla *Summary* koos deduplitseerimisteguriga -->
 
 <h3 id="cloud-init-mall">Cloud-init mall<a class="headerlink" href="#cloud-init-mall" title="Permanent link">&para;</a></h3>
-<p>Distrode pilvetõmmistes on cloud-init (moodul 22, punkt 22.5) juba sees. Neist tehtud malli kloonid saavad esimesel käivitusel nime, IP-aadressi, kasutaja ja SSH-võtme Proxmoxi seadetest - ilma paigaldajata ja mõne sekundiga.</p>
+<p>Distrode pilvetõmmistes on cloud-init (moodul 25, punkt 25.5) juba sees. Neist tehtud malli kloonid saavad esimesel käivitusel nime, IP-aadressi, kasutaja ja SSH-võtme Proxmoxi seadetest - ilma paigaldajata ja mõne sekundiga.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Proxmoxi sõlmes juurkasutajana</span>
 wget<span class="w"> </span>https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2
 qm<span class="w"> </span>create<span class="w"> </span><span class="m">9000</span><span class="w"> </span>--name<span class="w"> </span>debian13-mall<span class="w"> </span>--memory<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--cores<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="se">\</span>
@@ -6608,7 +6636,7 @@ qm<span class="w"> </span><span class="nb">set</span><span class="w"> </span><sp
 qm<span class="w"> </span>resize<span class="w"> </span><span class="m">201</span><span class="w"> </span>scsi0<span class="w"> </span>20G
 qm<span class="w"> </span>start<span class="w"> </span><span class="m">201</span>
 </code></pre></div>
-<p>Pilvetõmmise ketas on väike (ca 3 GiB) - suurenda seda kloonimisel (<code>qm resize</code>), cloud-init laiendab failisüsteemi ise. Veebiliideses on samad seaded VM-i vahekaardil <em>Cloud-Init</em>. Sama malli kasutavad ka OpenTofu ja Ansible'i <code>proxmox_kvm</code> (moodul 22).</p>
+<p>Pilvetõmmise ketas on väike (ca 3 GiB) - suurenda seda kloonimisel (<code>qm resize</code>), cloud-init laiendab failisüsteemi ise. Veebiliideses on samad seaded VM-i vahekaardil <em>Cloud-Init</em>. Sama malli kasutavad ka OpenTofu ja Ansible'i <code>proxmox_kvm</code> (moodul 25).</p>
 <!-- PILT: ../pildid/m30-cloud-init.png | VM-i vahekaart *Cloud-Init* (kasutaja, SSH-võti, IP) -->
 
 <h3 id="võrk-sillad-vlan-id-ja-nat">Võrk: sillad, VLAN-id ja NAT<a class="headerlink" href="#võrk-sillad-vlan-id-ja-nat" title="Permanent link">&para;</a></h3>
@@ -6648,7 +6676,7 @@ iface vmbr0.20 inet static
 <li>Automatiseerimiseks loo API-võti (<em>API Token</em>), mitte ära kasuta <code>root</code>-i parooli skriptides.</li>
 </ul>
 <h3 id="api-ja-skriptid">API ja skriptid<a class="headerlink" href="#api-ja-skriptid" title="Permanent link">&para;</a></h3>
-<p>Kõik, mida veebiliides teeb, käib <strong>REST API</strong> kaudu (<code>https://&lt;sõlm&gt;:8006/api2/json/…</code>) - seda saab kasutada ka skriptides (moodul 6), Ansible'is ja OpenTofus (moodul 22). Sõlmes endas on API käsurea klient <code>pvesh</code>:</p>
+<p>Kõik, mida veebiliides teeb, käib <strong>REST API</strong> kaudu (<code>https://&lt;sõlm&gt;:8006/api2/json/…</code>) - seda saab kasutada ka skriptides (moodul 6), Ansible'is ja OpenTofus (moodul 25). Sõlmes endas on API käsurea klient <code>pvesh</code>:</p>
 <div class="highlight"><pre><span></span><code>pvesh<span class="w"> </span>get<span class="w"> </span>/cluster/resources<span class="w"> </span>--type<span class="w"> </span>vm<span class="w"> </span>--output-format<span class="w"> </span>json-pretty
 pvesh<span class="w"> </span>get<span class="w"> </span>/nodes/pve1/qemu/101/status/current
 </code></pre></div>

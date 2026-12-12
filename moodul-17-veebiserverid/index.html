@@ -1914,6 +1914,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3771,7 +3799,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3787,7 +3815,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3800,7 +3828,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3828,7 +3856,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3856,7 +3884,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -4068,7 +4096,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -4309,7 +4337,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -4325,7 +4353,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -4338,7 +4366,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4366,7 +4394,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4394,7 +4422,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -5998,7 +6026,7 @@
 
 
 <h1 id="moodul-17-veebiserverid">Moodul 17. Veebiserverid<a class="headerlink" href="#moodul-17-veebiserverid" title="Permanent link">&para;</a></h1>
-<p><strong>Maht:</strong> 10 tundi · <strong>Laboritöö:</strong> Debian, AlmaLinux, Ubuntu · <strong>Eeldused:</strong> moodulid 1–8, 13–16</p>
+<p><strong>Maht:</strong> 11 tundi (9 kontakttundi + 2 h iseseisvat tööd) · <strong>Laboritöö:</strong> Debian, AlmaLinux, Ubuntu · <strong>Eeldused:</strong> moodulid 1–8, 13–16</p>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
 <p><strong>Süsteemihalduri vaade veebiserveritele.</strong> See moodul õpetab veebiserverit paigaldama, seadistama ja hoidma nii, nagu Linuxi serveri haldur seda vajab: nginx ja Apache saidid, HTTPS ja sertifikaadid, koormuse jaotus ja varundus. Eesmärk on töötav ja turvaline veebiserver laboris - mitte veebirakenduste arendus ega suurte veebiplatvormide täielik valdamine.</p>
@@ -6750,7 +6778,7 @@ journalctl<span class="w"> </span>-u<span class="w"> </span>keepalived<span clas
 </tr>
 <tr>
 <td><strong>Seadistuse sünkroon</strong></td>
-<td>keepalived ei kopeeri HAProxy seadistust - mõlemas masinas peab see olema sama (sobib hästi Ansible'iga, moodul 22)</td>
+<td>keepalived ei kopeeri HAProxy seadistust - mõlemas masinas peab see olema sama (sobib hästi Ansible'iga, moodul 25)</td>
 </tr>
 <tr>
 <td><strong>Lõhestunud aju</strong> (<em>split brain</em>)</td>

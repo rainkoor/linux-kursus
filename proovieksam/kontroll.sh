@@ -93,12 +93,18 @@ kontroll 2 "Journal on püsiv (/var/log/journal olemas)" test -d /var/log/journa
 
 pealkiri "7. Ajastamine ja kernel"
 kontroll 3 "systemd taimer varunda-etc.timer on lubatud ja aktiivne" lubatud_ja_aktiivne varunda-etc.timer
-kontroll 2 "Kerneli parameeter vm.swappiness = 10 püsivalt (/etc/sysctl.d/)" \
-    bash -c "sysctl -n vm.swappiness | grep -qx 10 && grep -rqs 'vm.swappiness *= *10' /etc/sysctl.d/"
+kontroll 2 "Kerneli parameeter net.ipv4.ip_forward = 1 püsivalt (/etc/sysctl.d/)" \
+    bash -c "sysctl -n net.ipv4.ip_forward | grep -qx 1 && grep -rqsE '^\s*net\.ipv4\.ip_forward\s*=\s*1' /etc/sysctl.d/"
 
 pealkiri "8. Konteiner"
 kontroll 3 "Quadlet-teenus 'eksamiveeb' töötab ja vastab pordil 8080" \
     bash -c "systemctl is-active eksamiveeb.service && curl -s http://localhost:8080/ >/dev/null"
+
+pealkiri "9. Failijagamine"
+kontroll 2 "NFS-server töötab ja jagab /srv/nfs/eksam aadressile 127.0.0.1" \
+    bash -c "systemctl is-enabled nfs-server && systemctl is-active nfs-server && exportfs -v | grep -A1 '^/srv/nfs/eksam' | grep -q '127.0.0.1'"
+kontroll 2 "Jagamine on haagitud kataloogi /mnt/eksam ja fstab-reas on nofail või automount" \
+    bash -c "findmnt -t nfs,nfs4 /mnt/eksam && grep -E '^[^#].*[[:space:]]/mnt/eksam[[:space:]]+nfs4?[[:space:]]' /etc/fstab | grep -Eq 'nofail|x-systemd.automount'"
 
 printf '\nKokku: %d / %d punkti (%d%%)\n' "$punkte" "$kokku" $(( punkte * 100 / kokku ))
 if (( punkte * 100 / kokku >= 70 )); then

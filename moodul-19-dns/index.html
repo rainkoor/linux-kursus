@@ -1914,6 +1914,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3738,7 +3766,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3754,7 +3782,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3767,7 +3795,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3795,7 +3823,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3823,7 +3851,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -4035,7 +4063,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -4276,7 +4304,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -4292,7 +4320,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -4305,7 +4333,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4333,7 +4361,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4361,7 +4389,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -5932,7 +5960,7 @@
 
 
 <h1 id="moodul-19-dns-ja-nimelahendus">Moodul 19. DNS ja nimelahendus<a class="headerlink" href="#moodul-19-dns-ja-nimelahendus" title="Permanent link">&para;</a></h1>
-<p><strong>Maht:</strong> 8 tundi · <strong>Laboritöö:</strong> Debian (19), Ubuntu (19B) · <strong>Eeldused:</strong> moodulid 1–18 (eriti 7 ja 16)</p>
+<p><strong>Maht:</strong> 7 tundi (kontakttunnid) · <strong>Laboritöö:</strong> Debian (19), Ubuntu (19B) · <strong>Eeldused:</strong> moodulid 1–18 (eriti 7 ja 16)</p>
 <p>Iga võrguteenus algab nimest: veebisait, e-post, failiserver, Active Directory ja Kubernetes vajavad töötavat DNS-i. Kui DNS ei tööta, „ei tööta internet“, kuigi võrk on korras. Moodulis 7 kasutasid DNS-i kliendina. Selles moodulis vaatame, kuidas nimelahendus Linuxis ja DNS tervikuna töötab, ning seadistame oma DNS-serverid: primaar- ja sekundaarserveri, pöördtsooni ning kergemad alternatiivid.</p>
 <h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
 <p>Mooduli läbinud õppija:</p>
@@ -6407,7 +6435,7 @@ lab.example {
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./zones:/etc/coredns/zones:ro</span>
 <span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
 </code></pre></div>
-<p><strong>Näide päriselust: HKHK Proxmoxi labori DNS.</strong> Kooli laboris teenindavad sisevõrgu tsooni kaks CoreDNS-serverit (<code>ns1</code> ja <code>ns2</code>), mis töötavad Dockeris Compose'iga. Mõlemal on identne tsoonifail ja kogu seadistus (<code>Corefile</code> ja tsoonid, ka pöördtsoonid) on <strong>Giti hoidlas</strong>. Kumbki server tõmbab ajastatud tööga iga paari minuti järel hoidlast muudatused (<code>git pull</code>). Kirje lisamiseks muudetakse tsoonifaili ja suurendatakse seerianumbrit Gitis. Mõne minuti pärast on muudatus mõlemas serveris ja ajalugu näitab, kes ja millal kirjet muutis. See on lihtne <strong>infrastruktuur koodina</strong> (moodul 22) - ilma eraldi primaar-sekundaar-replikatsioonita.</p>
+<p><strong>Näide päriselust: HKHK Proxmoxi labori DNS.</strong> Kooli laboris teenindavad sisevõrgu tsooni kaks CoreDNS-serverit (<code>ns1</code> ja <code>ns2</code>), mis töötavad Dockeris Compose'iga. Mõlemal on identne tsoonifail ja kogu seadistus (<code>Corefile</code> ja tsoonid, ka pöördtsoonid) on <strong>Giti hoidlas</strong>. Kumbki server tõmbab ajastatud tööga iga paari minuti järel hoidlast muudatused (<code>git pull</code>). Kirje lisamiseks muudetakse tsoonifaili ja suurendatakse seerianumbrit Gitis. Mõne minuti pärast on muudatus mõlemas serveris ja ajalugu näitab, kes ja millal kirjet muutis. See on lihtne <strong>infrastruktuur koodina</strong> (moodul 25) - ilma eraldi primaar-sekundaar-replikatsioonita.</p>
 <h3 id="pi-hole">Pi-hole<a class="headerlink" href="#pi-hole" title="Permanent link">&para;</a></h3>
 <p><strong>Pi-hole</strong> on DNS-server (põhineb dnsmasq-il, töötab teenusena <code>pihole-FTL</code>), mis vastab reklaami-, jälitus- ja pahavaradomeenide päringutele tühja vastusega. Kui võrgu masinad kasutavad DNS-serverina Pi-hole'i, blokeeritakse need domeenid kõigis seadmetes - ka nutitelerites ja telefonides, kuhu reklaamiblokeerijat paigaldada ei saa. Lisaks on veebiliides, kus näeb päringute logi ja statistikat.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Ära käivita võõrast skripti pimesi (curl ... | bash) - laadi alla, loe läbi, siis käivita</span>

@@ -2519,6 +2519,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4015,7 +4043,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -4031,7 +4059,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -4044,7 +4072,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -4072,7 +4100,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -4100,7 +4128,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -4312,7 +4340,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -4553,7 +4581,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -4569,7 +4597,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -4582,7 +4610,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4610,7 +4638,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4638,7 +4666,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -6486,7 +6514,7 @@
 
 
 <h1 id="moodul-6-bashi-skriptimine-ja-git">Moodul 6. Bashi skriptimine ja Git<a class="headerlink" href="#moodul-6-bashi-skriptimine-ja-git" title="Permanent link">&para;</a></h1>
-<p><strong>Maht:</strong> 16 tundi · <strong>Laboritöö:</strong> Debian · <strong>Eeldused:</strong> moodulid 1–5</p>
+<p><strong>Maht:</strong> 14 tundi (12 kontakttundi + 2 h iseseisvat tööd) · <strong>Laboritöö:</strong> Debian · <strong>Eeldused:</strong> moodulid 1–5</p>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
 <p><strong>Süsteemihalduri vaade skriptimisele.</strong> See moodul õpetab Bashi skriptimist nii palju, kui süsteemihaldur igapäevatöös vajab: korduvate tegevuste automatiseerimine, töökindlad hooldus- ja varundusskriptid, nende ajastamine ning skriptide ja seadistusfailide hoidmine Gitis. Eesmärk on kirjutada lühikesi praktilisi skripte ja lugeda teiste omi - mitte programmeerimise ega skriptimise täielik valdamine.</p>
@@ -6519,7 +6547,7 @@
 <p><strong>Skript</strong> on tekstifail, mis sisaldab kesta käske, mida täidetakse järjest. Kõik, mida saad kirjutada käsureale, saad panna ka skripti. Skriptid on süsteemiadministraatori põhitööriist korduvate tööde automatiseerimiseks: varundus, kasutajate loomine, logide analüüs, seire.</p>
 <div class="admonition tip">
 <p class="admonition-title">Näpunäide</p>
-<p><strong>Millal skript, millal midagi muud?</strong> Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 22).</p>
+<p><strong>Millal skript, millal midagi muud?</strong> Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 25).</p>
 </div>
 <h3 id="kest-kes-skripti-käivitab">Kest: kes skripti käivitab<a class="headerlink" href="#kest-kes-skripti-käivitab" title="Permanent link">&para;</a></h3>
 <p><strong>Kest</strong> (<em>shell</em>) on programm, mis loeb sinu käske ja käivitab need - nii käsureal kui ka skriptis. Kestasid on mitu. Igal kasutajal on oma <strong>sisselogimiskest</strong> (failis <code>/etc/passwd</code> viimane väli), mille ta saab ise valida.</p>

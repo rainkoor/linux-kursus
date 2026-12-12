@@ -14,7 +14,7 @@
         <link rel="prev" href="../labor/">
       
       
-        <link rel="next" href="../../moodul-22-automatiseerimine/">
+        <link rel="next" href="../../moodul-22-pxe-iscsi/">
       
       
         
@@ -1914,6 +1914,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lopuprojekt-pohiosa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: põhiosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3483,7 +3511,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
     
@@ -3499,7 +3527,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 22. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
   
 
           </label>
@@ -3512,7 +3540,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/" class="md-nav__link">
         
   
   
@@ -3540,7 +3568,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/labor/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/labor/" class="md-nav__link">
         
   
   
@@ -3568,7 +3596,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-22-automatiseerimine/enesekontroll/" class="md-nav__link">
+      <a href="../../moodul-22-pxe-iscsi/enesekontroll/" class="md-nav__link">
         
   
   
@@ -3780,7 +3808,7 @@
   <span class="md-ellipsis">
     
   
-    Lõpuprojekt
+    Lõpuprojekt: süvendusosa
   
 
     
@@ -4021,7 +4049,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
     
@@ -4037,7 +4065,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 25. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
   
 
           </label>
@@ -4050,7 +4078,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/" class="md-nav__link">
         
   
   
@@ -4078,7 +4106,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/labor/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/labor/" class="md-nav__link">
         
   
   
@@ -4106,7 +4134,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../moodul-25-pxe-iscsi/enesekontroll/" class="md-nav__link">
+      <a href="../../moodul-25-automatiseerimine/enesekontroll/" class="md-nav__link">
         
   
   
@@ -5489,6 +5517,21 @@
 <summary>Vastus</summary>
 <p>Printer ja draiver seadistatakse ühes kohas, kliendid saavad valmis järjekorra, haldur näeb ja tühistab töid keskselt, logidest on näha, kes kui palju printis, ja ligipääsu saab piirata.</p>
 </details>
+<p><strong>14.</strong> Kuidas haagid Linuxi kliendis Samba jagamise püsivalt nii, et parool ei ole failis <code>/etc/fstab</code>? Kelle omanduses paistavad failid kliendis?</p>
+<details class="success">
+<summary>Vastus</summary>
+<p>Paroolifail (nt <code>/etc/samba/mari.cred</code> õigustega <code>600</code>, read <code>username=</code>, <code>password=</code>, <code>domain=</code>) ja fstab-rida <code>//server/jagatud /mnt/smb cifs credentials=/etc/samba/mari.cred,uid=mari,gid=mari,_netdev,nofail 0 0</code>. Kliendis paistavad failid valikutes <code>uid=</code> ja <code>gid=</code> määratud kasutaja omandis; serveris kuuluvad need Samba kasutajale, kellena ühenduti.</p>
+</details>
+<p><strong>15.</strong> Mida tähendavad NFS-i haakimisvalikud <code>hard</code>, <code>_netdev</code> ja <code>nofail</code>?</p>
+<details class="success">
+<summary>Vastus</summary>
+<p><code>hard</code> (vaikimisi): kui server kaob, ootavad programmid, kuni see tagasi tuleb - andmed ei rikne, kuid programm võib „hanguda“. <code>_netdev</code>: failisüsteem vajab võrku, systemd haagib selle pärast võrgu tulekut. <code>nofail</code>: kui jagamist ei saa haakida, jätkub alglaadimine ilma selleta.</p>
+</details>
+<p><strong>16.</strong> Millal kasutaksid Windowsis NFS-klienti ja millised on selle piirangud?</p>
+<details class="success">
+<summary>Vastus</summary>
+<p>Kui Windowsi masin peab kasutama olemasolevat NFS-salvestust (NAS, Linuxi server), kuhu Sambat lisada ei saa. Piirangud: ainult Windowsi Pro/Enterprise/Education, ainult NFSv3 (vajab ka <code>rpcbind</code>-i ja <code>mountd</code> porte), Windowsi kasutajatel pole UID-d - tavaliselt kasutatakse serveris <code>all_squash</code> ja <code>anonuid</code> või registris <code>AnonymousUid</code>/<code>AnonymousGid</code>. Segakeskkonnas on Samba enamasti parem valik.</p>
+</details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> Kirjuta <code>/etc/exports</code> rida, mis jagab kataloogi <code>/srv/iso</code> kogu võrgule <code>10.0.0.0/8</code> ainult lugemiseks.</p>
 <details class="success">
@@ -5584,7 +5627,7 @@ lp<span class="w"> </span>-d<span class="w"> </span>kontor<span class="w"> </spa
         
         
           
-          <a href="../../moodul-22-automatiseerimine/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Teooria">
+          <a href="../../moodul-22-pxe-iscsi/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Teooria">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Järgmine
