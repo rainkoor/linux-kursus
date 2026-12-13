@@ -47,8 +47,8 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.49ea35f2.css">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
@@ -2369,6 +2369,18 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <li>Kirjuta skript <code>seire</code>, mis kontrollib ketta täituvust, mälu ja koormust ning kirjutab hoiatuse, kui mõni ületab skripti alguses määratud piiri. Kasuta väljumiskoode: 0 - kõik korras, 1 - hoiatus, 2 - kriitiline.</li>
 <li>Muuda <code>logianalyys</code> nii, et logifaili võib anda ka torust: <code>cat juurdepaas.log | logianalyys kokku -</code>.</li>
 <li><strong>Teised kestad:</strong> paigalda <code>zsh</code> ja <code>fish</code> ning proovi neid käsuga <code>zsh</code> ja <code>fish</code> (ilma sisselogimiskesta muutmata). Kas <code>for i in {1..3}; do echo $i; done</code> ja <code>x=5; echo $x</code> töötavad mõlemas? Mis on <code>fish</code>-i vaste? Käivita mõlemast oma skript <code>~/bin/varunda</code> - miks see töötab? Kui tahad, muuda oma sisselogimiskest <code>chsh</code>-ga ja kontrolli uues SSH-seansis <code>echo $SHELL</code> ning <code>ps -p $$</code>.</li>
+<li>
+<p><strong>AI-vastuse kontroll.</strong> Küsisid vestlusrobotilt skripti kodukataloogide varundamiseks ja said vastuse:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Varundab kõik kodukataloogid</span>
+<span class="k">for</span><span class="w"> </span>kasutaja<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>ls<span class="w"> </span>/home<span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>tar<span class="w"> </span>-czf<span class="w"> </span>/varu/<span class="nv">$kasutaja</span>.tar.gz<span class="w"> </span>/home/<span class="nv">$kasutaja</span>
+<span class="k">done</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>/varu/*.tar.gz.old
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Varundus õnnestus!"</span>
+</code></pre></div>
+<p>Ära käivita seda. Leia vähemalt neli probleemi (vihje: jutumärgid, mis juhtub eilse varukoopiaga, mis juhtub vea korral, kas kataloog <code>/varu</code> on olemas, mida ütleb ShellCheck), kirjuta parandatud versioon ja kontrolli see <code>shellcheck</code>-iga. Mida see ütleb AI vastuste kohta üldiselt (moodul <a href="../../moodul-01-sissejuhatus/">1</a>, „Tehisintellekt abilisena“)?</p>
+</li>
 </ol>
 <hr />
 <!-- kysimused -->
@@ -2519,6 +2531,10 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
         <script src="../../javascripts/kiirtest.js"></script>
       
         <script src="../../javascripts/prindi.js"></script>
+      
+        <script src="../../javascripts/edenemine.js"></script>
+      
+        <script src="../../javascripts/masinad.js"></script>
       
     
   </body>

@@ -1,5 +1,5 @@
 /* Kiirtest: valikvastustega küsimused, mida kontrollitakse kohe brauseris.
- * Midagi ei salvestata ega saadeta kuhugi.
+ * Midagi ei saadeta kuhugi; viimane tulemus jääb meelde ainult selle brauseri mällu (localStorage).
  *
  * Lehel on küsimuste pank (tools/kiirtestid.py, nt 10 küsimust). Korraga näidatakse
  * data-naita küsimust (nt 5) juhuslikus valikus ja vastusevariandid segatakse.
@@ -110,12 +110,27 @@
     uued.textContent = "Uued küsimused";
     kast.appendChild(tekst);
     kast.appendChild(uued);
+    // Eelmine tulemus (ainult selles brauseris, vt edenemine.js)
+    var votiKt = "lk:kiirtest:" + location.pathname.replace(/index\.html$/, "");
+    var eelmine = document.createElement("span");
+    eelmine.className = "kiirtest-eelmine";
+    try {
+      var e = JSON.parse(localStorage.getItem(votiKt) || "null");
+      if (e) eelmine.textContent = "Eelmine tulemus: " + e.o + "/" + e.n + " (" + e.aeg + ")";
+    } catch (err) { /* salvestus pole saadaval */ }
+    kast.appendChild(eelmine);
+    function salvesta(o, n) {
+      var d = new Date();
+      var aeg = d.getDate() + "." + (d.getMonth() + 1) + "." + d.getFullYear();
+      try { localStorage.setItem(votiKt, JSON.stringify({ o: o, n: n, aeg: aeg })); } catch (err) { /* ei saa salvestada */ }
+    }
     var viimane = koik[koik.length - 1];
     viimane.parentNode.insertBefore(kast, viimane.nextSibling);
 
     function uuenda() {
       var vastatud = nahtavad.filter(function (t) { return t.vastatud; }).length;
       var oiged = nahtavad.filter(function (t) { return t.oige; }).length;
+      if (vastatud === nahtavad.length && nahtavad.length) salvesta(oiged, nahtavad.length);
       tekst.textContent = vastatud < nahtavad.length
         ? "Vastatud " + vastatud + "/" + nahtavad.length + ", õigeid " + oiged
         : "Tulemus: " + oiged + "/" + nahtavad.length +

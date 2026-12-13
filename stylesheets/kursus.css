@@ -188,3 +188,48 @@
   .md-typeset a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
   .md-typeset .kiirtest-valik { border: 1px solid #999; }
 }
+
+/* Tabel ilma päiseta (nt laboritöö päisetabel "| | |"): peida tühi päiserida */
+.md-typeset table:not([class]) thead:not(:has(th:not(:empty))) { display: none; }
+
+/* Moodulite info rida: parem kontrastsus */
+.md-typeset .moodulinfo { color: var(--md-default-fg-color); opacity: 0.82; }
+
+/* Avalehe nupud */
+.md-typeset .md-button { margin: 0.2rem 0.3rem 0.2rem 0; }
+
+/* Edenemine (edenemine.js): läbitud lehed menüüs ja kaartidel, laboritöö sammud */
+.md-nav__link.labitud::after, .md-typeset .grid.cards a.labitud::after,
+.md-typeset .moodulriba a.labitud::after { content: " \2713"; color: #2e7d32; font-weight: 700; }
+[data-md-color-scheme="slate"] .md-nav__link.labitud::after,
+[data-md-color-scheme="slate"] .md-typeset .grid.cards a.labitud::after { color: #81c784; }
+.md-typeset .moodulriba a.aktiivne.labitud::after { color: inherit; }
+.md-typeset .edenemine-lopp { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.md-typeset .edenemine-info, .md-typeset .sammud-kokku { font-size: 0.7rem; opacity: 0.8; }
+.md-typeset .samm-tehtud { margin: 0 0.35rem 0 0; vertical-align: middle; width: 0.9rem; height: 0.9rem; cursor: pointer; }
+.md-typeset .sammud-tyhjenda { font-size: 0.65rem; border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px; padding: 0.05rem 0.4rem; margin-left: 0.4rem; cursor: pointer; color: inherit; background: none; }
+.md-typeset .kiirtest-eelmine { font-size: 0.7rem; opacity: 0.75; margin-left: 0.6rem; }
+
+/* Minu masinad (masinad.js) */
+.md-typeset details.masinad { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px;
+  padding: 0.3rem 0.8rem; margin: 0 0 1rem; font-size: 0.72rem; box-shadow: none; }
+.md-typeset details.masinad summary { cursor: pointer; font-weight: 600; padding: 0.2rem 0; }
+.md-typeset details.masinad summary::before, .md-typeset details.masinad summary::after { display: none; }
+.md-typeset .masinad-vorm { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.md-typeset .masinad-vorm label { display: flex; align-items: center; gap: 0.4rem; }
+.md-typeset .masinad-vorm input { width: 9rem; padding: 0.15rem 0.3rem; font: inherit; color: inherit;
+  background: var(--md-code-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: 4px; }
+.md-typeset .masinad-olek { opacity: 0.75; margin: 0.4rem 0 0.2rem; }
+
+@media print {
+  .edenemine-lopp, .sammud-kokku, .samm-tehtud, details.masinad, .md-typeset .md-button { display: none !important; }
+}
+
+/* Spikker (tools/spikrid.py): iga moodul printimisel uuelt lehelt */
+.md-typeset .spikker h3 { margin-top: 1.6rem; }
+@media print {
+  .md-typeset .spikker h3 { break-before: page; margin-top: 0; }
+  .md-typeset .spikker h2.spikker-osa { break-before: page; }
+  .md-typeset .spikker h2.spikker-osa + h3, .md-typeset .spikker h2.spikker-osa:first-child { break-before: avoid; }
+}

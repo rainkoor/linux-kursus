@@ -47,8 +47,8 @@
       
         
         
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.49ea35f2.css">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
@@ -2039,6 +2039,17 @@
 <p class="admonition-title">Aruanne</p>
 <p>Vasta küsimustele <strong>K1–K23</strong>. Kõik küsimused on koos ka lehe lõpus (<a href="#aruande-küsimused">Aruande küsimused</a>).</p>
 </div>
+<!-- kontroll -->
+
+<div class="admonition tip">
+<p class="admonition-title">Kontrolli oma tööd</p>
+<p>Pärast 7. osa koristamist (8.-10. osa ei kontrollita): laadi masinasse <a href="../../kontroll/labor-08.sh">kontrollskript</a> ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed <code>OK</code> või <code>VIGA</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://rainkoor.github.io/linux-kursus/kontroll/labor-08.sh
+sudo<span class="w"> </span>bash<span class="w"> </span>labor-08.sh
+</code></pre></div>
+</div>
+<!-- /kontroll -->
+
 <h3 id="lisaketaste-lisamine">Lisaketaste lisamine<a class="headerlink" href="#lisaketaste-lisamine" title="Permanent link">&para;</a></h3>
 <p><strong>Proxmoxis:</strong> vali virtuaalmasin → <em>Hardware</em> → <em>Add</em> → <em>Hard Disk</em>. Lisa kaks ketast suurusega 5 GiB ja 3 GiB (siini tüüp SCSI). Kettaid saab lisada ka töötavale masinale.</p>
 <p><strong>VirtualBoxis:</strong> masin peab olema välja lülitatud. <em>Settings</em> → <em>Storage</em> → kontrolleri juures <em>Add Hard Disk</em>.</p>
@@ -2247,11 +2258,11 @@ lsblk<span class="w"> </span>/dev/sdb
 <p class="admonition-title">Küsimus K12</p>
 <p>Mida teeb <code>wipefs</code>? Miks oli vaja enne kustutada fstab-i read?</p>
 </div>
-<p><a class="samm" href="#s5-7" id="s5-7" title="Link sellele sammule"><strong>5.7</strong></a> Lisa ketas köitegruppi ja kasuta kogu vaba ruum andmebaasi köite jaoks:</p>
+<p><a class="samm" href="#s5-7" id="s5-7" title="Link sellele sammule"><strong>5.7</strong></a> Lisa ketas köitegruppi ja anna suurem osa vabast ruumist andmebaasi köitele. Umbes viiendik vabast ruumist jääb alles, sest järgmises punktis on hetktõmmise jaoks vaja köitegrupis vaba ruumi (<code>-l +100%FREE</code> kasutaks kõik ära ja hetktõmmist ei saaks luua):</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>pvcreate<span class="w"> </span>/dev/sdb
 sudo<span class="w"> </span>vgextend<span class="w"> </span>vg_andmed<span class="w"> </span>/dev/sdb
 sudo<span class="w"> </span>vgs
-sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-l<span class="w"> </span>+100%FREE<span class="w"> </span>/dev/vg_andmed/lv_db
+sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-l<span class="w"> </span>+80%FREE<span class="w"> </span>/dev/vg_andmed/lv_db
 sudo<span class="w"> </span>lvs
 df<span class="w"> </span>-h<span class="w"> </span>/srv/db
 lsblk
@@ -2478,7 +2489,7 @@ sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb<span class=
 <p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
 </div>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Labor%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Labor%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 
@@ -2597,6 +2608,10 @@ sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb<span class=
         <script src="../../javascripts/kiirtest.js"></script>
       
         <script src="../../javascripts/prindi.js"></script>
+      
+        <script src="../../javascripts/edenemine.js"></script>
+      
+        <script src="../../javascripts/masinad.js"></script>
       
     
   </body>
