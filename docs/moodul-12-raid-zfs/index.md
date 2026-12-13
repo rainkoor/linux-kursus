@@ -17,9 +17,6 @@ Mooduli läbinud õppija:
 - loob ja haldab tarkvaralist RAID-i tööriistaga `mdadm` ning vahetab rikkis ketta;
 - selgitab ZFS-i põhimõtteid (pool, vdev, dataset, hetktõmmis) ja kasutab selle põhikäske.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 ---
 
 ## 12.1 RAID ja mdadm

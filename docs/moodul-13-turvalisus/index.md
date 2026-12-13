@@ -21,9 +21,6 @@ Mooduli läbinud õppija:
 - kontrollib allalaaditud failide terviklust ja päritolu kontrollsummade ning GnuPG allkirjadega;
 - tegutseb turvaintsidendi korral plaanipäraselt: piirab kahju, kogub tõendid ja teavitab.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 Logid, mille abil rünnakuid märgatakse, on eraldi moodulis 14. Kohustuslik juurdepääsukontroll (SELinux, AppArmor) ja `auditd` on moodulis 15.
 
 ---

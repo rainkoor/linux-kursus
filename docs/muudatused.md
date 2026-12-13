@@ -12,6 +12,7 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Veebilehe kasutamise mugavus**
 
+- Kast **„Kuidas seda lehte lugeda“** on alles ainult moodulis 1; teistes moodulites seda enam ei korrata. Lehe ülesehitus (Päriselust, Lühidalt, Loe lähemalt, Lisaväljakutse, Kokkuvõte, Seosed) on avalehe jaotises [Kuidas materjali kasutada?](index.md#kuidas-materjali-kasutada) tabelina.
 - **Edenemine:** iga mooduli lehe lõpus on nupp **Märgi läbituks**; läbitud lehed on menüüs ja avalehel märgitud ✓. Laboritöö sammude juures on linnukesed ja kiirtest jätab meelde eelmise tulemuse. Kõik märked jäävad ainult sinu brauserisse.
 - **Minu masinad:** laboritöö lehel saad sisestada oma masinate aadressid (`UBUNTU_IP`, `DEBIAN_IP` jt) ja käsud lehel muutuvad nii, et neid saab otse kopeerida.
 - **Kontrollskriptid** laboritöödele 3, 5, 7, 8 ja 9: skript näitab iga nõude kohta `OK` või `VIGA`.

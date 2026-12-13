@@ -21,9 +21,6 @@ Mooduli läbinud õppija:
 - analüüsib mitme masina logisid käsurea vahenditega ja tunneb suuremaid logiplatvorme (Loki, Graylog, OpenSearch);
 - arvestab logide säilitamisel ajasünkrooni, ligipääsuõigusi ja isikuandmete kaitset.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 ---
 
 ## 14.1 Logid ja nende ülesehitus

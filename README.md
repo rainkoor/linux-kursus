@@ -132,7 +132,23 @@ Need kolm katavad suurema osa reaalsetest Linuxi serveritest. Teiste distrode ü
 
 ## Kuidas materjali kasutada?
 
-**Õppijana:** loe moodulid järjest läbi. Pärast teooriat kontrolli end enesekontrolliga (kiirtest näitab kohe, mida veel korrata) ja tee siis laboritöö. Ära ainult loe - kirjuta iga käsk ise läbi ja katseta. Iga moodul algab kastiga **Päriselust** (üks tegelik tööolukord, kus selle mooduli oskusi vaja läheb) ja lõpeb jaotisega **Seosed teiste moodulitega**, mis viitab varasematele teemadele, millele moodul toetub, ning hilisematele, kus seda kasutatakse - nii sobib kursus hiljem ka kiireks teatmikuks. Näidete jaoks on ühised [harjutusfailid](docs/lisad/harjutusfailid.md), mis luuakse moodulis 2. HKHK Proxmoxi laboris seadistate pärast kursuse sissejuhatust ja esimesi käske õpetaja ette näitamisel ning selgitamisel kolme esimese masina (Debian, Ubuntu, AlmaLinux) võrgu ([juhend](docs/lisad/paigaldus.md#oma-võrgu-leidmine)). Seda on vaja, sest laborivõrgus pole alguses DHCP-serverit. Õppijad teevad staatilise IP seadistamise juhendi järgi kaasa; seejärel algab moodul 1 ja võrgu seadistust õpitakse põhjalikult moodulis 7. Kõigis moodulites algab iga teema kastiga **Lühidalt**, kus on kõige tähtsam paari lausega. Pikemad taustaselgitused on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Kastiga **Lisaväljakutse** märgitud teemad (nt kerneli kompileerimine, kõrge kättesaadavus) on edasijõudnutele ega ole eksamil nõutud.
+**Õppijana:** loe moodulid järjest läbi. Pärast teooriat kontrolli end enesekontrolliga (kiirtest näitab kohe, mida veel korrata) ja tee siis laboritöö. Ära ainult loe - kirjuta iga käsk ise läbi ja katseta.
+
+**Kuidas mooduli lehte lugeda.** Kõik moodulid on üles ehitatud ühtemoodi:
+
+| Osa | Mida see annab |
+|---|---|
+| **Päriselust** | Mooduli alguses üks tegelik tööolukord, kus neid oskusi vaja läheb |
+| **Lühidalt** | Iga teema alguses kõige tähtsam paari lausega: mis see on, miks seda vaja on ja peamised käsud |
+| **Käsud ja näited** | Alati nähtaval; kopeerimisnupuga saad käsu otse terminali kleepida (väljundiga näidetes kopeeritakse ainult käsud) |
+| **Loe lähemalt** | Peidetud plokk pikema selgituse ja taustaga - ava, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu |
+| **Lisaväljakutse** | Edasijõudnutele (nt kerneli kompileerimine, kõrge kättesaadavus); eksamil ei nõuta |
+| **Kokkuvõte** | Mooduli tähtsamad käsud tabelina; kõik kokkuvõtted koos on [spikris](docs/lisad/spikker.md) |
+| **Seosed teiste moodulitega** | Millele teema toetub ja kus seda hiljem vaja läheb - nii sobib kursus ka kiireks teatmikuks |
+
+Näidete jaoks on ühised [harjutusfailid](docs/lisad/harjutusfailid.md), mis luuakse moodulis 2. Mõisted on [sõnastikus](docs/lisad/sonastik.md) ja käsud [käskude loendis](docs/lisad/kasud.md).
+
+**HKHK õppijale:** Proxmoxi laboris seadistate pärast kursuse sissejuhatust ja esimesi käske õpetaja juhendamisel kolme esimese masina (Debian, Ubuntu, AlmaLinux) võrgu ([juhend](docs/lisad/paigaldus.md#oma-võrgu-leidmine)), sest laborivõrgus pole alguses DHCP-serverit. Seejärel algab moodul 1; võrgu seadistust õpitakse põhjalikult moodulis 7.
 
 **Ilma internetita ja paberil:** kogu kursuse saab alla laadida võrguta versioonina ([linux-kursus-vorguta.zip](https://rainkoor.github.io/linux-kursus/linux-kursus-vorguta.zip) - paki lahti ja ava `index.html`), näiteks klassis, kus võrk on nõrk. Iga lehte saab printida või salvestada PDF-ina (printeri ikoon lehe ülaosas); avatavad plokid avanevad printimisel ise.
 

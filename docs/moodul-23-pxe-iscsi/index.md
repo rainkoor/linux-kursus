@@ -20,9 +20,6 @@ Mooduli läbinud õppija:
 - selgitab iSCSI põhimõtteid (sihtmärk, initsiaator, LUN, IQN);
 - seadistab Linuxis iSCSI sihtmärgi ja ühendab selle Linuxi ning Windowsi initsiaatoriga.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 > [!WARNING]
 > **Ainult oma laborivõrgus!** PXE kasutab DHCP-d (moodul 21) ja mõjutab kõiki samas võrgus olevaid masinaid: võrgust käivituv arvuti võib kogemata sattuda paigaldajasse. Tee laboritöid ainult oma laborivõrgus, kus töötab sinu enda DHCP-server.
 

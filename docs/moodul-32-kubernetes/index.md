@@ -30,9 +30,6 @@ Mooduli läbinud õppija:
 - paigaldab rakenduse Helmiga;
 - hooldab klastrit (sõlme tühjendamine, uuendamine, varundus) ning kirjeldab kõrge kättesaadavuse ja GitOps-i põhimõtteid.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 ---
 
 ## 32.1 Miks orkestreerimine?

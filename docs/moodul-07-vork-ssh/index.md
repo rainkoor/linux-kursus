@@ -28,9 +28,6 @@ Mooduli läbinud õppija:
 - kasutab SSH hüppeserverit (`ProxyJump`).
 
 > [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
-> [!NOTE]
 > **HKHK õppijale: osa sellest on juba tehtud.** Kohe pärast kursuse sissejuhatust ja esimesi käske näitas õpetaja staatilise IP seadistamise ette ning seadistasite juhendi järgi kaasa kolm esimest masinat (Debian, Ubuntu, AlmaLinux). See oli vajalik, sest laborivõrgus pole alguses DHCP-serverit ja ilma staatilise aadressita poleks masinatel võrku olnud. Esimesel korral oli eesmärk ühenduvus tööle saada; nüüd õpime süvitsi, mida iga seadistusrida tähendab, kuidas võrk Linuxis töötab ja kuidas vigu leida. Kiirjuhendid leiad punktist 7.2: [Debian](#debian-staatiline-ip) · [Ubuntu](#ubuntu-staatiline-ip) · [AlmaLinux](#almalinux-networkmanager) · [Kontrolli tulemust](#kontrolli-tulemust). Iseõppija, kelle masinad said aadressi DHCP-ga, seadistab staatilise aadressi siin esimest korda.
 
 ---

@@ -21,9 +21,6 @@ Mooduli läbinud õppija:
 - selgitab, miks võrgus tohib olla ainult üks DHCP-server, ja mis on DHCP relee;
 - varundab DHCP-serveri seadistuse ja hoiab võrguplaani ajakohasena.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 > [!WARNING]
 > **Ainult oma laborivõrgus!** DHCP-server mõjutab kõiki samas võrgus olevaid masinaid. Vale DHCP-server kooli või ettevõtte võrgus võib jätta kõik arvutid ilma internetita. Käivita DHCP-server ainult oma laborivõrgus (HKHK Proxmoxi laboris sinu enda sild või VNet, vt [paigalduslisa](../lisad/paigaldus.md)) ja kontrolli enne, et seal ei tööta juba teist DHCP-serverit.
 

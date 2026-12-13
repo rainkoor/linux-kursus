@@ -25,9 +25,6 @@ Mooduli läbinud õppija:
 - jälgib ketaste tervist SMART-iga;
 - taastab kadunud partitsioonitabeli TestDiskiga ja kirjeldab andmete taastamise reegleid.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 ---
 
 **Kuidas kõik kokku käib.** Uue ketta kasutuselevõtt käib alati samas järjekorras. Selle mooduli punktid järgivad seda teed:

@@ -27,9 +27,6 @@ Mooduli läbinud õppija:
 - jagab Ansible'i projekti rollideks ja muutujafailideks ning testib seda (`--check`, idempotentsuse test, `ansible-lint`, Molecule);
 - loob virtuaalmasinaid koodina (cloud-init, OpenTofu) ja seadistab need Ansible'iga.
 
-> [!NOTE]
-> **Kuidas seda lehte lugeda:** iga teema algab kastiga **Lühidalt** - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse **Loe lähemalt** - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis **Seosed teiste moodulitega** näitab, millele teema toetub ja kus seda hiljem vaja läheb.
-
 ---
 
 ## 26.1 Miks automatiseerida?
