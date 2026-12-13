@@ -905,7 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2070,7 +2070,7 @@
 <h2 id="92-3-2-1-reegel">9.2 3-2-1 reegel<a class="headerlink" href="#92-3-2-1-reegel" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Hoia <strong>3</strong> koopiat, <strong>2</strong> eri andmekandjal, neist <strong>1</strong> teises kohas.</p>
+<p>Üks koopia ei kaitse kõige eest: sama ketta rike, tulekahju või lunavara võib hävitada nii andmed kui ka koopia. Seepärast hoia <strong>3</strong> koopiat, <strong>2</strong> eri andmekandjal, neist <strong>1</strong> teises kohas.</p>
 </div>
 <ul>
 <li><strong>3</strong> koopiat andmetest (originaal + 2 varukoopiat);</li>
@@ -2207,7 +2207,7 @@
 <h2 id="96-tar-arhiiv-varukoopiana">9.6 tar: arhiiv varukoopiana<a class="headerlink" href="#96-tar-arhiiv-varukoopiana" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>tar --acls --xattrs -czpf arhiiv.tar.gz /etc</code> teeb arhiivi koos õigustega. Taasta alati kõigepealt ajutisse kataloogi (<code>-C /tmp/taaste</code>).</p>
+<p>Lihtsaim varukoopia on arhiiv, mis on olemas igas süsteemis ja taastub ilma eritarkvarata. Õigused ja omanikud peavad jääma alles: <code>tar --acls --xattrs -czpf arhiiv.tar.gz /etc</code>. Taasta alati kõigepealt ajutisse kataloogi (<code>-C /tmp/taaste</code>), et mitte kirjutada üle praegusi faile.</p>
 </div>
 <p><code>tar</code> (moodul <a href="../moodul-02-failid-tekst-torud/">2</a>) on igas süsteemis olemas ja tema arhiivi saab taastada ka 20 aasta pärast. Varunduses on olulised järgmised valikud:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>tar<span class="w"> </span>--acls<span class="w"> </span>--xattrs<span class="w"> </span>-czpf<span class="w"> </span>/varu/etc-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tar.gz<span class="w"> </span>/etc

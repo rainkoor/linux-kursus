@@ -849,6 +849,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../karastamine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveri karastamine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../python/" class="md-nav__link">
         
   
@@ -1837,7 +1865,7 @@
 </tr>
 <tr>
 <td>7</td>
-<td><a href="../../moodul-07-vork-ssh/">Võrk ja SSH</a></td>
+<td><a href="../../moodul-07-vork-ssh/">Võrk, SSH ja tulemüür</a></td>
 </tr>
 <tr>
 <td>8</td>
@@ -1901,7 +1929,7 @@
 </tr>
 <tr>
 <td>23</td>
-<td><a href="../../moodul-26-automatiseerimine/">Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina</a></td>
+<td><a href="../../moodul-23-pxe-iscsi/">Võrgu infrastruktuur: <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> ja iSCSI</a></td>
 </tr>
 <tr>
 <td>24</td>
@@ -1913,7 +1941,7 @@
 </tr>
 <tr>
 <td>26</td>
-<td><a href="../../moodul-23-pxe-iscsi/">Võrgu infrastruktuur: <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> ja iSCSI</a></td>
+<td><a href="../../moodul-26-automatiseerimine/">Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina</a></td>
 </tr>
 <tr>
 <td>27</td>
@@ -1960,8 +1988,23 @@
 </thead>
 <tbody>
 <tr>
+<td><code>a2dismod</code></td>
+<td>Keelab Apache'i mooduli (Debian, Ubuntu)</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
+<td><code>a2dissite</code></td>
+<td>Keelab Apache'i saidi (Debian, Ubuntu)</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
+<td><code>a2enmod</code></td>
+<td>Lubab Apache'i mooduli (<code>a2dismod</code> keelab)</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
 <td><code>a2ensite</code></td>
-<td>Lubab Apache'i saidi (Debian, Ubuntu; ka <code>a2enmod</code>)</td>
+<td>Lubab Apache'i saidi (Debian, Ubuntu)</td>
 <td><a href="../../moodul-18-veebiserverid/">18</a></td>
 </tr>
 <tr>
@@ -1985,8 +2028,23 @@
 <td><a href="../../moodul-18-veebiserverid/">18</a></td>
 </tr>
 <tr>
+<td><code>add-apt-repository</code></td>
+<td>Lisab hoidla või <abbr title="Personal Package Archive - Ubuntu isiklik pakettide hoidla">PPA</abbr> (Ubuntu)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+</tr>
+<tr>
+<td><code>adduser</code></td>
+<td>Kasutaja loomine küsimustega (Debian, Ubuntu; ka FreeBSD)</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a>, <a href="../../moodul-33-freebsd/">33</a></td>
+</tr>
+<tr>
 <td><code>aide</code></td>
 <td>Süsteemifailide algseis ja terviklusekontroll (<code>--init</code>, <code>--check</code>; Debianis <code>aideinit</code>)</td>
+<td><a href="../../moodul-13-turvalisus/">13</a></td>
+</tr>
+<tr>
+<td><code>aideinit</code></td>
+<td>Loob <abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>-i algseisu andmebaasi (Debian, Ubuntu)</td>
 <td><a href="../../moodul-13-turvalisus/">13</a></td>
 </tr>
 <tr>
@@ -2025,8 +2083,28 @@
 <td><a href="../../moodul-18-veebiserverid/">18</a></td>
 </tr>
 <tr>
+<td><code>apachectl</code></td>
+<td>Apache'i juhtimine; <code>configtest</code> kontrollib seadistust</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
+<td><code>apparmor_parser</code></td>
+<td>Laeb AppArmori profiili (<code>-r</code> uuesti)</td>
+<td><a href="../../moodul-15-mac-audit/">15</a></td>
+</tr>
+<tr>
 <td><code>apt</code></td>
 <td>Debiani ja Ubuntu pakihaldur (<code>update</code>, <code>upgrade</code>, <code>install</code>, <code>remove</code>, <code>search</code>)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+</tr>
+<tr>
+<td><code>apt-cache</code></td>
+<td>Pakettide info (<code>policy</code>, <code>depends</code>, <code>show</code>)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+</tr>
+<tr>
+<td><code>apt-get</code></td>
+<td><code>apt</code>-i stabiilse väljundiga liides skriptidele</td>
 <td><a href="../../moodul-04-pakihaldus/">4</a></td>
 </tr>
 <tr>
@@ -2065,14 +2143,34 @@
 <td><a href="../../moodul-15-mac-audit/">15</a></td>
 </tr>
 <tr>
+<td><code>augenrules</code></td>
+<td>Laeb auditd reeglid kataloogist <code>/etc/audit/rules.d/</code></td>
+<td><a href="../../moodul-15-mac-audit/">15</a></td>
+</tr>
+<tr>
+<td><code>aureport</code></td>
+<td>Auditilogi kokkuvõtted</td>
+<td><a href="../../moodul-15-mac-audit/">15</a></td>
+</tr>
+<tr>
 <td><code>ausearch</code></td>
 <td>Otsib auditilogist</td>
 <td><a href="../../moodul-15-mac-audit/">15</a></td>
 </tr>
 <tr>
+<td><code>authselect</code></td>
+<td>Autentimisprofiilide valik (AlmaLinux, nt <abbr title="System Security Services Daemon - Linuxi teenus, mis ühendab NSS-i ja PAM-i LDAP-i või AD-ga">SSSD</abbr>)</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a>, <a href="../../moodul-28-openldap/">28</a></td>
+</tr>
+<tr>
 <td><code>awk</code></td>
 <td>Väljapõhine tekstitöötlus ja aruanded</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
+<td><code>aws</code></td>
+<td>AWS-i käsurea klient, ka teiste <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-teenustega (<code>s3 ls</code>, <code>s3 cp</code>, <code>--endpoint-url</code>)</td>
+<td><a href="../../moodul-22-failiserverid/">22</a></td>
 </tr>
 </tbody>
 </table>
@@ -2087,8 +2185,23 @@
 </thead>
 <tbody>
 <tr>
+<td><code>base64</code></td>
+<td>Kodeerib ja dekodeerib base64-vormingut (<code>-d</code>)</td>
+<td><a href="../../moodul-32-kubernetes/">32</a></td>
+</tr>
+<tr>
+<td><code>basename</code></td>
+<td>Failinimi teest ilma kataloogita (<code>dirname</code> - kataloog)</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
 <td><code>bash</code></td>
 <td>Bashi kest; <code>bash -n</code> süntaksikontroll, <code>bash -x</code> silumine</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>bc</code></td>
+<td>Käsurea kalkulaator</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
 </tr>
 <tr>
@@ -2159,6 +2272,11 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>chcon</code></td>
+<td>Muudab SELinuxi konteksti ajutiselt (püsivalt: <code>semanage fcontext</code>)</td>
+<td><a href="../../moodul-15-mac-audit/">15</a></td>
+</tr>
+<tr>
 <td><code>chgrp</code></td>
 <td>Muudab faili gruppi</td>
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
@@ -2174,9 +2292,14 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>chpasswd</code></td>
+<td>Määrab paroolid sisendist kujul <code>kasutaja:parool</code> (skriptides)</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
 <td><code>chronyc</code></td>
 <td>chrony ajasünkroonimise olek (<code>sources</code>, <code>tracking</code>)</td>
-<td><a href="../../moodul-07-vork-ssh/">7</a></td>
+<td><a href="../../moodul-07-vork-ssh/">7</a>, <a href="../../moodul-14-logid/">14</a></td>
 </tr>
 <tr>
 <td><code>chroot</code></td>
@@ -2187,6 +2310,11 @@
 <td><code>chsh</code></td>
 <td>Muudab kasutaja sisselogimiskesta (<code>-s /usr/bin/zsh</code>)</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>Puhastab terminali ekraani (ka <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-l">L</kbd></span>)</td>
+<td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
 <td><code>cloud-init</code></td>
@@ -2204,6 +2332,16 @@
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
+<td><code>createdb</code></td>
+<td>Loob PostgreSQL-i andmebaasi (<code>createuser</code> - kasutaja)</td>
+<td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
+<td><code>createuser</code></td>
+<td>Loob PostgreSQL-i kasutaja (rolli)</td>
+<td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
 <td><code>crictl</code></td>
 <td>Konteinerikäituri (containerd) konteinerid sõlmes</td>
 <td><a href="../../moodul-32-kubernetes/">32</a></td>
@@ -2219,8 +2357,18 @@
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
+<td><code>ctr</code></td>
+<td>containerd'i käsurea tööriist (k3s)</td>
+<td><a href="../../moodul-32-kubernetes/">32</a></td>
+</tr>
+<tr>
 <td><code>cupsctl</code></td>
 <td><abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr>-i serveri seaded (nt printerite jagamine)</td>
+<td><a href="../../moodul-22-failiserverid/">22</a></td>
+</tr>
+<tr>
+<td><code>cupsenable</code>, <code>cupsdisable</code></td>
+<td>Lubab või peatab printeri järjekorra</td>
 <td><a href="../../moodul-22-failiserverid/">22</a></td>
 </tr>
 <tr>
@@ -2245,6 +2393,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>date</code></td>
+<td>Kuupäev ja kellaaeg; <code>date +%F</code> vormindab</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a>, <a href="../../moodul-06-bash/">6</a></td>
+</tr>
 <tr>
 <td><code>dd</code></td>
 <td>Plokikaupa kopeerimine; lihtne kiirustest</td>
@@ -2271,6 +2424,11 @@
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
+<td><code>dhclient</code></td>
+<td><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> klient (Debiani ifupdown)</td>
+<td><a href="../../moodul-21-dhcp/">21</a></td>
+</tr>
+<tr>
 <td><code>diff</code></td>
 <td>Näitab failide erinevusi (<code>-u</code> paiga kujul)</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
@@ -2281,14 +2439,34 @@
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
 </tr>
 <tr>
+<td><code>dirname</code></td>
+<td>Tee kataloogiosa ilma failinimeta</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>dkms</code></td>
+<td>Ehitab kerneli välised moodulid iga kerneli uuendusega uuesti</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
 <td><code>dmesg</code></td>
 <td>Kerneli teated</td>
 <td><a href="../../moodul-10-alglaadimine/">10</a></td>
 </tr>
 <tr>
+<td><code>dmidecode</code></td>
+<td>Riistvara info püsivarast (tootja, mudel, mälu)</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
 <td><code>dnf</code></td>
-<td>AlmaLinuxi pakihaldur (<code>install</code>, <code>upgrade</code>, <code>history</code>, <code>provides</code>)</td>
-<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+<td>AlmaLinuxi pakihaldur (<code>install</code>, <code>upgrade</code>, <code>history</code>, <code>provides</code>; <code>updateinfo</code>, <code>needs-restarting</code> - moodul 13)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a>, <a href="../../moodul-13-turvalisus/">13</a></td>
+</tr>
+<tr>
+<td><code>dnf-automatic</code></td>
+<td>AlmaLinuxi automaatsed uuendused (seadistus <code>/etc/dnf/automatic.conf</code>, taimer)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a>, <a href="../../moodul-13-turvalisus/">13</a></td>
 </tr>
 <tr>
 <td><code>do-release-upgrade</code></td>
@@ -2319,6 +2497,11 @@
 <td><code>dpkg</code></td>
 <td>Debiani madala taseme pakihaldus (<code>-l</code>, <code>-L</code>, <code>-S</code>; <code>--verify</code> - failide kontroll, moodul 13)</td>
 <td><a href="../../moodul-04-pakihaldus/">4</a></td>
+</tr>
+<tr>
+<td><code>dpkg-reconfigure</code></td>
+<td>Paketi seadistusküsimused uuesti (nt <code>tzdata</code>, <code>locales</code>, <code>unattended-upgrades</code>)</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
 <td><code>dracut</code></td>
@@ -2400,9 +2583,19 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>fallocate</code></td>
+<td>Loob kiiresti kindla suurusega faili</td>
+<td><a href="../../moodul-24-seire/">24</a></td>
+</tr>
+<tr>
 <td><code>fdisk</code></td>
 <td>Partitsioonide haldus (MBR ja GPT)</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>fetch</code></td>
+<td>Failide allalaadimine (FreeBSD)</td>
+<td><a href="../../moodul-33-freebsd/">33</a></td>
 </tr>
 <tr>
 <td><code>fg</code></td>
@@ -2455,6 +2648,16 @@
 <td><a href="../../moodul-33-freebsd/">33</a></td>
 </tr>
 <tr>
+<td><code>fsck</code></td>
+<td>Failisüsteemi kontroll ja parandus (haakimata failisüsteemil; <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>-il <code>xfs_repair</code>)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>fuser</code></td>
+<td>Näitab, millised protsessid kasutavad faili või haakepunkti</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
 <td><code>fwupdmgr</code></td>
 <td>Püsivara uuendused</td>
 <td><a href="../../moodul-30-toolaud-wsl/">30</a></td>
@@ -2497,9 +2700,19 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>getsebool</code></td>
+<td>SELinuxi tõeväärtuste olek (<code>-a</code> kõik)</td>
+<td><a href="../../moodul-15-mac-audit/">15</a></td>
+</tr>
+<tr>
 <td><code>git</code></td>
 <td>Versioonihaldus (<code>init</code>, <code>add</code>, <code>commit</code>, <code>log</code>, <code>branch</code>, <code>push</code>)</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>google-authenticator</code></td>
+<td><abbr title="Time-based One-Time Password - Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel">TOTP</abbr> kaheastmelise SSH-sisselogimise seadistamine</td>
+<td><a href="../../moodul-07-vork-ssh/">7</a></td>
 </tr>
 <tr>
 <td><code>gpart</code></td>
@@ -2557,9 +2770,24 @@
 <td><a href="../../moodul-11-kernel-systemd/">11</a></td>
 </tr>
 <tr>
+<td><code>grub2-mkconfig</code></td>
+<td>Genereerib GRUB-i menüü (AlmaLinux)</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
+<td><code>grub2-reboot</code></td>
+<td>Käivitab järgmisel korral ühe kindla GRUB-i kirje (AlmaLinux)</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
 <td><code>grubby</code></td>
 <td>Kernelite ja alglaadimise parameetrite haldus (AlmaLinux)</td>
 <td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
+<td><code>gunzip</code></td>
+<td>Pakib <code>.gz</code> faili lahti (<code>zgrep</code> otsib pakitud failist)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
 </tr>
 <tr>
 <td><code>gzip</code></td>
@@ -2604,6 +2832,11 @@
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
 </tr>
 <tr>
+<td><code>hostname</code></td>
+<td>Näitab masina nime</td>
+<td><a href="../../moodul-01-sissejuhatus/">1</a></td>
+</tr>
+<tr>
 <td><code>hostnamectl</code></td>
 <td>Masina nimi ja süsteemi info; nime muutmine</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
@@ -2631,13 +2864,38 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>ifconfig</code></td>
+<td>Võrguliideste vaatamine ja seadistus (FreeBSD; Linuxis aegunud, kasuta <code>ip</code>)</td>
+<td><a href="../../moodul-33-freebsd/">33</a></td>
+</tr>
+<tr>
+<td><code>ifdown</code></td>
+<td>Lülitab liidese välja (Debiani ifupdown)</td>
+<td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
 <td><code>ifreload</code></td>
 <td>Debiani ifupdown2 seadistuse uuesti laadimine (Proxmox)</td>
 <td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
 </tr>
 <tr>
+<td><code>iftop</code></td>
+<td>Võrguliikluse jälgimine ühenduste kaupa</td>
+<td><a href="../../moodul-24-seire/">24</a></td>
+</tr>
+<tr>
+<td><code>ifup</code></td>
+<td>Lülitab liidese sisse (<code>ifdown</code> välja; Debiani ifupdown)</td>
+<td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
 <td><code>iostat</code></td>
 <td>Ketaste koormus ja ooteajad</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>iotop</code></td>
+<td>Kettakoormus protsesside kaupa</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
@@ -2646,9 +2904,19 @@
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
 </tr>
 <tr>
+<td><code>ipconfig</code></td>
+<td>Windowsi võrguseadistus (<code>/all</code>, <code>/release</code>, <code>/renew</code> - <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> rendi uuendamine)</td>
+<td><a href="../../moodul-21-dhcp/">21</a></td>
+</tr>
+<tr>
 <td><code>iperf3</code></td>
 <td>Mõõdab võrgu läbilaskevõimet kahe masina vahel</td>
 <td><a href="../../moodul-24-seire/">24</a></td>
+</tr>
+<tr>
+<td><code>iptables</code></td>
+<td>Vana tulemüüritööriist (tänapäeval nftables-i peal)</td>
+<td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
 </tr>
 <tr>
 <td><code>iscsiadm</code></td>
@@ -2687,6 +2955,11 @@
 <td>systemd logide vaatamine (<code>-u</code>, <code>-f</code>, <code>-b</code>, <code>-p</code>; väljad, <code>-o verbose</code>, <code>-g</code>, <code>--vacuum-size</code>)</td>
 <td><a href="../../moodul-05-protsessid-teenused/">5</a>, <a href="../../moodul-14-logid/">14</a></td>
 </tr>
+<tr>
+<td><code>jq</code></td>
+<td><abbr title="JavaScript Object Notation - Levinud tekstipõhine andmevorming (API-d, seadistusfailid)">JSON</abbr>-andmete töötlemine käsureal</td>
+<td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="k">K<a class="headerlink" href="#k" title="Permanent link">&para;</a></h2>
@@ -2705,6 +2978,11 @@
 <td><a href="../../moodul-32-kubernetes/">32</a></td>
 </tr>
 <tr>
+<td><code>kdestroy</code></td>
+<td>Kustutab Kerberose piletid</td>
+<td><a href="../../moodul-29-samba-ad/">29</a></td>
+</tr>
+<tr>
 <td><code>kea-dhcp4</code></td>
 <td>Kea <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server; <code>-t</code> seadistuse kontroll</td>
 <td><a href="../../moodul-21-dhcp/">21</a></td>
@@ -2713,6 +2991,11 @@
 <td><code>keepalived</code></td>
 <td>Virtuaalne IP-aadress <abbr title="Virtual Router Redundancy Protocol - Protokoll, millega masinad lepivad kokku, kes virtuaalset IP-aadressi hoiab">VRRP</abbr>-ga</td>
 <td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
+<td><code>keytool</code></td>
+<td>Java võtme- ja sertifikaadihoidla haldus</td>
+<td><a href="../../moodul-34-sertifikaadikeskus/">34</a></td>
 </tr>
 <tr>
 <td><code>kill</code></td>
@@ -2759,7 +3042,12 @@
 <tr>
 <td><code>last</code></td>
 <td>Viimased sisselogimised</td>
-<td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a>, <a href="../../moodul-14-logid/">14</a></td>
+</tr>
+<tr>
+<td><code>lastb</code></td>
+<td>Ebaõnnestunud sisselogimised (fail <code>/var/log/btmp</code>)</td>
+<td><a href="../../moodul-14-logid/">14</a></td>
 </tr>
 <tr>
 <td><code>ldapadd</code></td>
@@ -2792,6 +3080,11 @@
 <td><a href="../../moodul-28-openldap/">28</a></td>
 </tr>
 <tr>
+<td><code>ldbsearch</code></td>
+<td>Otsing Samba AD andmebaasist</td>
+<td><a href="../../moodul-29-samba-ad/">29</a></td>
+</tr>
+<tr>
 <td><code>ldconfig</code></td>
 <td>Uuendab jagatud teekide vahemälu (<code>-p</code> näitab teadaolevaid teeke)</td>
 <td><a href="../../moodul-04-pakihaldus/">4</a></td>
@@ -2812,6 +3105,16 @@
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
+<td><code>lighttpd</code></td>
+<td>Väike veebiserver; <code>lighttpd -tt -f fail</code> kontrollib seadistust</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
+<td><code>lighty-enable-mod</code></td>
+<td>Lubab lighttpd mooduli</td>
+<td><a href="../../moodul-18-veebiserverid/">18</a></td>
+</tr>
+<tr>
 <td><code>ln</code></td>
 <td>Loob viida (<code>-s</code> sümboolne)</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
@@ -2820,6 +3123,16 @@
 <td><code>lnav</code></td>
 <td>Logifailide lehitseja: mitu faili ühes ajajoones</td>
 <td><a href="../../moodul-14-logid/">14</a></td>
+</tr>
+<tr>
+<td><code>locale</code></td>
+<td>Näitab keele- ja vormingusätteid (<code>locale-gen</code> loob lokaadi)</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
+</tr>
+<tr>
+<td><code>locale-gen</code></td>
+<td>Loob (kompileerib) valitud lokaadid</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
 <td><code>localectl</code></td>
@@ -2845,6 +3158,11 @@
 <td><code>logrotate</code></td>
 <td>Logide rotatsioon; <code>-d</code> proovirežiim, <code>-f</code> sunni</td>
 <td><a href="../../moodul-14-logid/">14</a></td>
+</tr>
+<tr>
+<td><code>losetup</code></td>
+<td>Seob faili plokkseadmega (loop-seade)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
 <td><code>lp</code></td>
@@ -2875,6 +3193,21 @@
 <td><code>lscpu</code></td>
 <td>Protsessori info</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a>, <a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
+<td><code>lsinitramfs</code></td>
+<td>initramfs-i sisu (Debian, Ubuntu; AlmaLinuxis <code>lsinitrd</code>)</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
+<td><code>lsinitrd</code></td>
+<td>initramfs-i sisu (AlmaLinux)</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
+<td><code>lsmem</code></td>
+<td>Mälu plokid ja maht</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
 </tr>
 <tr>
 <td><code>lsmod</code></td>
@@ -2909,6 +3242,16 @@
 <tr>
 <td><code>lvreduce</code></td>
 <td>Vähendab köidet (ext4; <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>-i vähendada ei saa)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>lvremove</code></td>
+<td>Kustutab loogilise köite (<code>vgremove</code>, <code>pvremove</code> - grupp ja füüsiline köide)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>lvs</code></td>
+<td>Loogiliste köidete ülevaade</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
@@ -2957,6 +3300,21 @@
 <td><code>mariadb-dump</code></td>
 <td>MariaDB andmebaasi varundus <abbr title="Structured Query Language - Relatsiooniliste andmebaaside päringukeel">SQL</abbr>-failina</td>
 <td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
+<td><code>mc</code></td>
+<td>Midnight Commander - kahe paneeliga failihaldur (<code>mcedit</code> - redaktor)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
+<td><code>mcedit</code></td>
+<td>Midnight Commanderi tekstiredaktor</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
+<td><code>md5sum</code></td>
+<td>MD5 kontrollsumma (ainult juhuslike vigade jaoks; <code>sha1sum</code> samuti)</td>
+<td><a href="../../moodul-13-turvalisus/">13</a></td>
 </tr>
 <tr>
 <td><code>mdadm</code></td>
@@ -3009,6 +3367,11 @@
 <td><a href="../../moodul-26-automatiseerimine/">26</a></td>
 </tr>
 <tr>
+<td><code>more</code></td>
+<td>Lihtne lehitseja (eelista <code>less</code>)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
 <td><code>mount</code></td>
 <td>Haagib failisüsteemi</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
@@ -3051,6 +3414,11 @@
 <td><a href="../../moodul-20-dns/">20</a></td>
 </tr>
 <tr>
+<td><code>namei</code></td>
+<td>Näitab tee iga osa õigusi - leiab, mis kataloog ligipääsu takistab</td>
+<td><a href="../torkeotsing/">Tõrkeotsing</a></td>
+</tr>
+<tr>
 <td><code>nano</code></td>
 <td>Lihtne tekstiredaktor</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
@@ -3068,12 +3436,37 @@
 <tr>
 <td><code>needrestart</code></td>
 <td>Näitab teenuseid, mis vajavad pärast teegi uuendust taaskäivitust (Debian, Ubuntu)</td>
-<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+<td><a href="../../moodul-04-pakihaldus/">4</a>, <a href="../../moodul-13-turvalisus/">13</a></td>
+</tr>
+<tr>
+<td><code>netdiscover</code></td>
+<td>Leiab kohtvõrgu seadmed ARP-päringutega (Kali)</td>
+<td><a href="../../moodul-30-toolaud-wsl/">30</a></td>
 </tr>
 <tr>
 <td><code>netplan</code></td>
 <td>Ubuntu võrguseadistuse rakendamine (<code>try</code>, <code>apply</code>)</td>
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
+<td><code>netstat</code></td>
+<td>Vana ühenduste ja portide vaade (Linuxis <code>ss</code>; FreeBSD-s <code>sockstat</code>)</td>
+<td><a href="../../moodul-25-opnsense/">25</a>, <a href="../../moodul-33-freebsd/">33</a></td>
+</tr>
+<tr>
+<td><code>networkctl</code></td>
+<td>systemd-networkd liideste olek ja <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> rendi uuendus</td>
+<td><a href="../../moodul-21-dhcp/">21</a></td>
+</tr>
+<tr>
+<td><code>newaliases</code></td>
+<td>Uuendab e-posti aliaste andmebaasi</td>
+<td><a href="../../moodul-27-e-post/">27</a></td>
+</tr>
+<tr>
+<td><code>nfsstat</code></td>
+<td><abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-i kliendi ja serveri statistika</td>
+<td><a href="../../moodul-22-failiserverid/">22</a></td>
 </tr>
 <tr>
 <td><code>nft</code></td>
@@ -3105,6 +3498,11 @@
 <td>Käivitab käsu, mis ei lõpe seansi sulgemisel</td>
 <td><a href="../../moodul-05-protsessid-teenused/">5</a></td>
 </tr>
+<tr>
+<td><code>nproc</code></td>
+<td>Protsessorituumade arv</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="o">O<a class="headerlink" href="#o" title="Permanent link">&para;</a></h2>
@@ -3132,6 +3530,11 @@
 <td>Võtmed, sertifikaadid, CA ja <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>-i testimine (<code>s_client</code>)</td>
 <td><a href="../../moodul-18-veebiserverid/">18</a></td>
 </tr>
+<tr>
+<td><code>opnsense-version</code></td>
+<td>OPNsense'i versioon</td>
+<td><a href="../../moodul-25-opnsense/">25</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="p">P<a class="headerlink" href="#p" title="Permanent link">&para;</a></h2>
@@ -3144,6 +3547,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>pam-auth-update</code></td>
+<td><abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr>-i moodulite lubamine (Debian, Ubuntu; nt <abbr title="System Security Services Daemon - Linuxi teenus, mis ühendab NSS-i ja PAM-i LDAP-i või AD-ga">SSSD</abbr>, <code>mkhomedir</code>)</td>
+<td><a href="../../moodul-03-kasutajad-oigused/">3</a>, <a href="../../moodul-28-openldap/">28</a></td>
+</tr>
 <tr>
 <td><code>parted</code></td>
 <td>Partitsioonide haldus, ka skriptides</td>
@@ -3165,6 +3573,11 @@
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
 </tr>
 <tr>
+<td><code>pcsc_scan</code></td>
+<td>Kaardilugeja ja ID-kaardi tuvastuse test</td>
+<td><a href="../../moodul-30-toolaud-wsl/">30</a></td>
+</tr>
+<tr>
 <td><code>pct</code></td>
 <td>Proxmoxi <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> konteinerite haldus</td>
 <td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
@@ -3175,6 +3588,11 @@
 <td><a href="../../moodul-22-failiserverid/">22</a></td>
 </tr>
 <tr>
+<td><code>periodic</code></td>
+<td>FreeBSD perioodilised hooldusskriptid ja aruanded</td>
+<td><a href="../../moodul-33-freebsd/">33</a></td>
+</tr>
+<tr>
 <td><code>pfctl</code></td>
 <td>FreeBSD/OPNsense pf tulemüüri olek</td>
 <td><a href="../../moodul-25-opnsense/">25</a></td>
@@ -3182,6 +3600,11 @@
 <tr>
 <td><code>pg_dump</code></td>
 <td>PostgreSQL-i andmebaasi varundus</td>
+<td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
+<td><code>pg_dumpall</code></td>
+<td>Kõigi PostgreSQL-i andmebaaside ja rollide varukoopia</td>
 <td><a href="../../moodul-19-andmebaasid/">19</a></td>
 </tr>
 <tr>
@@ -3205,9 +3628,19 @@
 <td><a href="../../moodul-24-seire/">24</a></td>
 </tr>
 <tr>
+<td><code>pihole</code></td>
+<td>Pi-hole'i haldus käsurealt</td>
+<td><a href="../../moodul-20-dns/">20</a></td>
+</tr>
+<tr>
 <td><code>ping</code></td>
 <td>Kontrollib ühendust ICMP-ga</td>
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
+<td><code>pip</code></td>
+<td>Pythoni teekide paigaldamine (virtuaalkeskkonnas)</td>
+<td><a href="../python/">Python haldajale</a></td>
 </tr>
 <tr>
 <td><code>pkg</code></td>
@@ -3230,14 +3663,34 @@
 <td><a href="../../moodul-17-konteinerid/">17</a></td>
 </tr>
 <tr>
+<td><code>postconf</code></td>
+<td>Postfixi seadistuse vaatamine ja muutmine (<code>-n</code> muudetud väärtused)</td>
+<td><a href="../../moodul-27-e-post/">27</a></td>
+</tr>
+<tr>
 <td><code>postfix</code></td>
 <td>Postfixi juhtimine (<code>check</code>, <code>reload</code>)</td>
 <td><a href="../../moodul-24-seire/">24</a>, <a href="../../moodul-27-e-post/">27</a></td>
 </tr>
 <tr>
+<td><code>postmap</code></td>
+<td>Loob Postfixi otsingutabeli (nt relee parool)</td>
+<td><a href="../../moodul-24-seire/">24</a></td>
+</tr>
+<tr>
+<td><code>postqueue</code></td>
+<td>Postfixi kirjade järjekord (<code>-p</code>), saatmine (<code>-f</code>)</td>
+<td><a href="../../moodul-27-e-post/">27</a></td>
+</tr>
+<tr>
 <td><code>postsuper</code></td>
 <td>Postfixi järjekorra haldus (kirjade kustutamine)</td>
 <td><a href="../../moodul-27-e-post/">27</a></td>
+</tr>
+<tr>
+<td><code>poweroff</code></td>
+<td>Lülitab masina välja</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
 </tr>
 <tr>
 <td><code>printenv</code></td>
@@ -3275,6 +3728,11 @@
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
+<td><code>pveam</code></td>
+<td>Proxmoxi konteinerimallide allalaadimine</td>
+<td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
+</tr>
+<tr>
 <td><code>pvecm</code></td>
 <td>Proxmoxi klastri haldus</td>
 <td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
@@ -3295,6 +3753,16 @@
 <td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
 </tr>
 <tr>
+<td><code>pvremove</code></td>
+<td>Eemaldab kettalt LVM-i füüsilise köite märgise</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>pvresize</code></td>
+<td>Suurendab füüsilist köidet pärast ketta suurendamist</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
 <td><code>pvs</code></td>
 <td>Füüsiliste köidete ülevaade (ka <code>vgs</code>, <code>lvs</code>)</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
@@ -3309,6 +3777,11 @@
 <td>Näitab praegust kataloogi</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
+<tr>
+<td><code>python3</code></td>
+<td>Pythoni interpretaator; <code>-m venv</code> loob virtuaalkeskkonna</td>
+<td><a href="../python/">Python haldajale</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="q">Q<a class="headerlink" href="#q" title="Permanent link">&para;</a></h2>
@@ -3321,6 +3794,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>qemu-img</code></td>
+<td>Virtuaalketta failide loomine, teisendamine ja info</td>
+<td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
+</tr>
 <tr>
 <td><code>qm</code></td>
 <td>Proxmoxi virtuaalmasinate haldus</td>
@@ -3359,6 +3837,16 @@
 <td><a href="../../moodul-29-samba-ad/">29</a></td>
 </tr>
 <tr>
+<td><code>reboot</code></td>
+<td>Taaskäivitab masina (<code>poweroff</code> lülitab välja, <code>shutdown</code> ajastatult)</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a>, <a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
+<td><code>redis-cli</code></td>
+<td>Redise klient (Valkey: <code>valkey-cli</code>)</td>
+<td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
 <td><code>renice</code></td>
 <td>Muudab töötava protsessi prioriteeti</td>
 <td><a href="../../moodul-05-protsessid-teenused/">5</a></td>
@@ -3386,6 +3874,11 @@
 <tr>
 <td><code>rm</code></td>
 <td>Kustutab faile (<code>-r</code> katalooge); prügikasti ei ole</td>
+<td><a href="../../moodul-01-sissejuhatus/">1</a></td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>Kustutab tühja kataloogi</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
@@ -3426,6 +3919,11 @@
 <td><a href="../../moodul-29-samba-ad/">29</a></td>
 </tr>
 <tr>
+<td><code>samba_dnsupdate</code></td>
+<td>Uuendab Samba AD <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-kirjed</td>
+<td><a href="../../moodul-29-samba-ad/">29</a></td>
+</tr>
+<tr>
 <td><code>sar</code></td>
 <td>Jõudlusandmete ajalugu</td>
 <td><a href="../../moodul-24-seire/">24</a></td>
@@ -3446,6 +3944,16 @@
 <td><a href="../../moodul-15-mac-audit/">15</a></td>
 </tr>
 <tr>
+<td><code>seq</code></td>
+<td>Arvude jada, nt <code>seq 1 10</code></td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td>Teenuse juhtimine (FreeBSD; Linuxis <code>systemctl</code>)</td>
+<td><a href="../../moodul-33-freebsd/">33</a></td>
+</tr>
+<tr>
 <td><code>sestatus</code></td>
 <td>SELinuxi üksikasjalik olek</td>
 <td><a href="../../moodul-15-mac-audit/">15</a></td>
@@ -3454,6 +3962,11 @@
 <td><code>set</code></td>
 <td>Kesta valikud (<code>set -euo pipefail</code>)</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>setcap</code></td>
+<td>Annab programmile üksiku õiguse (nt pordid alla 1024) ilma juurkasutajata</td>
+<td><a href="../../moodul-34-sertifikaadikeskus/">34</a></td>
 </tr>
 <tr>
 <td><code>setenforce</code></td>
@@ -3471,6 +3984,11 @@
 <td><a href="../../moodul-15-mac-audit/">15</a></td>
 </tr>
 <tr>
+<td><code>sha1sum</code></td>
+<td>SHA-1 kontrollsumma (ainult juhuslike vigade leidmiseks)</td>
+<td><a href="../../moodul-13-turvalisus/">13</a></td>
+</tr>
+<tr>
 <td><code>sha256sum</code></td>
 <td>Arvutab ja kontrollib (<code>-c</code>) SHA-256 kontrollsummasid</td>
 <td><a href="../../moodul-13-turvalisus/">13</a></td>
@@ -3486,6 +4004,16 @@
 <td><a href="../../moodul-22-failiserverid/">22</a></td>
 </tr>
 <tr>
+<td><code>shred</code></td>
+<td>Kirjutab faili üle enne kustutamist</td>
+<td><a href="../../moodul-32-kubernetes/">32</a></td>
+</tr>
+<tr>
+<td><code>shutdown</code></td>
+<td>Lülitab välja või taaskäivitab ajastatult (<code>-h +10</code>, <code>-r now</code>, <code>-c</code> tühistab)</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
 <td><code>slapadd</code></td>
 <td><abbr title="LDAP Data Interchange Format - Tekstivorming LDAP-kirjete lisamiseks ja muutmiseks">LDIF</abbr>-i import andmebaasi (taastamine)</td>
 <td><a href="../../moodul-28-openldap/">28</a></td>
@@ -3499,6 +4027,11 @@
 <td><code>slappasswd</code></td>
 <td>Loob <abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>-i parooliräsi</td>
 <td><a href="../../moodul-28-openldap/">28</a></td>
+</tr>
+<tr>
+<td><code>sleep</code></td>
+<td>Ootab etteantud aja (<code>sleep 5</code>)</td>
+<td><a href="../../moodul-05-protsessid-teenused/">5</a></td>
 </tr>
 <tr>
 <td><code>smartctl</code></td>
@@ -3556,6 +4089,11 @@
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
+<td><code>ssh-add</code></td>
+<td>Lisab võtme ssh-agenti</td>
+<td><a href="../../moodul-07-vork-ssh/">7</a></td>
+</tr>
+<tr>
 <td><code>ssh-agent</code></td>
 <td>Hoiab lahtikrüpteeritud võtmeid mälus</td>
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
@@ -3576,6 +4114,16 @@
 <td><a href="../../moodul-07-vork-ssh/">7</a></td>
 </tr>
 <tr>
+<td><code>sss_cache</code></td>
+<td>Tühjendab <abbr title="System Security Services Daemon - Linuxi teenus, mis ühendab NSS-i ja PAM-i LDAP-i või AD-ga">SSSD</abbr> vahemälu (<code>-E</code> kõik)</td>
+<td><a href="../../moodul-28-openldap/">28</a></td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td>Faili üksikasjad: õigused, omanik, ajad, inode</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
 <td><code>step</code></td>
 <td>step-ca klient: sertifikaatide taotlemine, uurimine, uuendamine (<code>step ca certificate</code>, <code>step certificate inspect</code>)</td>
 <td><a href="../../moodul-34-sertifikaadikeskus/">34</a></td>
@@ -3591,6 +4139,16 @@
 <td><a href="../../moodul-24-seire/">24</a></td>
 </tr>
 <tr>
+<td><code>stress-ng</code></td>
+<td>Koormustest (protsessor, mälu, ketas)</td>
+<td><a href="../../moodul-24-seire/">24</a></td>
+</tr>
+<tr>
+<td><code>strings</code></td>
+<td>Näitab binaarfailis olevat loetavat teksti</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
 <td><code>su</code></td>
 <td>Vahetab kasutajat</td>
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
@@ -3601,13 +4159,28 @@
 <td><a href="../../moodul-03-kasutajad-oigused/">3</a></td>
 </tr>
 <tr>
+<td><code>sudoedit</code></td>
+<td>Muudab faili halduriõigustega oma redaktoris (<code>sudo -e</code>)</td>
+<td><a href="../../moodul-22-failiserverid/">22</a></td>
+</tr>
+<tr>
 <td><code>swaks</code></td>
 <td>SMTP-serveri testimine (ka <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr> ja autentimine)</td>
 <td><a href="../../moodul-27-e-post/">27</a></td>
 </tr>
 <tr>
+<td><code>swapoff</code></td>
+<td>Lülitab saaleala välja</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
 <td><code>swapon</code></td>
 <td>Aktiveerib saaleala; <code>--show</code> näitab olekut</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>Kirjutab puhvris olevad andmed kettale</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
@@ -3703,9 +4276,19 @@
 <td><a href="../../moodul-23-pxe-iscsi/">23</a></td>
 </tr>
 <tr>
+<td><code>time</code></td>
+<td>Mõõdab käsu tööaega (<code>time käsk</code>)</td>
+<td><a href="../../moodul-11-kernel-systemd/">11</a></td>
+</tr>
+<tr>
 <td><code>timedatectl</code></td>
 <td>Kellaaeg, ajavöönd ja <abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr> olek</td>
-<td><a href="../../moodul-07-vork-ssh/">7</a></td>
+<td><a href="../../moodul-07-vork-ssh/">7</a>, <a href="../../moodul-14-logid/">14</a></td>
+</tr>
+<tr>
+<td><code>timeshift</code></td>
+<td>Töölaua süsteemi hetktõmmised</td>
+<td><a href="../../moodul-30-toolaud-wsl/">30</a></td>
 </tr>
 <tr>
 <td><code>tldr</code></td>
@@ -3746,6 +4329,16 @@
 <td><code>trap</code></td>
 <td>Käivitab käsu signaali või skripti lõpu korral</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>tree</code></td>
+<td>Kataloogipuu kuvamine (<code>-L 1</code> sügavus); pakett <code>tree</code></td>
+<td><a href="../../moodul-04-pakihaldus/">4</a></td>
+</tr>
+<tr>
+<td><code>truncate</code></td>
+<td>Muudab faili suurust (<code>-s 0</code> tühjendab)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
 <td><code>tune2fs</code></td>
@@ -3810,6 +4403,11 @@
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
 </tr>
 <tr>
+<td><code>unattended-upgrade</code></td>
+<td>Debiani ja Ubuntu automaatsed turvauuendused; <code>--dry-run --debug</code> näitab, mida tehtaks</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a>, <a href="../../moodul-13-turvalisus/">13</a></td>
+</tr>
+<tr>
 <td><code>uniq</code></td>
 <td>Eemaldab või loendab järjestikused korduvad read (<code>-c</code>)</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
@@ -3818,6 +4416,11 @@
 <td><code>unset</code></td>
 <td>Kustutab muutuja</td>
 <td><a href="../../moodul-06-bash/">6</a></td>
+</tr>
+<tr>
+<td><code>unzip</code></td>
+<td>Pakib ZIP-arhiivi lahti (<code>-l</code> näitab sisu)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
 </tr>
 <tr>
 <td><code>update-ca-certificates</code></td>
@@ -3877,9 +4480,19 @@
 <td><a href="../../moodul-26-automatiseerimine/">26</a></td>
 </tr>
 <tr>
+<td><code>valkey-benchmark</code></td>
+<td>Valkey jõudlustest</td>
+<td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
 <td><code>valkey-cli</code></td>
 <td>Valkey/Redise klient</td>
 <td><a href="../../moodul-19-andmebaasid/">19</a></td>
+</tr>
+<tr>
+<td><code>vgchange</code></td>
+<td>Aktiveerib köitegrupi (<code>-ay</code>)</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
 </tr>
 <tr>
 <td><code>vgcreate</code></td>
@@ -3892,8 +4505,33 @@
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
+<td><code>vgremove</code></td>
+<td>Kustutab LVM-i köitegrupi</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>vgs</code></td>
+<td>Köitegruppide ülevaade</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>vgscan</code></td>
+<td>Otsib köitegruppe</td>
+<td><a href="../../moodul-10-alglaadimine/">10</a></td>
+</tr>
+<tr>
+<td><code>vi</code></td>
+<td>Klassikaline redaktor, olemas peaaegu igas süsteemis (<code>vimtutor</code> - õpetus)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
 <td><code>vim</code></td>
 <td>Võimas režiimidega tekstiredaktor</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
+<td><code>vimtutor</code></td>
+<td>vim-i interaktiivne õpetus</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
 </tr>
 <tr>
@@ -3939,6 +4577,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>watch</code></td>
+<td>Käivitab käsu korduvalt ja näitab tulemust (<code>watch -n1 cat /proc/mdstat</code>)</td>
+<td><a href="../../moodul-12-raid-zfs/">12</a></td>
+</tr>
+<tr>
 <td><code>wc</code></td>
 <td>Loendab ridu, sõnu ja märke</td>
 <td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
@@ -3952,6 +4595,11 @@
 <td><code>wg-quick</code></td>
 <td>Tõstab WireGuardi liidese üles failist <code>/etc/wireguard/wg0.conf</code></td>
 <td><a href="../../moodul-16-vorgu-suvendus/">16</a></td>
+</tr>
+<tr>
+<td><code>wget</code></td>
+<td>Laadib faili alla HTTP(S) kaudu</td>
+<td><a href="../../moodul-04-pakihaldus/">4</a></td>
 </tr>
 <tr>
 <td><code>whereis</code></td>
@@ -3972,6 +4620,11 @@
 <td><code>whoami</code></td>
 <td>Näitab praegust kasutajat</td>
 <td><a href="../../moodul-01-sissejuhatus/">1</a></td>
+</tr>
+<tr>
+<td><code>wipefs</code></td>
+<td>Kustutab kettalt failisüsteemi ja partitsioonitabeli tunnused</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
 <tr>
 <td><code>wrk</code></td>
@@ -4015,6 +4668,21 @@
 <td>Suurendab <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr> failisüsteemi</td>
 <td><a href="../../moodul-08-kettad-lvm/">8</a></td>
 </tr>
+<tr>
+<td><code>xfs_info</code></td>
+<td><abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr> failisüsteemi info (<code>xfs_repair</code> parandab)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>xfs_repair</code></td>
+<td><abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>-failisüsteemi kontroll ja parandus (haakimata failisüsteemil)</td>
+<td><a href="../../moodul-08-kettad-lvm/">8</a></td>
+</tr>
+<tr>
+<td><code>xl</code></td>
+<td>Xeni käsurea haldus</td>
+<td><a href="../../moodul-31-virtualiseerimine/">31</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="z">Z<a class="headerlink" href="#z" title="Permanent link">&para;</a></h2>
@@ -4038,9 +4706,24 @@
 <td><a href="../../moodul-12-raid-zfs/">12</a></td>
 </tr>
 <tr>
+<td><code>zgrep</code></td>
+<td>Otsib ridu pakitud (<code>.gz</code>) failist ilma lahti pakkimata</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
+<td><code>zip</code></td>
+<td>ZIP-arhiivi loomine (<code>unzip</code> pakib lahti)</td>
+<td><a href="../../moodul-02-failid-tekst-torud/">2</a></td>
+</tr>
+<tr>
 <td><code>zpool</code></td>
 <td><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i kogumite haldus (<code>create</code>, <code>status</code>, <code>scrub</code>)</td>
 <td><a href="../../moodul-12-raid-zfs/">12</a></td>
+</tr>
+<tr>
+<td><code>zsh</code></td>
+<td>Z shell - laiendatud interaktiivne kest</td>
+<td><a href="../../moodul-06-bash/">6</a></td>
 </tr>
 <tr>
 <td><code>zypper</code></td>

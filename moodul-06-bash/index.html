@@ -1622,7 +1622,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -3313,7 +3313,7 @@ ping<span class="w"> </span>-c1<span class="w"> </span>server<span class="w"> </
 <h2 id="66-tingimused">6.6 Tingimused<a class="headerlink" href="#66-tingimused" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>if [[ tingimus ]]; then … fi</code> - nt <code>[[ -f fail ]]</code> (fail on olemas), <code>[[ $a -gt 5 ]]</code> (arv on suurem). Mitme valiku jaoks <code>case</code>.</p>
+<p>Skript peab oskama otsustada: kas fail on olemas, kas teenus töötab, kas ketas on täis. <code>if [[ tingimus ]]; then … fi</code> - nt <code>[[ -f fail ]]</code> (fail on olemas), <code>[[ $a -gt 5 ]]</code> (arv on suurem). Mitme valiku jaoks on <code>case</code>.</p>
 </div>
 <h3 id="if">if<a class="headerlink" href="#if" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code>if käsk; then
@@ -3436,7 +3436,7 @@ fi
 <h2 id="67-tsüklid">6.7 Tsüklid<a class="headerlink" href="#67-tsüklid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>for f in *.log; do … done</code> kordab iga elemendi kohta, <code>while</code> kordab, kuni tingimus kehtib. Faili ridade lugemiseks <code>while read -r rida</code>.</p>
+<p>Skripti suurim kasu tuleb kordamisest: sama toiming kümnele kasutajale, sajale failile või kõigile serveritele. <code>for f in *.log; do … done</code> kordab iga elemendi kohta, <code>while</code> kordab, kuni tingimus kehtib. Faili ridade lugemiseks <code>while read -r rida</code>.</p>
 </div>
 <h3 id="for">for<a class="headerlink" href="#for" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>nimi<span class="w"> </span><span class="k">in</span><span class="w"> </span>Mari<span class="w"> </span>Jaan<span class="w"> </span>Kati<span class="p">;</span><span class="w"> </span><span class="k">do</span>
@@ -3514,7 +3514,7 @@ fi
 <h2 id="68-kasutaja-sisend">6.8 Kasutaja sisend<a class="headerlink" href="#68-kasutaja-sisend" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>read -p "Nimi: " nimi</code> küsib kasutajalt sisendit muutujasse.</p>
+<p>Interaktiivne skript küsib puuduva info kasutajalt, näiteks uue kasutaja nime. <code>read -p "Nimi: " nimi</code> küsib sisendi muutujasse. Ajastatud skriptides keegi vastata ei saa, seal anna väärtused argumentidena (punkt <a href="./#64-argumendid">6.4</a>).</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Sisesta oma nimi: "</span><span class="w"> </span>nimi
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Tere, </span><span class="nv">$nimi</span><span class="s2">!"</span>
@@ -3535,7 +3535,7 @@ fi
 <h2 id="69-funktsioonid">6.9 Funktsioonid<a class="headerlink" href="#69-funktsioonid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Funktsioon on korduvkasutatav käskude plokk: <code>nimi() { … }</code>. Kohalikud muutujad märgi <code>local</code>-iga.</p>
+<p>Kui sama käskude plokk kordub skriptis mitu korda, pane see <strong>funktsiooni</strong> - siis on skript lühem ja viga tuleb parandada ühes kohas. Funktsioon: <code>nimi() { … }</code>. Kohalikud muutujad märgi <code>local</code>-iga, et need ei segaks ülejäänud skripti.</p>
 </div>
 <p>Funktsioon on korduvkasutatav koodiplokk:</p>
 <div class="language-bash highlight"><pre><span></span><code>tervita<span class="o">()</span><span class="w"> </span><span class="o">{</span>
@@ -3583,7 +3583,7 @@ viga<span class="o">()</span><span class="w"> </span><span class="o">{</span>
 <h2 id="610-massiivid">6.10 Massiivid<a class="headerlink" href="#610-massiivid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Massiiv hoiab mitut väärtust: <code>serverid=(web1 web2)</code>, kõik elemendid <code>"${serverid[@]}"</code>.</p>
+<p>Kui skript töötleb nimekirja (serverid, kasutajad, kataloogid), hoia need <strong>massiivis</strong>, mitte tühikutega eraldatud tekstis - siis töötavad ka tühikutega nimed. <code>serverid=(web1 web2)</code>, kõik elemendid <code>"${serverid[@]}"</code>.</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code><span class="nv">serverid</span><span class="o">=(</span><span class="s2">"web1"</span><span class="w"> </span><span class="s2">"web2"</span><span class="w"> </span><span class="s2">"db1"</span><span class="o">)</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">serverid</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="w">          </span><span class="c1"># esimene element: web1</span>

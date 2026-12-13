@@ -905,7 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2424,7 +2424,7 @@ cat<span class="w"> </span>/sys/block/sda/size<span class="w">                  
 <h2 id="112-kerneli-moodulid">11.2 Kerneli moodulid<a class="headerlink" href="#112-kerneli-moodulid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Draiverid on kerneli moodulid: <code>lsmod</code> - laaditud moodulid, <code>modinfo</code> - info, <code>modprobe</code> - laadi. Püsivad seaded ja keelamine käivad kataloogis <code>/etc/modprobe.d/</code>.</p>
+<p>Draiverid on enamasti <strong>kerneli moodulid</strong>, mida laaditakse vastavalt riistvarale. Kui seade ei tööta või mõni moodul tekitab probleeme, uurid ja juhid neid ise: <code>lsmod</code> - laaditud moodulid, <code>modinfo</code> - info, <code>modprobe</code> - laadi. Püsivad seaded ja keelamine käivad kataloogis <code>/etc/modprobe.d/</code>.</p>
 </div>
 <p>Linuxi kernel on <strong>monoliitne</strong>, kuid <strong>modulaarne</strong>: draivereid ja muid osi saab laadida ja eemaldada töö ajal <strong>moodulitena</strong>, ilma kernelit uuesti kompileerimata või taaskäivitamata. Moodulid asuvad kataloogis <code>/lib/modules/$(uname -r)/</code>.</p>
 <div class="language-bash highlight"><pre><span></span><code>lsmod<span class="w">                            </span><span class="c1"># laaditud moodulid</span>
@@ -2476,7 +2476,7 @@ blacklist pcspkr
 <h2 id="113-kerneli-parameetrid-sysctl">11.3 Kerneli parameetrid: sysctl<a class="headerlink" href="#113-kerneli-parameetrid-sysctl" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>sysctl</code> muudab töötava kerneli parameetreid (nt <code>net.ipv4.ip_forward</code>). Püsivad seaded kirjuta faili <code>/etc/sysctl.d/*.conf</code> ja rakenda <code>sysctl --system</code>.</p>
+<p>Kerneli käitumist (võrk, mälu, turvalisus) saab muuta ilma taaskäivituseta - nii lülitatakse sisse nt marsruutimine ruuteris. <code>sysctl</code> muudab töötava kerneli parameetreid (nt <code>net.ipv4.ip_forward</code>). Püsivad seaded kirjuta faili <code>/etc/sysctl.d/*.conf</code> ja rakenda <code>sysctl --system</code>.</p>
 </div>
 <p>Töötava kerneli käitumist saab muuta parameetritega, mis on failidena kataloogis <code>/proc/sys/</code>. Neid hallatakse käsuga <code>sysctl</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code>sysctl<span class="w"> </span>-a<span class="w"> </span><span class="p">|</span><span class="w"> </span>less<span class="w">                         </span><span class="c1"># kõik parameetrid</span>

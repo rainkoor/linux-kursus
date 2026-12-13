@@ -1390,7 +1390,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2443,7 +2443,7 @@
 <h2 id="52-protsesside-vaatamine">5.2 Protsesside vaatamine<a class="headerlink" href="#52-protsesside-vaatamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>ps aux</code> näitab kõiki protsesse, <code>top</code> ja <code>htop</code> reaalajas koormust, <code>pgrep nimi</code> leiab protsessi numbri.</p>
+<p>Kui server on aeglane või teenus ei vasta, tuleb kõigepealt näha, mis seal töötab ja mis kulutab protsessorit või mälu. <code>ps aux</code> näitab kõiki protsesse, <code>top</code> ja <code>htop</code> reaalajas koormust, <code>pgrep nimi</code> leiab protsessi numbri.</p>
 </div>
 <h3 id="ps">ps<a class="headerlink" href="#ps" title="Permanent link">&para;</a></h3>
 <p><code>ps</code> näitab protsesside hetkeseisu.</p>
@@ -2579,25 +2579,25 @@ MiB Mem :   1967.0 total,    812.4 free,    455.1 used,    699.5 buff/cache
 <td>Sundlõpetamine, protsess ei saa seda ignoreerida</td>
 </tr>
 <tr>
-<td>16</td>
+<td>15</td>
 <td><code>SIGTERM</code></td>
 <td>Lõpeta</td>
 <td>Viisakas palve lõpetada (vaikimisi signaal)</td>
 </tr>
 <tr>
-<td>19</td>
+<td>18</td>
 <td><code>SIGCONT</code></td>
 <td>Jätka</td>
 <td>Jätka peatatud protsessi</td>
 </tr>
 <tr>
-<td>20</td>
+<td>19</td>
 <td><code>SIGSTOP</code></td>
 <td>Peata</td>
 <td>Peatamine, ei saa ignoreerida</td>
 </tr>
 <tr>
-<td>21</td>
+<td>20</td>
 <td><code>SIGTSTP</code></td>
 <td>Peata</td>
 <td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
@@ -2691,6 +2691,7 @@ tmux<span class="w"> </span>ls<span class="w">                        </span><sp
 tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>uuendus<span class="w">         </span><span class="c1"># ühenda tagasi (ka teisest arvutist)</span>
 </code></pre></div>
 <p><img alt="tmux jagatud ekraaniga: vasakul top, paremal tail -f logifailiga, allservas olekuriba seansi nime ja akendega" src="../pildid/m05-tmux-aknad.png" /></p>
+<p><em>Ekraanipilt: tmux on jaganud terminali kaheks paneeliks - vasakul töötab <code>top</code>, paremal <code>tail -f</code> jälgib logifaili. Allservas olekuribal on seansi nimi ja aknad.</em></p>
 <p>tmux-i käsud algavad <strong>eesliitega <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-b">B</kbd></span></strong> (vajuta, lase lahti, siis vajuta järgmist klahvi):</p>
 <table>
 <thead>
@@ -2982,7 +2983,7 @@ sleep<span class="w"> </span><span class="m">6</span><span class="p">;</span><sp
 <h2 id="57-logid-journalctl">5.7 Logid: journalctl<a class="headerlink" href="#57-logid-journalctl" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>journalctl</code> näitab logisid: <code>-u teenus</code> - ühe teenuse logi, <code>-f</code> - jälgi reaalajas, <code>-p err</code> - ainult vead, <code>-b</code> - selle alglaadimise logi.</p>
+<p>Kui teenus ei käivitu või käitub valesti, on põhjus peaaegu alati logis. systemd kogub kõigi teenuste logid journal'isse ja <code>journalctl</code> näitab neid: <code>-u teenus</code> - ühe teenuse logi, <code>-f</code> - jälgi reaalajas, <code>-p err</code> - ainult vead, <code>-b</code> - selle alglaadimise logi.</p>
 </div>
 <p>Logid on tõrkeotsingu põhitööriist. Kogu töökäik - sümptomist kuni dokumenteerimiseni - on lisas <a href="../lisad/torkeotsing/">tõrkeotsingu töövoog</a>.</p>
 <p>systemd kogub kõigi teenuste ja kerneli logid ühte kohta - <strong>journal'isse</strong>. Seda loetakse käsuga <code>journalctl</code>.</p>
@@ -3138,7 +3139,7 @@ systemd-analyze<span class="w"> </span>calendar<span class="w"> </span><span cla
 <h2 id="59-ühekordne-ajastamine-at">5.9 Ühekordne ajastamine: at<a class="headerlink" href="#59-ühekordne-ajastamine-at" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>at</code> käivitab käsu üks kord kindlal ajal: <code>echo 'käsk' | at 22:00</code>.</p>
+<p>Mõni töö tuleb teha üks kord hiljem - näiteks taaskäivitus öösel või ajutise tulemüürireegli eemaldamine. <code>at</code> käivitab käsu üks kord kindlal ajal: <code>echo 'käsk' | at 22:00</code>.</p>
 </div>
 <p>cron ja systemd taimerid on korduvate tööde jaoks. <strong>Ühekordse</strong> töö (nt „taaskäivita teenus täna kell 22“) jaoks on <code>at</code>:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>at<span class="w">                 </span><span class="c1"># AlmaLinux: sudo dnf install at</span>

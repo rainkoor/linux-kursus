@@ -1496,7 +1496,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2833,6 +2833,7 @@ bash<span class="w"> </span>loo-harjutusfailid.sh
 <div class="language-bash highlight"><pre><span></span><code>nano<span class="w"> </span>fail.txt
 </code></pre></div>
 <p><img alt="nano, avatud fail /etc/hosts, allservas otseteed (^O, ^X, ^W)" src="../pildid/m02-nano.png" /></p>
+<p><em>Ekraanipilt: nano redaktoris on avatud fail <code>/etc/hosts</code>. Allservas on otseteed: <code>^O</code> salvestab, <code>^X</code> väljub, <code>^W</code> otsib (<code>^</code> tähendab Ctrl-klahvi).</em></p>
 <table>
 <thead>
 <tr>
@@ -2873,6 +2874,7 @@ bash<span class="w"> </span>loo-harjutusfailid.sh
 </table>
 <h3 id="vim">vim<a class="headerlink" href="#vim" title="Permanent link">&para;</a></h3>
 <p><img alt="vim sisestusrežiimis: allservas -- INSERT --, failis paar muudetud rida" src="../pildid/m02-vim-reziimid.png" /></p>
+<p><em>Ekraanipilt: vim on sisestusrežiimis - allservas on näha <code>-- INSERT --</code>. Selles režiimis kirjutad teksti; <strong>Esc</strong> viib tagasi käsurežiimi.</em></p>
 <p><strong>vi</strong> on olemas peaaegu igas <abbr title="1969. aastal Bell Labsis loodud operatsioonisüsteem, Linuxi ja BSD eeskuju">UNIX</abbr>-i süsteemis, ka siis, kui midagi muud pole paigaldatud. <strong>vim</strong> on selle täiustatud versioon. vim on võimas, kuid harjumatu, sest sellel on mitu <strong>režiimi</strong>:</p>
 <table>
 <thead>
@@ -3070,7 +3072,7 @@ find<span class="w"> </span>/<span class="w"> </span>-name<span class="w"> </spa
 <h2 id="24-torud">2.4 Torud<a class="headerlink" href="#24-torud" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Toru <code>|</code> saadab ühe käsu väljundi järgmise käsu sisendiks: <code>cat fail | grep viga | wc -l</code>.</p>
+<p>Toru <code>|</code> saadab ühe käsu väljundi järgmise käsu sisendiks. Nii paned väikestest käskudest kokku tööriista, mida eraldi pole olemas - näiteks loendad logist vead: <code>cat fail | grep viga | wc -l</code>. Vahefaile ei teki.</p>
 </div>
 <p><strong>Toru</strong> (<em>pipe</em>) <code>|</code> suunab ühe käsu väljundi järgmise käsu sisendiks:</p>
 <div class="language-bash highlight"><pre><span></span><code>käsk1<span class="w"> </span><span class="p">|</span><span class="w"> </span>käsk2<span class="w"> </span><span class="p">|</span><span class="w"> </span>käsk3
@@ -3099,7 +3101,7 @@ cat<span class="w"> </span>/etc/passwd<span class="w"> </span><span class="p">|<
 <h2 id="25-teksti-töötlemine">2.5 Teksti töötlemine<a class="headerlink" href="#25-teksti-töötlemine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>grep</code> otsib ridu, <code>sort</code> sorteerib, <code>uniq -c</code> loendab kordusi, <code>wc -l</code> loeb ridu, <code>cut</code> ja <code>awk</code> võtavad välja veerge.</p>
+<p>Logid, seadistus ja käskude väljundid on tekst, seepärast lahendab enamiku haldusküsimusi („kes logis kõige rohkem sisse?“, „mitu viga oli täna?“) mõne tekstitööriistaga: <code>grep</code> otsib ridu, <code>sort</code> sorteerib, <code>uniq -c</code> loendab kordusi, <code>wc -l</code> loeb ridu, <code>cut</code> ja <code>awk</code> võtavad välja veerge.</p>
 </div>
 <p>Näidetes kasutame faili <code>/etc/passwd</code>, kus on iga kasutaja kohta üks rida ja väljad on eraldatud kooloniga:</p>
 <div class="language-text highlight"><pre><span></span><code>mari:x:1000:1000:Mari Maasikas:/home/mari:/bin/bash
@@ -3327,7 +3329,7 @@ sed<span class="w"> </span><span class="s1">'/^#/d'</span><span class="w"> </spa
 <h2 id="27-failide-otsimine">2.7 Failide otsimine<a class="headerlink" href="#27-failide-otsimine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>find</code> otsib faile nime, suuruse, aja ja muu järgi (<code>find /etc -name '*.conf'</code>). <code>which</code> ja <code>type</code> näitavad, kus käsk asub.</p>
+<p>Serveris on sadu tuhandeid faile ja sageli ei tea, kus seadistus, logi või suur fail täpselt on. <code>find</code> otsib faile nime, suuruse, aja ja muu järgi (<code>find /etc -name '*.conf'</code>), <code>which</code> ja <code>type</code> näitavad, kus käsk asub.</p>
 </div>
 <h3 id="find">find<a class="headerlink" href="#find" title="Permanent link">&para;</a></h3>
 <p><code>find</code> otsib faile reaalajas failisüsteemist. Süntaks: <code>find kust mida</code>.</p>
@@ -3388,7 +3390,7 @@ find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </spa
 <h2 id="28-viidad">2.8 Viidad<a class="headerlink" href="#28-viidad" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><strong>Nimeviit</strong> (<code>ln -s</code>) on otsetee teisele failile. <strong>Kõvaviit</strong> (<code>ln</code>) on sama faili teine nimi.</p>
+<p>Viit laseb ühel failil olla mitmes kohas ilma seda kopeerimata - näiteks lubatakse nii veebiserveri saite ja valitakse aktiivne versioon. <strong>Nimeviit</strong> (<code>ln -s</code>) on otsetee teisele failile, <strong>kõvaviit</strong> (<code>ln</code>) on sama faili teine nimi.</p>
 </div>
 <p>Linuxis on kaks liiki viitu.</p>
 <p><strong>Sümbolviit</strong> (<em>symbolic link</em>, <em>symlink</em>) on eriline fail, mis viitab teisele failile või kataloogile nime järgi - sarnaselt Windowsi otseteega.</p>
@@ -3442,7 +3444,7 @@ ls<span class="w"> </span>-li<span class="w">                               </sp
 <h2 id="29-arhiveerimine-ja-pakkimine">2.9 Arhiveerimine ja pakkimine<a class="headerlink" href="#29-arhiveerimine-ja-pakkimine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>tar -czf arhiiv.tar.gz kataloog</code> pakib kokku, <code>tar -xzf arhiiv.tar.gz</code> pakib lahti, <code>tar -tzf</code> näitab sisu.</p>
+<p>Mitme faili kopeerimiseks, saatmiseks või varundamiseks pannakse need üheks arhiiviks ja pakitakse väiksemaks. <code>tar -czf arhiiv.tar.gz kataloog</code> pakib kokku, <code>tar -xzf arhiiv.tar.gz</code> pakib lahti ja <code>tar -tzf</code> näitab sisu enne lahtipakkimist.</p>
 </div>
 <p>Linuxis on <strong>arhiveerimine</strong> (mitu faili üheks failiks) ja <strong>pakkimine</strong> (faili väiksemaks tegemine) eraldi toimingud, kuid <code>tar</code> oskab mõlemat korraga.</p>
 <h3 id="tar">tar<a class="headerlink" href="#tar" title="Permanent link">&para;</a></h3>
@@ -3510,7 +3512,7 @@ gunzip<span class="w"> </span>vana.log.gz<span class="w">                   </sp
 <h2 id="210-võrdlemine-paigad-ja-xargs">2.10 Võrdlemine, paigad ja xargs<a class="headerlink" href="#210-võrdlemine-paigad-ja-xargs" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>diff</code> näitab kahe faili erinevusi, <code>patch</code> rakendab muudatuse ja <code>xargs</code> teeb ühe käsu väljundist teise käsu argumendid.</p>
+<p>Halduses on tihti vaja teada, <strong>mis muutus</strong> (nt seadistusfailis pärast uuendust) ja teha sama toiming paljude failidega. <code>diff</code> näitab kahe faili erinevusi, <code>patch</code> rakendab muudatuse ja <code>xargs</code> teeb ühe käsu väljundist teise käsu argumendid.</p>
 </div>
 <h3 id="diff---mis-on-erinev">diff - mis on erinev?<a class="headerlink" href="#diff---mis-on-erinev" title="Permanent link">&para;</a></h3>
 <p><code>diff</code> näitab kahe faili erinevusi. Administraator kasutab seda iga päev: kas seadistusfail erineb varukoopiast, mida uuendus muutis, mis on kahes serveris erinevalt.</p>

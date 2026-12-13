@@ -27,7 +27,7 @@
     
     
   
-    <title>M7 Teooria: Võrk ja SSH - Linuxi ja BSD kursus</title>
+    <title>M7 Teooria: Võrk, SSH ja tulemüür - Linuxi ja BSD kursus</title>
   
 
     
@@ -65,7 +65,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Linuxi ja BSD kursus">
-  <meta property="og:title" content="M7 Teooria: Võrk ja SSH">
+  <meta property="og:title" content="M7 Teooria: Võrk, SSH ja tulemüür">
   <meta property="og:description" content="Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajat...">
   <meta property="og:locale" content="et_EE">
   <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/">
@@ -74,7 +74,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Linuxi ja BSD kursus">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M7 Teooria: Võrk ja SSH">
+  <meta name="twitter:title" content="M7 Teooria: Võrk, SSH ja tulemüür">
   <meta name="twitter:description" content="Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajat...">
   <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
 
@@ -97,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#moodul-7-võrk-ja-ssh" class="md-skip">
+        <a href="#moodul-7-võrk-ssh-ja-tulemüür" class="md-skip">
           Keri sisuni
         </a>
       
@@ -905,7 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -921,7 +921,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
           </label>
@@ -1334,6 +1334,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#serveri-hostivõtmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serveri hostivõtmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known_hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        known_hosts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kloonitud-masinad-vajavad-uusi-hostivõtmeid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kloonitud masinad vajavad uusi hostivõtmeid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#võtmepõhine-autentimine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1360,17 +1393,6 @@
     <span class="md-ellipsis">
       
         Kliendi seadistusfail ~/.ssh/config
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#known_hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        known_hosts
       
     </span>
   </a>
@@ -2413,6 +2435,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#serveri-hostivõtmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serveri hostivõtmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#known_hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        known_hosts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kloonitud-masinad-vajavad-uusi-hostivõtmeid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kloonitud masinad vajavad uusi hostivõtmeid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#võtmepõhine-autentimine" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2439,17 +2494,6 @@
     <span class="md-ellipsis">
       
         Kliendi seadistusfail ~/.ssh/config
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#known_hosts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        known_hosts
       
     </span>
   </a>
@@ -2688,7 +2732,7 @@
         <a href="./" class="md-path__link">
           
   <span class="md-ellipsis">
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   </span>
 
         </a>
@@ -2719,7 +2763,7 @@
 
 
 <script src="../javascripts/vendor/mermaid.min.js"></script>
-<h1 id="moodul-7-võrk-ja-ssh">Moodul 7. Võrk ja SSH<a class="headerlink" href="#moodul-7-võrk-ja-ssh" title="Permanent link">&para;</a></h1>
+<h1 id="moodul-7-võrk-ssh-ja-tulemüür">Moodul 7. Võrk, SSH ja tulemüür<a class="headerlink" href="#moodul-7-võrk-ssh-ja-tulemüür" title="Permanent link">&para;</a></h1>
 <div class="moodulriba">
 <p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
 </div>
@@ -2736,6 +2780,7 @@
 <li>selgitab nimelahenduse toimimist ja kasutab <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i diagnostikavahendeid;</li>
 <li>leiab, millised teenused millistel portidel kuulavad;</li>
 <li>diagnoosib võrguprobleeme süstemaatiliselt;</li>
+<li>selgitab SSH hostivõtmete rolli ja kontrollib serveri ehtsust sõrmejälje järgi;</li>
 <li>kasutab SSH võtmepõhist autentimist ja kliendi seadistusfaili;</li>
 <li>karastab SSH-serveri seadistust;</li>
 <li>kopeerib faile käskudega <code>scp</code> ja <code>rsync</code>;</li>
@@ -2755,9 +2800,9 @@
 <h2 id="71-võrguliidesed-ja-aadressid">7.1 Võrguliidesed ja aadressid<a class="headerlink" href="#71-võrguliidesed-ja-aadressid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>ip -br a</code> näitab liideseid ja aadresse, <code>ip r</code> marsruute ja vaikelüüsi. Samas võrgus ei tohi kahel masinal olla sama IP-aadress.</p>
+<p>Võrgus suhtlemiseks vajab masin <strong>liidest</strong>, <strong>IP-aadressi</strong> ja <strong>vaikelüüsi</strong> - kui üks neist puudub või on vale, ei jõua paketid kohale. Seepärast algab iga võrgutöö olukorra vaatamisest: <code>ip -br a</code> näitab liideseid ja aadresse, <code>ip r</code> marsruute ja vaikelüüsi. Samas võrgus ei tohi kahel masinal olla sama IP-aadress.</p>
 </div>
-<p>Võrgu seadistust vaadatakse ja muudetakse käsuga <strong><code>ip</code></strong> (pakett <code>iproute2</code>). Vanemates juhendites kasutatav <code>ifconfig</code> on aegunud ega pruugi olla paigaldatud.</p>
+<p>Enne kui midagi muudad või viga otsid, pead teadma, millised võrguliidesed masinal on, mis aadress neil on ja kuhu saadetakse paketid, mis ei ole kohalikus võrgus. Võrgu seadistust vaadatakse ja muudetakse käsuga <strong><code>ip</code></strong> (pakett <code>iproute2</code>). Vanemates juhendites kasutatav <code>ifconfig</code> on aegunud ega pruugi olla paigaldatud.</p>
 <div class="language-bash highlight"><pre><span></span><code>ip<span class="w"> </span>address<span class="w">                   </span><span class="c1"># kõik liidesed ja aadressid (lühidalt: ip a)</span>
 ip<span class="w"> </span>-br<span class="w"> </span>address<span class="w">               </span><span class="c1"># lühike ülevaade</span>
 ip<span class="w"> </span>link<span class="w">                      </span><span class="c1"># liidesed ja nende olek</span>
@@ -2873,7 +2918,7 @@ sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span
 <h2 id="72-püsiv-võrguseadistus">7.2 Püsiv võrguseadistus<a class="headerlink" href="#72-püsiv-võrguseadistus" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>ip</code> käsuga tehtud muudatus kaob taaskäivitusel. Püsiv seadistus käib igas distros erinevalt: Ubuntus fail <code>/etc/netplan/*.yaml</code>, Debianis fail <code>/etc/network/interfaces</code>, AlmaLinuxis käsk <code>nmcli</code> või menüü <code>nmtui</code>. Töökäik on alati sama: vaata praegust seadistust → tee varukoopia → muuda → rakenda → kontrolli.</p>
+<p>Serveril peab olema <strong>püsiv aadress</strong>, et kasutajad, teised serverid ja tulemüürireeglid leiaksid selle ka pärast taaskäivitust. <code>ip</code> käsuga tehtud muudatus kaob taaskäivitusel, seepärast kirjutatakse aadress seadistusfaili. Püsiv seadistus käib igas distros erinevalt: Ubuntus fail <code>/etc/netplan/*.yaml</code>, Debianis fail <code>/etc/network/interfaces</code>, AlmaLinuxis käsk <code>nmcli</code> või menüü <code>nmtui</code>. Töökäik on alati sama: vaata praegust seadistust → tee varukoopia → muuda → rakenda → kontrolli.</p>
 </div>
 <table>
 <thead>
@@ -3134,7 +3179,7 @@ sudo<span class="w"> </span>nmcli<span class="w"> </span>connection<span class="
 <h2 id="73-nimelahendus-ja-dns">7.3 Nimelahendus ja <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr><a class="headerlink" href="#73-nimelahendus-ja-dns" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Nimi lahendatakse kõigepealt failist <code>/etc/hosts</code>, siis <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ist. <code>getent hosts nimi</code> lahendab nagu programmid, <code>dig nimi</code> küsib ainult <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ilt.</p>
+<p>Inimesed ja seadistusfailid kasutavad nimesid, võrk aga IP-aadresse - <strong>nimelahendus</strong> teisendab nime aadressiks. Kui see ei tööta, tundub, et „internet on maas“, kuigi võrk ise on korras. Nimi otsitakse kõigepealt failist <code>/etc/hosts</code>, siis <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ist. <code>getent hosts nimi</code> lahendab nagu programmid, <code>dig nimi</code> küsib ainult <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ilt.</p>
 </div>
 <p>Kui kirjutad <code>ping www.hkhk.edu.ee</code>, peab süsteem nime kõigepealt IP-aadressiks teisendama. Järjekorra määrab fail <code>/etc/nsswitch.conf</code>:</p>
 <div class="language-text highlight"><pre><span></span><code>hosts: files dns
@@ -3180,7 +3225,7 @@ host<span class="w"> </span>www.debian.org<span class="w">                  </sp
 <h2 id="74-pordid-ja-ühendused">7.4 Pordid ja ühendused<a class="headerlink" href="#74-pordid-ja-ühendused" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Teenus kuulab <strong>pordil</strong> (SSH 22, HTTP 80, HTTPS 443). <code>sudo ss -tulpn</code> näitab, millised programmid millistel portidel kuulavad.</p>
+<p>IP-aadress viib õige masinani, <strong>port</strong> õige teenuseni (SSH 22, HTTP 80, HTTPS 443). Iga kuulav port on uks, mille kaudu teenusega saab ühendust - ka ründaja. Seepärast pead teadma, mis sinu serveris kuulab: <code>sudo ss -tulpn</code> näitab programmid ja nende pordid.</p>
 </div>
 <p>Võrguteenus kuulab kindlat <strong>porti</strong>. IP-aadress ütleb, millise masinaga ühenduda, port ütleb, millise teenusega.</p>
 <table>
@@ -3193,12 +3238,12 @@ host<span class="w"> </span>www.debian.org<span class="w">                  </sp
 </thead>
 <tbody>
 <tr>
-<td>23</td>
+<td>22</td>
 <td>TCP</td>
 <td>SSH</td>
 </tr>
 <tr>
-<td>26</td>
+<td>25</td>
 <td>TCP</td>
 <td>SMTP (e-post)</td>
 </tr>
@@ -3285,7 +3330,7 @@ tcp   LISTEN 127.0.0.1:3306      0.0.0.0:*         users:(("mariadbd",pid=950,fd
 <h2 id="75-võrguprobleemide-diagnoosimine">7.5 Võrguprobleemide diagnoosimine<a class="headerlink" href="#75-võrguprobleemide-diagnoosimine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Otsi viga kihtide kaupa alt üles: liides ja aadress → lüüs (<code>ping</code>) → internet → <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (<code>dig</code>) → teenus ja port (<code>curl</code>, <code>nc</code>).</p>
+<p>Võrgurike võib olla liideses, aadressis, lüüsis, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-is või teenuses - juhuslik proovimine raiskab aega ja võib asja hullemaks teha. Kontrolli kihtide kaupa alt üles: liides ja aadress → lüüs (<code>ping</code>) → internet → <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (<code>dig</code>) → teenus ja port (<code>curl</code>, <code>nc</code>). Esimene samm, mis ei õnnestu, näitab, kus viga on.</p>
 </div>
 <p>See punkt on üldise tõrkeotsingu töövoo (lisa <a href="../lisad/torkeotsing/">tõrkeotsingu töövoog</a>) võrguosa: 3. sammus „vaata olekut“ liigud siin kihtide kaupa alt üles.</p>
 <p>Kui „internet ei tööta“, liigu <strong>altpoolt üles</strong>, kihthaaval. Iga samm kontrollib üht asja:</p>
@@ -3359,11 +3404,82 @@ sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </
 <h2 id="76-ssh-lähemalt">7.6 SSH lähemalt<a class="headerlink" href="#76-ssh-lähemalt" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Logi sisse <strong>SSH-võtmega</strong>, mitte parooliga: <code>ssh-keygen -t ed25519</code>, siis <code>ssh-copy-id kasutaja@server</code>. Faile kopeerivad <code>scp</code> ja <code>rsync</code>.</p>
+<p>SSH on serverihalduri peamine tööriist: krüpteeritud käsurida ja failide kopeerimine üle võrgu. Ühenduse alguses tõestab <strong>server</strong> oma <strong>hostivõtmega</strong>, et ta on õige server (selle sõrmejälge küsitakse esimesel ühendumisel), ja <strong>sina</strong> tõestad oma <strong>kasutajavõtmega</strong> või parooliga, kes sa oled. Võti on paroolist turvalisem ja mugavam: <code>ssh-keygen -t ed25519</code>, siis <code>ssh-copy-id kasutaja@server</code>. Faile kopeerivad <code>scp</code> ja <code>rsync</code>.</p>
 </div>
-<p>SSH-d oled kasutanud alates 1. moodulist. Nüüd vaatame, kuidas seda turvaliselt ja mugavalt kasutada.</p>
+<p>SSH-d oled kasutanud alates 1. moodulist: parooliga ja vastates esimesel ühendumisel serveri võtme küsimusele „yes“. Nüüd vaatame, mis selle taga on. SSH-ühenduses on kaks eraldi küsimust ja kummagi jaoks oma võtmepaar:</p>
+<table>
+<thead>
+<tr>
+<th>Küsimus</th>
+<th>Kes tõestab</th>
+<th>Millega</th>
+<th>Kus hoitakse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kas ma räägin õige serveriga?</td>
+<td>server kliendile</td>
+<td><strong>hostivõti</strong> (serveri võtmepaar)</td>
+<td>server: <code>/etc/ssh/ssh_host_*_key</code>; klient: <code>~/.ssh/known_hosts</code></td>
+</tr>
+<tr>
+<td>Kas see kasutaja tohib sisse tulla?</td>
+<td>klient serverile</td>
+<td><strong>kasutajavõti</strong> või parool</td>
+<td>klient: <code>~/.ssh/id_ed25519</code>; server: <code>~/.ssh/authorized_keys</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kui üks neist kontrollidest puudub, ei ole ühendus turvaline: ilma hostivõtme kontrollita võid saata parooli võltsserverile, ilma kasutaja kontrollita pääseks igaüks sisse.</p>
+<h3 id="serveri-hostivõtmed">Serveri hostivõtmed<a class="headerlink" href="#serveri-hostivõtmed" title="Permanent link">&para;</a></h3>
+<p>SSH-serveri paigaldamisel luuakse serverile <strong>hostivõtmed</strong> - igale algoritmile oma võtmepaar:</p>
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/etc/ssh/ssh_host_*
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>-rw------- 1 root root  399 ssh_host_ed25519_key          (privaatvõti, ainult root)
+-rw-r--r-- 1 root root   94 ssh_host_ed25519_key.pub      (avalik võti)
+-rw------- 1 root root  505 ssh_host_ecdsa_key
+-rw-r--r-- 1 root root  174 ssh_host_ecdsa_key.pub
+-rw------- 1 root root 2590 ssh_host_rsa_key
+-rw-r--r-- 1 root root  566 ssh_host_rsa_key.pub
+</code></pre></div>
+<p>Ühenduse alguses tõestab server privaatse hostivõtmega, et tal on just see võti. Klient võrdleb serveri avalikku võtit sellega, mis tal on failis <code>~/.ssh/known_hosts</code>.</p>
+<p><strong>Miks SSH esimesel korral küsib?</strong> Klient ei ole serverit varem näinud ega saa ise teada, kas võti kuulub päris serverile. Kui keegi on end sinu ja serveri vahele seadnud (<em>man-in-the-middle</em>), näitab ta oma võtit - ja kui vastad pimesi <code>yes</code>, saadad oma parooli talle. Seepärast näitab SSH võtme <strong>sõrmejälge</strong> (<em>fingerprint</em>, võtme lühike kontrollsumma) ja küsib, kas usaldad seda. Seda põhimõtet nimetatakse <strong>usaldus esimesel kasutusel</strong> (<em>trust on first use</em>, TOFU): esimene kord kontrollib inimene, edaspidi kontrollib SSH ise.</p>
+<p>Õige sõrmejälje näed serveris endas (nt Proxmoxi konsoolis, mis ei sõltu võrgust) või küsid administraatorilt:</p>
+<div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub<span class="w">     </span><span class="c1"># serveris</span>
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>256 SHA256:Xb3k9...Qw4 root@ubuntusrv (ED25519)
+</code></pre></div>
+<p>Kui see on sama, mis kliendi küsimuses, vasta <code>yes</code> (või kleebi küsimusele vastuseks sõrmejälg ise - siis võrdleb SSH selle sinu eest). Laboris on risk väike, kuid päris serverite puhul harjuta võrdlemist, mitte pimesi <code>yes</code> vastamist.</p>
+<h3 id="known_hosts">known_hosts<a class="headerlink" href="#known_hosts" title="Permanent link">&para;</a></h3>
+<p>Pärast nõustumist salvestab klient serveri avaliku võtme faili <code>~/.ssh/known_hosts</code>. Debianis ja Ubuntus on kirjed vaikimisi <strong>räsitud</strong> (<code>HashKnownHosts yes</code>), nii et failist ei näe, millistes serverites oled käinud:</p>
+<div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-F<span class="w"> </span><span class="m">10</span>.0.83.154<span class="w">            </span><span class="c1"># kas selle serveri võti on known_hosts failis</span>
+ssh-keygen<span class="w"> </span>-R<span class="w"> </span><span class="m">10</span>.0.83.154<span class="w">            </span><span class="c1"># eemalda serveri vana võti</span>
+</code></pre></div>
+<p>Kui serveri võti hiljem muutub, näed hoiatust ja SSH keeldub ühendumast:</p>
+<div class="language-text highlight"><pre><span></span><code>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Offending ED25519 key in /home/mari/.ssh/known_hosts:3
+</code></pre></div>
+<p>See võib tähendada rünnakut, kuid laboris tähendab see tavaliselt, et virtuaalmasin paigaldati uuesti või sama IP-aadress anti teisele masinale. <strong>Uuri enne põhjus välja</strong>: kui oled kindel, et muudatus on oodatud (masin paigaldati uuesti), eemalda vana kirje käsuga <code>ssh-keygen -R</code> ja kontrolli uue võtme sõrmejälg.</p>
+<p>Skriptides ja automaatikas, kus keegi küsimusele vastata ei saa, kasutatakse valikut <code>-o StrictHostKeyChecking=accept-new</code>: uus server lisatakse automaatselt, kuid <strong>muutunud</strong> võtmega ühendus keelatakse endiselt. Valik <code>StrictHostKeyChecking=no</code> lülitab kontrolli välja ja seda ei kasutata.</p>
+<h3 id="kloonitud-masinad-vajavad-uusi-hostivõtmeid">Kloonitud masinad vajavad uusi hostivõtmeid<a class="headerlink" href="#kloonitud-masinad-vajavad-uusi-hostivõtmeid" title="Permanent link">&para;</a></h3>
+<p>Kui virtuaalmasin luuakse mallist kloonimisega, saavad <strong>kõik kloonid samad hostivõtmed</strong>. Siis ei saa kliendid neid teineteisest eristada ja ühe masina võtme leke ohustab kõiki. Proxmoxi cloud-init mallid loovad uued võtmed ise; käsitsi kloonitud masinas tee seda ise <strong>enne kasutuselevõttu</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>rm<span class="w"> </span>/etc/ssh/ssh_host_*
+sudo<span class="w"> </span>ssh-keygen<span class="w"> </span>-A<span class="w">                   </span><span class="c1"># loo puuduvad hostivõtmed uuesti</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>ssh<span class="w">           </span><span class="c1"># AlmaLinuxis: sshd</span>
+</code></pre></div>
+<p>Pärast seda näevad kliendid muutunud võtme hoiatust - see on oodatud.</p>
+<details class="note">
+<summary>Loe lähemalt: sõrmejälg <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-is ja SSH-sertifikaadid</summary>
+<p>Suurtes keskkondades ei kontrollita iga serveri sõrmejälge käsitsi:</p>
+<ul>
+<li><strong>SSHFP-kirje</strong> <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-is avaldab serveri võtme sõrmejälje (<code>ssh-keygen -r nimi</code> loob kirje). Klient kontrollib seda valikuga <code>VerifyHostKeyDNS yes</code>; usaldusväärne on see ainult <abbr title="DNS Security Extensions - DNS-vastuste digiallkirjastamine võltsimise vastu">DNSSEC</abbr>-iga (moodul <a href="../moodul-20-dns/">20</a>).</li>
+<li><strong>SSH-sertifikaadid:</strong> oma SSH CA allkirjastab serverite hostivõtmed ja kliendid usaldavad ühte CA võtit (<code>@cert-authority</code> rida failis <code>known_hosts</code>). Sama CA saab allkirjastada ka kasutajate võtmeid. Tööriistadest oskab seda näiteks step-ca (moodul <a href="../moodul-34-sertifikaadikeskus/">34</a>).</li>
+</ul>
+</details>
 <h3 id="võtmepõhine-autentimine">Võtmepõhine autentimine<a class="headerlink" href="#võtmepõhine-autentimine" title="Permanent link">&para;</a></h3>
-<p>Paroolide asemel on turvalisem ja mugavam kasutada <strong>võtmepaari</strong>:</p>
+<p>Sama põhimõtet, millega server oma ehtsust tõestab, saad kasutada ka sina. Parool on saladus, mis liigub iga kord serverisse ja mida saab ära arvata, pealt kuulata või teises kohas uuesti kasutada. Turvalisem ja mugavam on <strong>kasutaja võtmepaar</strong>:</p>
 <ul>
 <li><strong>privaatvõti</strong> (<em>private key</em>) - jääb sinu arvutisse ja on salajane. Seda ei anta kunagi kellelegi;</li>
 <li><strong>avalik võti</strong> (<em>public key</em>) - kopeeritakse serverisse. Seda võib vabalt jagada.</li>
@@ -3419,13 +3535,6 @@ Host *.lab.example
     User admin
 </code></pre></div>
 <p>Nüüd piisab käsust <code>ssh ubuntusrv</code>. Sama nimi töötab ka käskudes <code>scp</code> ja <code>rsync</code>.</p>
-<h3 id="known_hosts">known_hosts<a class="headerlink" href="#known_hosts" title="Permanent link">&para;</a></h3>
-<p>Esimesel ühendumisel salvestab klient serveri võtme sõrmejälje faili <code>~/.ssh/known_hosts</code>. Kui serveri võti hiljem muutub, näed hoiatust:</p>
-<div class="language-text highlight"><pre><span></span><code>@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-</code></pre></div>
-<p>See võib tähendada rünnakut (keegi on sinu ja serveri vahel), kuid laboris tähendab see tavaliselt, et virtuaalmasin paigaldati uuesti. Kui oled kindel, et muudatus on oodatud, eemalda vana kirje:</p>
-<div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-R<span class="w"> </span><span class="m">10</span>.0.83.154
-</code></pre></div>
 <h3 id="failide-kopeerimine-scp-ja-rsync">Failide kopeerimine: scp ja rsync<a class="headerlink" href="#failide-kopeerimine-scp-ja-rsync" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code>scp<span class="w"> </span>fail.txt<span class="w"> </span>ubuntusrv:/tmp/<span class="w">                  </span><span class="c1"># kopeeri serverisse</span>
 scp<span class="w"> </span>ubuntusrv:/var/log/syslog<span class="w"> </span>.<span class="w">               </span><span class="c1"># kopeeri serverist</span>
@@ -3472,9 +3581,9 @@ Host labor-debian1
 <h2 id="77-ssh-serveri-karastamine">7.7 SSH-serveri karastamine<a class="headerlink" href="#77-ssh-serveri-karastamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Karasta SSH-server: keela juurkasutaja sisselogimine ja paroolid, luba ainult võtmed. Testi uues aknas, enne kui vana ühenduse sulged.</p>
+<p>Internetis olevat SSH-serverit proovitakse pidevalt automaatselt murda, enamasti paroole arvates. Seepärast <strong>karastatakse</strong> SSH-server: keela juurkasutaja sisselogimine ja paroolid, luba ainult võtmed. Testi muudatust uues aknas, enne kui vana ühenduse sulged - nii ei lukusta sa ennast välja.</p>
 </div>
-<p>SSH-serveri seadistus on failis <code>/etc/ssh/sshd_config</code>. Tänapäevastes distrodes loetakse lisaks faile kataloogist <strong><code>/etc/ssh/sshd_config.d/*.conf</code></strong> - oma muudatused on parem kirjutada sinna eraldi faili.</p>
+<p>Vaikimisi seadistus on mõeldud selleks, et sisselogimine kohe töötaks, mitte selleks, et server oleks võimalikult hästi kaitstud. Pärast võtmepõhise sisselogimise seadistamist (punkt <a href="./#76-ssh-lähemalt">7.6</a>) saad paroolid ja juurkasutaja sisselogimise keelata - siis ei aita ründajal ka parooli arvamine. SSH-serveri seadistus on failis <code>/etc/ssh/sshd_config</code>. Tänapäevastes distrodes loetakse lisaks faile kataloogist <strong><code>/etc/ssh/sshd_config.d/*.conf</code></strong> - oma muudatused on parem kirjutada sinna eraldi faili.</p>
 <div class="language-text highlight"><pre><span></span><code># /etc/ssh/sshd_config.d/10-karastamine.conf
 PermitRootLogin no
 PasswordAuthentication no
@@ -3587,12 +3696,13 @@ ssh<span class="w"> </span>mari@ubuntusrv<span class="w">               </span><
 </blockquote>
 <p><code>nullok</code> lubab kasutajatel, kellel <abbr title="Time-based One-Time Password - Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel">TOTP</abbr> pole veel seadistatud, sisse logida ainult võtmega - nii saab <abbr title="Time-based One-Time Password - Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel">TOTP</abbr>-i järk-järgult kasutusele võtta. Kui kõik kasutajad on selle seadistanud, eemalda <code>nullok</code>. Kaota telefon → kasuta varukoodi või logi sisse konsoolist.</p>
 </details>
+<p>SSH on ainult üks osa serveri kaitsest. Kõik karastamise võimalused valdkondade kaupa on koondatud lisasse <a href="../lisad/karastamine/">Linuxi serveri karastamine</a>.</p>
 <h2 id="78-tulemüür">7.8 Tulemüür<a class="headerlink" href="#78-tulemüür" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Tulemüür lubab ainult vajalikud pordid: Ubuntus <code>ufw</code>, AlmaLinuxis <code>firewalld</code>, Debianis <code>nftables</code>. Luba SSH <strong>enne</strong> tulemüüri sisselülitamist.</p>
+<p>Tulemüür otsustab, millised ühendused masinasse lastakse. Põhimõte on <strong>keela kõik, luba ainult vajalik</strong> - siis ei ole kogemata käivitatud või valesti seadistatud teenus väljast kättesaadav. Ubuntus kasutatakse <code>ufw</code>-d, AlmaLinuxis <code>firewalld</code>-d, Debianis <code>nftables</code>-it. Luba SSH <strong>enne</strong> tulemüüri sisselülitamist, muidu lõikad oma ühenduse läbi.</p>
 </div>
-<p>Linuxi kernelis on pakettide filtreerimise raamistik <strong>netfilter</strong>. Selle reegleid hallatakse tänapäeval tööriistaga <strong>nftables</strong> (<code>nft</code>), vanemates süsteemides <strong>iptables</strong>-iga. Enamik administraatoreid kasutab aga lihtsamaid kasutajaliideseid:</p>
+<p>Punktis <a href="./#74-pordid-ja-ühendused">7.4</a> nägid, et iga kuulav port on võimalik sisenemistee. Mõni teenus peabki kuulama kõigil liidestel, kuid ei pea olema kättesaadav kõigile (nt andmebaas ainult veebiserverile, SSH ainult administraatorite võrgule). Tulemüür on kiht, mis seda piirab, sõltumata sellest, kuidas teenus ise on seadistatud. Linuxi kernelis on pakettide filtreerimise raamistik <strong>netfilter</strong>. Selle reegleid hallatakse tänapäeval tööriistaga <strong>nftables</strong> (<code>nft</code>), vanemates süsteemides <strong>iptables</strong>-iga. Enamik administraatoreid kasutab aga lihtsamaid kasutajaliideseid:</p>
 <table>
 <thead>
 <tr>
@@ -4000,6 +4110,14 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <td>SSH kliendi seadistus</td>
 </tr>
 <tr>
+<td><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>, <code>ssh-keygen -R</code>, <code>~/.ssh/known_hosts</code></td>
+<td>Hostivõtme sõrmejälg ja tuntud serverid</td>
+</tr>
+<tr>
+<td><code>ssh-keygen -A</code></td>
+<td>Uued hostivõtmed (kloonitud masinas)</td>
+</tr>
+<tr>
 <td><code>/etc/ssh/sshd_config.d/</code>, <code>sshd -t</code></td>
 <td>SSH-serveri seadistus</td>
 </tr>
@@ -4050,7 +4168,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <li>Linux Upskill Challenge - SSH ja tulemüüri päevad</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

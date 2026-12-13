@@ -1506,7 +1506,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2732,9 +2732,9 @@
 <h2 id="14-ühendumine-serveriga-ssh-kaudu">1.4 Ühendumine serveriga SSH kaudu<a class="headerlink" href="#14-ühendumine-serveriga-ssh-kaudu" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Serverisse ühendud käsuga <code>ssh kasutaja@aadress</code>. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga <code>exit</code>.</p>
+<p>Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu <strong>SSH</strong>-ga. Ühendud käsuga <code>ssh kasutaja@aadress</code>. Esimesel korral küsib SSH, kas usaldad serveri võtit, sest sinu arvuti ei saa ise teada, kas vastas on päris server või võltsing - võrdle sõrmejälge ja vasta <code>yes</code>. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga <code>exit</code>.</p>
 </div>
-<p><strong>SSH</strong> (<em>Secure Shell</em>) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi. SSH klient on olemas Windowsis, macOS-is ja Linuxis.</p>
+<p>Server ei asu tavaliselt sinu laual: see on serveriruumis, andmekeskuses või virtuaalmasinana Proxmoxis ning sellel pole sageli isegi ekraani. Seepärast hallatakse servereid üle võrgu. <strong>SSH</strong> (<em>Secure Shell</em>) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi: kõik, mida kirjutad, ja kõik, mida server vastab, liigub krüpteeritult, nii et keegi vahepeal ei näe sinu parooli ega käske. SSH klient on olemas Windowsis, macOS-is ja Linuxis.</p>
 <div class="language-bash highlight"><pre><span></span><code>ssh<span class="w"> </span>kasutaja@aadress
 </code></pre></div>
 <p>Näiteks:</p>
@@ -2745,7 +2745,11 @@
 ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 </code></pre></div>
-<p>Kirjuta <code>yes</code> ja vajuta Enter. Seejärel küsitakse parooli. <strong>Parooli sisestamisel ei kuvata ekraanil midagi</strong> - ei tärne ega punkte. See on normaalne.</p>
+<p><strong>Miks see küsimus?</strong> Igal SSH-serveril on oma võti (<em>hostivõti</em>), mis on nagu serveri isikutunnistus. Sinu arvuti ei ole seda serverit varem näinud ega saa seepärast ise teada, kas vastas on päris server või keegi, kes on end sinu ja serveri vahele seadnud ja tahab sinu parooli kätte saada. Sõrmejälg (<code>SHA256:...</code>) on võtme lühike kontrollsumma: kui tead serveri õiget sõrmejälge (nt õpetajalt või serveri konsoolist), võrdle seda ekraanil olevaga. Serveris endas näitab õiget sõrmejälge käsk:</p>
+<div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+</code></pre></div>
+<p>Seda nimetatakse <strong>usalduseks esimesel kasutusel</strong>: esimesel korral otsustad sina, kas võti on õige, edaspidi kontrollib SSH seda iga kord ise. Laborimasinatega on risk väike, kuid ära harjuta päris serverites pimesi <code>yes</code> vastama - kui keegi on end sinu ja serveri vahele seadnud, saadaksid sa oma parooli talle.</p>
+<p>Kirjuta <code>yes</code> ja vajuta Enter. Sinu arvuti salvestab võtme faili <code>~/.ssh/known_hosts</code> ega küsi järgmisel korral enam. Kui sama aadressiga serveri võti hiljem muutub, annab SSH suure hoiatuse ja keeldub ühendumast - mida see tähendab ja mida siis teha, õpid moodulis <a href="../moodul-07-vork-ssh/">7</a> (<a href="../moodul-07-vork-ssh/#serveri-hostivõtmed">serveri hostivõtmed</a>). Seejärel küsitakse parooli. <strong>Parooli sisestamisel ei kuvata ekraanil midagi</strong> - ei tärne ega punkte. See on normaalne.</p>
 <p>Ühenduse lõpetamiseks kirjuta <code>exit</code> või vajuta <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span>.</p>
 <!-- PILT: ../pildid/m01-esimene-ssh-uhendus.png | Windows Terminal: esimene `ssh` ühendus koos sõrmejälje küsimusega -->
 
@@ -3021,7 +3025,7 @@ tldr<span class="w"> </span>ssh-keygen
 <h2 id="18-liikumine-failisüsteemis">1.8 Liikumine failisüsteemis<a class="headerlink" href="#18-liikumine-failisüsteemis" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>pwd</code> - kus ma olen, <code>ls</code> - mis siin on, <code>cd</code> - mine mujale. <strong>Absoluutne tee</strong> algab märgiga <code>/</code>, <strong>suhteline tee</strong> algab sealt, kus parajasti oled. <code>..</code> on ülemkataloog, <code>~</code> kodukataloog.</p>
+<p>Käsurea töö käib alati mingis <strong>töökataloogis</strong>, ja kui tead, kus oled, ei kustuta ega muuda sa kogemata vale kohta. <code>pwd</code> näitab, kus oled, <code>ls</code>, mis seal on, ja <code>cd</code> viib mujale. <strong>Absoluutne tee</strong> algab märgiga <code>/</code> ja töötab igalt poolt, <strong>suhteline tee</strong> algab sealt, kus parajasti oled. <code>..</code> on ülemkataloog, <code>~</code> kodukataloog.</p>
 </div>
 <p><img alt="Animatsioon: pwd, ls ja cd terminalis" src="../pildid/animatsioonid/m01-esimesed-kasud.svg" /></p>
 <p><em>Animatsioon: kus ma olen (<code>pwd</code>), mis siin on (<code>ls</code>) ja liikumine (<code>cd</code>). Animatsioon kordub.</em></p>
@@ -3172,7 +3176,7 @@ ls<span class="w"> </span>minu<span class="se">\ </span>fail.txt
 <h2 id="110-süsteemi-info">1.10 Süsteemi info<a class="headerlink" href="#110-süsteemi-info" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Distro ja versiooni näitab kõige kindlamalt <code>cat /etc/os-release</code>, masina üldinfot <code>hostnamectl</code>.</p>
+<p>Enne kui hakkad juhendi järgi midagi tegema või viga otsima, tee kindlaks, mis süsteemiga on tegu - käsud ja failide asukohad erinevad distroti ja versiooniti. Distro ja versiooni näitab kõige kindlamalt <code>cat /etc/os-release</code>, masina üldinfot <code>hostnamectl</code>.</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code>whoami<span class="w">                 </span><span class="c1"># kes ma olen</span>
 hostname<span class="w">               </span><span class="c1"># masina nimi</span>

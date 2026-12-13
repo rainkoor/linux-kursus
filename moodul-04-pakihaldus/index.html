@@ -1428,7 +1428,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2515,7 +2515,7 @@
 <h2 id="42-apt---debian-ja-ubuntu">4.2 apt - Debian ja Ubuntu<a class="headerlink" href="#42-apt---debian-ja-ubuntu" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Debianis ja Ubuntus: <code>sudo apt update</code> (uuenda loendit), <code>sudo apt upgrade</code> (uuenda pakette), <code>sudo apt install pakett</code>, <code>sudo apt remove pakett</code>.</p>
+<p>Debianis ja Ubuntus paigaldab, uuendab ja eemaldab tarkvara <code>apt</code>. Enne paigaldamist ja uuendamist laadi alati uus pakettide loend (<code>sudo apt update</code>), muidu paigaldatakse vananenud versioone. Seejärel <code>sudo apt upgrade</code> (uuenda pakette), <code>sudo apt install pakett</code>, <code>sudo apt remove pakett</code>.</p>
 </div>
 <h3 id="süsteemi-uuendamine">Süsteemi uuendamine<a class="headerlink" href="#süsteemi-uuendamine" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w">              </span><span class="c1"># laadi hoidlatest värske pakettide loend</span>
@@ -2555,7 +2555,7 @@ dpkg<span class="w"> </span>-S<span class="w"> </span>/usr/bin/ls<span class="w"
 <h2 id="43-dnf---almalinux">4.3 dnf - AlmaLinux<a class="headerlink" href="#43-dnf---almalinux" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>AlmaLinuxis: <code>sudo dnf upgrade</code>, <code>sudo dnf install pakett</code>, <code>sudo dnf remove pakett</code>. <code>dnf history</code> näitab ja võtab tagasi varasemad toimingud.</p>
+<p>AlmaLinuxis teeb sama tööd <code>dnf</code>. See uuendab pakettide loendi ise, nii et eraldi <code>update</code> sammu pole vaja: <code>sudo dnf upgrade</code>, <code>sudo dnf install pakett</code>, <code>sudo dnf remove pakett</code>. <code>dnf history</code> näitab varasemaid toiminguid ja võtab neid vajadusel tagasi.</p>
 </div>
 <h3 id="süsteemi-uuendamine_1">Süsteemi uuendamine<a class="headerlink" href="#süsteemi-uuendamine_1" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code>dnf<span class="w"> </span>check-update<span class="w">             </span><span class="c1"># millised paketid on uuendatavad</span>
@@ -2702,7 +2702,7 @@ rpm<span class="w"> </span>-qf<span class="w"> </span>/usr/bin/ls<span class="w"
 <h2 id="45-hoidlad">4.5 Hoidlad<a class="headerlink" href="#45-hoidlad" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Hoidlate loend on Debianis ja Ubuntus kataloogis <code>/etc/apt/sources.list.d/</code>, AlmaLinuxis <code>/etc/yum.repos.d/</code>. Iga hoidla paketid on allkirjastatud.</p>
+<p>Pakihaldur paigaldab tarkvara ainult hoidlatest, mida süsteem usaldab - see on Linuxi turvalisuse alus. Hoidlate loend on Debianis ja Ubuntus kataloogis <code>/etc/apt/sources.list.d/</code>, AlmaLinuxis <code>/etc/yum.repos.d/</code>. Iga hoidla paketid on allkirjastatud ja pakihaldur kontrollib allkirja enne paigaldust.</p>
 </div>
 <h3 id="debian-ja-ubuntu">Debian ja Ubuntu<a class="headerlink" href="#debian-ja-ubuntu" title="Permanent link">&para;</a></h3>
 <p>Hoidlad on kirjeldatud failides kataloogis <code>/etc/apt/sources.list.d/</code>. Uuemates versioonides kasutatakse vormingut <strong>deb822</strong> (failid laiendiga <code>.sources</code>):</p>

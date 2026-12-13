@@ -2462,7 +2462,7 @@ jexec<span class="w"> </span>www<span class="w"> </span>sh<span class="w">      
 <h2 id="172-podmani-kasutamine">17.2 Podmani kasutamine<a class="headerlink" href="#172-podmani-kasutamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>podman run -d --name veeb -p 8080:80 nginx</code> käivitab konteineri, <code>podman ps</code> näitab töötavaid, <code>podman logs</code> logisid, <code>podman exec -it</code> avab kesta. Andmed hoia köites (<code>-v</code>), muidu kaovad need konteineri kustutamisel.</p>
+<p>Konteineri elutsükkel on alati sama: käivita, vaata olekut ja logisid, sisene vajadusel, peata. <code>podman run -d --name veeb -p 8080:80 nginx</code> käivitab konteineri, <code>podman ps</code> näitab töötavaid, <code>podman logs</code> logisid, <code>podman exec -it</code> avab kesta. Andmed hoia köites (<code>-v</code>), muidu kaovad need konteineri kustutamisel.</p>
 </div>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>podman
 podman<span class="w"> </span>--version
@@ -2543,7 +2543,7 @@ podman<span class="w"> </span>volume<span class="w"> </span>inspect<span class="
 <h2 id="173-oma-konteinerpilt">17.3 Oma konteinerpilt<a class="headerlink" href="#173-oma-konteinerpilt" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Oma pilt kirjeldatakse failis <code>Containerfile</code> (<code>FROM</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>) ja ehitatakse käsuga <code>podman build -t nimi .</code>.</p>
+<p>Valmis pilt ei sisalda alati sinu rakendust või seadistust. Oma pilt kirjeldatakse failis <code>Containerfile</code> (<code>FROM</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>) ja ehitatakse käsuga <code>podman build -t nimi .</code> - nii saab sama keskkonna igal ajal ja igas masinas uuesti luua.</p>
 </div>
 <p>Pilt kirjeldatakse failis <strong><code>Containerfile</code></strong> (Dockeri terminoloogias <code>Dockerfile</code> - mõlemad nimed töötavad):</p>
 <div class="language-dockerfile highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">docker.io/library/nginx:1.27-alpine</span>
@@ -2602,7 +2602,7 @@ curl<span class="w"> </span>http://localhost:8081
 <h2 id="174-mitu-konteinerit-compose">17.4 Mitu konteinerit: Compose<a class="headerlink" href="#174-mitu-konteinerit-compose" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Mitme konteineri rakendus kirjeldatakse failis <code>compose.yaml</code>. <code>podman compose up -d</code> käivitab kõik korraga, <code>down</code> peatab.</p>
+<p>Päris rakendus koosneb sageli mitmest konteinerist (veebirakendus, andmebaas, vahemälu), mis peavad koos käivituma ja üksteist leidma. Need kirjeldatakse ühes failis <code>compose.yaml</code>; <code>podman compose up -d</code> käivitab kõik korraga, <code>down</code> peatab.</p>
 </div>
 <p>Tegelik rakendus koosneb sageli mitmest konteinerist (veebirakendus, andmebaas, vahemälu). Need kirjeldatakse ühes failis <strong><code>compose.yaml</code></strong>:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>

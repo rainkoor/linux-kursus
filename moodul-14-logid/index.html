@@ -3170,7 +3170,7 @@ cat<span class="w"> </span>/var/lib/logrotate/status<span class="w">            
     L[("debian2 = logiserver&lt;br&gt;/var/log/kaug/HOST/PROGRAMM.log")] --&gt; G["analüüs:&lt;br&gt;grep, awk, lnav"]
     L --&gt; V["varundus"]</code></pre>
 <p class="joonise-kirjeldus" id="joonis-2"><em>Joonise kirjeldus:</em> Laborimasinad debian1, ubuntusrv ja alma saadavad oma logid TCP pordi 514 kaudu logiserverisse debian2, võrguseadmed sageli <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> kaudu. Logiserver kirjutab iga masina logid eraldi kataloogi, kus neid analüüsitakse ja varundatakse.</p>
-<h3 id="transport-udp-tcp-relp-tls">Transport: <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>, TCP, RELP, <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr><a class="headerlink" href="#transport-udp-tcp-relp-tls" title="Permanent link">&para;</a></h3>
+<h3 id="transport-udp-tcp-relp-tls">Transport: <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>, TCP, <abbr title="Reliable Event Logging Protocol - rsyslogi protokoll, mis kinnitab iga logiteate kättesaamist">RELP</abbr>, <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr><a class="headerlink" href="#transport-udp-tcp-relp-tls" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3191,7 +3191,7 @@ cat<span class="w"> </span>/var/lib/logrotate/status<span class="w">            
 <td>Kohaletoimetamine on kindlam; koos puhvriga ei lähe teated kaduma ka logiserveri lühikese katkestuse ajal. <strong>Kasutame laboris.</strong></td>
 </tr>
 <tr>
-<td>RELP</td>
+<td><abbr title="Reliable Event Logging Protocol - rsyslogi protokoll, mis kinnitab iga logiteate kättesaamist">RELP</abbr></td>
 <td>2514</td>
 <td>rsyslogi oma protokoll, kinnitab iga teate kättesaamist.</td>
 </tr>

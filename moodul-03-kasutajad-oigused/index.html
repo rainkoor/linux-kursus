@@ -1478,7 +1478,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2538,7 +2538,7 @@
 <h2 id="32-kasutajad">3.2 Kasutajad<a class="headerlink" href="#32-kasutajad" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Kasutajad on failis <code>/etc/passwd</code>, paroolide räsid failis <code>/etc/shadow</code>. Käsk <code>id</code> näitab sinu kasutajat ja gruppe.</p>
+<p>Linux tunneb kasutajat <strong>numbri</strong> (<abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr>) järgi ja selle järgi otsustatakse, kellele fail kuulub ja kes mida teha tohib. Kasutajad on kirjas failis <code>/etc/passwd</code>, paroolide räsid failis <code>/etc/shadow</code>. Käsk <code>id</code> näitab sinu kasutajat ja gruppe.</p>
 </div>
 <p>Igal kasutajal on <strong>kasutajanimi</strong> ja numbriline <strong><abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr></strong> (<em>user ID</em>). Süsteem kasutab sisemiselt just numbrit, nimi on inimeste jaoks.</p>
 <table>
@@ -2686,7 +2686,7 @@ jaan    ALL=(root) /usr/bin/systemctl restart nginx   # ainult üks käsk
 <h2 id="35-kasutajate-ja-gruppide-haldus">3.5 Kasutajate ja gruppide haldus<a class="headerlink" href="#35-kasutajate-ja-gruppide-haldus" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>useradd -m</code> loob kasutaja, <code>usermod -aG grupp kasutaja</code> lisab gruppi, <code>passwd</code> muudab parooli, <code>userdel -r</code> kustutab.</p>
+<p>Igale inimesele isiklik konto ja õiged grupid - nii on logidest näha, kes mida tegi, ja lahkuja konto saab sulgeda teisi segamata. <code>useradd -m</code> loob kasutaja, <code>usermod -aG grupp kasutaja</code> lisab gruppi, <code>passwd</code> muudab parooli, <code>userdel -r</code> kustutab.</p>
 </div>
 <p>Kõik haldustoimingud vajavad halduriõigusi (<code>sudo</code>).</p>
 <h3 id="kasutajad">Kasutajad<a class="headerlink" href="#kasutajad" title="Permanent link">&para;</a></h3>
@@ -2879,7 +2879,7 @@ drwxr-x--- 2 mari tarkvara 4096 jaan 10 09:20 kood
 <h2 id="37-õiguste-muutmine-chmod">3.7 Õiguste muutmine: chmod<a class="headerlink" href="#37-õiguste-muutmine-chmod" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>chmod u+x fail</code> lisab omanikule käivitusõiguse. Numbrina: <code>r=4</code>, <code>w=2</code>, <code>x=1</code>, nt <code>chmod 640</code> = omanik loeb ja kirjutab, grupp loeb, teised mitte midagi.</p>
+<p>Õigusi muudetakse siis, kui fail peab olema käivitatav (skript) või kaitstud (paroolid, võtmed). <code>chmod u+x fail</code> lisab omanikule käivitusõiguse. Numbrina: <code>r=4</code>, <code>w=2</code>, <code>x=1</code>, nt <code>chmod 640</code> = omanik loeb ja kirjutab, grupp loeb, teised mitte midagi.</p>
 </div>
 <p>Õigusi muudab faili omanik või juurkasutaja käsuga <code>chmod</code>. Õigusi saab anda kahel kujul.</p>
 <h3 id="sümboliline-kuju">Sümboliline kuju<a class="headerlink" href="#sümboliline-kuju" title="Permanent link">&para;</a></h3>
@@ -3010,7 +3010,7 @@ chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>s
 <h2 id="38-omaniku-muutmine-chown-ja-chgrp">3.8 Omaniku muutmine: chown ja chgrp<a class="headerlink" href="#38-omaniku-muutmine-chown-ja-chgrp" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>chown kasutaja:grupp fail</code> muudab omanikku ja gruppi, <code>chgrp</code> ainult gruppi. Kataloogi koos sisuga: <code>-R</code>.</p>
+<p>Kui fail on loodud vale kasutajana (nt juurkasutajana <code>sudo</code>-ga), ei pääse teenus või kolleeg sellele ligi - siis muudetakse omanikku. <code>chown kasutaja:grupp fail</code> muudab omanikku ja gruppi, <code>chgrp</code> ainult gruppi. Kataloogi koos sisuga: <code>-R</code>.</p>
 </div>
 <p>Faili omanikku saab muuta ainult juurkasutaja:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>chown<span class="w"> </span>mari<span class="w"> </span>plaan.txt<span class="w">              </span><span class="c1"># muuda omanikku</span>

@@ -849,6 +849,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../karastamine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serveri karastamine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../python/" class="md-nav__link">
         
   
@@ -1155,10 +1183,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#moodul-7-võrk-ja-ssh" class="md-nav__link">
+  <a href="#moodul-7-võrk-ssh-ja-tulemüür" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Moodul 7. Võrk ja SSH
+        Moodul 7. Võrk, SSH ja tulemüür
       
     </span>
   </a>
@@ -1678,10 +1706,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#moodul-7-võrk-ja-ssh" class="md-nav__link">
+  <a href="#moodul-7-võrk-ssh-ja-tulemüür" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Moodul 7. Võrk ja SSH
+        Moodul 7. Võrk, SSH ja tulemüür
       
     </span>
   </a>
@@ -2549,7 +2577,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="moodul-7-võrk-ja-ssh"><a href="../../moodul-07-vork-ssh/">Moodul 7. Võrk ja SSH</a><a class="headerlink" href="#moodul-7-võrk-ja-ssh" title="Permanent link">&para;</a></h3>
+<h3 id="moodul-7-võrk-ssh-ja-tulemüür"><a href="../../moodul-07-vork-ssh/">Moodul 7. Võrk, SSH ja tulemüür</a><a class="headerlink" href="#moodul-7-võrk-ssh-ja-tulemüür" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -2589,6 +2617,14 @@
 <tr>
 <td><code>~/.ssh/config</code></td>
 <td>SSH kliendi seadistus</td>
+</tr>
+<tr>
+<td><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code>, <code>ssh-keygen -R</code>, <code>~/.ssh/known_hosts</code></td>
+<td>Hostivõtme sõrmejälg ja tuntud serverid</td>
+</tr>
+<tr>
+<td><code>ssh-keygen -A</code></td>
+<td>Uued hostivõtmed (kloonitud masinas)</td>
 </tr>
 <tr>
 <td><code>/etc/ssh/sshd_config.d/</code>, <code>sshd -t</code></td>

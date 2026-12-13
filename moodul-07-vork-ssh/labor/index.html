@@ -27,7 +27,7 @@
     
     
   
-    <title>M7 Labor: Võrk ja SSH - Linuxi ja BSD kursus</title>
+    <title>M7 Labor: Võrk, SSH ja tulemüür - Linuxi ja BSD kursus</title>
   
 
     
@@ -65,7 +65,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Linuxi ja BSD kursus">
-  <meta property="og:title" content="M7 Labor: Võrk ja SSH">
+  <meta property="og:title" content="M7 Labor: Võrk, SSH ja tulemüür">
   <meta property="og:description" content="Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajat...">
   <meta property="og:locale" content="et_EE">
   <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/labor/">
@@ -74,7 +74,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Linuxi ja BSD kursus">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M7 Labor: Võrk ja SSH">
+  <meta name="twitter:title" content="M7 Labor: Võrk, SSH ja tulemüür">
   <meta name="twitter:description" content="Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajat...">
   <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
 
@@ -905,7 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -921,7 +921,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
           </label>
@@ -1886,7 +1886,7 @@
         <a href="../" class="md-path__link">
           
   <span class="md-ellipsis">
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   </span>
 
         </a>
@@ -2099,7 +2099,7 @@ nc<span class="w"> </span>-zv<span class="w"> </span>UBUNTU_IP<span class="w"> <
 </div>
 <hr />
 <h2 id="4-osa-püsiv-võrguseadistus-netplaniga">4. osa. Püsiv võrguseadistus Netplaniga<a class="headerlink" href="#4-osa-püsiv-võrguseadistus-netplaniga" title="Permanent link">&para;</a></h2>
-<p><em>Ajakulu: umbes 30 min</em></p>
+<p><em>Ajakulu: umbes 25 min</em></p>
 <p>Lisad Ubuntu masinale teise IP-aadressi, säilitades olemasoleva <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-seadistuse.</p>
 <div class="admonition info">
 <p class="admonition-title">Oluline</p>
@@ -2140,12 +2140,16 @@ sudo<span class="w"> </span>netplan<span class="w"> </span>try
 </div>
 <hr />
 <h2 id="5-osa-ssh-võtmed">5. osa. SSH-võtmed<a class="headerlink" href="#5-osa-ssh-võtmed" title="Permanent link">&para;</a></h2>
-<p><em>Ajakulu: umbes 35 min</em></p>
+<p><em>Ajakulu: umbes 40 min</em></p>
 <p><a class="samm" href="#s5-1" id="s5-1" title="Link sellele sammule"><strong>5.1</strong></a> Loo <strong>oma arvutis</strong> võtmepaar (kui sul seda veel pole):</p>
 <div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-C<span class="w"> </span><span class="s2">"kasutaja@minu-arvuti"</span>
 </code></pre></div>
 <p>Määra võtmele parool.</p>
-<p><a class="samm" href="#s5-2" id="s5-2" title="Link sellele sammule"><strong>5.2</strong></a> Kopeeri avalik võti Ubuntu masinasse. Linuxis ja macOS-is:</p>
+<p><a class="samm" href="#s5-2" id="s5-2" title="Link sellele sammule"><strong>5.2</strong></a> Kontrolli enne esimest ühendumist Ubuntu serveri <strong>hostivõtme</strong> sõrmejälge (teooria punkt <a href="../#76-ssh-lähemalt">7.6</a>, „Serveri hostivõtmed“). Ubuntu masina Proxmoxi konsoolis:</p>
+<div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub
+</code></pre></div>
+<p>Kui sinu arvuti on selle masinaga juba ühendunud, vaata salvestatud võtit oma arvutis: <code>ssh-keygen -F UBUNTU_IP -l</code>. Kui küsimus serveri võtme kohta tuleb järgmises sammus, võrdle sõrmejälge enne <code>yes</code> vastamist.</p>
+<p>Seejärel kopeeri avalik võti Ubuntu masinasse. Linuxis ja macOS-is:</p>
 <div class="language-bash highlight"><pre><span></span><code>ssh-copy-id<span class="w"> </span>kasutaja@UBUNTU_IP
 </code></pre></div>
 <p>Windowsis PowerShellis:</p>
@@ -2378,7 +2382,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 <p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
 </div>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Labor%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Labor%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

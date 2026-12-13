@@ -2589,7 +2589,7 @@ ping<span class="w"> </span><span class="m">10</span>.99.0.1
 <h2 id="167-liikluse-analüüs-tcpdump">16.7 Liikluse analüüs: tcpdump<a class="headerlink" href="#167-liikluse-analüüs-tcpdump" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>tcpdump</code> näitab liidesel liikuvaid pakette: <code>sudo tcpdump -i ens18 -n port 53</code>. Salvesta püüdmine faili (<code>-w</code>) ja ava see Wiresharkis.</p>
+<p>Kui ühendus ei tööta ja logid ei ütle miks, näitab tõe võrgus liikuv liiklus: kas pakett üldse tuleb, kuhu see läheb ja kas vastus tuleb tagasi. <code>tcpdump</code> näitab liidesel liikuvaid pakette: <code>sudo tcpdump -i ens18 -n port 53</code>. Salvesta püüdmine faili (<code>-w</code>) ja ava see Wiresharkis.</p>
 </div>
 <p>Kui ühendus ei tööta ja tavalised käsud (moodul <a href="../moodul-07-vork-ssh/">7</a>, punkt <a href="../moodul-07-vork-ssh/#75-võrguprobleemide-diagnoosimine">7.5</a>) põhjust ei näita, vaata pakette endid. <strong>tcpdump</strong> püüab võrguliidesel liikuvaid pakette ja näitab neid terminalis.</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>tcpdump<span class="w">              </span><span class="c1"># AlmaLinux: sudo dnf install tcpdump</span>

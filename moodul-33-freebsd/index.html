@@ -2129,7 +2129,7 @@
 <h2 id="333-esimesed-sammud">33.3 Esimesed sammud<a class="headerlink" href="#333-esimesed-sammud" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Uuri süsteemi: <code>freebsd-version -kru</code> (versioon), <code>sysctl</code> (riistvara ja kerneli info), <code>top</code>, <code>ps</code>, <code>dmesg</code>. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (<abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> tööriistad, mitte <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr>).</p>
+<p>FreeBSD tundub Linuxi kasutajale tuttav, kuid paljud tööriistad on <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> omad, mitte <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr> omad - sama käsk võib anda teise väljundi või tunda teisi valikuid. Uuri süsteemi: <code>freebsd-version -kru</code> (versioon), <code>sysctl</code> (riistvara ja kerneli info), <code>top</code>, <code>ps</code>, <code>dmesg</code>.</p>
 </div>
 <div class="language-sh highlight"><pre><span></span><code>freebsd-version<span class="w"> </span>-kru<span class="w">     </span><span class="c1"># kerneli, töötava kerneli ja kasutajaruumi versioon</span>
 uname<span class="w"> </span>-a
@@ -2146,7 +2146,7 @@ top
 <h2 id="334-olulised-failid-ja-kataloogid">33.4 Olulised failid ja kataloogid<a class="headerlink" href="#334-olulised-failid-ja-kataloogid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Peamine seadistusfail on <strong><code>/etc/rc.conf</code></strong> (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis <code>/usr/local</code>.</p>
+<p>FreeBSD hoiab baassüsteemi ja lisatarkvara rangelt lahus, nii et uuendused ei sega teineteist. Peamine seadistusfail on <strong><code>/etc/rc.conf</code></strong> (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis <code>/usr/local</code>.</p>
 </div>
 <table>
 <thead>
@@ -2458,7 +2458,7 @@ service<span class="w"> </span>-j<span class="w"> </span>www<span class="w"> </s
 <h2 id="3312-freebsd-ja-linux-halduse-kokkuvõte">33.12 FreeBSD ja Linux: halduse kokkuvõte<a class="headerlink" href="#3312-freebsd-ja-linux-halduse-kokkuvõte" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Kokkuvõttev tabel: millise käsu või failiga teeb sama haldustoimingu Debianis, AlmaLinuxis ja FreeBSD-s.</p>
+<p>Sama haldustoiming (teenus, pakett, võrk, tulemüür, kasutaja) käib FreeBSD-s teise käsu või failiga. Kokkuvõttev tabel näitab Debiani, AlmaLinuxi ja FreeBSD vasteid kõrvuti - kasuta seda kiirviitena.</p>
 </div>
 <table>
 <thead>

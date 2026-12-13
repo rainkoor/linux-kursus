@@ -905,7 +905,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 7. Võrk ja SSH
+    Moodul 7. Võrk, SSH ja tulemüür
   
 
     
@@ -2416,7 +2416,7 @@
 <h2 id="81-plokkseadmed">8.1 Plokkseadmed<a class="headerlink" href="#81-plokkseadmed" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Kettad on <strong>plokkseadmed</strong> kataloogis <code>/dev</code> (nt <code>/dev/sda</code>, <code>/dev/vda</code>, <code>/dev/nvme0n1</code>). <code>lsblk</code> näitab kettaid, partitsioone ja haakepunkte.</p>
+<p>Enne kui kettale midagi teed, pead teadma, milline seade on milline - vale ketta vormindamine hävitab andmed. Kettad on <strong>plokkseadmed</strong> kataloogis <code>/dev</code> (nt <code>/dev/sda</code>, <code>/dev/vda</code>, <code>/dev/nvme0n1</code>). <code>lsblk</code> näitab kettaid, partitsioone ja haakepunkte.</p>
 </div>
 <p>Kettaid nimetatakse Linuxis <strong>plokkseadmeteks</strong> (<em>block devices</em>), sest andmeid loetakse ja kirjutatakse plokkide kaupa. Iga seade on esitatud failina kataloogis <code>/dev</code>.</p>
 <table>
@@ -2473,7 +2473,7 @@ sr0                 11:0    1  1.0G  0 rom
 <h2 id="82-partitsioonitabelid">8.2 Partitsioonitabelid<a class="headerlink" href="#82-partitsioonitabelid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Ketas jagatakse partitsioonideks. Tänapäeval kasutatakse <strong>GPT</strong>-d (vanem MBR). Partitsioone loovad <code>fdisk</code>, <code>gdisk</code> ja <code>parted</code>.</p>
+<p>Ketas jagatakse <strong>partitsioonideks</strong>, et hoida eri otstarbega andmeid (süsteem, andmed, alglaadimine) eraldi. Partitsioonitabeli tüüp on tänapäeval <strong>GPT</strong> (vanem MBR toetab kuni 2 TiB kettaid). Partitsioone loovad <code>fdisk</code>, <code>gdisk</code> ja <code>parted</code>.</p>
 </div>
 <p>Ketas jagatakse <strong>partitsioonideks</strong>, mille kirjeldus on ketta alguses <strong>partitsioonitabelis</strong>.</p>
 <table>
@@ -2710,7 +2710,7 @@ sudo<span class="w"> </span>xfs_info<span class="w"> </span>/dev/sdb2<span class
 <h2 id="84-haakimine">8.4 Haakimine<a class="headerlink" href="#84-haakimine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Failisüsteem haagitakse kataloogi: <code>mount /dev/sdb1 /mnt/andmed</code>, lahti <code>umount</code>. <code>findmnt</code> ja <code>df -h</code> näitavad haagitud failisüsteeme.</p>
+<p>Linuxis ei ole kettatähti: failisüsteem tehakse kättesaadavaks, kui see <strong>haagitakse</strong> mõnda kataloogi. <code>mount /dev/sdb1 /mnt/andmed</code> haagib, <code>umount</code> võtab lahti. <code>findmnt</code> ja <code>df -h</code> näitavad haagitud failisüsteeme.</p>
 </div>
 <p>Failisüsteemi kasutamiseks tuleb see <strong>haakida</strong> (<em>mount</em>) mõnda kataloogi - <strong>haakepunkti</strong>. Pärast haakimist on failisüsteemi sisu selles kataloogis nähtav.</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/andmed
@@ -2872,7 +2872,7 @@ findmnt<span class="w"> </span>/srv/andmed<span class="w">          </span><span
 <h2 id="86-saaleala-swap">8.6 Saaleala (swap)<a class="headerlink" href="#86-saaleala-swap" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Saaleala (swap) on kettal asuv mälu varuks. Seda saab teha partitsioonina või failina (<code>mkswap</code>, <code>swapon</code>).</p>
+<p>Kui mälu saab täis, lõpetab kernel protsesse jõuga. <strong>Saaleala</strong> (swap) on kettal asuv varumälu, kuhu kernel tõstab harva kasutatud andmed ja annab nii aega reageerida. Seda saab teha partitsioonina või failina (<code>mkswap</code>, <code>swapon</code>). Swap ei asenda mälu - pidev swapi kasutamine teeb süsteemi aeglaseks.</p>
 </div>
 <p><strong>Saaleala</strong> on kettaruum, kuhu kernel tõstab vähe kasutatud mäluosad, kui füüsiline mälu (RAM) saab otsa. See on palju aeglasem kui RAM, kuid hoiab ära programmide kokkujooksmise mälupuuduse korral.</p>
 <div class="language-bash highlight"><pre><span></span><code>swapon<span class="w"> </span>--show<span class="w">                        </span><span class="c1"># aktiivsed saalealad</span>
@@ -3007,7 +3007,7 @@ find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </spa
 <h2 id="89-virtuaalmasina-ketta-suurendamine">8.9 Virtuaalmasina ketta suurendamine<a class="headerlink" href="#89-virtuaalmasina-ketta-suurendamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Virtuaalmasina ketta suurendamine: suurenda ketast hüperviisoris, siis partitsiooni (<code>growpart</code>), LVM-i ja failisüsteemi.</p>
+<p>Virtuaalmasinal saab ruum otsa sageli ootamatult ja uut masinat paigaldada pole vaja: ketta saab suurendada töö ajal. Suurenda ketast hüperviisoris, siis partitsiooni (<code>growpart</code>), LVM-i ja failisüsteemi - just selles järjekorras.</p>
 </div>
 <p>Virtualiseerimisplatvormil (nt Proxmox) saab virtuaalset ketast suurendada. Seejärel tuleb järjest suurendada kõiki kihte:</p>
 <pre class="mermaid" role="img" aria-describedby="joonis-3"><code>flowchart LR

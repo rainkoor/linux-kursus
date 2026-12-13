@@ -2630,6 +2630,7 @@
 </table>
 <p>Ohumudel aitab otsustada, kuhu aega panna: kõige tõenäolisemate ohtude vastu peavad kaitsed olema kindlasti olemas.</p>
 <h3 id="serveri-karastamise-kontrollnimekiri">Serveri karastamise kontrollnimekiri<a class="headerlink" href="#serveri-karastamise-kontrollnimekiri" title="Permanent link">&para;</a></h3>
+<p>Allpool on lühike nimekiri. Kõik karastamise võimalused valdkondade kaupa koos viidetega moodulitele on koondatud lisasse <a href="../lisad/karastamine/">Linuxi serveri karastamine</a>.</p>
 <ol>
 <li>Uuenda süsteem ja lülita sisse automaatsed turvauuendused.</li>
 <li>Loo isiklikud kasutajakontod, kasuta <code>sudo</code>-t, ära tööta juurkasutajana.</li>
@@ -2721,7 +2722,7 @@ sudo<span class="w"> </span>dnf<span class="w"> </span>needs-restarting<span cla
 <li>Ubuntu: <strong><abbr title="Ubuntu Security Notice - Ubuntu turvateade parandatud haavatavuse kohta">USN</abbr></strong> (<em>Ubuntu Security Notice</em>) - ubuntu.com/security/notices;</li>
 <li>AlmaLinux: <strong><abbr title="AlmaLinux Security Advisory - AlmaLinuxi turvateade parandatud haavatavuse kohta">ALSA</abbr></strong> - errata.almalinux.org.</li>
 </ul>
-<p>Turvaaugud tähistatakse rahvusvaheliselt <strong><abbr title="Common Vulnerabilities and Exposures - Turvaaukude rahvusvaheline tunnus">CVE</abbr></strong> numbriga (nt <code>CVE-2024-3094</code> - xz tagauks, vt <a href="../lisad/ajalugu/">ajalugu</a>). Augu ohtlikkust hinnatakse <strong>CVSS</strong>-skooriga 0-10: mida suurem, seda kiiremini tuleb parandada.</p>
+<p>Turvaaugud tähistatakse rahvusvaheliselt <strong><abbr title="Common Vulnerabilities and Exposures - Turvaaukude rahvusvaheline tunnus">CVE</abbr></strong> numbriga (nt <code>CVE-2024-3094</code> - xz tagauks, vt <a href="../lisad/ajalugu/">ajalugu</a>). Augu ohtlikkust hinnatakse <strong><abbr title="Common Vulnerability Scoring System - Turvaaugu ohtlikkuse hinne 0-10; mida suurem, seda kiiremini tuleb parandada">CVSS</abbr></strong>-skooriga 0-10: mida suurem, seda kiiremini tuleb parandada.</p>
 <p><strong>Livepatch.</strong> Kerneli turvaparanduse saab mõnel juhul rakendada töötavale kernelile ilma taaskäivituseta: Ubuntus teenus <em>Livepatch</em> (osa Ubuntu Pro tellimusest, isiklikuks kasutuseks tasuta mõnele masinale), Red Hati perekonnas <code>kpatch</code>. See lükkab taaskäivituse edasi, kuid ei asenda seda - järgmisel hooldusaknal taaskäivita masin ikkagi.</p>
 </details>
 <h2 id="133-fail2ban">13.3 fail2ban<a class="headerlink" href="#133-fail2ban" title="Permanent link">&para;</a></h2>
