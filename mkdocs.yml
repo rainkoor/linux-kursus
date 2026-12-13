@@ -82,6 +82,9 @@ markdown_extensions:
   - abbr
   - admonition
   - pymdownx.keys
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
   - pymdownx.snippets:
       base_path: [includes]
       auto_append: [sonastik-vihjed.md]
@@ -133,7 +136,7 @@ nav:
           - Teooria: moodul-06-bash/index.md
           - Enesekontroll: moodul-06-bash/enesekontroll.md
           - Laboritöö: moodul-06-bash/labor.md
-      - "Moodul 7. Võrk ja SSH":
+      - "Moodul 7. Võrk, SSH ja tulemüür":
           - Teooria: moodul-07-vork-ssh/index.md
           - Enesekontroll: moodul-07-vork-ssh/enesekontroll.md
           - Laboritöö: moodul-07-vork-ssh/labor.md
@@ -256,6 +259,7 @@ nav:
       - Tõrkeotsingu töövoog: lisad/torkeotsing.md
       - Tõrkeotsingu väljakutsed: lisad/valjakutsed.md
       - Süsteemiadministraatori töö: lisad/haldaja-too.md
+      - Serveri karastamine: lisad/karastamine.md
       - Python haldajale: lisad/python.md
       - Distrode ülevaade: lisad/distrod.md
       - UNIX-i ja Linuxi ajalugu: lisad/ajalugu.md

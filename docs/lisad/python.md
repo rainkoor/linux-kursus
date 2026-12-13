@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Süsteemiadministraatori töö](haldaja-too.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
+[← Linuxi serveri karastamine](karastamine.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
 <!-- /navigatsioon -->
 
 # Python haldajale
@@ -147,5 +147,5 @@ for vm in vastus.json()["data"]:
 <!-- navigatsioon -->
 ---
 
-[← Süsteemiadministraatori töö](haldaja-too.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
+[← Linuxi serveri karastamine](karastamine.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
 <!-- /navigatsioon -->

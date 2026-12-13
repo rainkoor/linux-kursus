@@ -82,7 +82,7 @@ Näiteks koduserver, väike veebileht koos andmete varundusega või Raspberry Pi
 | Varundus- ja taastamisjuhend | mida, kuhu ja kui tihti varundatakse; taastamistesti tulemus ja aeg |
 | Rutiinsete tegevuste juhend | vähemalt kaks igapäevast toimingut (nt uue kasutaja lisamine, uuendamine) |
 | Lõppkasutaja juhend | kuidas teenust kasutada, kirjutatud inimesele, kes ei ole IT-spetsialist |
-| Turvameetmed | lühidalt: mis on tehtud ja miks |
+| Turvameetmed | lühidalt: mis on tehtud ja miks (abiks [karastamise kontrollnimekiri](lisad/karastamine.md)) |
 | Muudatuste logi | Git-ajalugu ja fail `MUUDATUSED.md` |
 | Lihtne joonis | server, teenused, pordid ja kliendid (ASCII või Mermaid) |
 | Teadaolevad piirangud | mis jäi tegemata, edasiarenduse ideed, kasutatud allikad |

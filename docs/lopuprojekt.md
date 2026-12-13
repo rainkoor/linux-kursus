@@ -27,7 +27,7 @@ Projektil on **kaks taset**. Edasijõudnute tase on tavaline 2. aasta lõpuproje
 |---|---|---|---|
 | 1. Teema valik ja plaan | projektiplaan, õpetaja kinnitus | 2 h | 3 h |
 | 2. Ehitamine | töötav lahendus | 7 h | 12–16 h |
-| 3. Turvamine, logid ja varundus | karastatud süsteem, logid logiserverisse, testitud taastamine | 2 h | 4–6 h |
+| 3. Turvamine, logid ja varundus | karastatud süsteem ([kontrollnimekiri](lisad/karastamine.md)), logid logiserverisse, testitud taastamine | 2 h | 4–6 h |
 | 4. Dokumenteerimine | Git-hoidla koos dokumentatsiooniga | 2 h | 3–4 h |
 | 5. Esitlus | esitlus ja demo | 1 h | 2–3 h |
 

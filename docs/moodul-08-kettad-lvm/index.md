@@ -49,7 +49,7 @@ Kogu tee ühe juhendina on punkti 8.5 lõpus: [Uus ketas kasutusele samm-sammult
 ## 8.1 Plokkseadmed
 
 > [!TIP]
-> **Lühidalt:** Kettad on **plokkseadmed** kataloogis `/dev` (nt `/dev/sda`, `/dev/vda`, `/dev/nvme0n1`). `lsblk` näitab kettaid, partitsioone ja haakepunkte.
+> **Lühidalt:** Enne kui kettale midagi teed, pead teadma, milline seade on milline - vale ketta vormindamine hävitab andmed. Kettad on **plokkseadmed** kataloogis `/dev` (nt `/dev/sda`, `/dev/vda`, `/dev/nvme0n1`). `lsblk` näitab kettaid, partitsioone ja haakepunkte.
 
 Kettaid nimetatakse Linuxis **plokkseadmeteks** (*block devices*), sest andmeid loetakse ja kirjutatakse plokkide kaupa. Iga seade on esitatud failina kataloogis `/dev`.
 
@@ -95,7 +95,7 @@ Siin on näha, et süsteemiketas `sda` on jagatud kolmeks partitsiooniks ja kolm
 ## 8.2 Partitsioonitabelid
 
 > [!TIP]
-> **Lühidalt:** Ketas jagatakse partitsioonideks. Tänapäeval kasutatakse **GPT**-d (vanem MBR). Partitsioone loovad `fdisk`, `gdisk` ja `parted`.
+> **Lühidalt:** Ketas jagatakse **partitsioonideks**, et hoida eri otstarbega andmeid (süsteem, andmed, alglaadimine) eraldi. Partitsioonitabeli tüüp on tänapäeval **GPT** (vanem MBR toetab kuni 2 TiB kettaid). Partitsioone loovad `fdisk`, `gdisk` ja `parted`.
 
 Ketas jagatakse **partitsioonideks**, mille kirjeldus on ketta alguses **partitsioonitabelis**.
 
@@ -223,7 +223,7 @@ ext4 jätab vaikimisi 5% ruumist juurkasutajale, et süsteem töötaks ka siis, 
 ## 8.4 Haakimine
 
 > [!TIP]
-> **Lühidalt:** Failisüsteem haagitakse kataloogi: `mount /dev/sdb1 /mnt/andmed`, lahti `umount`. `findmnt` ja `df -h` näitavad haagitud failisüsteeme.
+> **Lühidalt:** Linuxis ei ole kettatähti: failisüsteem tehakse kättesaadavaks, kui see **haagitakse** mõnda kataloogi. `mount /dev/sdb1 /mnt/andmed` haagib, `umount` võtab lahti. `findmnt` ja `df -h` näitavad haagitud failisüsteeme.
 
 Failisüsteemi kasutamiseks tuleb see **haakida** (*mount*) mõnda kataloogi - **haakepunkti**. Pärast haakimist on failisüsteemi sisu selles kataloogis nähtav.
 
@@ -364,7 +364,7 @@ Kui tahad hiljem köidet suurendada, kasuta partitsiooni asemel LVM-i (punkt 8.7
 ## 8.6 Saaleala (swap)
 
 > [!TIP]
-> **Lühidalt:** Saaleala (swap) on kettal asuv mälu varuks. Seda saab teha partitsioonina või failina (`mkswap`, `swapon`).
+> **Lühidalt:** Kui mälu saab täis, lõpetab kernel protsesse jõuga. **Saaleala** (swap) on kettal asuv varumälu, kuhu kernel tõstab harva kasutatud andmed ja annab nii aega reageerida. Seda saab teha partitsioonina või failina (`mkswap`, `swapon`). Swap ei asenda mälu - pidev swapi kasutamine teeb süsteemi aeglaseks.
 
 **Saaleala** on kettaruum, kuhu kernel tõstab vähe kasutatud mäluosad, kui füüsiline mälu (RAM) saab otsa. See on palju aeglasem kui RAM, kuid hoiab ära programmide kokkujooksmise mälupuuduse korral.
 
@@ -528,7 +528,7 @@ Levinud põhjused, miks ketas täis saab:
 ## 8.9 Virtuaalmasina ketta suurendamine
 
 > [!TIP]
-> **Lühidalt:** Virtuaalmasina ketta suurendamine: suurenda ketast hüperviisoris, siis partitsiooni (`growpart`), LVM-i ja failisüsteemi.
+> **Lühidalt:** Virtuaalmasinal saab ruum otsa sageli ootamatult ja uut masinat paigaldada pole vaja: ketta saab suurendada töö ajal. Suurenda ketast hüperviisoris, siis partitsiooni (`growpart`), LVM-i ja failisüsteemi - just selles järjekorras.
 
 Virtualiseerimisplatvormil (nt Proxmox) saab virtuaalset ketast suurendada. Seejärel tuleb järjest suurendada kõiki kihte:
 

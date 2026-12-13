@@ -34,6 +34,11 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Sisu**
 
+- Uus lisa [Linuxi serveri karastamine](lisad/karastamine.md): põhimõtted, kontrollnimekiri 12 valdkonna kaupa koos viidetega moodulitele, kontrollivahendid, CIS/STIG/OpenSCAP ja levinud vead. Lisale viitavad moodulid 7 ja 13 ning mõlema lõpuprojekti juhend.
+- Käskude loendis on 21 käsku, mis olid seni mainitud ainult teise käsu juures, nüüd eraldi real (nt `a2dismod`, `shutdown`, `poweroff`, `unzip`, `zgrep`, `watch`, `xfs_repair`, `vgremove`).
+- **Moodul 7 nimi on nüüd „Võrk, SSH ja tulemüür“.** Moodulis on uus osa **serveri hostivõtmetest**: miks SSH küsib esimesel ühendumisel serveri võtme kohta, kuidas sõrmejälge kontrollida, `known_hosts`, muutunud võtme hoiatus, `StrictHostKeyChecking=accept-new` ja kloonitud virtuaalmasinate uued hostivõtmed (`ssh-keygen -A`). Ka punkt 1.4 selgitab sõrmejälje kontrolli põhjalikumalt ja laboritöö 7 punktis 5.2 kontrollitakse sõrmejälge enne esimest ühendumist.
+- Moodulite teemade **Lühidalt**-kastid ütlevad nüüd ka, **miks** teemat vaja on, mitte ainult käske: moodul 7 tervikuna ning 42 kasti moodulites 1-6, 8-11, 16-18, 26 ja 33. Mooduli 7 teemade sissejuhatusi on täiendatud.
+- Kõigil ekraanipiltidel on nähtav kirjeldus; `tools/pildid.py` lisab kirjelduse ka edaspidi lisatavatele piltidele.
 - Uus lisa [Tarkvara litsentsid](lisad/litsentsid.md): litsentsitüüpide kiirülevaade, ühilduvus, kursusel kasutatud tarkvara litsentsid ja kuidas litsentsi teada saada.
 - Uued lisad: [Tõrkeotsingu väljakutsed](lisad/valjakutsed.md) (katkised masinad, mille põhjuse leiad ise), [Süsteemiadministraatori töö](lisad/haldaja-too.md) (piletid, muudatused, tööjuhendid, järelanalüüs) ja [Python haldajale](lisad/python.md).
 - Laboritöödes 6 ja 7 lisaülesanne: kontrolli tehisintellekti pakutud lahendust ja leia sellest vead.

@@ -84,7 +84,7 @@ stateDiagram-v2
 ## 5.2 Protsesside vaatamine
 
 > [!TIP]
-> **Lühidalt:** `ps aux` näitab kõiki protsesse, `top` ja `htop` reaalajas koormust, `pgrep nimi` leiab protsessi numbri.
+> **Lühidalt:** Kui server on aeglane või teenus ei vasta, tuleb kõigepealt näha, mis seal töötab ja mis kulutab protsessorit või mälu. `ps aux` näitab kõiki protsesse, `top` ja `htop` reaalajas koormust, `pgrep nimi` leiab protsessi numbri.
 
 ### ps
 
@@ -172,10 +172,10 @@ Klahvid `top`-is:
 | 1 | `SIGHUP` | Lõpeta | Paljud teenused loevad seepeale seadistuse uuesti |
 | 2 | `SIGINT` | Lõpeta | Ctrl+C |
 | 9 | `SIGKILL` | Lõpeta kohe | Sundlõpetamine, protsess ei saa seda ignoreerida |
-| 16 | `SIGTERM` | Lõpeta | Viisakas palve lõpetada (vaikimisi signaal) |
-| 19 | `SIGCONT` | Jätka | Jätka peatatud protsessi |
-| 20 | `SIGSTOP` | Peata | Peatamine, ei saa ignoreerida |
-| 21 | `SIGTSTP` | Peata | Ctrl+Z |
+| 15 | `SIGTERM` | Lõpeta | Viisakas palve lõpetada (vaikimisi signaal) |
+| 18 | `SIGCONT` | Jätka | Jätka peatatud protsessi |
+| 19 | `SIGSTOP` | Peata | Peatamine, ei saa ignoreerida |
+| 20 | `SIGTSTP` | Peata | Ctrl+Z |
 
 ```bash
 kill 2345                    # saada SIGTERM (viisakas lõpetamine)
@@ -258,6 +258,8 @@ tmux attach -t uuendus         # ühenda tagasi (ka teisest arvutist)
 ```
 
 ![tmux jagatud ekraaniga: vasakul top, paremal tail -f logifailiga, allservas olekuriba seansi nime ja akendega](../pildid/m05-tmux-aknad.png)
+
+*Ekraanipilt: tmux on jaganud terminali kaheks paneeliks - vasakul töötab `top`, paremal `tail -f` jälgib logifaili. Allservas olekuribal on seansi nimi ja aknad.*
 
 tmux-i käsud algavad **eesliitega Ctrl+B** (vajuta, lase lahti, siis vajuta järgmist klahvi):
 
@@ -476,7 +478,7 @@ Sõltuvused, teenuse tüübid, mallid, pesa- ja teeüksused, kasutajateenused ni
 ## 5.7 Logid: journalctl
 
 > [!TIP]
-> **Lühidalt:** `journalctl` näitab logisid: `-u teenus` - ühe teenuse logi, `-f` - jälgi reaalajas, `-p err` - ainult vead, `-b` - selle alglaadimise logi.
+> **Lühidalt:** Kui teenus ei käivitu või käitub valesti, on põhjus peaaegu alati logis. systemd kogub kõigi teenuste logid journal'isse ja `journalctl` näitab neid: `-u teenus` - ühe teenuse logi, `-f` - jälgi reaalajas, `-p err` - ainult vead, `-b` - selle alglaadimise logi.
 
 Logid on tõrkeotsingu põhitööriist. Kogu töökäik - sümptomist kuni dokumenteerimiseni - on lisas [tõrkeotsingu töövoog](../lisad/torkeotsing.md).
 
@@ -617,7 +619,7 @@ Testi tööd kohe, ootamata määratud aega: `sudo systemctl start varundus.serv
 ## 5.9 Ühekordne ajastamine: at
 
 > [!TIP]
-> **Lühidalt:** `at` käivitab käsu üks kord kindlal ajal: `echo 'käsk' | at 22:00`.
+> **Lühidalt:** Mõni töö tuleb teha üks kord hiljem - näiteks taaskäivitus öösel või ajutise tulemüürireegli eemaldamine. `at` käivitab käsu üks kord kindlal ajal: `echo 'käsk' | at 22:00`.
 
 cron ja systemd taimerid on korduvate tööde jaoks. **Ühekordse** töö (nt „taaskäivita teenus täna kell 22“) jaoks on `at`:
 

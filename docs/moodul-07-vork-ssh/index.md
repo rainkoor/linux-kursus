@@ -2,7 +2,7 @@
 [← Laboritöö 6. Halduskriptid ja Git](../moodul-06-bash/labor.md) · [Sisukord](../../README.md#sisukord) · [Moodul 7. Enesekontroll →](enesekontroll.md)
 <!-- /navigatsioon -->
 
-# Moodul 7. Võrk ja SSH
+# Moodul 7. Võrk, SSH ja tulemüür
 
 **Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[6](../moodul-06-bash/index.md), võrgu alused (IP-aadress, alamvõrk, vaikelüüs)
 
@@ -18,6 +18,7 @@ Mooduli läbinud õppija:
 - selgitab nimelahenduse toimimist ja kasutab DNS-i diagnostikavahendeid;
 - leiab, millised teenused millistel portidel kuulavad;
 - diagnoosib võrguprobleeme süstemaatiliselt;
+- selgitab SSH hostivõtmete rolli ja kontrollib serveri ehtsust sõrmejälje järgi;
 - kasutab SSH võtmepõhist autentimist ja kliendi seadistusfaili;
 - karastab SSH-serveri seadistust;
 - kopeerib faile käskudega `scp` ja `rsync`;
@@ -36,9 +37,9 @@ Mooduli läbinud õppija:
 ## 7.1 Võrguliidesed ja aadressid
 
 > [!TIP]
-> **Lühidalt:** `ip -br a` näitab liideseid ja aadresse, `ip r` marsruute ja vaikelüüsi. Samas võrgus ei tohi kahel masinal olla sama IP-aadress.
+> **Lühidalt:** Võrgus suhtlemiseks vajab masin **liidest**, **IP-aadressi** ja **vaikelüüsi** - kui üks neist puudub või on vale, ei jõua paketid kohale. Seepärast algab iga võrgutöö olukorra vaatamisest: `ip -br a` näitab liideseid ja aadresse, `ip r` marsruute ja vaikelüüsi. Samas võrgus ei tohi kahel masinal olla sama IP-aadress.
 
-Võrgu seadistust vaadatakse ja muudetakse käsuga **`ip`** (pakett `iproute2`). Vanemates juhendites kasutatav `ifconfig` on aegunud ega pruugi olla paigaldatud.
+Enne kui midagi muudad või viga otsid, pead teadma, millised võrguliidesed masinal on, mis aadress neil on ja kuhu saadetakse paketid, mis ei ole kohalikus võrgus. Võrgu seadistust vaadatakse ja muudetakse käsuga **`ip`** (pakett `iproute2`). Vanemates juhendites kasutatav `ifconfig` on aegunud ega pruugi olla paigaldatud.
 
 ```bash
 ip address                   # kõik liidesed ja aadressid (lühidalt: ip a)
@@ -139,7 +140,7 @@ Uus nimi tuleks lisada ka faili `/etc/hosts`.
 ## 7.2 Püsiv võrguseadistus
 
 > [!TIP]
-> **Lühidalt:** `ip` käsuga tehtud muudatus kaob taaskäivitusel. Püsiv seadistus käib igas distros erinevalt: Ubuntus fail `/etc/netplan/*.yaml`, Debianis fail `/etc/network/interfaces`, AlmaLinuxis käsk `nmcli` või menüü `nmtui`. Töökäik on alati sama: vaata praegust seadistust → tee varukoopia → muuda → rakenda → kontrolli.
+> **Lühidalt:** Serveril peab olema **püsiv aadress**, et kasutajad, teised serverid ja tulemüürireeglid leiaksid selle ka pärast taaskäivitust. `ip` käsuga tehtud muudatus kaob taaskäivitusel, seepärast kirjutatakse aadress seadistusfaili. Püsiv seadistus käib igas distros erinevalt: Ubuntus fail `/etc/netplan/*.yaml`, Debianis fail `/etc/network/interfaces`, AlmaLinuxis käsk `nmcli` või menüü `nmtui`. Töökäik on alati sama: vaata praegust seadistust → tee varukoopia → muuda → rakenda → kontrolli.
 
 | Distro | Võrguhaldur | Kus seadistus on | Kuidas rakendada |
 |---|---|---|---|
@@ -403,7 +404,7 @@ Kontrolli: `ip route` (marsruut on tabelis) ja `ip route get 10.10.1.5` (milline
 ## 7.3 Nimelahendus ja DNS
 
 > [!TIP]
-> **Lühidalt:** Nimi lahendatakse kõigepealt failist `/etc/hosts`, siis DNS-ist. `getent hosts nimi` lahendab nagu programmid, `dig nimi` küsib ainult DNS-ilt.
+> **Lühidalt:** Inimesed ja seadistusfailid kasutavad nimesid, võrk aga IP-aadresse - **nimelahendus** teisendab nime aadressiks. Kui see ei tööta, tundub, et „internet on maas“, kuigi võrk ise on korras. Nimi otsitakse kõigepealt failist `/etc/hosts`, siis DNS-ist. `getent hosts nimi` lahendab nagu programmid, `dig nimi` küsib ainult DNS-ilt.
 
 Kui kirjutad `ping www.hkhk.edu.ee`, peab süsteem nime kõigepealt IP-aadressiks teisendama. Järjekorra määrab fail `/etc/nsswitch.conf`:
 
@@ -471,14 +472,14 @@ host www.debian.org                  # lihtne päring
 ## 7.4 Pordid ja ühendused
 
 > [!TIP]
-> **Lühidalt:** Teenus kuulab **pordil** (SSH 22, HTTP 80, HTTPS 443). `sudo ss -tulpn` näitab, millised programmid millistel portidel kuulavad.
+> **Lühidalt:** IP-aadress viib õige masinani, **port** õige teenuseni (SSH 22, HTTP 80, HTTPS 443). Iga kuulav port on uks, mille kaudu teenusega saab ühendust - ka ründaja. Seepärast pead teadma, mis sinu serveris kuulab: `sudo ss -tulpn` näitab programmid ja nende pordid.
 
 Võrguteenus kuulab kindlat **porti**. IP-aadress ütleb, millise masinaga ühenduda, port ütleb, millise teenusega.
 
 | Port | Protokoll | Teenus |
 |---|---|---|
-| 23 | TCP | SSH |
-| 26 | TCP | SMTP (e-post) |
+| 22 | TCP | SSH |
+| 25 | TCP | SMTP (e-post) |
 | 53 | UDP/TCP | DNS |
 | 67/68 | UDP | DHCP |
 | 80 | TCP | HTTP |
@@ -518,7 +519,7 @@ Vanemates juhendites kasutatav `netstat` (pakett `net-tools`) teeb sama, kuid on
 ## 7.5 Võrguprobleemide diagnoosimine
 
 > [!TIP]
-> **Lühidalt:** Otsi viga kihtide kaupa alt üles: liides ja aadress → lüüs (`ping`) → internet → DNS (`dig`) → teenus ja port (`curl`, `nc`).
+> **Lühidalt:** Võrgurike võib olla liideses, aadressis, lüüsis, DNS-is või teenuses - juhuslik proovimine raiskab aega ja võib asja hullemaks teha. Kontrolli kihtide kaupa alt üles: liides ja aadress → lüüs (`ping`) → internet → DNS (`dig`) → teenus ja port (`curl`, `nc`). Esimene samm, mis ei õnnestu, näitab, kus viga on.
 
 See punkt on üldise tõrkeotsingu töövoo (lisa [tõrkeotsingu töövoog](../lisad/torkeotsing.md)) võrguosa: 3. sammus „vaata olekut“ liigud siin kihtide kaupa alt üles.
 
@@ -570,13 +571,96 @@ sudo tcpdump -i ens18 port 53    # vaata võrguliiklust (pakett tcpdump)
 ## 7.6 SSH lähemalt
 
 > [!TIP]
-> **Lühidalt:** Logi sisse **SSH-võtmega**, mitte parooliga: `ssh-keygen -t ed25519`, siis `ssh-copy-id kasutaja@server`. Faile kopeerivad `scp` ja `rsync`.
+> **Lühidalt:** SSH on serverihalduri peamine tööriist: krüpteeritud käsurida ja failide kopeerimine üle võrgu. Ühenduse alguses tõestab **server** oma **hostivõtmega**, et ta on õige server (selle sõrmejälge küsitakse esimesel ühendumisel), ja **sina** tõestad oma **kasutajavõtmega** või parooliga, kes sa oled. Võti on paroolist turvalisem ja mugavam: `ssh-keygen -t ed25519`, siis `ssh-copy-id kasutaja@server`. Faile kopeerivad `scp` ja `rsync`.
 
-SSH-d oled kasutanud alates 1. moodulist. Nüüd vaatame, kuidas seda turvaliselt ja mugavalt kasutada.
+SSH-d oled kasutanud alates 1. moodulist: parooliga ja vastates esimesel ühendumisel serveri võtme küsimusele „yes“. Nüüd vaatame, mis selle taga on. SSH-ühenduses on kaks eraldi küsimust ja kummagi jaoks oma võtmepaar:
+
+| Küsimus | Kes tõestab | Millega | Kus hoitakse |
+|---|---|---|---|
+| Kas ma räägin õige serveriga? | server kliendile | **hostivõti** (serveri võtmepaar) | server: `/etc/ssh/ssh_host_*_key`; klient: `~/.ssh/known_hosts` |
+| Kas see kasutaja tohib sisse tulla? | klient serverile | **kasutajavõti** või parool | klient: `~/.ssh/id_ed25519`; server: `~/.ssh/authorized_keys` |
+
+Kui üks neist kontrollidest puudub, ei ole ühendus turvaline: ilma hostivõtme kontrollita võid saata parooli võltsserverile, ilma kasutaja kontrollita pääseks igaüks sisse.
+
+### Serveri hostivõtmed
+
+SSH-serveri paigaldamisel luuakse serverile **hostivõtmed** - igale algoritmile oma võtmepaar:
+
+```bash
+ls -l /etc/ssh/ssh_host_*
+```
+
+```text
+-rw------- 1 root root  399 ssh_host_ed25519_key          (privaatvõti, ainult root)
+-rw-r--r-- 1 root root   94 ssh_host_ed25519_key.pub      (avalik võti)
+-rw------- 1 root root  505 ssh_host_ecdsa_key
+-rw-r--r-- 1 root root  174 ssh_host_ecdsa_key.pub
+-rw------- 1 root root 2590 ssh_host_rsa_key
+-rw-r--r-- 1 root root  566 ssh_host_rsa_key.pub
+```
+
+Ühenduse alguses tõestab server privaatse hostivõtmega, et tal on just see võti. Klient võrdleb serveri avalikku võtit sellega, mis tal on failis `~/.ssh/known_hosts`.
+
+**Miks SSH esimesel korral küsib?** Klient ei ole serverit varem näinud ega saa ise teada, kas võti kuulub päris serverile. Kui keegi on end sinu ja serveri vahele seadnud (*man-in-the-middle*), näitab ta oma võtit - ja kui vastad pimesi `yes`, saadad oma parooli talle. Seepärast näitab SSH võtme **sõrmejälge** (*fingerprint*, võtme lühike kontrollsumma) ja küsib, kas usaldad seda. Seda põhimõtet nimetatakse **usaldus esimesel kasutusel** (*trust on first use*, TOFU): esimene kord kontrollib inimene, edaspidi kontrollib SSH ise.
+
+Õige sõrmejälje näed serveris endas (nt Proxmoxi konsoolis, mis ei sõltu võrgust) või küsid administraatorilt:
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub     # serveris
+```
+
+```text
+256 SHA256:Xb3k9...Qw4 root@ubuntusrv (ED25519)
+```
+
+Kui see on sama, mis kliendi küsimuses, vasta `yes` (või kleebi küsimusele vastuseks sõrmejälg ise - siis võrdleb SSH selle sinu eest). Laboris on risk väike, kuid päris serverite puhul harjuta võrdlemist, mitte pimesi `yes` vastamist.
+
+### known_hosts
+
+Pärast nõustumist salvestab klient serveri avaliku võtme faili `~/.ssh/known_hosts`. Debianis ja Ubuntus on kirjed vaikimisi **räsitud** (`HashKnownHosts yes`), nii et failist ei näe, millistes serverites oled käinud:
+
+```bash
+ssh-keygen -F 10.0.83.154            # kas selle serveri võti on known_hosts failis
+ssh-keygen -R 10.0.83.154            # eemalda serveri vana võti
+```
+
+Kui serveri võti hiljem muutub, näed hoiatust ja SSH keeldub ühendumast:
+
+```text
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Offending ED25519 key in /home/mari/.ssh/known_hosts:3
+```
+
+See võib tähendada rünnakut, kuid laboris tähendab see tavaliselt, et virtuaalmasin paigaldati uuesti või sama IP-aadress anti teisele masinale. **Uuri enne põhjus välja**: kui oled kindel, et muudatus on oodatud (masin paigaldati uuesti), eemalda vana kirje käsuga `ssh-keygen -R` ja kontrolli uue võtme sõrmejälg.
+
+Skriptides ja automaatikas, kus keegi küsimusele vastata ei saa, kasutatakse valikut `-o StrictHostKeyChecking=accept-new`: uus server lisatakse automaatselt, kuid **muutunud** võtmega ühendus keelatakse endiselt. Valik `StrictHostKeyChecking=no` lülitab kontrolli välja ja seda ei kasutata.
+
+### Kloonitud masinad vajavad uusi hostivõtmeid
+
+Kui virtuaalmasin luuakse mallist kloonimisega, saavad **kõik kloonid samad hostivõtmed**. Siis ei saa kliendid neid teineteisest eristada ja ühe masina võtme leke ohustab kõiki. Proxmoxi cloud-init mallid loovad uued võtmed ise; käsitsi kloonitud masinas tee seda ise **enne kasutuselevõttu**:
+
+```bash
+sudo rm /etc/ssh/ssh_host_*
+sudo ssh-keygen -A                   # loo puuduvad hostivõtmed uuesti
+sudo systemctl restart ssh           # AlmaLinuxis: sshd
+```
+
+Pärast seda näevad kliendid muutunud võtme hoiatust - see on oodatud.
+
+<details>
+<summary>Loe lähemalt: sõrmejälg DNS-is ja SSH-sertifikaadid</summary>
+
+Suurtes keskkondades ei kontrollita iga serveri sõrmejälge käsitsi:
+
+- **SSHFP-kirje** DNS-is avaldab serveri võtme sõrmejälje (`ssh-keygen -r nimi` loob kirje). Klient kontrollib seda valikuga `VerifyHostKeyDNS yes`; usaldusväärne on see ainult DNSSEC-iga (moodul 20).
+- **SSH-sertifikaadid:** oma SSH CA allkirjastab serverite hostivõtmed ja kliendid usaldavad ühte CA võtit (`@cert-authority` rida failis `known_hosts`). Sama CA saab allkirjastada ka kasutajate võtmeid. Tööriistadest oskab seda näiteks step-ca (moodul 34).
+
+</details>
 
 ### Võtmepõhine autentimine
 
-Paroolide asemel on turvalisem ja mugavam kasutada **võtmepaari**:
+Sama põhimõtet, millega server oma ehtsust tõestab, saad kasutada ka sina. Parool on saladus, mis liigub iga kord serverisse ja mida saab ära arvata, pealt kuulata või teises kohas uuesti kasutada. Turvalisem ja mugavam on **kasutaja võtmepaar**:
 
 - **privaatvõti** (*private key*) - jääb sinu arvutisse ja on salajane. Seda ei anta kunagi kellelegi;
 - **avalik võti** (*public key*) - kopeeritakse serverisse. Seda võib vabalt jagada.
@@ -658,20 +742,6 @@ Host *.lab.example
 
 Nüüd piisab käsust `ssh ubuntusrv`. Sama nimi töötab ka käskudes `scp` ja `rsync`.
 
-### known_hosts
-
-Esimesel ühendumisel salvestab klient serveri võtme sõrmejälje faili `~/.ssh/known_hosts`. Kui serveri võti hiljem muutub, näed hoiatust:
-
-```text
-@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
-```
-
-See võib tähendada rünnakut (keegi on sinu ja serveri vahel), kuid laboris tähendab see tavaliselt, et virtuaalmasin paigaldati uuesti. Kui oled kindel, et muudatus on oodatud, eemalda vana kirje:
-
-```bash
-ssh-keygen -R 10.0.83.154
-```
-
 ### Failide kopeerimine: scp ja rsync
 
 ```bash
@@ -739,9 +809,9 @@ Nüüd `ssh labor-debian1` ühendub läbi hüppeserveri. Privaatvõti jääb sin
 ## 7.7 SSH-serveri karastamine
 
 > [!TIP]
-> **Lühidalt:** Karasta SSH-server: keela juurkasutaja sisselogimine ja paroolid, luba ainult võtmed. Testi uues aknas, enne kui vana ühenduse sulged.
+> **Lühidalt:** Internetis olevat SSH-serverit proovitakse pidevalt automaatselt murda, enamasti paroole arvates. Seepärast **karastatakse** SSH-server: keela juurkasutaja sisselogimine ja paroolid, luba ainult võtmed. Testi muudatust uues aknas, enne kui vana ühenduse sulged - nii ei lukusta sa ennast välja.
 
-SSH-serveri seadistus on failis `/etc/ssh/sshd_config`. Tänapäevastes distrodes loetakse lisaks faile kataloogist **`/etc/ssh/sshd_config.d/*.conf`** - oma muudatused on parem kirjutada sinna eraldi faili.
+Vaikimisi seadistus on mõeldud selleks, et sisselogimine kohe töötaks, mitte selleks, et server oleks võimalikult hästi kaitstud. Pärast võtmepõhise sisselogimise seadistamist (punkt 7.6) saad paroolid ja juurkasutaja sisselogimise keelata - siis ei aita ründajal ka parooli arvamine. SSH-serveri seadistus on failis `/etc/ssh/sshd_config`. Tänapäevastes distrodes loetakse lisaks faile kataloogist **`/etc/ssh/sshd_config.d/*.conf`** - oma muudatused on parem kirjutada sinna eraldi faili.
 
 ```text
 # /etc/ssh/sshd_config.d/10-karastamine.conf
@@ -851,12 +921,14 @@ ssh mari@ubuntusrv               # UUES aknas: kõigepealt võti, siis küsitaks
 
 </details>
 
+SSH on ainult üks osa serveri kaitsest. Kõik karastamise võimalused valdkondade kaupa on koondatud lisasse [Linuxi serveri karastamine](../lisad/karastamine.md).
+
 ## 7.8 Tulemüür
 
 > [!TIP]
-> **Lühidalt:** Tulemüür lubab ainult vajalikud pordid: Ubuntus `ufw`, AlmaLinuxis `firewalld`, Debianis `nftables`. Luba SSH **enne** tulemüüri sisselülitamist.
+> **Lühidalt:** Tulemüür otsustab, millised ühendused masinasse lastakse. Põhimõte on **keela kõik, luba ainult vajalik** - siis ei ole kogemata käivitatud või valesti seadistatud teenus väljast kättesaadav. Ubuntus kasutatakse `ufw`-d, AlmaLinuxis `firewalld`-d, Debianis `nftables`-it. Luba SSH **enne** tulemüüri sisselülitamist, muidu lõikad oma ühenduse läbi.
 
-Linuxi kernelis on pakettide filtreerimise raamistik **netfilter**. Selle reegleid hallatakse tänapäeval tööriistaga **nftables** (`nft`), vanemates süsteemides **iptables**-iga. Enamik administraatoreid kasutab aga lihtsamaid kasutajaliideseid:
+Punktis 7.4 nägid, et iga kuulav port on võimalik sisenemistee. Mõni teenus peabki kuulama kõigil liidestel, kuid ei pea olema kättesaadav kõigile (nt andmebaas ainult veebiserverile, SSH ainult administraatorite võrgule). Tulemüür on kiht, mis seda piirab, sõltumata sellest, kuidas teenus ise on seadistatud. Linuxi kernelis on pakettide filtreerimise raamistik **netfilter**. Selle reegleid hallatakse tänapäeval tööriistaga **nftables** (`nft`), vanemates süsteemides **iptables**-iga. Enamik administraatoreid kasutab aga lihtsamaid kasutajaliideseid:
 
 | Distro | Vaikimisi tööriist | Vaikimisi olek |
 |---|---|---|
@@ -1123,6 +1195,8 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 | `ping`, `tracepath`, `curl`, `nc -zv` | Ühenduvuse kontroll |
 | `ssh-keygen -t ed25519`, `ssh-copy-id` | SSH-võtmed |
 | `~/.ssh/config` | SSH kliendi seadistus |
+| `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, `ssh-keygen -R`, `~/.ssh/known_hosts` | Hostivõtme sõrmejälg ja tuntud serverid |
+| `ssh-keygen -A` | Uued hostivõtmed (kloonitud masinas) |
 | `/etc/ssh/sshd_config.d/`, `sshd -t` | SSH-serveri seadistus |
 | `scp`, `rsync -av` | Failide kopeerimine |
 | `ufw`, `firewall-cmd`, `nft` | Tulemüür |

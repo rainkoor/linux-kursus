@@ -42,7 +42,8 @@ def main():
                 return m.group(0)
             asendatud.append(f"{fail.name}  ->  {nimi}")
             alt = kirjeldus.replace("[", "(").replace("]", ")")
-            return f"![{alt}]({tee})"
+            # alt-tekst ekraanilugejale, nähtav kirjeldus pildi all kõigile
+            return f"![{alt}]({tee})\n\n*Ekraanipilt: {kirjeldus.replace('*', '').rstrip('.')}.*"
 
         def asenda_logo(m):
             tee, nimi = m.group(1), m.group(2)

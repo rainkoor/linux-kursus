@@ -237,7 +237,7 @@ ansible-playbook mänguraamat.yml --ask-vault-pass
 ## 26.3 Laborikeskkond koodina: Vagrant
 
 > [!TIP]
-> **Lühidalt:** Vagrant loob `Vagrantfile`'i järgi sinu arvutisse virtuaalmasinad: `vagrant up` loob, `vagrant ssh` ühendub, `vagrant destroy` kustutab.
+> **Lühidalt:** Kui laborikeskkonda on vaja tihti uuesti luua, on kiirem see kirjeldada failina kui käsitsi paigaldada. Vagrant loob `Vagrantfile`'i järgi sinu arvutisse virtuaalmasinad: `vagrant up` loob, `vagrant ssh` ühendub, `vagrant destroy` kustutab.
 
 **Vagrant** (HashiCorp) loob ja seadistab virtuaalmasinaid tekstifaili `Vagrantfile` järgi. Ühe käsuga saad oma arvutisse terve labori - näiteks kolm masinat Ansible'i harjutamiseks - ja sama käsuga selle kustutada ning uuesti luua. Vagrant kasutab virtualiseerimiseks pakkujat (*provider*), tavaliselt **VirtualBoxi** (ka libvirt, Hyper-V, VMware).
 

@@ -157,9 +157,9 @@ flowchart LR
 ## 1.4 Ühendumine serveriga SSH kaudu
 
 > [!TIP]
-> **Lühidalt:** Serverisse ühendud käsuga `ssh kasutaja@aadress`. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
+> **Lühidalt:** Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu **SSH**-ga. Ühendud käsuga `ssh kasutaja@aadress`. Esimesel korral küsib SSH, kas usaldad serveri võtit, sest sinu arvuti ei saa ise teada, kas vastas on päris server või võltsing - võrdle sõrmejälge ja vasta `yes`. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
 
-**SSH** (*Secure Shell*) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi. SSH klient on olemas Windowsis, macOS-is ja Linuxis.
+Server ei asu tavaliselt sinu laual: see on serveriruumis, andmekeskuses või virtuaalmasinana Proxmoxis ning sellel pole sageli isegi ekraani. Seepärast hallatakse servereid üle võrgu. **SSH** (*Secure Shell*) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi: kõik, mida kirjutad, ja kõik, mida server vastab, liigub krüpteeritult, nii et keegi vahepeal ei näe sinu parooli ega käske. SSH klient on olemas Windowsis, macOS-is ja Linuxis.
 
 ```bash
 ssh kasutaja@aadress
@@ -179,7 +179,15 @@ ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
 
-Kirjuta `yes` ja vajuta Enter. Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
+**Miks see küsimus?** Igal SSH-serveril on oma võti (*hostivõti*), mis on nagu serveri isikutunnistus. Sinu arvuti ei ole seda serverit varem näinud ega saa seepärast ise teada, kas vastas on päris server või keegi, kes on end sinu ja serveri vahele seadnud ja tahab sinu parooli kätte saada. Sõrmejälg (`SHA256:...`) on võtme lühike kontrollsumma: kui tead serveri õiget sõrmejälge (nt õpetajalt või serveri konsoolist), võrdle seda ekraanil olevaga. Serveris endas näitab õiget sõrmejälge käsk:
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+Seda nimetatakse **usalduseks esimesel kasutusel**: esimesel korral otsustad sina, kas võti on õige, edaspidi kontrollib SSH seda iga kord ise. Laborimasinatega on risk väike, kuid ära harjuta päris serverites pimesi `yes` vastama - kui keegi on end sinu ja serveri vahele seadnud, saadaksid sa oma parooli talle.
+
+Kirjuta `yes` ja vajuta Enter. Sinu arvuti salvestab võtme faili `~/.ssh/known_hosts` ega küsi järgmisel korral enam. Kui sama aadressiga serveri võti hiljem muutub, annab SSH suure hoiatuse ja keeldub ühendumast - mida see tähendab ja mida siis teha, õpid moodulis 7 ([serveri hostivõtmed](../moodul-07-vork-ssh/index.md#serveri-hostivõtmed)). Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
 
 Ühenduse lõpetamiseks kirjuta `exit` või vajuta **Ctrl+D**.
 
@@ -378,7 +386,7 @@ Joonisel on **esimese taseme kataloogid** (sinised) ja nende olulisemad **alamka
 ## 1.8 Liikumine failisüsteemis
 
 > [!TIP]
-> **Lühidalt:** `pwd` - kus ma olen, `ls` - mis siin on, `cd` - mine mujale. **Absoluutne tee** algab märgiga `/`, **suhteline tee** algab sealt, kus parajasti oled. `..` on ülemkataloog, `~` kodukataloog.
+> **Lühidalt:** Käsurea töö käib alati mingis **töökataloogis**, ja kui tead, kus oled, ei kustuta ega muuda sa kogemata vale kohta. `pwd` näitab, kus oled, `ls`, mis seal on, ja `cd` viib mujale. **Absoluutne tee** algab märgiga `/` ja töötab igalt poolt, **suhteline tee** algab sealt, kus parajasti oled. `..` on ülemkataloog, `~` kodukataloog.
 
 ![Animatsioon: pwd, ls ja cd terminalis](../pildid/animatsioonid/m01-esimesed-kasud.svg)
 
@@ -541,7 +549,7 @@ Serverites on parem tühikuid failinimedes vältida ja kasutada sidekriipsu või
 ## 1.10 Süsteemi info
 
 > [!TIP]
-> **Lühidalt:** Distro ja versiooni näitab kõige kindlamalt `cat /etc/os-release`, masina üldinfot `hostnamectl`.
+> **Lühidalt:** Enne kui hakkad juhendi järgi midagi tegema või viga otsima, tee kindlaks, mis süsteemiga on tegu - käsud ja failide asukohad erinevad distroti ja versiooniti. Distro ja versiooni näitab kõige kindlamalt `cat /etc/os-release`, masina üldinfot `hostnamectl`.
 
 ```bash
 whoami                 # kes ma olen

@@ -11,6 +11,7 @@
 *[BIOS]: Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga
 *[BSD]: Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l
 *[BSL]: Business Source License - Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform)
+*[CDDL]: Common Development and Distribution License - ZFS-i failipõhine copyleft-litsents, mis ei ühildu Linuxi kerneli GPL-iga
 *[CHAP]: Challenge-Handshake Authentication Protocol - iSCSI ühenduse autentimine ühise saladusega
 *[CIFS]: Common Internet File System - SMB vanem nimetus; Linuxis haakimise tüüp cifs
 *[CIS]: Center for Internet Security - Organisatsioon, mis avaldab süsteemide karastamise juhiseid (CIS Benchmarks)
@@ -21,7 +22,9 @@
 *[CSV]: Comma-Separated Values - Tekstivormingus tabel, kus väljad on eraldatud komaga
 *[CUPS]: Common UNIX Printing System - Linuxi ja Unixi printimissüsteem
 *[CVE]: Common Vulnerabilities and Exposures - Turvaaukude rahvusvaheline tunnus
+*[CVSS]: Common Vulnerability Scoring System - Turvaaugu ohtlikkuse hinne 0-10; mida suurem, seda kiiremini tuleb parandada
 *[DAC]: Discretionary Access Control - Tavaline õiguste mudel, kus faili omanik otsustab õiguste üle (rwx); vt MAC
+*[DFSG]: Debian Free Software Guidelines - Debiani vaba tarkvara põhimõtted; neile vastav tarkvara on hoidla osas main
 *[DHCP]: Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded
 *[DIT]: Directory Information Tree - LDAP-kataloogi puukujuline struktuur
 *[DKIM]: DomainKeys Identified Mail - Väljuva e-kirja krüptograafiline allkiri, mida saaja kontrollib DNS-ist
@@ -37,6 +40,7 @@
 *[FHS]: Filesystem Hierarchy Standard - Standard, mis määrab Linuxi kataloogide (/etc, /var, /usr jne) otstarbe
 *[FOG]: Free Open-source Ghost - Kettatõmmiste salvestamise ja masspaigalduse lahendus üle võrgu
 *[FQDN]: Fully Qualified Domain Name - Täielik domeeninimi koos kõigi tasemetega (nt dc1.ad.lab.example)
+*[FSF]: Free Software Foundation - Vaba Tarkvara Sihtasutus; GNU projekt ja GPL
 *[GID]: group ID - Grupi numbriline tunnus
 *[GNU]: GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi
 *[GPL]: GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel
@@ -54,12 +58,14 @@
 *[LDAP]: Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll
 *[LDAPS]: LDAP over SSL/TLS - TLS-iga krüpteeritud LDAP-ühendus (port 636)
 *[LDIF]: LDAP Data Interchange Format - Tekstivorming LDAP-kirjete lisamiseks ja muutmiseks
+*[LGPL]: GNU Lesser General Public License - Teekide copyleft-litsents: teeki võib kasutada ka kinnine programm
 *[LIO]: Linux-IO - Linuxi kerneli iSCSI sihtmärgi alamsüsteem (targetcli)
 *[LTS]: Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)
 *[LUKS]: Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)
 *[LUN]: Logical Unit Number - iSCSI sihtmärgi poolt jagatav üksik ketas
 *[LXC]: Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)
 *[MDA]: Mail Delivery Agent - Programm, mis paneb kirja postkasti (Dovecot)
+*[MPL]: Mozilla Public License - Failipõhine copyleft-litsents (nt OpenTofu)
 *[MTA]: Mail Transfer Agent - E-kirju edastav server (nt Postfix)
 *[MUA]: Mail User Agent - Kasutaja e-posti programm (Thunderbird, Outlook)
 *[NAS]: Network Attached Storage - Võrgu kaudu faile jagav salvestusseade või -süsteem (nt TrueNAS)
@@ -68,6 +74,7 @@
 *[NFS]: Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks
 *[NSS]: Name Service Switch - Linuxi mehhanism, mis määrab, kust otsitakse kasutajaid, gruppe ja nimesid (/etc/nsswitch.conf)
 *[NTP]: Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)
+*[OSI]: Open Source Initiative - Organisatsioon, mis kinnitab avatud lähtekoodi litsentse
 *[OU]: Organizational Unit - Kataloogi kaust kasutajate ja arvutite rühmitamiseks
 *[PAM]: Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)
 *[PATH]: Keskkonnamuutuja: kataloogide loend, kust kest käske otsib
@@ -79,10 +86,13 @@
 *[QEMU]: Quick Emulator - Riistvara emulaator, mis koos KVM-iga käitab virtuaalmasinaid
 *[RDN]: Relative Distinguished Name - DN-i üks osa, nt uid=mari
 *[RDP]: Remote Desktop Protocol - Microsofti kaugtöölaua protokoll
+*[RELP]: Reliable Event Logging Protocol - rsyslogi protokoll, mis kinnitab iga logiteate kättesaamist
 *[RPO]: Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada
 *[RSAT]: Remote Server Administration Tools - Windowsi tööriistad AD ja serverite kaughalduseks
 *[RTO]: Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma
+*[SBOM]: Software Bill of Materials - Tarkvara koosseisu loend: millised komponendid ja litsentsid tootes on
 *[SPDX]: Software Package Data Exchange - Litsentside standardsed lühinimed, nt GPL-2.0-only, MIT, Apache-2.0
+*[SSPL]: Server Side Public License - Lähtekoodiga, kuid mitte avatud litsents (MongoDB); OSI ei ole seda kinnitanud
 *[S3]: Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)
 *[SAN]: Subject Alternative Name - Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib
 *[SDN]: Software-Defined Networking - Tarkvaraliselt hallatav võrk (Proxmoxis tsoonid ja VNet-id kogu klastris)

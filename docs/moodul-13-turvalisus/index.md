@@ -76,6 +76,8 @@ Ohumudel aitab otsustada, kuhu aega panna: kõige tõenäolisemate ohtude vastu 
 
 ### Serveri karastamise kontrollnimekiri
 
+Allpool on lühike nimekiri. Kõik karastamise võimalused valdkondade kaupa koos viidetega moodulitele on koondatud lisasse [Linuxi serveri karastamine](../lisad/karastamine.md).
+
 1. Uuenda süsteem ja lülita sisse automaatsed turvauuendused.
 2. Loo isiklikud kasutajakontod, kasuta `sudo`-t, ära tööta juurkasutajana.
 3. SSH: ainult võtmed, `PermitRootLogin no`, vajadusel `AllowGroups`.

@@ -91,7 +91,7 @@ Pärast taaskäivitust logi sisse tavakasutajana SSH-ga. Juurkasutajaks saab `su
 ## 33.3 Esimesed sammud
 
 > [!TIP]
-> **Lühidalt:** Uuri süsteemi: `freebsd-version -kru` (versioon), `sysctl` (riistvara ja kerneli info), `top`, `ps`, `dmesg`. Paljud põhikäsud on samad mis Linuxis, kuid valikud võivad erineda (BSD tööriistad, mitte GNU).
+> **Lühidalt:** FreeBSD tundub Linuxi kasutajale tuttav, kuid paljud tööriistad on BSD omad, mitte GNU omad - sama käsk võib anda teise väljundi või tunda teisi valikuid. Uuri süsteemi: `freebsd-version -kru` (versioon), `sysctl` (riistvara ja kerneli info), `top`, `ps`, `dmesg`.
 
 ```sh
 freebsd-version -kru     # kerneli, töötava kerneli ja kasutajaruumi versioon
@@ -113,7 +113,7 @@ Enamik moodulites 1–3 õpitud käske töötab samamoodi (`ls`, `cd`, `grep`, `
 ## 33.4 Olulised failid ja kataloogid
 
 > [!TIP]
-> **Lühidalt:** Peamine seadistusfail on **`/etc/rc.conf`** (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis `/usr/local`.
+> **Lühidalt:** FreeBSD hoiab baassüsteemi ja lisatarkvara rangelt lahus, nii et uuendused ei sega teineteist. Peamine seadistusfail on **`/etc/rc.conf`** (hostinimi, võrk, teenused). Lisatarkvara ja selle seadistus on kataloogis `/usr/local`.
 
 | Fail või kataloog | Tähendus |
 |---|---|
@@ -390,7 +390,7 @@ Jaili uuendatakse nagu tavalist süsteemi (`freebsd-update -b /usr/local/jails/w
 ## 33.12 FreeBSD ja Linux: halduse kokkuvõte
 
 > [!TIP]
-> **Lühidalt:** Kokkuvõttev tabel: millise käsu või failiga teeb sama haldustoimingu Debianis, AlmaLinuxis ja FreeBSD-s.
+> **Lühidalt:** Sama haldustoiming (teenus, pakett, võrk, tulemüür, kasutaja) käib FreeBSD-s teise käsu või failiga. Kokkuvõttev tabel näitab Debiani, AlmaLinuxi ja FreeBSD vasteid kõrvuti - kasuta seda kiirviitena.
 
 | Tegevus | Debian / AlmaLinux | FreeBSD |
 |---|---|---|

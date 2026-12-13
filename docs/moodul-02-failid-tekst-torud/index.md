@@ -256,6 +256,8 @@ nano fail.txt
 
 ![nano, avatud fail `/etc/hosts`, allservas otseteed (^O, ^X, ^W)](../pildid/m02-nano.png)
 
+*Ekraanipilt: nano redaktoris on avatud fail `/etc/hosts`. Allservas on otseteed: `^O` salvestab, `^X` väljub, `^W` otsib (`^` tähendab Ctrl-klahvi).*
+
 | Klahv | Tegevus |
 |---|---|
 | **Ctrl+O**, Enter | Salvesta |
@@ -269,6 +271,8 @@ nano fail.txt
 ### vim
 
 ![vim sisestusrežiimis: allservas `-- INSERT --`, failis paar muudetud rida](../pildid/m02-vim-reziimid.png)
+
+*Ekraanipilt: vim on sisestusrežiimis - allservas on näha `-- INSERT --`. Selles režiimis kirjutad teksti; **Esc** viib tagasi käsurežiimi.*
 
 **vi** on olemas peaaegu igas UNIX-i süsteemis, ka siis, kui midagi muud pole paigaldatud. **vim** on selle täiustatud versioon. vim on võimas, kuid harjumatu, sest sellel on mitu **režiimi**:
 
@@ -373,7 +377,7 @@ EOF
 ## 2.4 Torud
 
 > [!TIP]
-> **Lühidalt:** Toru `|` saadab ühe käsu väljundi järgmise käsu sisendiks: `cat fail | grep viga | wc -l`.
+> **Lühidalt:** Toru `|` saadab ühe käsu väljundi järgmise käsu sisendiks. Nii paned väikestest käskudest kokku tööriista, mida eraldi pole olemas - näiteks loendad logist vead: `cat fail | grep viga | wc -l`. Vahefaile ei teki.
 
 **Toru** (*pipe*) `|` suunab ühe käsu väljundi järgmise käsu sisendiks:
 
@@ -421,7 +425,7 @@ Käsk `tee` kirjutab sisendi faili ja annab selle ka edasi. Võti `-a` lisab fai
 ## 2.5 Teksti töötlemine
 
 > [!TIP]
-> **Lühidalt:** `grep` otsib ridu, `sort` sorteerib, `uniq -c` loendab kordusi, `wc -l` loeb ridu, `cut` ja `awk` võtavad välja veerge.
+> **Lühidalt:** Logid, seadistus ja käskude väljundid on tekst, seepärast lahendab enamiku haldusküsimusi („kes logis kõige rohkem sisse?“, „mitu viga oli täna?“) mõne tekstitööriistaga: `grep` otsib ridu, `sort` sorteerib, `uniq -c` loendab kordusi, `wc -l` loeb ridu, `cut` ja `awk` võtavad välja veerge.
 
 Näidetes kasutame faili `/etc/passwd`, kus on iga kasutaja kohta üks rida ja väljad on eraldatud kooloniga:
 
@@ -627,7 +631,7 @@ Pane tähele: `sed 's/vana/uus/' tekst.txt` ei muuda viimase rea sõna „Vana�
 ## 2.7 Failide otsimine
 
 > [!TIP]
-> **Lühidalt:** `find` otsib faile nime, suuruse, aja ja muu järgi (`find /etc -name '*.conf'`). `which` ja `type` näitavad, kus käsk asub.
+> **Lühidalt:** Serveris on sadu tuhandeid faile ja sageli ei tea, kus seadistus, logi või suur fail täpselt on. `find` otsib faile nime, suuruse, aja ja muu järgi (`find /etc -name '*.conf'`), `which` ja `type` näitavad, kus käsk asub.
 
 ### find
 
@@ -671,7 +675,7 @@ Programmi asukoha leidmiseks kasuta `which` või `type` (vt moodul 1).
 ## 2.8 Viidad
 
 > [!TIP]
-> **Lühidalt:** **Nimeviit** (`ln -s`) on otsetee teisele failile. **Kõvaviit** (`ln`) on sama faili teine nimi.
+> **Lühidalt:** Viit laseb ühel failil olla mitmes kohas ilma seda kopeerimata - näiteks lubatakse nii veebiserveri saite ja valitakse aktiivne versioon. **Nimeviit** (`ln -s`) on otsetee teisele failile, **kõvaviit** (`ln`) on sama faili teine nimi.
 
 Linuxis on kaks liiki viitu.
 
@@ -708,7 +712,7 @@ Igapäevatöös kasutatakse peamiselt sümbolviitu. Nagu nägid moodulis 1, on k
 ## 2.9 Arhiveerimine ja pakkimine
 
 > [!TIP]
-> **Lühidalt:** `tar -czf arhiiv.tar.gz kataloog` pakib kokku, `tar -xzf arhiiv.tar.gz` pakib lahti, `tar -tzf` näitab sisu.
+> **Lühidalt:** Mitme faili kopeerimiseks, saatmiseks või varundamiseks pannakse need üheks arhiiviks ja pakitakse väiksemaks. `tar -czf arhiiv.tar.gz kataloog` pakib kokku, `tar -xzf arhiiv.tar.gz` pakib lahti ja `tar -tzf` näitab sisu enne lahtipakkimist.
 
 Linuxis on **arhiveerimine** (mitu faili üheks failiks) ja **pakkimine** (faili väiksemaks tegemine) eraldi toimingud, kuid `tar` oskab mõlemat korraga.
 
@@ -753,7 +757,7 @@ ZIP-failide jaoks on käsud `zip` ja `unzip`, kuid need ei pruugi olla vaikimisi
 ## 2.10 Võrdlemine, paigad ja xargs
 
 > [!TIP]
-> **Lühidalt:** `diff` näitab kahe faili erinevusi, `patch` rakendab muudatuse ja `xargs` teeb ühe käsu väljundist teise käsu argumendid.
+> **Lühidalt:** Halduses on tihti vaja teada, **mis muutus** (nt seadistusfailis pärast uuendust) ja teha sama toiming paljude failidega. `diff` näitab kahe faili erinevusi, `patch` rakendab muudatuse ja `xargs` teeb ühe käsu väljundist teise käsu argumendid.
 
 ### diff - mis on erinev?
 

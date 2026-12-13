@@ -26,6 +26,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | andmehoidla (PBS) | datastore | Proxmox Backup Serveri kataloog, kus hoitakse varukoopiate tükke |
 | Ansible | Ansible | Agendita automatiseerimisvahend, mis seadistab masinaid SSH kaudu YAML-is kirjutatud mänguraamatute järgi |
 | Apache | Apache HTTP Server | Levinud moodulipõhine veebiserver (`apache2`, `httpd`) |
+| Apache 2.0 | Apache License 2.0 | Lubav litsents, mis annab ka patendiloa |
 | API | Application Programming Interface | Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API) |
 | API-võti | API token | Salajane võti, millega programm end teenuse API-s tuvastab |
 | ARC | Adaptive Replacement Cache | ZFS-i lugemisvahemälu RAM-is |
@@ -55,6 +56,8 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | BSL | Business Source License | Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform) |
 | BusyBox | BusyBox | Üks väike programm, mis asendab sadu tavalisi käske; kasutatakse konteinerites, ruuterites ja päästesüsteemides |
 | Caddy | Caddy | Automaatse HTTPS-iga veebiserver |
+| CDDL | Common Development and Distribution License | ZFS-i failipõhine copyleft-litsents, mis ei ühildu Linuxi kerneli GPL-iga |
+| CERT-EE | Computer Emergency Response Team Estonia | Riigi Infosüsteemi Ameti juures tegutsev küberintsidentide käsitlemise üksus |
 | cert-manager | cert-manager | Kubernetese lisa, mis hangib ja uuendab TLS-sertifikaate automaatselt (nt ACME kaudu) |
 | cgroup | control group | Kerneli mehhanism protsessirühmade ressursside (CPU, mälu, I/O) piiramiseks |
 | CHAP | Challenge-Handshake Authentication Protocol | iSCSI ühenduse autentimine ühise saladusega |
@@ -74,16 +77,19 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | CoreDNS | CoreDNS | Pistikprogrammidega DNS-server, seadistus failis `Corefile` |
 | coreutils | GNU core utilities | GNU põhikäskude pakett (`ls`, `cp`, `cat`, `sort` jt) |
 | CRB | CodeReady Builder | AlmaLinuxi/RHEL-i lisahoidla arenduspakettidega, vajalik osale EPEL-i paketile |
+| Creative Commons | Creative Commons, CC | Sisu (teksti, piltide) litsentsid, nt CC BY-SA - selle kursuse litsents |
 | CrowdSec | CrowdSec | fail2bani-laadne ründetuvastus, mis jagab ründajate aadresse kogukonnaga |
 | CSR | Certificate Signing Request | Sertifikaaditaotlus, mille CA allkirjastab |
 | CSV | Comma-Separated Values | Tekstivormingus tabel, kus väljad on eraldatud komaga |
 | CUPS | Common UNIX Printing System | Linuxi ja Unixi printimissüsteem |
 | CVE | Common Vulnerabilities and Exposures | Turvaaukude rahvusvaheline tunnus |
+| CVSS | Common Vulnerability Scoring System | Turvaaugu ohtlikkuse hinne 0-10; mida suurem, seda kiiremini tuleb parandada |
 | DAC | Discretionary Access Control | Tavaline õiguste mudel, kus faili omanik otsustab õiguste üle (rwx); vt MAC |
 | dataset (andmekogum) | dataset | ZFS-i pooli sees olev failisüsteem oma omadustega; eesti keeles ka *andmekogum* |
 | deduplitseerimine | deduplication | Sama andmetüki salvestamine ainult üks kord, ka eri failide või varukoopiate vahel (ZFS, PBS, restic) |
 | deduplitseerimistegur | deduplication factor | Näitab, mitu korda vähem ruumi andmed deduplitseerimise tõttu võtavad |
 | Deployment | Deployment | Kubernetese objekt, mis hoiab rakenduse soovitud arvu pode ja haldab uuendusi |
+| DFSG | Debian Free Software Guidelines | Debiani vaba tarkvara põhimõtted; neile vastav tarkvara on hoidla osas `main` |
 | DHCP | Dynamic Host Configuration Protocol | Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded |
 | DHCP relee | DHCP relay | Ruuteri funktsioon, mis edastab DHCP-päringud teise võrgu serverile |
 | diferentsiaalvarundus | differential backup | Varundus, mis kopeerib kõik viimasest täisvarundusest muutunud andmed |
@@ -107,12 +113,14 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | DSA | Debian Security Advisory | Debiani turvateade parandatud haavatavuse kohta |
 | DV-, OV- ja EV-sertifikaat | domain / organization / extended validation | Sertifikaadi kontrollitase: ainult domeen, organisatsioon või laiendatud kontroll |
 | eesmärk | target | systemd üksuste rühm, mis kirjeldab süsteemi olekut |
+| E-ITS | Eesti infoturbestandard | Eesti asutuste infoturbe meetmete standard (RIA) |
 | eksportija | exporter | Programm, mis teeb mõõdikud Prometheusele kättesaadavaks (nt node_exporter) |
 | eksportimine | export | Kesta muutuja muutmine keskkonnamuutujaks, et alamprotsessid selle päriksid |
 | eksport (NFS) | export | NFS-serveri jagatud kataloog ja selle õigused (`/etc/exports`) |
 | EPEL | Extra Packages for Enterprise Linux | RHEL-i perekonna lisapakettide hoidla |
 | erivolitused | capabilities | Juurkasutaja õiguste jaotus väiksemateks osadeks (nt `CAP_NET_BIND_SERVICE`) |
 | esiplaan | foreground | Töö, mille lõppu kest ootab |
+| eskalatsioon | escalation | Probleemi edasiandmine kõrgema taseme toele või vastutajale |
 | etcd | etcd | Hajus võti-väärtus andmebaas, kus hoitakse Kubernetese klastri olekut |
 | ettevalmistusala | staging area, index | Giti vaheala, kuhu `git add` paneb järgmisse sissekandesse minevad muudatused |
 | ext4 | fourth extended filesystem | Debiani ja Ubuntu vaikimisi ajakirjaga failisüsteem |
@@ -127,6 +135,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | FOG | Free Open-source Ghost | Kettatõmmiste salvestamise ja masspaigalduse lahendus üle võrgu |
 | FQDN | Fully Qualified Domain Name | Täielik domeeninimi koos kõigi tasemetega (nt `dc1.ad.lab.example`) |
 | freebsd-update | freebsd-update | FreeBSD baassüsteemi ja kerneli binaaruuenduste tööriist |
+| FSF | Free Software Foundation | Vaba Tarkvara Sihtasutus; GNU projekt ja GPL |
 | funktsioon | function | Nimega korduvkasutatav koodiplokk |
 | füüsiline köide | physical volume, PV | LVM-i jaoks ettevalmistatud ketas või partitsioon |
 | Galera | Galera Cluster | MariaDB mitme ülemaga sünkroonse replikatsiooni lahendus |
@@ -137,17 +146,22 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | GPL | GNU General Public License | Copyleft-litsents, mille all on muu hulgas Linuxi kernel |
 | GPO, rühmapoliitika | Group Policy Object | Windowsi arvutite ja kasutajate tsentraalselt hallatav seadistus |
 | Grafana | Grafana | Mõõdikute visualiseerimise ja töölaudade tööriist |
+| Grafana Alloy | Grafana Alloy | Logide ja mõõdikute koguja (agent), mis saadab andmed nt Lokisse; Promtaili järglane |
+| Grafana Loki | Grafana Loki | Logiplatvorm, mis indekseerib ainult silte ja otsib teksti läbi; päringukeel LogQL |
+| Graylog | Graylog | Logiserver veebiliidese, otsingu ja teavitustega |
 | grupp | group | Kasutajate kogum ühiste õiguste andmiseks |
 | haakepunkt | mount point | Kataloog, kuhu failisüsteem haagitakse |
 | haakima | to mount | Failisüsteemi lisamine kataloogipuusse |
 | hallatav sõlm | managed node | Masin, mida Ansible SSH kaudu seadistab |
 | HAProxy | HAProxy | Kiire TCP/HTTP koormusejaotur |
 | haru | branch | Gitis eraldi arendusliin |
+| haru (projekti) | fork | Projekti iseseisev edasiarendus olemasoleva koodi põhjal (nt Valkey, OpenTofu) |
 | Helm | Helm | Kubernetese pakihaldur; pakett on tabel (*chart*) |
 | hetktõmmis | snapshot | Köite või masina seisu jäädvustus kindlal hetkel |
 | hoidla | repository | Tarkvarapakettide allikas |
 | hoidla osa | component | Debiani ja Ubuntu hoidla jaotis (`main`, `contrib`, `non-free`, `universe`) |
 | hoidla (Git) | repository | Projekti kataloog koos muudatuste ajalooga |
+| hooldusaken | maintenance window | Kokkulepitud aeg, mil tohib teha katkestust põhjustavaid muudatusi |
 | .htaccess | .htaccess | Apache'i kataloogipõhine seadistusfail |
 | HWE | Hardware Enablement | Ubuntu LTS-i uuemate kernelite ja draiverite pakk uuema riistvara toetamiseks |
 | hädaolukorra režiim | emergency mode | Minimaalne režiim süsteemi parandamiseks |
@@ -182,16 +196,19 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | juurkasutajata konteiner | rootless container | Konteiner, mis töötab tavakasutaja õigustes |
 | juurkataloog | root directory | Kataloogipuu algus `/` |
 | juurkomplekt | rootkit | Pahavara, mis peidab ründaja kohalolu süsteemis |
+| järelanalüüs | postmortem | Rikke järel kirjutatud analüüs: ajajoon, algpõhjus ja tegevused, süüdlast otsimata |
 | järkjärguline uuendus | rolling update | Uuendus, kus vanad koopiad asendatakse uutega järk-järgult, nii et teenus ei katke |
 | kaheastmeline autentimine | two-factor authentication (2FA) | Sisselogimine kahe eri teguriga, nt SSH võti ja telefoni kood |
 | kahe asukoha VPN | site-to-site VPN | VPN, mis ühendab kaks võrku (nt kontor ja filiaal) |
 | Kali Linux | Kali Linux | Turvatestimiseks mõeldud Debianil põhinev distro |
-| karastamine | hardening | Süsteemi turvalisemaks muutmine seadistuse abil |
+| karastamine | hardening | Süsteemi turvalisemaks muutmine seadistuse abil (ülevaade: lisa [Linuxi serveri karastamine](karastamine.md)) |
 | kasutusjuhend | manual page, man page | Käsu dokumentatsioon (`man`) |
 | kataloog | directory | Failide konteiner (Windowsis „kaust“) |
 | kataloogiteenus | directory service | Kasutajate, gruppide ja muu info keskne andmebaas (LDAP, AD) |
+| kaubamärk | trademark | Kaitstud nimi või logo; koodi litsents ei anna õigust nime ja logo vabalt kasutada |
 | kaughoidla | remote | Teises masinas (nt GitHubis) asuv Giti hoidla, kuhu tehakse `push` ja kust `pull` |
 | kaugtöö VPN | road warrior VPN | VPN, millega üksik kasutaja ühendub asutuse võrku |
+| kohatäide | placeholder | Laboritöö tähis, mille asemele kirjutad oma väärtuse (nt `UBUNTU_IP`) |
 | konfidentsiaalsus | confidentiality | Andmeid näevad ainult need, kellel on selleks õigus |
 | käideldavus | availability | Teenus ja andmed on kättesaadavad, kui neid vaja on |
 | k3s | k3s | Kerge sertifitseeritud Kubernetese distributsioon ühe binaarfailina |
@@ -247,6 +264,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | LDAPS | LDAP over SSL/TLS | TLS-iga krüpteeritud LDAP-ühendus (port 636) |
 | LDIF | LDAP Data Interchange Format | Tekstivorming LDAP-kirjete lisamiseks ja muutmiseks |
 | leviedastus | broadcast | Pakett, mis saadetakse kõigile kohtvõrgu seadmetele |
+| LGPL | GNU Lesser General Public License | Teekide copyleft-litsents: teeki võib kasutada ka kinnine programm |
 | libvirt | libvirt | KVM-i ja teiste hüperviisorite haldusliides (`virsh`, `virt-manager`) |
 | lighttpd | lighttpd | Väga kerge veebiserver |
 | ligipääsetavus | accessibility | Võimalused, mis teevad süsteemi kasutatavaks erivajadusega inimestele (ekraanilugeja, luup, kleepuvad klahvid) |
@@ -259,6 +277,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | link-local aadress | link-local address | Ainult kohtvõrgus kehtiv aadress (IPv6-s `fe80::/10`) |
 | LIO | Linux-IO | Linuxi kerneli iSCSI sihtmärgi alamsüsteem (`targetcli`) |
 | lisagrupp | supplementary group | Grupp, kuhu kasutaja kuulub lisaks põhigrupile |
+| Livepatch | live patching | Kerneli paranduse rakendamine töötavale süsteemile ilma taaskäivituseta (Ubuntu Livepatch, kpatch) |
 | live-süsteem | live system | Andmekandjalt käivituv OS, mis ei vaja paigaldust |
 | logide rotatsioon | log rotation | Logifailide regulaarne ümbernimetamine, pakkimine ja kustutamine |
 | logiplatvorm | log management platform | Logide kogumise, otsingu ja analüüsi süsteem veebiliidesega (Grafana Loki, Graylog, OpenSearch) |
@@ -293,10 +312,13 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | mets | forest | Active Directory kõrgeim struktuur: üks või mitu ühise skeemiga domeeni |
 | migreerimine | migration | Virtuaalmasina teisaldamine ühest hostist teise (töö ajal: *live migration*) |
 | minikube | minikube | Ühe sõlme Kubernetese klaster arendaja arvutis |
+| MIT-litsents | MIT License | Lühike lubav litsents: kasuta vabalt, säilita autoriõiguse märge |
 | Molecule | Molecule | Ansible'i rollide testimise raamistik |
+| MPL | Mozilla Public License | Failipõhine copyleft-litsents (nt OpenTofu) |
 | MTA | Mail Transfer Agent | E-kirju edastav server (nt Postfix) |
 | MUA | Mail User Agent | Kasutaja e-posti programm (Thunderbird, Outlook) |
 | multiedastus | multicast | Paketi saatmine korraga kindlale masinate rühmale |
+| muudatuste haldus | change management | Muudatuste planeerimine, kooskõlastamine, testimine ja tagasipööramise ettevalmistamine |
 | muudatuste logi | change log | Kirjed selle kohta, mis, millal ja miks süsteemis muudeti |
 | muutuja | variable | Nimega väärtus |
 | muutumatu distro | immutable / atomic distribution | Ainult lugemiseks süsteem, mida uuendatakse tervikuna (SteamOS, Silverblue) |
@@ -323,11 +345,14 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | olekupõhine tulemüür | stateful firewall | Tulemüür, mis jätab ühendused meelde ja lubab automaatselt vastuspaketid |
 | omanduslik tarkvara | proprietary software | Kinnise lähtekoodiga tarkvara, mille kasutusõigus ostetakse |
 | OOM killer | out-of-memory killer | Kerneli mehhanism, mis mälu lõppemisel lõpetab protsessi |
+| open core | open core | Ärimudel: põhitoode on avatud, lisafunktsioonid tasulised |
 | OpenLDAP | OpenLDAP | Avatud lähtekoodiga LDAP-kataloogiserver (`slapd`) |
+| OpenSearch | OpenSearch | Elasticsearchi vaba haru täistekstiotsinguks ja logide analüüsiks |
 | OpenZFS | OpenZFS | ZFS-i avatud lähtekoodiga arendus, mida kasutavad nii FreeBSD kui ka Linux |
 | OpenTofu | OpenTofu | Terraformi vaba haru infrastruktuuri deklaratiivseks loomiseks koodi järgi |
 | orkestreerimine | orchestration | Konteinerite automaatne paigutamine, käivitamine, skaleerimine ja taastamine mitme masina vahel |
 | osapool (WireGuard) | peer | WireGuardi tunneli teine ots oma avaliku võtme ja lubatud aadressidega |
+| OSI | Open Source Initiative | Organisatsioon, mis kinnitab avatud lähtekoodi litsentse |
 | otsuste logi | decision log, ADR | Kirjed oluliste tehniliste valikute ja nende põhjuste kohta |
 | OU | Organizational Unit | Kataloogi kaust kasutajate ja arvutite rühmitamiseks |
 | paik | patch | Failide erinevuste kirjeldus, mida saab rakendada käsuga `patch` |
@@ -353,7 +378,9 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | PID | process ID | Protsessi numbriline tunnus |
 | pidevalt uuenev väljalase | rolling release | Distro, millel ei ole eraldi versioone: paketid uuenevad pidevalt (nt Arch, openSUSE Tumbleweed) |
 | pilet | ticket | Kerberose ajutine tõend autentimiseks (nt TGT) |
+| piletisüsteem | ticketing system, helpdesk | Süsteem kasutajate pöördumiste (pilettide) registreerimiseks ja haldamiseks (GLPI, Zammad) |
 | pilvetõmmis | cloud image | Valmis paigaldatud kettatõmmis koos cloud-initiga, millest tehakse virtuaalmasina mall |
+| pip | pip | Pythoni pakihaldur PyPI teekide paigaldamiseks |
 | pistikprogramm | plugin | Lisaprogramm, mis laiendab põhiprogrammi võimalusi (nt CoreDNS-i, OPNsense'i, zsh-i või Grafana pistikprogrammid) |
 | pkgbase | pkgbase | FreeBSD baassüsteem pakettidena, mida uuendab `pkg` |
 | plokkseade | block device | Seade, kust andmeid loetakse plokkide kaupa (ketas) |
@@ -396,10 +423,12 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | RDP | Remote Desktop Protocol | Microsofti kaugtöölaua protokoll |
 | realmd | realmd | Tööriist (`realm join`), mis liidab Linuxi masina domeeniga ja seadistab SSSD |
 | realm (valdkond) | realm | Kerberose haldusala (eesti keeles ka *valdkond*), kirjutatakse suurtähtedega (nt `AD.LAB.EXAMPLE`) |
+| reavahetus (LF, CRLF) | line ending | Rea lõpu märk: Linuxis LF, Windowsis CRLF; vale reavahetus rikub skripte (`bad interpreter: ^M`) |
 | register | registry | Konteinerpiltide hoidla (nt docker.io) |
 | regulaaravaldis | regular expression, regex | Muster teksti otsimiseks |
 | rekursiivne | recursive | Kehtib ka kõigile alamkataloogidele |
 | relee | relay, smarthost | SMTP-server, mille kaudu server oma kirjad edastab |
+| RELP | Reliable Event Logging Protocol | rsyslogi protokoll, mis kinnitab iga logiteate kättesaamist |
 | rent | lease | DHCP-serveri poolt ajutiselt antud aadress |
 | replikatsioon | replication | Andmete pidev kopeerimine teise serverisse |
 | reserveering | reservation | DHCP-s kindlale MAC-aadressile seotud IP-aadress |
@@ -420,7 +449,10 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | räsi | hash | Andmetest (nt paroolist või failist) arvutatud lühike pöördumatu väärtus; vt ka kontrollsumma |
 | rühmapoliitika | Group Policy, GPO | Active Directory vahend Windowsi arvutite ja kasutajate seadistuste tsentraalseks haldamiseks |
 | saaleala | swap | Kettaruum, mida kasutatakse mälu laiendusena |
+| SBOM | Software Bill of Materials | Tarkvara koosseisu loend: millised komponendid ja litsentsid tootes on |
 | SPDX | Software Package Data Exchange | Litsentside standardsed lühinimed, nt `GPL-2.0-only`, `MIT`, `Apache-2.0` |
+| SSPL | Server Side Public License | Lähtekoodiga, kuid mitte avatud litsents (MongoDB); OSI ei ole seda kinnitanud |
+| syslog | syslog | Logiteadete standard ja protokoll (tõsidusastmed, rajatised, port 514); ka logiteenuse üldnimetus |
 | S3 | Simple Storage Service | Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage) |
 | SAN | Subject Alternative Name | Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib |
 | scrub (tervikluse kontroll) | scrub | ZFS-i kõigi andmete läbilugemine ja kontrollsummade kontroll |
@@ -530,6 +562,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | turvauuendus | security update | Turvaauku parandav tarkvarauuendus |
 | tõsidusaste (logis) | severity, priority | Logiteate tõsidus `emerg` (0) kuni `debug` (7) |
 | täisvarundus | full backup | Varundus, mis kopeerib kõik andmed |
+| tööjuhend | runbook | Samm-sammult juhis korduva või kriitilise haldustoimingu tegemiseks |
 | töölauakeskkond | desktop environment | Graafiline kasutajaliides (GNOME, KDE Plasma, Xfce) |
 | udev | udev | Teenus, mis reageerib riistvara sündmustele: laadib moodulid, loob seadmefailid ja püsivad nimed, käivitab reeglid |
 | UDP | User Datagram Protocol | Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard) |
@@ -557,6 +590,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | vaikne andmeriknemine | bit rot, silent data corruption | Andmete märkamatu muutumine kandjal; avastavad kontrollsummad (ZFS, Btrfs) |
 | valija (DKIM) | selector | DKIM-võtme nimi DNS-is (`valija._domainkey.domeen`) |
 | Valkey | Valkey | Redisest tuletatud vaba võti-väärtus andmebaas |
+| valvekord | on-call | Kord, mille järgi keegi reageerib häiretele ka väljaspool tööaega |
 | vanaisa-isa-poeg skeem (GFS) | grandfather-father-son | Varukoopiate säilitusskeem: päevased, nädalased ja kuised koopiad |
 | varundus | backup | Andmetest koopia tegemine taastamise jaoks |
 | vastastikune litsents | copyleft licence | Litsents, mis nõuab muudetud versiooni levitamist sama litsentsiga (nt GPL) |
@@ -567,6 +601,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | viit | symbolic link, symlink | Viide teisele failile või kataloogile |
 | VirtIO | VirtIO | Paravirtualiseeritud kiired virtuaalseadmed (ketas, võrk) |
 | virtuaalhost | virtual host, server block | Ühe veebiserveri sait, mis valitakse nime järgi |
+| virtuaalkeskkond (Python) | virtual environment, venv | Eraldi kataloog Pythoni teekide jaoks, mis ei sega süsteemi Pythonit (`python3 -m venv`) |
 | virtuaalne IP-aadress | virtual IP, VIP | Aadress, mis liigub rikke korral ühelt masinalt teisele (keepalived, VRRP) |
 | VLAN | Virtual LAN | Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus |
 | VNC | Virtual Network Computing | Graafilise töölaua kaugjuhtimise protokoll (nt Proxmoxi konsool) |

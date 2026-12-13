@@ -82,7 +82,7 @@ Kolmas suurem perekond on **SUSE** (openSUSE, SUSE Linux Enterprise): see kasuta
 ## 4.2 apt - Debian ja Ubuntu
 
 > [!TIP]
-> **Lühidalt:** Debianis ja Ubuntus: `sudo apt update` (uuenda loendit), `sudo apt upgrade` (uuenda pakette), `sudo apt install pakett`, `sudo apt remove pakett`.
+> **Lühidalt:** Debianis ja Ubuntus paigaldab, uuendab ja eemaldab tarkvara `apt`. Enne paigaldamist ja uuendamist laadi alati uus pakettide loend (`sudo apt update`), muidu paigaldatakse vananenud versioone. Seejärel `sudo apt upgrade` (uuenda pakette), `sudo apt install pakett`, `sudo apt remove pakett`.
 
 ### Süsteemi uuendamine
 
@@ -134,7 +134,7 @@ Kõik `apt` toimingud logitakse failidesse `/var/log/apt/history.log` (mis paiga
 ## 4.3 dnf - AlmaLinux
 
 > [!TIP]
-> **Lühidalt:** AlmaLinuxis: `sudo dnf upgrade`, `sudo dnf install pakett`, `sudo dnf remove pakett`. `dnf history` näitab ja võtab tagasi varasemad toimingud.
+> **Lühidalt:** AlmaLinuxis teeb sama tööd `dnf`. See uuendab pakettide loendi ise, nii et eraldi `update` sammu pole vaja: `sudo dnf upgrade`, `sudo dnf install pakett`, `sudo dnf remove pakett`. `dnf history` näitab varasemaid toiminguid ja võtab neid vajadusel tagasi.
 
 ### Süsteemi uuendamine
 
@@ -221,7 +221,7 @@ Kui paketti ei leia, otsi seda käsuga `apt search` / `dnf search` või failinim
 ## 4.5 Hoidlad
 
 > [!TIP]
-> **Lühidalt:** Hoidlate loend on Debianis ja Ubuntus kataloogis `/etc/apt/sources.list.d/`, AlmaLinuxis `/etc/yum.repos.d/`. Iga hoidla paketid on allkirjastatud.
+> **Lühidalt:** Pakihaldur paigaldab tarkvara ainult hoidlatest, mida süsteem usaldab - see on Linuxi turvalisuse alus. Hoidlate loend on Debianis ja Ubuntus kataloogis `/etc/apt/sources.list.d/`, AlmaLinuxis `/etc/yum.repos.d/`. Iga hoidla paketid on allkirjastatud ja pakihaldur kontrollib allkirja enne paigaldust.
 
 ### Debian ja Ubuntu
 

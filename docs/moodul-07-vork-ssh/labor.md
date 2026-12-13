@@ -161,7 +161,7 @@ nc -zv UBUNTU_IP 3306
 
 ## 4. osa. Püsiv võrguseadistus Netplaniga
 
-*Ajakulu: umbes 30 min*
+*Ajakulu: umbes 25 min*
 
 Lisad Ubuntu masinale teise IP-aadressi, säilitades olemasoleva DHCP-seadistuse.
 
@@ -213,7 +213,7 @@ Kui ühendus säilis, vajuta Enter, et muudatus kinnitada. Kontrolli tulemust ja
 
 ## 5. osa. SSH-võtmed
 
-*Ajakulu: umbes 35 min*
+*Ajakulu: umbes 40 min*
 
 **5.1** Loo **oma arvutis** võtmepaar (kui sul seda veel pole):
 
@@ -223,7 +223,15 @@ ssh-keygen -t ed25519 -C "kasutaja@minu-arvuti"
 
 Määra võtmele parool.
 
-**5.2** Kopeeri avalik võti Ubuntu masinasse. Linuxis ja macOS-is:
+**5.2** Kontrolli enne esimest ühendumist Ubuntu serveri **hostivõtme** sõrmejälge (teooria punkt 7.6, „Serveri hostivõtmed“). Ubuntu masina Proxmoxi konsoolis:
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
+
+Kui sinu arvuti on selle masinaga juba ühendunud, vaata salvestatud võtit oma arvutis: `ssh-keygen -F UBUNTU_IP -l`. Kui küsimus serveri võtme kohta tuleb järgmises sammus, võrdle sõrmejälge enne `yes` vastamist.
+
+Seejärel kopeeri avalik võti Ubuntu masinasse. Linuxis ja macOS-is:
 
 ```bash
 ssh-copy-id kasutaja@UBUNTU_IP

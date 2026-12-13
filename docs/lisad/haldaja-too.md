@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Tõrkeotsingu väljakutsed](valjakutsed.md) · [Sisukord](../../README.md#sisukord) · [Python haldajale →](python.md)
+[← Tõrkeotsingu väljakutsed](valjakutsed.md) · [Sisukord](../../README.md#sisukord) · [Linuxi serveri karastamine →](karastamine.md)
 <!-- /navigatsioon -->
 
 # Süsteemiadministraatori töö
@@ -102,11 +102,12 @@ Mooduli 13 punktis 13.7 on samm-sammult turvaintsidendi käsitlemine, mis on jä
 ## Vaata ka
 
 - [Tõrkeotsingu töövoog](torkeotsing.md) ja [tõrkeotsingu väljakutsed](valjakutsed.md)
+- [Linuxi serveri karastamine](karastamine.md) - turvalisuse kontrollnimekiri
 - Google SRE raamat (sre.google/books) - peatükid *Postmortem Culture* ja *Being On-Call*
 - ITIL 4 - rahvusvaheline IT-teenuste halduse raamistik; Eestis ka E-ITS (eits.ria.ee)
 
 <!-- navigatsioon -->
 ---
 
-[← Tõrkeotsingu väljakutsed](valjakutsed.md) · [Sisukord](../../README.md#sisukord) · [Python haldajale →](python.md)
+[← Tõrkeotsingu väljakutsed](valjakutsed.md) · [Sisukord](../../README.md#sisukord) · [Linuxi serveri karastamine →](karastamine.md)
 <!-- /navigatsioon -->

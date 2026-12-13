@@ -367,7 +367,7 @@ openssl s_client -connect kool.lab.example:443 -servername kool.lab.example </de
 ## 18.4 Apache HTTP Server
 
 > [!TIP]
-> **Lühidalt:** Apache saidid on Debianis ja Ubuntus `/etc/apache2/sites-available/` (`a2ensite`, `apachectl configtest`), AlmaLinuxis `/etc/httpd/conf.d/*.conf`. Teenus on vastavalt `apache2` või `httpd`.
+> **Lühidalt:** Apache on vanim levinud veebiserver ja paljude rakenduste (nt WordPressi) juhendid ja `.htaccess`-failid eeldavad seda. Saidid on Debianis ja Ubuntus `/etc/apache2/sites-available/` (`a2ensite`, `apachectl configtest`), AlmaLinuxis `/etc/httpd/conf.d/*.conf`. Teenus on vastavalt `apache2` või `httpd`.
 
 **Apache** (`httpd`) on vanim endiselt laialt kasutatav veebiserver. nginx on uutes paigaldustes levinum, kuid Apache on paljude rakenduste (Moodle, vanemad PHP-rakendused, paljud hostingupakkujad) juhendites vaikimisi valik ja oskab mõnda asja, mida nginx ei oska, nt kataloogipõhist seadistust failiga `.htaccess`.
 

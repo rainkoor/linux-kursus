@@ -186,7 +186,7 @@ Käsud on peaaegu identsed - `alias docker=podman` töötab enamasti. Selles moo
 ## 17.2 Podmani kasutamine
 
 > [!TIP]
-> **Lühidalt:** `podman run -d --name veeb -p 8080:80 nginx` käivitab konteineri, `podman ps` näitab töötavaid, `podman logs` logisid, `podman exec -it` avab kesta. Andmed hoia köites (`-v`), muidu kaovad need konteineri kustutamisel.
+> **Lühidalt:** Konteineri elutsükkel on alati sama: käivita, vaata olekut ja logisid, sisene vajadusel, peata. `podman run -d --name veeb -p 8080:80 nginx` käivitab konteineri, `podman ps` näitab töötavaid, `podman logs` logisid, `podman exec -it` avab kesta. Andmed hoia köites (`-v`), muidu kaovad need konteineri kustutamisel.
 
 ```bash
 sudo dnf install podman
@@ -253,7 +253,7 @@ Piirangud: tavakasutaja ei saa avada porte alla 1024 (kasuta nt 8080) ja tema ko
 ## 17.3 Oma konteinerpilt
 
 > [!TIP]
-> **Lühidalt:** Oma pilt kirjeldatakse failis `Containerfile` (`FROM`, `COPY`, `RUN`, `CMD`) ja ehitatakse käsuga `podman build -t nimi .`.
+> **Lühidalt:** Valmis pilt ei sisalda alati sinu rakendust või seadistust. Oma pilt kirjeldatakse failis `Containerfile` (`FROM`, `COPY`, `RUN`, `CMD`) ja ehitatakse käsuga `podman build -t nimi .` - nii saab sama keskkonna igal ajal ja igas masinas uuesti luua.
 
 Pilt kirjeldatakse failis **`Containerfile`** (Dockeri terminoloogias `Dockerfile` - mõlemad nimed töötavad):
 
@@ -287,7 +287,7 @@ Pildi saab saata registrisse (`podman push`), et seda saaks kasutada ka teistes 
 ## 17.4 Mitu konteinerit: Compose
 
 > [!TIP]
-> **Lühidalt:** Mitme konteineri rakendus kirjeldatakse failis `compose.yaml`. `podman compose up -d` käivitab kõik korraga, `down` peatab.
+> **Lühidalt:** Päris rakendus koosneb sageli mitmest konteinerist (veebirakendus, andmebaas, vahemälu), mis peavad koos käivituma ja üksteist leidma. Need kirjeldatakse ühes failis `compose.yaml`; `podman compose up -d` käivitab kõik korraga, `down` peatab.
 
 Tegelik rakendus koosneb sageli mitmest konteinerist (veebirakendus, andmebaas, vahemälu). Need kirjeldatakse ühes failis **`compose.yaml`**:
 

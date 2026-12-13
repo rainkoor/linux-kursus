@@ -45,7 +45,7 @@ See on **vähima õiguse põhimõte** (*principle of least privilege*): iga kasu
 ## 3.2 Kasutajad
 
 > [!TIP]
-> **Lühidalt:** Kasutajad on failis `/etc/passwd`, paroolide räsid failis `/etc/shadow`. Käsk `id` näitab sinu kasutajat ja gruppe.
+> **Lühidalt:** Linux tunneb kasutajat **numbri** (UID) järgi ja selle järgi otsustatakse, kellele fail kuulub ja kes mida teha tohib. Kasutajad on kirjas failis `/etc/passwd`, paroolide räsid failis `/etc/shadow`. Käsk `id` näitab sinu kasutajat ja gruppe.
 
 Igal kasutajal on **kasutajanimi** ja numbriline **UID** (*user ID*). Süsteem kasutab sisemiselt just numbrit, nimi on inimeste jaoks.
 
@@ -177,7 +177,7 @@ Reegli kuju: `kes  kus=(kellena)  millised_käsud`. Märk `%` tähistab gruppi.
 ## 3.5 Kasutajate ja gruppide haldus
 
 > [!TIP]
-> **Lühidalt:** `useradd -m` loob kasutaja, `usermod -aG grupp kasutaja` lisab gruppi, `passwd` muudab parooli, `userdel -r` kustutab.
+> **Lühidalt:** Igale inimesele isiklik konto ja õiged grupid - nii on logidest näha, kes mida tegi, ja lahkuja konto saab sulgeda teisi segamata. `useradd -m` loob kasutaja, `usermod -aG grupp kasutaja` lisab gruppi, `passwd` muudab parooli, `userdel -r` kustutab.
 
 Kõik haldustoimingud vajavad halduriõigusi (`sudo`).
 
@@ -357,7 +357,7 @@ Juurkasutajale õiguste kontroll üldjuhul ei kehti.
 ## 3.7 Õiguste muutmine: chmod
 
 > [!TIP]
-> **Lühidalt:** `chmod u+x fail` lisab omanikule käivitusõiguse. Numbrina: `r=4`, `w=2`, `x=1`, nt `chmod 640` = omanik loeb ja kirjutab, grupp loeb, teised mitte midagi.
+> **Lühidalt:** Õigusi muudetakse siis, kui fail peab olema käivitatav (skript) või kaitstud (paroolid, võtmed). `chmod u+x fail` lisab omanikule käivitusõiguse. Numbrina: `r=4`, `w=2`, `x=1`, nt `chmod 640` = omanik loeb ja kirjutab, grupp loeb, teised mitte midagi.
 
 Õigusi muudab faili omanik või juurkasutaja käsuga `chmod`. Õigusi saab anda kahel kujul.
 
@@ -432,7 +432,7 @@ chmod 755 skript.sh
 ## 3.8 Omaniku muutmine: chown ja chgrp
 
 > [!TIP]
-> **Lühidalt:** `chown kasutaja:grupp fail` muudab omanikku ja gruppi, `chgrp` ainult gruppi. Kataloogi koos sisuga: `-R`.
+> **Lühidalt:** Kui fail on loodud vale kasutajana (nt juurkasutajana `sudo`-ga), ei pääse teenus või kolleeg sellele ligi - siis muudetakse omanikku. `chown kasutaja:grupp fail` muudab omanikku ja gruppi, `chgrp` ainult gruppi. Kataloogi koos sisuga: `-R`.
 
 Faili omanikku saab muuta ainult juurkasutaja:
 

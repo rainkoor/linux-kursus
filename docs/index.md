@@ -118,7 +118,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     [:octicons-arrow-right-24: Teooria](moodul-06-bash/index.md) · [Enesekontroll](moodul-06-bash/enesekontroll.md) · [Labor](moodul-06-bash/labor.md)
 
--   :material-lan-connect:{ .lg .middle } **7. Võrk ja SSH**
+-   :material-lan-connect:{ .lg .middle } **7. Võrk, SSH ja tulemüür**
 
     ---
 

@@ -73,7 +73,7 @@ Riistvara uurimiseks on ka mugavamad käsud: `lscpu`, `lspci`, `lsusb` (paketid 
 ## 11.2 Kerneli moodulid
 
 > [!TIP]
-> **Lühidalt:** Draiverid on kerneli moodulid: `lsmod` - laaditud moodulid, `modinfo` - info, `modprobe` - laadi. Püsivad seaded ja keelamine käivad kataloogis `/etc/modprobe.d/`.
+> **Lühidalt:** Draiverid on enamasti **kerneli moodulid**, mida laaditakse vastavalt riistvarale. Kui seade ei tööta või mõni moodul tekitab probleeme, uurid ja juhid neid ise: `lsmod` - laaditud moodulid, `modinfo` - info, `modprobe` - laadi. Püsivad seaded ja keelamine käivad kataloogis `/etc/modprobe.d/`.
 
 Linuxi kernel on **monoliitne**, kuid **modulaarne**: draivereid ja muid osi saab laadida ja eemaldada töö ajal **moodulitena**, ilma kernelit uuesti kompileerimata või taaskäivitamata. Moodulid asuvad kataloogis `/lib/modules/$(uname -r)/`.
 
@@ -130,7 +130,7 @@ blacklist pcspkr
 ## 11.3 Kerneli parameetrid: sysctl
 
 > [!TIP]
-> **Lühidalt:** `sysctl` muudab töötava kerneli parameetreid (nt `net.ipv4.ip_forward`). Püsivad seaded kirjuta faili `/etc/sysctl.d/*.conf` ja rakenda `sysctl --system`.
+> **Lühidalt:** Kerneli käitumist (võrk, mälu, turvalisus) saab muuta ilma taaskäivituseta - nii lülitatakse sisse nt marsruutimine ruuteris. `sysctl` muudab töötava kerneli parameetreid (nt `net.ipv4.ip_forward`). Püsivad seaded kirjuta faili `/etc/sysctl.d/*.conf` ja rakenda `sysctl --system`.
 
 Töötava kerneli käitumist saab muuta parameetritega, mis on failidena kataloogis `/proc/sys/`. Neid hallatakse käsuga `sysctl`:
 

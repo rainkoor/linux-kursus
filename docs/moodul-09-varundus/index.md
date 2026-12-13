@@ -57,7 +57,7 @@ Varukoopia on **andmete eraldi koopia, mis on originaalist sõltumatu** ja mille
 ## 9.2 3-2-1 reegel
 
 > [!TIP]
-> **Lühidalt:** Hoia **3** koopiat, **2** eri andmekandjal, neist **1** teises kohas.
+> **Lühidalt:** Üks koopia ei kaitse kõige eest: sama ketta rike, tulekahju või lunavara võib hävitada nii andmed kui ka koopia. Seepärast hoia **3** koopiat, **2** eri andmekandjal, neist **1** teises kohas.
 
 - **3** koopiat andmetest (originaal + 2 varukoopiat);
 - **2** eri andmekandjal;
@@ -125,7 +125,7 @@ Tänapäevased tööriistad (restic, borg, Proxmox Backup Server) kasutavad **de
 ## 9.6 tar: arhiiv varukoopiana
 
 > [!TIP]
-> **Lühidalt:** `tar --acls --xattrs -czpf arhiiv.tar.gz /etc` teeb arhiivi koos õigustega. Taasta alati kõigepealt ajutisse kataloogi (`-C /tmp/taaste`).
+> **Lühidalt:** Lihtsaim varukoopia on arhiiv, mis on olemas igas süsteemis ja taastub ilma eritarkvarata. Õigused ja omanikud peavad jääma alles: `tar --acls --xattrs -czpf arhiiv.tar.gz /etc`. Taasta alati kõigepealt ajutisse kataloogi (`-C /tmp/taaste`), et mitte kirjutada üle praegusi faile.
 
 `tar` (moodul 2) on igas süsteemis olemas ja tema arhiivi saab taastada ka 20 aasta pärast. Varunduses on olulised järgmised valikud:
 

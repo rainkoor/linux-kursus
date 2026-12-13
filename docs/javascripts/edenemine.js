@@ -104,6 +104,18 @@
     if (koht) koht.parentNode.insertBefore(kokku, koht.nextSibling);
   }
 
+  // Kontrollnimekirjade (- [ ]) linnukesed jäävad meelde
+  function linnukesed(artikkel) {
+    var oma = tee(location.href);
+    var kastid = artikkel.querySelectorAll(".task-list-item input[type=checkbox]");
+    Array.prototype.forEach.call(kastid, function (k, i) {
+      var voti = "lk:linnuke:" + oma + "#" + i;
+      k.disabled = false;
+      if (loe(voti) === "1") k.checked = true;
+      k.addEventListener("change", function () { kirjuta(voti, k.checked ? "1" : null); });
+    });
+  }
+
   function avaleht(artikkel) {
     var koht = artikkel.querySelector(".edenemine-avaleht");
     if (!koht) return;
@@ -136,6 +148,7 @@
     artikkel.setAttribute("data-edenemine", "1");
     if (artikkel.querySelector(".moodulriba")) lehenupp(artikkel);
     sammud(artikkel);
+    linnukesed(artikkel);
     avaleht(artikkel);
     margiLingid();
   }

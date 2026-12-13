@@ -71,7 +71,7 @@ Põhiosa lõpuprojekt on 12 h ja süvendusosa lõpuprojekt 14 h. Süvendusosa me
 | 4 | [Tarkvara ja pakihaldus](moodul-04-pakihaldus/index.md) | 6 | - | 6 | Debian, Ubuntu, AlmaLinux |
 | 5 | [Protsessid, teenused ja systemd](moodul-05-protsessid-teenused/index.md) | 6 | - | 6 | AlmaLinux |
 | 6 | [Bashi skriptimine ja Git](moodul-06-bash/index.md) | 12 | 2 | 14 | Debian |
-| 7 | [Võrk ja SSH](moodul-07-vork-ssh/index.md) | 8 | 2 | 10 | Ubuntu |
+| 7 | [Võrk, SSH ja tulemüür](moodul-07-vork-ssh/index.md) | 8 | 2 | 10 | Ubuntu |
 | 8 | [Kettad, failisüsteemid ja LVM](moodul-08-kettad-lvm/index.md) | 8 | 2 | 10 | AlmaLinux |
 | 9 | [Varundus ja taastamine](moodul-09-varundus/index.md) | 6 | 2 | 8 | Debian, Ubuntu |
 | 10 | [Alglaadimine ja süsteemi taastamine](moodul-10-alglaadimine/index.md) | 6 | 1 | 7 | Debian |
@@ -208,9 +208,9 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Shotts (IV osa); Greg's Wiki „BashGuide“; MIT Missing Semester.
 
-### Moodul 7. Võrk ja SSH
+### Moodul 7. Võrk, SSH ja tulemüür
 
-**Teemad:** IP-aadressid, alamvõrgud ja marsruutimine (`ip`), masina nimi, DNS ja nimelahendus (`/etc/hosts`, systemd-resolved, `dig`), pordid ja ühendused (`ss`), võrgu seadistamine (Debiani `ifupdown`, Ubuntu Netplan, AlmaLinuxi NetworkManager ja `nmcli`), võrguprobleemide diagnoosimine, SSH võtmepõhine autentimine, `ssh-agent`, `~/.ssh/config`, tunnelid, hüppeserver (`ProxyJump`), `scp`, `rsync`, SSH-serveri karastamine, tulemüür (`nftables`, `ufw`, `firewalld`), kellaaeg ja NTP (`timedatectl`, chrony, systemd-timesyncd), püsivad staatilised marsruudid.
+**Teemad:** IP-aadressid, alamvõrgud ja marsruutimine (`ip`), masina nimi, DNS ja nimelahendus (`/etc/hosts`, systemd-resolved, `dig`), pordid ja ühendused (`ss`), võrgu seadistamine (Debiani `ifupdown`, Ubuntu Netplan, AlmaLinuxi NetworkManager ja `nmcli`), võrguprobleemide diagnoosimine, SSH hostivõtmed ja `known_hosts` (sõrmejälje kontroll, kloonitud masinate uued võtmed), SSH võtmepõhine autentimine, `ssh-agent`, `~/.ssh/config`, tunnelid, hüppeserver (`ProxyJump`), `scp`, `rsync`, SSH-serveri karastamine, tulemüür (`nftables`, `ufw`, `firewalld`), kellaaeg ja NTP (`timedatectl`, chrony, systemd-timesyncd), püsivad staatilised marsruudid.
 
 **Õpiväljundid:** õppija seadistab võrguühenduse, diagnoosib võrguprobleeme, kasutab SSH-võtmeid ja hüppeserverit ning seadistab tulemüüri ja ajasünkroonimise.
 

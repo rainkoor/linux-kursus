@@ -445,7 +445,7 @@ Teisi VPN-e: **OpenVPN** (vanem, TLS-põhine, töötab ka TCP-pordil 443 piirava
 ## 16.7 Liikluse analüüs: tcpdump
 
 > [!TIP]
-> **Lühidalt:** `tcpdump` näitab liidesel liikuvaid pakette: `sudo tcpdump -i ens18 -n port 53`. Salvesta püüdmine faili (`-w`) ja ava see Wiresharkis.
+> **Lühidalt:** Kui ühendus ei tööta ja logid ei ütle miks, näitab tõe võrgus liikuv liiklus: kas pakett üldse tuleb, kuhu see läheb ja kas vastus tuleb tagasi. `tcpdump` näitab liidesel liikuvaid pakette: `sudo tcpdump -i ens18 -n port 53`. Salvesta püüdmine faili (`-w`) ja ava see Wiresharkis.
 
 Kui ühendus ei tööta ja tavalised käsud (moodul 7, punkt 7.5) põhjust ei näita, vaata pakette endid. **tcpdump** püüab võrguliidesel liikuvaid pakette ja näitab neid terminalis.
 

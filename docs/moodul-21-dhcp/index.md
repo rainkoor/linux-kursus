@@ -63,7 +63,7 @@ Esimene sõnum on **leviedastus** (*broadcast*), sest kliendil pole veel aadress
 | 1 | Subnet mask | Võrgumask |
 | 3 | Router | Vaikelüüs |
 | 6 | Domain Name Server | DNS-serverid |
-| 16 | Domain Name | Domeen |
+| 15 | Domain Name | Domeen |
 | 42 | NTP Servers | Ajaserverid |
 | 66 | TFTP Server Name | PXE: alglaadimisserver (ka väli `next-server`) |
 | 67 | Bootfile Name | PXE: alglaadimisfail |

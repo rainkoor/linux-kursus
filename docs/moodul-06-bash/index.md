@@ -415,7 +415,7 @@ Nii saab skripti kasutaja väljundi ja vead eraldi suunata (vt moodul 2).
 ## 6.6 Tingimused
 
 > [!TIP]
-> **Lühidalt:** `if [[ tingimus ]]; then … fi` - nt `[[ -f fail ]]` (fail on olemas), `[[ $a -gt 5 ]]` (arv on suurem). Mitme valiku jaoks `case`.
+> **Lühidalt:** Skript peab oskama otsustada: kas fail on olemas, kas teenus töötab, kas ketas on täis. `if [[ tingimus ]]; then … fi` - nt `[[ -f fail ]]` (fail on olemas), `[[ $a -gt 5 ]]` (arv on suurem). Mitme valiku jaoks on `case`.
 
 ### if
 
@@ -524,7 +524,7 @@ Iga haru lõpeb kahe semikooloniga `;;`. `*` sobib kõigega ja on vaikeharu. `|`
 ## 6.7 Tsüklid
 
 > [!TIP]
-> **Lühidalt:** `for f in *.log; do … done` kordab iga elemendi kohta, `while` kordab, kuni tingimus kehtib. Faili ridade lugemiseks `while read -r rida`.
+> **Lühidalt:** Skripti suurim kasu tuleb kordamisest: sama toiming kümnele kasutajale, sajale failile või kõigile serveritele. `for f in *.log; do … done` kordab iga elemendi kohta, `while` kordab, kuni tingimus kehtib. Faili ridade lugemiseks `while read -r rida`.
 
 ### for
 
@@ -630,7 +630,7 @@ done < <(cut -d: -f1 /etc/passwd)
 ## 6.8 Kasutaja sisend
 
 > [!TIP]
-> **Lühidalt:** `read -p "Nimi: " nimi` küsib kasutajalt sisendit muutujasse.
+> **Lühidalt:** Interaktiivne skript küsib puuduva info kasutajalt, näiteks uue kasutaja nime. `read -p "Nimi: " nimi` küsib sisendi muutujasse. Ajastatud skriptides keegi vastata ei saa, seal anna väärtused argumentidena (punkt 6.4).
 
 ```bash
 read -r -p "Sisesta oma nimi: " nimi
@@ -652,7 +652,7 @@ fi
 ## 6.9 Funktsioonid
 
 > [!TIP]
-> **Lühidalt:** Funktsioon on korduvkasutatav käskude plokk: `nimi() { … }`. Kohalikud muutujad märgi `local`-iga.
+> **Lühidalt:** Kui sama käskude plokk kordub skriptis mitu korda, pane see **funktsiooni** - siis on skript lühem ja viga tuleb parandada ühes kohas. Funktsioon: `nimi() { … }`. Kohalikud muutujad märgi `local`-iga, et need ei segaks ülejäänud skripti.
 
 Funktsioon on korduvkasutatav koodiplokk:
 
@@ -707,7 +707,7 @@ viga() {
 ## 6.10 Massiivid
 
 > [!TIP]
-> **Lühidalt:** Massiiv hoiab mitut väärtust: `serverid=(web1 web2)`, kõik elemendid `"${serverid[@]}"`.
+> **Lühidalt:** Kui skript töötleb nimekirja (serverid, kasutajad, kataloogid), hoia need **massiivis**, mitte tühikutega eraldatud tekstis - siis töötavad ka tühikutega nimed. `serverid=(web1 web2)`, kõik elemendid `"${serverid[@]}"`.
 
 ```bash
 serverid=("web1" "web2" "db1")

@@ -134,7 +134,7 @@ Käskude tähestikuline loend on lisas [Käskude loend](kasud.md).
 | Git | `git init`, `add`, `commit -m`, `status`, `log --oneline`, `diff` |
 | Giti harud ja kaughoidla | `git switch -c`, `merge`, `remote add`, `push`, `pull`, `clone` |
 
-### [Moodul 7. Võrk ja SSH](../moodul-07-vork-ssh/index.md)
+### [Moodul 7. Võrk, SSH ja tulemüür](../moodul-07-vork-ssh/index.md)
 
 | Käsk | Tegevus |
 |---|---|
@@ -146,6 +146,8 @@ Käskude tähestikuline loend on lisas [Käskude loend](kasud.md).
 | `ping`, `tracepath`, `curl`, `nc -zv` | Ühenduvuse kontroll |
 | `ssh-keygen -t ed25519`, `ssh-copy-id` | SSH-võtmed |
 | `~/.ssh/config` | SSH kliendi seadistus |
+| `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, `ssh-keygen -R`, `~/.ssh/known_hosts` | Hostivõtme sõrmejälg ja tuntud serverid |
+| `ssh-keygen -A` | Uued hostivõtmed (kloonitud masinas) |
 | `/etc/ssh/sshd_config.d/`, `sshd -t` | SSH-serveri seadistus |
 | `scp`, `rsync -av` | Failide kopeerimine |
 | `ufw`, `firewall-cmd`, `nft` | Tulemüür |

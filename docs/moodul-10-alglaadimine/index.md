@@ -82,7 +82,7 @@ Püsivara valib alglaadimise järjekorra järgi seadme, millelt käivitada: keta
 ## 10.3 Alglaadija GRUB
 
 > [!TIP]
-> **Lühidalt:** GRUB-i seadistus on failis `/etc/default/grub`; pärast muutmist käivita `update-grub` (Debian, Ubuntu) või `grub2-mkconfig` (AlmaLinux). Ühekordse muudatuse saad teha GRUB-i menüüs klahviga **e**.
+> **Lühidalt:** GRUB valib, millise kerneli ja milliste parameetritega süsteem käivitub - siin parandad mittekäivituva süsteemi või valid vana kerneli. Seadistus on failis `/etc/default/grub`; pärast muutmist käivita `update-grub` (Debian, Ubuntu) või `grub2-mkconfig` (AlmaLinux). Ühekordse muudatuse saad teha GRUB-i menüüs klahviga **e**.
 
 **GRUB** (*GRand Unified Bootloader*) on enamiku Linuxi distrode alglaadija. See:
 
