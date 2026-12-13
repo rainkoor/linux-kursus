@@ -2445,7 +2445,7 @@ ansible-playbook<span class="w"> </span>mänguraamat.yml<span class="w"> </span>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Litsents</p>
-<p>Vagrant on alates 2023. aastast BSL-litsentsiga (<em>Business Source License</em>) - õppimiseks ja oma töös kasutamiseks on see tasuta, kuid tegemist pole enam vaba tarkvaraga. Proxmoxis kasutatakse virtuaalmasinate koodina loomiseks pigem Terraformi/OpenTofut koos cloud-initiga; Vagrant sobib eelkõige <strong>oma arvutisse</strong> labori loomiseks.</p>
+<p>Vagrant on alates 2023. aastast <abbr title="Business Source License - Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform)">BSL</abbr>-litsentsiga (<em>Business Source License</em>, vt <a href="../lisad/litsentsid/#lähtekoodiga-kuid-mitte-avatud">Tarkvara litsentsid</a>) - õppimiseks ja oma töös kasutamiseks on see tasuta, kuid tegemist pole enam vaba tarkvaraga. Proxmoxis kasutatakse virtuaalmasinate koodina loomiseks pigem Terraformi/OpenTofut koos cloud-initiga; Vagrant sobib eelkõige <strong>oma arvutisse</strong> labori loomiseks.</p>
 </div>
 <h3 id="näide-kolm-masinat-ansiblei-jaoks">Näide: kolm masinat Ansible'i jaoks<a class="headerlink" href="#näide-kolm-masinat-ansiblei-jaoks" title="Permanent link">&para;</a></h3>
 <div class="language-ruby highlight"><pre><span></span><code><span class="c1"># Vagrantfile</span>
@@ -2634,7 +2634,7 @@ molecule<span class="w"> </span>destroy
 </code></pre></div>
 <p>Masinas saab kontrollida: <code>cloud-init status --long</code>, logi <code>/var/log/cloud-init-output.log</code>.</p>
 <h3 id="opentofu">OpenTofu<a class="headerlink" href="#opentofu" title="Permanent link">&para;</a></h3>
-<p><strong>Terraform</strong> (HashiCorp, alates 2023 BSL-litsents) ja selle vaba haru <strong>OpenTofu</strong> (Linux Foundation) kirjeldavad infrastruktuuri <strong>deklaratiivselt</strong>: kirjutad, mis peab olemas olema, ja tööriist arvutab, mida luua, muuta või kustutada. Ühendus platvormiga käib <strong>pakkuja</strong> (<em>provider</em>) kaudu - Proxmoxi jaoks on levinud <code>bpg/proxmox</code>.</p>
+<p><strong>Terraform</strong> (HashiCorp, alates 2023 <a href="../lisad/litsentsid/#lähtekoodiga-kuid-mitte-avatud"><abbr title="Business Source License - Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform)">BSL</abbr>-litsents</a>) ja selle vaba haru <strong>OpenTofu</strong> (Linux Foundation) kirjeldavad infrastruktuuri <strong>deklaratiivselt</strong>: kirjutad, mis peab olemas olema, ja tööriist arvutab, mida luua, muuta või kustutada. Ühendus platvormiga käib <strong>pakkuja</strong> (<em>provider</em>) kaudu - Proxmoxi jaoks on levinud <code>bpg/proxmox</code>.</p>
 <div class="language-hcl highlight"><pre><span></span><code><span class="c1"># main.tf - kolm VM-i cloud-init mallist 9000</span>
 <span class="nb">terraform</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nb">required_providers</span><span class="w"> </span><span class="p">{</span>
