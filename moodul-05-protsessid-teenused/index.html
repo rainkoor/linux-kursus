@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1767,7 +1767,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2578,25 +2578,25 @@ MiB Mem :   1967.0 total,    812.4 free,    455.1 used,    699.5 buff/cache
 <td>Sundlõpetamine, protsess ei saa seda ignoreerida</td>
 </tr>
 <tr>
-<td>15</td>
+<td>16</td>
 <td><code>SIGTERM</code></td>
 <td>Lõpeta</td>
 <td>Viisakas palve lõpetada (vaikimisi signaal)</td>
 </tr>
 <tr>
-<td>18</td>
+<td>19</td>
 <td><code>SIGCONT</code></td>
 <td>Jätka</td>
 <td>Jätka peatatud protsessi</td>
 </tr>
 <tr>
-<td>19</td>
+<td>20</td>
 <td><code>SIGSTOP</code></td>
 <td>Peata</td>
 <td>Peatamine, ei saa ignoreerida</td>
 </tr>
 <tr>
-<td>20</td>
+<td>21</td>
 <td><code>SIGTSTP</code></td>
 <td>Peata</td>
 <td><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span></td>
@@ -3005,7 +3005,7 @@ journalctl<span class="w"> </span>--disk-usage<span class="w">               </s
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/log/journal
 sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>systemd-journald
 </code></pre></div>
-<p>Lisaks journal'ile kirjutab mõnes distros <strong>rsyslog</strong> logisid ka tavalistesse tekstifailidesse (<code>/var/log/messages</code>, <code>/var/log/syslog</code>). Logide haldusest räägime täpsemalt moodulis <a href="../moodul-13-turvalisus/">13</a>.</p>
+<p>Lisaks journal'ile kirjutab mõnes distros <strong>rsyslog</strong> logisid ka tavalistesse tekstifailidesse (<code>/var/log/messages</code>, <code>/var/log/syslog</code>). Logide haldusest ja tsentraalsest logimisest räägime täpsemalt moodulis <a href="../moodul-14-logid/">14</a>.</p>
 <h2 id="58-ülesannete-ajastamine">5.8 Ülesannete ajastamine<a class="headerlink" href="#58-ülesannete-ajastamine" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -3149,7 +3149,7 @@ atq<span class="w">                                 </span><span class="c1"># oo
 at<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w">                             </span><span class="c1"># töö nr 3 sisu</span>
 atrm<span class="w"> </span><span class="m">3</span><span class="w">                              </span><span class="c1"># kustuta</span>
 </code></pre></div>
-<p>Väljund saadetakse kasutajale e-postiga (moodul <a href="../moodul-23-seire/">23</a>). systemd alternatiiv: <code>sudo systemd-run --on-active=30min systemctl restart nginx</code>.</p>
+<p>Väljund saadetakse kasutajale e-postiga (moodul <a href="../moodul-24-seire/">24</a>). systemd alternatiiv: <code>sudo systemd-run --on-active=30min systemctl restart nginx</code>.</p>
 <h2 id="510-ressursipiirangud-ulimit-ja-systemd">5.10 Ressursipiirangud: ulimit ja systemd<a class="headerlink" href="#510-ressursipiirangud-ulimit-ja-systemd" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -3183,7 +3183,7 @@ systemctl<span class="w"> </span>show<span class="w"> </span>nginx<span class="w
 systemd-cgtop<span class="w">                                                </span><span class="c1"># ressursikasutus cgroup'ide kaupa</span>
 sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span class="w"> </span>-p<span class="w"> </span><span class="nv">MemoryMax</span><span class="o">=</span>200M<span class="w"> </span>-p<span class="w"> </span><span class="nv">CPUQuota</span><span class="o">=</span><span class="m">20</span>%<span class="w"> </span>stress-ng<span class="w"> </span>--vm<span class="w"> </span><span class="m">1</span><span class="w"> </span>--vm-bytes<span class="w"> </span>500M<span class="w">   </span><span class="c1"># piiratud ühekordne käsk</span>
 </code></pre></div>
-<p>Kasutajate seansid on systemd-s <strong>lõikudes</strong> (<code>user-1000.slice</code>) - piiranguid saab seada ka neile (<code>systemctl set-property user-1000.slice MemoryMax=2G</code>). Samal mehhanismil põhinevad konteinerite piirangud (moodul <a href="../moodul-16-konteinerid/">16</a>).</p>
+<p>Kasutajate seansid on systemd-s <strong>lõikudes</strong> (<code>user-1000.slice</code>) - piiranguid saab seada ka neile (<code>systemctl set-property user-1000.slice MemoryMax=2G</code>). Samal mehhanismil põhinevad konteinerite piirangud (moodul <a href="../moodul-17-konteinerid/">17</a>).</p>
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>
@@ -3242,11 +3242,11 @@ sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span clas
 </table>
 <div class="admonition note">
 <p class="admonition-title">AlmaLinux ja SELinux</p>
-<p>SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga <code>mv</code> kausta <code>/usr/local/bin</code> teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga <code>sudo restorecon -v /usr/local/bin/skript.sh</code>. SELinuxit käsitleme lähemalt moodulis <a href="../moodul-14-mac-audit/">14</a>.</p>
+<p>SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga <code>mv</code> kausta <code>/usr/local/bin</code> teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga <code>sudo restorecon -v /usr/local/bin/skript.sh</code>. SELinuxit käsitleme lähemalt moodulis <a href="../moodul-15-mac-audit/">15</a>.</p>
 </div>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
-<p>Protsessid, signaalid, <code>ps</code>, <code>top</code>, <code>kill</code>, <code>nice</code>, esi- ja taustatööd ning <code>cron</code> töötavad FreeBSD-s samamoodi. Käsu <code>ps aux</code> võtmed ongi pärit <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid <strong>rc.d</strong> ja üks seadistusfail <code>/etc/rc.conf</code> (vt moodul <a href="../moodul-32-freebsd/">32</a>, punkt <a href="../moodul-32-freebsd/#326-teenused-rcd-ja-rcconf">32.6</a>):</p>
+<p>Protsessid, signaalid, <code>ps</code>, <code>top</code>, <code>kill</code>, <code>nice</code>, esi- ja taustatööd ning <code>cron</code> töötavad FreeBSD-s samamoodi. Käsu <code>ps aux</code> võtmed ongi pärit <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid <strong>rc.d</strong> ja üks seadistusfail <code>/etc/rc.conf</code> (vt moodul <a href="../moodul-33-freebsd/">33</a>, punkt <a href="../moodul-33-freebsd/#336-teenused-rcd-ja-rcconf">33.6</a>):</p>
 <table>
 <thead>
 <tr>
@@ -3385,9 +3385,9 @@ sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span clas
 <li><a href="../moodul-06-bash/#613-skriptide-ajastamine">6.13 Skriptide ajastamine</a> - skriptide ajastamine cron'i ja systemd taimeritega</li>
 <li><a href="../moodul-09-varundus/#98-varundusskript-ja-ajastamine">9.8 Varundusskript ja ajastamine</a> - igaöine varundus systemd taimeriga</li>
 <li><a href="../moodul-11-kernel-systemd/#115-systemd-süvitsi">11.5 systemd süvitsi</a> - systemd süvitsi: sõltuvused, mallid, pesad, karastamine</li>
-<li><a href="../moodul-13-turvalisus/#133-logid">13.3 Logid</a> - journald-i seadistus ja logide rotatsioon</li>
-<li><a href="../moodul-16-konteinerid/#165-konteiner-systemd-teenusena-quadlet">16.5 Konteiner systemd teenusena: Quadlet</a> - konteiner systemd teenusena (Quadlet)</li>
-<li><a href="../moodul-23-seire/#232-jõudluse-tööriistad">23.2 Jõudluse tööriistad</a> - jõudluse tööriistad: <code>top</code>-ist edasi</li>
+<li><a href="../moodul-14-logid/#143-journald-süvitsi">14.3 journald süvitsi</a> - journald süvitsi: väljad, püsivus ja maht</li>
+<li><a href="../moodul-17-konteinerid/#175-konteiner-systemd-teenusena-quadlet">17.5 Konteiner systemd teenusena: Quadlet</a> - konteiner systemd teenusena (Quadlet)</li>
+<li><a href="../moodul-24-seire/#242-jõudluse-tööriistad">24.2 Jõudluse tööriistad</a> - jõudluse tööriistad: <code>top</code>-ist edasi</li>
 </ul>
 <!-- /seosed -->
 
@@ -3398,7 +3398,7 @@ sudo<span class="w"> </span>systemd-run<span class="w"> </span>--scope<span clas
 <li><code>man systemd.service</code>, <code>man systemd.timer</code>, <code>man 5 crontab</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M5%20Teooria%3A%20Protsessid%2C%20teenused%20ja%20systemd&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-05-protsessid-teenused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M5%20Teooria%3A%20Protsessid%2C%20teenused%20ja%20systemd&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-05-protsessid-teenused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

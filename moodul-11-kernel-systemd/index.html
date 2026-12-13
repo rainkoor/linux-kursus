@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1772,7 +1772,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2823,9 +2823,9 @@ systemctl<span class="w"> </span>show<span class="w"> </span>-p<span class="w"> 
 systemctl<span class="w"> </span>list-units<span class="w"> </span><span class="s1">'tervitaja@*'</span>
 journalctl<span class="w"> </span>-u<span class="w"> </span><span class="s1">'tervitaja@*'</span><span class="w"> </span>-f
 </code></pre></div>
-<p>Malle kasutab süsteem ise palju: <code>getty@tty1.service</code> (sisselogimine konsoolis), <code>wg-quick@wg0.service</code> (WireGuard, moodul <a href="../moodul-15-vorgu-suvendus/">15</a>), <code>systemd-fsck@…</code>, <code>container-…</code>.</p>
+<p>Malle kasutab süsteem ise palju: <code>getty@tty1.service</code> (sisselogimine konsoolis), <code>wg-quick@wg0.service</code> (WireGuard, moodul <a href="../moodul-16-vorgu-suvendus/">16</a>), <code>systemd-fsck@…</code>, <code>container-…</code>.</p>
 <h3 id="pesa-aktiveerimine-socket">Pesa aktiveerimine (.socket)<a class="headerlink" href="#pesa-aktiveerimine-socket" title="Permanent link">&para;</a></h3>
-<p><strong>Pesaüksus</strong> (<em>socket unit</em>) laseb systemd-l kuulata porti <strong>teenuse eest</strong>. Teenus käivitatakse alles siis, kui tuleb esimene ühendus. Nii käivitub süsteem kiiremini, harva kasutatud teenus ei kuluta mälu ja teenust saab taaskäivitada ilma ühendusi kaotamata. Näiteks Ubuntu 24.04 kasutab SSH jaoks <code>ssh.socket</code>-it.</p>
+<p><strong>Pesaüksus</strong> (<em>socket unit</em>) laseb systemd-l kuulata porti <strong>teenuse eest</strong>. Teenus käivitatakse alles siis, kui tuleb esimene ühendus. Nii käivitub süsteem kiiremini, harva kasutatud teenus ei kuluta mälu ja teenust saab taaskäivitada ilma ühendusi kaotamata. Näiteks Ubuntu 25.04 kasutab SSH jaoks <code>ssh.socket</code>-it.</p>
 <p>Lihtne „kellaserver“, mis saadab igale ühendusele kellaaja:</p>
 <div class="language-ini highlight"><pre><span></span><code><span class="c1"># /etc/systemd/system/kell.socket</span>
 <span class="k">[Unit]</span>
@@ -2894,7 +2894,7 @@ nc<span class="w"> </span>localhost<span class="w"> </span><span class="m">2000<
 </code></pre></div>
 <p>Teenus peab kataloogi tühjendama, muidu käivitatakse see kohe uuesti.</p>
 <h3 id="haakimine-mount-ja-automount">Haakimine (.mount ja .automount)<a class="headerlink" href="#haakimine-mount-ja-automount" title="Permanent link">&para;</a></h3>
-<p>systemd teeb faili <code>/etc/fstab</code> ridadest automaatselt <code>.mount</code> üksused (nt <code>/srv/andmed</code> → <code>srv-andmed.mount</code>). Seepärast saab haakimist kasutada sõltuvusena (<code>RequiresMountsFor=/srv/andmed</code>) ja pärast fstab-i muutmist on vaja <code>systemctl daemon-reload</code>. fstab-i valik <code>x-systemd.automount</code> haagib failisüsteemi alles esimesel kasutamisel - sobib võrgukettale (vrd autofs, moodul <a href="../moodul-21-failiserverid/">21</a>).</p>
+<p>systemd teeb faili <code>/etc/fstab</code> ridadest automaatselt <code>.mount</code> üksused (nt <code>/srv/andmed</code> → <code>srv-andmed.mount</code>). Seepärast saab haakimist kasutada sõltuvusena (<code>RequiresMountsFor=/srv/andmed</code>) ja pärast fstab-i muutmist on vaja <code>systemctl daemon-reload</code>. fstab-i valik <code>x-systemd.automount</code> haagib failisüsteemi alles esimesel kasutamisel - sobib võrgukettale (vrd autofs, moodul <a href="../moodul-22-failiserverid/">22</a>).</p>
 <div class="language-bash highlight"><pre><span></span><code>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>mount
 </code></pre></div>
 <h3 id="kasutajateenused">Kasutajateenused<a class="headerlink" href="#kasutajateenused" title="Permanent link">&para;</a></h3>
@@ -2905,7 +2905,7 @@ systemctl<span class="w"> </span>--user<span class="w"> </span><span class="nb">
 journalctl<span class="w"> </span>--user<span class="w"> </span>-u<span class="w"> </span>minu.service
 sudo<span class="w"> </span>loginctl<span class="w"> </span>enable-linger<span class="w"> </span>kasutaja<span class="w">    </span><span class="c1"># teenused töötavad ka siis, kui kasutaja pole sisse logitud</span>
 </code></pre></div>
-<p>Nii töötavad ka juurkasutajata Podmani konteinerid (moodul <a href="../moodul-16-konteinerid/">16</a>).</p>
+<p>Nii töötavad ka juurkasutajata Podmani konteinerid (moodul <a href="../moodul-17-konteinerid/">17</a>).</p>
 <h3 id="teenuse-karastamine">Teenuse karastamine<a class="headerlink" href="#teenuse-karastamine" title="Permanent link">&para;</a></h3>
 <p>systemd oskab iga teenuse ümber ehitada liivakasti (<em>sandbox</em>): piirata, mida teenus näeb ja teha tohib, kasutades kerneli nimeruume, cgroupe ja seccompi. Kui teenusesse murtakse sisse, jääb ründaja sinna lõksu. <code>systemd-analyze security</code> hindab iga teenust skaalal 0-10 (väiksem on parem):</p>
 <div class="language-bash highlight"><pre><span></span><code>systemd-analyze<span class="w"> </span>security<span class="w">                 </span><span class="c1"># kõik teenused</span>
@@ -3110,11 +3110,11 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>reset-failed<span c
 </ul>
 <p><strong>Kasutatakse edasi:</strong></p>
 <ul>
-<li><a href="../moodul-14-mac-audit/#141-kohustuslik-juurdepääsukontroll">14.1 Kohustuslik juurdepääsukontroll</a> - kerneli turvamoodulid SELinux ja AppArmor</li>
-<li><a href="../moodul-15-vorgu-suvendus/#155-linux-ruuterina-edastamine-ja-nat">15.5 Linux ruuterina: edastamine ja <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></a> - <code>sysctl</code> edastamine ruuteris</li>
-<li><a href="../moodul-16-konteinerid/#161-konteinerid">16.1 Konteinerid</a> - konteinerid põhinevad kerneli nimeruumidel ja cgroup'idel</li>
-<li><a href="../moodul-23-seire/#232-jõudluse-tööriistad">23.2 Jõudluse tööriistad</a> - jõudlus: <code>/proc</code>, <code>/sys</code> ja tööriistad</li>
-<li><a href="../moodul-33-sertifikaadikeskus/#335-lühiajalised-sertifikaadid-ja-automaatne-uuendamine">33.5 Lühiajalised sertifikaadid ja automaatne uuendamine</a> (valikmoodul) - oma systemd teenused ja taimerid (<code>cert-renewer@</code>)</li>
+<li><a href="../moodul-15-mac-audit/#151-kohustuslik-juurdepääsukontroll">15.1 Kohustuslik juurdepääsukontroll</a> - kerneli turvamoodulid SELinux ja AppArmor</li>
+<li><a href="../moodul-16-vorgu-suvendus/#165-linux-ruuterina-edastamine-ja-nat">16.5 Linux ruuterina: edastamine ja <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></a> - <code>sysctl</code> edastamine ruuteris</li>
+<li><a href="../moodul-17-konteinerid/#171-konteinerid">17.1 Konteinerid</a> - konteinerid põhinevad kerneli nimeruumidel ja cgroup'idel</li>
+<li><a href="../moodul-24-seire/#242-jõudluse-tööriistad">24.2 Jõudluse tööriistad</a> - jõudlus: <code>/proc</code>, <code>/sys</code> ja tööriistad</li>
+<li><a href="../moodul-34-sertifikaadikeskus/#345-lühiajalised-sertifikaadid-ja-automaatne-uuendamine">34.5 Lühiajalised sertifikaadid ja automaatne uuendamine</a> (valikmoodul) - oma systemd teenused ja taimerid (<code>cert-renewer@</code>)</li>
 </ul>
 <!-- /seosed -->
 
@@ -3126,7 +3126,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>reset-failed<span c
 <li><code>man sysctl.d</code>, <code>man modprobe.d</code>, <code>man systemd.unit</code>, <code>man systemd.service</code>, <code>man systemd.exec</code>, <code>man systemd.socket</code>, <code>man systemd.path</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M11%20Teooria%3A%20Kernel%20ja%20systemd%20s%C3%BCvitsi&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-11-kernel-systemd/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M11%20Teooria%3A%20Kernel%20ja%20systemd%20s%C3%BCvitsi&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-11-kernel-systemd/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

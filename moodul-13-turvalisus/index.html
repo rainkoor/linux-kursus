@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki ja hoolitseda, e...">
+        <meta name="description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki, hoolitseda, et ...">
       
       
       
@@ -27,7 +27,7 @@
     
     
   
-    <title>M13 Teooria: Turvalisus ja logid - Linuxi ja BSD kursus</title>
+    <title>M13 Teooria: Turvalisus - Linuxi ja BSD kursus</title>
   
 
     
@@ -65,8 +65,8 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Linuxi ja BSD kursus">
-  <meta property="og:title" content="M13 Teooria: Turvalisus ja logid">
-  <meta property="og:description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki ja hoolitseda, e...">
+  <meta property="og:title" content="M13 Teooria: Turvalisus">
+  <meta property="og:description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki, hoolitseda, et ...">
   <meta property="og:locale" content="et_EE">
   <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-13-turvalisus/">
   <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
@@ -74,8 +74,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Linuxi ja BSD kursus">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M13 Teooria: Turvalisus ja logid">
-  <meta name="twitter:description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki ja hoolitseda, e...">
+  <meta name="twitter:title" content="M13 Teooria: Turvalisus">
+  <meta name="twitter:description" content="Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki, hoolitseda, et ...">
   <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
 
   </head>
@@ -97,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#moodul-13-turvalisus-ja-logid" class="md-skip">
+        <a href="#moodul-13-turvalisus" class="md-skip">
           Keri sisuni
         </a>
       
@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -702,7 +702,7 @@
   <span class="md-ellipsis">
     
   
-    Moodul 13. Turvalisus ja logid
+    Moodul 13. Turvalisus
   
 
     
@@ -718,7 +718,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Moodul 13. Turvalisus ja logid
+    Moodul 13. Turvalisus
   
 
           </label>
@@ -814,6 +814,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#mida-kaitseme-konfidentsiaalsus-terviklus-käideldavus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mida kaitseme: konfidentsiaalsus, terviklus, käideldavus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kihiline-kaitse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kihiline kaitse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ohumudel-kelle-eest-kaitseme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ohumudel: kelle eest kaitseme?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#serveri-karastamise-kontrollnimekiri" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -863,28 +896,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#kas-uuendus-ka-rakendus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kas uuendus ka rakendus?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#133-logid" class="md-nav__link">
+  <a href="#133-fail2ban" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.3 Logid
+        13.3 fail2ban
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="13.3 Logid">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#134-turvaaudit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Turvaaudit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.4 Turvaaudit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#olulisemad-logid" class="md-nav__link">
+  <a href="#lynis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Olulisemad logid
+        Lynis
       
     </span>
   </a>
@@ -892,10 +947,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#journald-seadistus" class="md-nav__link">
+  <a href="#ründepind-pordid-ja-teenused" class="md-nav__link">
     <span class="md-ellipsis">
       
-        journald seadistus
+        Ründepind: pordid ja teenused
       
     </span>
   </a>
@@ -903,10 +958,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#logide-rotatsioon-logrotate" class="md-nav__link">
+  <a href="#riskantsed-õigused" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Logide rotatsioon: logrotate
+        Riskantsed õigused
       
     </span>
   </a>
@@ -919,24 +974,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#134-fail2ban" class="md-nav__link">
+  <a href="#135-pakettide-ja-failide-terviklus" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.4 fail2ban
+        13.5 Pakettide ja failide terviklus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.5 Pakettide ja failide terviklus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paketihalduri-kontroll" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paketihalduri kontroll
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#135-turvaaudit" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#aide-kogu-süsteemi-algseis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.5 Turvaaudit
+        AIDE: kogu süsteemi algseis
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -968,6 +1040,67 @@
     <span class="md-ellipsis">
       
         GnuPG: allkirjad ja krüpteerimine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#137-turvaintsidendi-käsitlemine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.7 Turvaintsidendi käsitlemine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.7 Turvaintsidendi käsitlemine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#märgid-mis-viitavad-sissetungile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Märgid, mis viitavad sissetungile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimesed-sammud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimesed sammud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kellele-teatada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kellele teatada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#õppetunnid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õppetunnid
       
     </span>
   </a>
@@ -1121,14 +1254,14 @@
   
   
   
-    <a href="../moodul-14-mac-audit/" class="md-nav__link">
+    <a href="../moodul-14-logid/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 14. SELinux, AppArmor ja audit
+    Moodul 14. Logid ja tsentraalne logimine
   
 
     
@@ -1173,14 +1306,14 @@
   
   
   
-    <a href="../moodul-15-vorgu-suvendus/" class="md-nav__link">
+    <a href="../moodul-15-mac-audit/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
+    Moodul 15. SELinux, AppArmor ja audit
   
 
     
@@ -1225,14 +1358,14 @@
   
   
   
-    <a href="../moodul-16-konteinerid/" class="md-nav__link">
+    <a href="../moodul-16-vorgu-suvendus/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 16. Konteinerid
+    Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
   
 
     
@@ -1277,14 +1410,14 @@
   
   
   
-    <a href="../moodul-17-veebiserverid/" class="md-nav__link">
+    <a href="../moodul-17-konteinerid/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 17. Veebiserverid
+    Moodul 17. Konteinerid
   
 
     
@@ -1329,14 +1462,14 @@
   
   
   
-    <a href="../moodul-18-andmebaasid/" class="md-nav__link">
+    <a href="../moodul-18-veebiserverid/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 18. Andmebaasid
+    Moodul 18. Veebiserverid
   
 
     
@@ -1381,14 +1514,14 @@
   
   
   
-    <a href="../moodul-19-dns/" class="md-nav__link">
+    <a href="../moodul-19-andmebaasid/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 19. DNS ja nimelahendus
+    Moodul 19. Andmebaasid
   
 
     
@@ -1433,14 +1566,14 @@
   
   
   
-    <a href="../moodul-20-dhcp/" class="md-nav__link">
+    <a href="../moodul-20-dns/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 20. DHCP
+    Moodul 20. DNS ja nimelahendus
   
 
     
@@ -1485,14 +1618,14 @@
   
   
   
-    <a href="../moodul-21-failiserverid/" class="md-nav__link">
+    <a href="../moodul-21-dhcp/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 21. Faili- ja prindiserverid
+    Moodul 21. DHCP
   
 
     
@@ -1537,14 +1670,14 @@
   
   
   
-    <a href="../moodul-22-pxe-iscsi/" class="md-nav__link">
+    <a href="../moodul-22-failiserverid/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
+    Moodul 22. Faili- ja prindiserverid
   
 
     
@@ -1589,14 +1722,66 @@
   
   
   
-    <a href="../moodul-23-seire/" class="md-nav__link">
+    <a href="../moodul-23-pxe-iscsi/" class="md-nav__link">
       
   
   
   <span class="md-ellipsis">
     
   
-    Moodul 23. Seire ja jõudlus
+    Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-24-seire/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 24. Seire ja jõudlus
   
 
     
@@ -1708,7 +1893,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1837,6 +2022,39 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#mida-kaitseme-konfidentsiaalsus-terviklus-käideldavus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mida kaitseme: konfidentsiaalsus, terviklus, käideldavus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kihiline-kaitse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kihiline kaitse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ohumudel-kelle-eest-kaitseme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ohumudel: kelle eest kaitseme?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#serveri-karastamise-kontrollnimekiri" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1886,28 +2104,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#kas-uuendus-ka-rakendus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kas uuendus ka rakendus?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#133-logid" class="md-nav__link">
+  <a href="#133-fail2ban" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.3 Logid
+        13.3 fail2ban
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="13.3 Logid">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#134-turvaaudit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Turvaaudit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.4 Turvaaudit">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#olulisemad-logid" class="md-nav__link">
+  <a href="#lynis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Olulisemad logid
+        Lynis
       
     </span>
   </a>
@@ -1915,10 +2155,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#journald-seadistus" class="md-nav__link">
+  <a href="#ründepind-pordid-ja-teenused" class="md-nav__link">
     <span class="md-ellipsis">
       
-        journald seadistus
+        Ründepind: pordid ja teenused
       
     </span>
   </a>
@@ -1926,10 +2166,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#logide-rotatsioon-logrotate" class="md-nav__link">
+  <a href="#riskantsed-õigused" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Logide rotatsioon: logrotate
+        Riskantsed õigused
       
     </span>
   </a>
@@ -1942,24 +2182,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#134-fail2ban" class="md-nav__link">
+  <a href="#135-pakettide-ja-failide-terviklus" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.4 fail2ban
+        13.5 Pakettide ja failide terviklus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.5 Pakettide ja failide terviklus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paketihalduri-kontroll" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paketihalduri kontroll
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#135-turvaaudit" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#aide-kogu-süsteemi-algseis" class="md-nav__link">
     <span class="md-ellipsis">
       
-        13.5 Turvaaudit
+        AIDE: kogu süsteemi algseis
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1991,6 +2248,67 @@
     <span class="md-ellipsis">
       
         GnuPG: allkirjad ja krüpteerimine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#137-turvaintsidendi-käsitlemine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.7 Turvaintsidendi käsitlemine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13.7 Turvaintsidendi käsitlemine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#märgid-mis-viitavad-sissetungile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Märgid, mis viitavad sissetungile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esimesed-sammud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esimesed sammud
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kellele-teatada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kellele teatada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#õppetunnid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õppetunnid
       
     </span>
   </a>
@@ -2118,7 +2436,7 @@
         <a href="./" class="md-path__link">
           
   <span class="md-ellipsis">
-    Moodul 13. Turvalisus ja logid
+    Moodul 13. Turvalisus
   </span>
 
         </a>
@@ -2148,35 +2466,71 @@
   
 
 
-<h1 id="moodul-13-turvalisus-ja-logid">Moodul 13. Turvalisus ja logid<a class="headerlink" href="#moodul-13-turvalisus-ja-logid" title="Permanent link">&para;</a></h1>
+<h1 id="moodul-13-turvalisus">Moodul 13. Turvalisus<a class="headerlink" href="#moodul-13-turvalisus" title="Permanent link">&para;</a></h1>
 <div class="moodulriba">
 <p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
 </div>
-<p><strong>Maht:</strong> 6 tundi (kontakttunnid) · <strong>Laboritöö:</strong> Ubuntu · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-12-raid-zfs/">12</a></p>
+<p><strong>Maht:</strong> 6 tundi (5 kontakttundi + 1 h iseseisvat tööd) · <strong>Laboritöö:</strong> Ubuntu, AlmaLinux, Debian · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-12-raid-zfs/">12</a></p>
 <div class="admonition quote">
 <p class="admonition-title">Päriselust</p>
-<p>Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki ja hoolitseda, et turvaparandused jõuaksid serverisse ka siis, kui sa puhkusel oled.</p>
+<p>Avalikult kättesaadava serveri logis on tuhandeid sisselogimiskatseid tundmatutelt aadressidelt. Tuleb aru saada, kas keegi on ka sisse pääsenud, panna ründajad automaatselt blokki, hoolitseda, et turvaparandused jõuaksid serverisse ka siis, kui sa puhkusel oled, ja teada, mida teha, kui midagi siiski juhtub.</p>
 </div>
 <h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
 <p>Mooduli läbinud õppija:</p>
 <ul>
-<li>rakendab serveri turvamise põhimõtteid;</li>
-<li>seadistab automaatsed turvauuendused;</li>
-<li>leiab olulised logid, haldab journal'it ja logide rotatsiooni;</li>
+<li>rakendab serveri turvamise põhimõtteid ja hindab, mille eest ja kelle eest serverit kaitstakse;</li>
+<li>seadistab automaatsed turvauuendused ja kontrollib, et need rakenduvad;</li>
 <li>kaitseb SSH-teenust paroolirünnakute eest (<code>fail2ban</code>);</li>
-<li>hindab serveri turvalisust auditivahendiga;</li>
-<li>kontrollib allalaaditud failide terviklust ja päritolu kontrollsummade ning GnuPG allkirjadega.</li>
+<li>hindab serveri turvalisust auditivahendiga ning leiab riskantsed õigused ja avatud pordid;</li>
+<li>kontrollib paigaldatud pakettide ja süsteemifailide terviklust (<code>dpkg --verify</code>, <code>rpm -Va</code>, <abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>);</li>
+<li>kontrollib allalaaditud failide terviklust ja päritolu kontrollsummade ning GnuPG allkirjadega;</li>
+<li>tegutseb turvaintsidendi korral plaanipäraselt: piirab kahju, kogub tõendid ja teavitab.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Kuidas seda lehte lugeda</p>
 <p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis <strong>Seosed teiste moodulitega</strong> näitab, millele teema toetub ja kus seda hiljem vaja läheb.</p>
 </div>
+<p>Logid, mille abil rünnakuid märgatakse, on eraldi moodulis <a href="../moodul-14-logid/">14</a>. Kohustuslik juurdepääsukontroll (SELinux, AppArmor) ja <code>auditd</code> on moodulis <a href="../moodul-15-mac-audit/">15</a>.</p>
 <hr />
 <h2 id="131-turvalisuse-põhimõtted">13.1 Turvalisuse põhimõtted<a class="headerlink" href="#131-turvalisuse-põhimõtted" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Turvalisus on <strong>kihiline kaitse</strong>: uuendused, vähe teenuseid, tulemüür, SSH-võtmed, õigused, MAC (SELinux/AppArmor), logid ja varukoopiad. Kui üks kiht murtakse, peatab ründaja järgmine.</p>
+<p>Turvalisus on <strong>kihiline kaitse</strong>: uuendused, vähe teenuseid, tulemüür, SSH-võtmed, õigused, MAC (SELinux/AppArmor), logid ja varukoopiad. Kui üks kiht murtakse, peatab ründaja järgmine. Kaitstakse kolme omadust: <strong>konfidentsiaalsus</strong>, <strong>terviklus</strong> ja <strong>käideldavus</strong>.</p>
 </div>
+<h3 id="mida-kaitseme-konfidentsiaalsus-terviklus-käideldavus">Mida kaitseme: konfidentsiaalsus, terviklus, käideldavus<a class="headerlink" href="#mida-kaitseme-konfidentsiaalsus-terviklus-käideldavus" title="Permanent link">&para;</a></h3>
+<p>Infoturbes kirjeldatakse kaitstavat kolme omadusega (inglise keeles <em>CIA triad</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Omadus</th>
+<th>Tähendus</th>
+<th>Näide rikkumisest</th>
+<th>Näide kaitsest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Konfidentsiaalsus</strong></td>
+<td>Andmeid näevad ainult need, kellel on õigus</td>
+<td>Õpilaste hinded lekivad internetti</td>
+<td>Õigused, krüpteerimine, <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr></td>
+</tr>
+<tr>
+<td><strong>Terviklus</strong></td>
+<td>Andmeid ja süsteemi ei muudeta loata ega märkamatult</td>
+<td>Ründaja muudab programmi <code>/usr/bin/ssh</code></td>
+<td>Allkirjad, kontrollsummad, <abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>, varukoopiad</td>
+</tr>
+<tr>
+<td><strong>Käideldavus</strong></td>
+<td>Teenus ja andmed on kättesaadavad, kui neid vaja on</td>
+<td>Lunavara krüpteerib kettad, ketas täitub logidega</td>
+<td>Varundus, RAID, seire, logide rotatsioon</td>
+</tr>
+</tbody>
+</table>
+<p>Iga turvameede kaitseb vähemalt üht neist. Kui hindad mõnda seadistust, küsi: millist omadust see kaitseb ja millise ohu eest?</p>
+<h3 id="kihiline-kaitse">Kihiline kaitse<a class="headerlink" href="#kihiline-kaitse" title="Permanent link">&para;</a></h3>
 <p>Turvalisus ei ole üks tööriist ega seadistus, vaid <strong>kihiline kaitse</strong> (<em>defense in depth</em>): kui üks kiht murtakse, peavad teised ründaja peatama.</p>
 <table>
 <thead>
@@ -2195,7 +2549,7 @@
 <tr>
 <td><strong>Vähendatud ründepind</strong></td>
 <td>Paigalda ja käivita ainult vajalik tarkvara, sulge mittevajalikud pordid</td>
-<td>Moodulid <a href="../moodul-04-pakihaldus/">4</a>, <a href="../moodul-05-protsessid-teenused/">5</a>, <a href="../moodul-07-vork-ssh/">7</a></td>
+<td>Moodulid <a href="../moodul-04-pakihaldus/">4</a>, <a href="../moodul-05-protsessid-teenused/">5</a>, <a href="../moodul-07-vork-ssh/">7</a>; punkt <a href="./#134-turvaaudit">13.4</a></td>
 </tr>
 <tr>
 <td><strong>Uuendamine</strong></td>
@@ -2215,12 +2569,12 @@
 <tr>
 <td><strong>Isoleerimine</strong></td>
 <td>SELinux/AppArmor piiravad, mida ülevõetud teenus teha saab</td>
-<td>Moodul <a href="../moodul-14-mac-audit/">14</a></td>
+<td>Moodul <a href="../moodul-15-mac-audit/">15</a></td>
 </tr>
 <tr>
 <td><strong>Jälgimine</strong></td>
 <td>Logid, audit, hoiatused - rünnakut tuleb märgata</td>
-<td>Punkt <a href="./#133-logid">13.3</a>, moodul <a href="../moodul-14-mac-audit/">14</a></td>
+<td>Moodul <a href="../moodul-14-logid/">14</a>, moodul <a href="../moodul-15-mac-audit/">15</a>, punkt <a href="./#135-pakettide-ja-failide-terviklus">13.5</a></td>
 </tr>
 <tr>
 <td><strong>Varundus</strong></td>
@@ -2229,6 +2583,51 @@
 </tr>
 </tbody>
 </table>
+<h3 id="ohumudel-kelle-eest-kaitseme">Ohumudel: kelle eest kaitseme?<a class="headerlink" href="#ohumudel-kelle-eest-kaitseme" title="Permanent link">&para;</a></h3>
+<p>Enne seadistamist mõtle läbi, <strong>mille</strong> ja <strong>kelle</strong> eest serverit kaitsed. Seda nimetatakse <strong>ohumudeliks</strong>. Kooli väikeserveri puhul näiteks:</p>
+<table>
+<thead>
+<tr>
+<th>Oht</th>
+<th>Tõenäosus</th>
+<th>Mõju</th>
+<th>Peamised meetmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Automaatne skannimine ja paroolide arvamine internetist</td>
+<td>väga suur (toimub pidevalt)</td>
+<td>keskmine</td>
+<td>SSH-võtmed, tulemüür, <code>fail2ban</code>, uuendused</td>
+</tr>
+<tr>
+<td>Teadaoleva turvaauguga tarkvara</td>
+<td>suur</td>
+<td>suur</td>
+<td>automaatsed turvauuendused, vähe teenuseid</td>
+</tr>
+<tr>
+<td>Õpilane proovib kooliserverisse pääseda</td>
+<td>keskmine</td>
+<td>keskmine</td>
+<td>õigused, logid, eraldi võrgud</td>
+</tr>
+<tr>
+<td>Kasutaja kustutab kogemata andmed</td>
+<td>suur</td>
+<td>keskmine</td>
+<td>varukoopiad, hetktõmmised</td>
+</tr>
+<tr>
+<td>Sihitud rünnak oskusliku ründaja poolt</td>
+<td>väike</td>
+<td>väga suur</td>
+<td>kõik kihid koos, logid teise serverisse, intsidendiplaan</td>
+</tr>
+</tbody>
+</table>
+<p>Ohumudel aitab otsustada, kuhu aega panna: kõige tõenäolisemate ohtude vastu peavad kaitsed olema kindlasti olemas.</p>
 <h3 id="serveri-karastamise-kontrollnimekiri">Serveri karastamise kontrollnimekiri<a class="headerlink" href="#serveri-karastamise-kontrollnimekiri" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Uuenda süsteem ja lülita sisse automaatsed turvauuendused.</li>
@@ -2238,14 +2637,15 @@
 <li>Eemalda või keela mittevajalikud teenused (<code>ss -tulpn</code>, <code>systemctl list-unit-files --state=enabled</code>).</li>
 <li>Hoia SELinux/AppArmor sees ja karasta oma teenuseid systemd turvaseadetega (<code>systemd-analyze security</code>, vt moodul <a href="../moodul-11-kernel-systemd/">11</a>, punkt <a href="../moodul-11-kernel-systemd/#115-systemd-süvitsi">11.5</a>).</li>
 <li>Seadista <code>fail2ban</code> avalikult kättesaadavatele teenustele.</li>
-<li>Veendu, et logid on püsivad ja neid jälgitakse.</li>
+<li>Veendu, et logid on püsivad, neid jälgitakse ja olulised logid jõuavad ka teise serverisse (moodul <a href="../moodul-14-logid/">14</a>).</li>
+<li>Salvesta süsteemifailide algseis terviklusekontrolliks (<abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>, punkt <a href="./#135-pakettide-ja-failide-terviklus">13.5</a>).</li>
 <li>Seadista varundus ja <strong>testi taastamist</strong>.</li>
-<li>Dokumenteeri seadistus.</li>
+<li>Dokumenteeri seadistus ja pane kirja, kelle poole intsidendi korral pöörduda.</li>
 </ol>
 <h2 id="132-automaatsed-turvauuendused">13.2 Automaatsed turvauuendused<a class="headerlink" href="#132-automaatsed-turvauuendused" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p>Turvauuendused paigaldatakse automaatselt: Debianis ja Ubuntus <code>unattended-upgrades</code>, AlmaLinuxis <code>dnf-automatic</code>. Kontrolli logist, et need ka tegelikult töötavad.</p>
+<p>Turvauuendused paigaldatakse automaatselt: Debianis ja Ubuntus <code>unattended-upgrades</code>, AlmaLinuxis <code>dnf-automatic</code>. Kontrolli logist, et need ka tegelikult töötavad, ja jälgi, kas uuendus vajab teenuse või masina taaskäivitust.</p>
 </div>
 <p>Enamik edukaid rünnakuid kasutab ära <strong>teadaolevaid</strong> turvaauke, millele on parandus juba olemas. Seepärast on turvauuenduste kiire paigaldamine üks tõhusamaid kaitsemeetmeid.</p>
 <h3 id="debian-ja-ubuntu-unattended-upgrades">Debian ja Ubuntu: unattended-upgrades<a class="headerlink" href="#debian-ja-ubuntu-unattended-upgrades" title="Permanent link">&para;</a></h3>
@@ -2302,175 +2702,28 @@ systemctl<span class="w"> </span>list-timers<span class="w"> </span>dnf-automati
 <div class="language-bash highlight"><pre><span></span><code>dnf<span class="w"> </span>updateinfo<span class="w"> </span>list<span class="w"> </span>--security<span class="w">          </span><span class="c1"># saadaolevad turvauuendused</span>
 dnf<span class="w"> </span>updateinfo<span class="w"> </span>info<span class="w"> </span>&lt;ID&gt;<span class="w">                </span><span class="c1"># ühe teate üksikasjad (CVE-numbrid)</span>
 </code></pre></div>
+<h3 id="kas-uuendus-ka-rakendus">Kas uuendus ka rakendus?<a class="headerlink" href="#kas-uuendus-ka-rakendus" title="Permanent link">&para;</a></h3>
+<p>Paigaldatud uuendus ei kaitse veel, kui vana programm töötab mälus edasi. Mooduli <a href="../moodul-04-pakihaldus/">4</a> punktis <a href="../moodul-04-pakihaldus/#49-uuenduste-hea-tava">4.9</a> nägid vahendeid, mis seda kontrollivad:</p>
+<div class="language-bash highlight"><pre><span></span><code>cat<span class="w"> </span>/var/run/reboot-required<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">       </span><span class="c1"># Ubuntu: fail on olemas, kui on vaja taaskäivitust</span>
+sudo<span class="w"> </span>needrestart<span class="w"> </span>-r<span class="w"> </span>l<span class="w">                          </span><span class="c1"># Debian, Ubuntu: loetle teenused, mis kasutavad vana teeki</span>
+sudo<span class="w"> </span>dnf<span class="w"> </span>needs-restarting<span class="w"> </span>-r<span class="w">                   </span><span class="c1"># AlmaLinux: kas on vaja kogu masina taaskäivitust</span>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
 <p><strong>Automaatne taaskäivitus?</strong> Kerneli ja põhiteekide uuendused rakenduvad alles pärast taaskäivitust. Mõne serveri puhul on automaatne öine taaskäivitus vastuvõetav, teiste puhul (andmebaasid, kriitilised teenused) planeeritakse see käsitsi hooldusaknasse. Igal juhul peab keegi jälgima, et taaskäivitus toimub.</p>
 </div>
 <details class="note">
-<summary>Loe lähemalt: Turvateated</summary>
+<summary>Loe lähemalt: Turvateated ja kerneli parandamine ilma taaskäivituseta</summary>
 <p>Distrod avaldavad turvateateid:</p>
 <ul>
 <li>Debian: <strong><abbr title="Debian Security Advisory - Debiani turvateade parandatud haavatavuse kohta">DSA</abbr></strong> (<em>Debian Security Advisory</em>) - security.debian.org;</li>
 <li>Ubuntu: <strong><abbr title="Ubuntu Security Notice - Ubuntu turvateade parandatud haavatavuse kohta">USN</abbr></strong> (<em>Ubuntu Security Notice</em>) - ubuntu.com/security/notices;</li>
 <li>AlmaLinux: <strong><abbr title="AlmaLinux Security Advisory - AlmaLinuxi turvateade parandatud haavatavuse kohta">ALSA</abbr></strong> - errata.almalinux.org.</li>
 </ul>
-<p>Turvaaugud tähistatakse rahvusvaheliselt <strong><abbr title="Common Vulnerabilities and Exposures - Turvaaukude rahvusvaheline tunnus">CVE</abbr></strong> numbriga (nt <code>CVE-2024-3094</code> - xz tagauks, vt <a href="../lisad/ajalugu/">ajalugu</a>).</p>
+<p>Turvaaugud tähistatakse rahvusvaheliselt <strong><abbr title="Common Vulnerabilities and Exposures - Turvaaukude rahvusvaheline tunnus">CVE</abbr></strong> numbriga (nt <code>CVE-2024-3094</code> - xz tagauks, vt <a href="../lisad/ajalugu/">ajalugu</a>). Augu ohtlikkust hinnatakse <strong>CVSS</strong>-skooriga 0-10: mida suurem, seda kiiremini tuleb parandada.</p>
+<p><strong>Livepatch.</strong> Kerneli turvaparanduse saab mõnel juhul rakendada töötavale kernelile ilma taaskäivituseta: Ubuntus teenus <em>Livepatch</em> (osa Ubuntu Pro tellimusest, isiklikuks kasutuseks tasuta mõnele masinale), Red Hati perekonnas <code>kpatch</code>. See lükkab taaskäivituse edasi, kuid ei asenda seda - järgmisel hooldusaknal taaskäivita masin ikkagi.</p>
 </details>
-<h2 id="133-logid">13.3 Logid<a class="headerlink" href="#133-logid" title="Permanent link">&para;</a></h2>
-<div class="admonition abstract">
-<p class="admonition-title">Lühidalt</p>
-<p>Logid näitavad, mis süsteemis juhtus. <code>journalctl</code> loeb journal'it, tekstilogid on kataloogis <code>/var/log</code>. Logide mahtu piirab <code>journald.conf</code>, tekstilogisid pöörab <code>logrotate</code>.</p>
-</div>
-<p>Logid on peamine allikas, et mõista, mis süsteemis toimus - nii vigade kui ka rünnakute puhul.</p>
-<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart LR
-    P["programmid ja teenused&lt;br&gt;sshd, nginx, sudo"] --&gt; J["systemd-journald&lt;br&gt;journalctl"]
-    K["kernel"] --&gt; J
-    J --&gt; R["rsyslog"]
-    R --&gt; F["/var/log/*&lt;br&gt;tekstifailid"]
-    F --&gt; LR["logrotate&lt;br&gt;pakib ja kustutab vanad"]
-    R -. "olulistes keskkondades" .-&gt; S[("logiserver&lt;br&gt;/ SIEM")]</code></pre>
-<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Logide teekond: programmid ja kernel saadavad logid journald-ile (<code>journalctl</code>); rsyslog kirjutab need tekstifailidesse kataloogis <code>/var/log</code>, mida <code>logrotate</code> pöörab, ning saab need saata logiserverisse või <abbr title="Security Information and Event Management - Turvasündmuste keskne kogumine ja analüüs (nt Wazuh)">SIEM</abbr>-i.</p>
-<h3 id="olulisemad-logid">Olulisemad logid<a class="headerlink" href="#olulisemad-logid" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Logi</th>
-<th>Debian</th>
-<th>Ubuntu</th>
-<th>AlmaLinux</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Üldine süsteemilogi</td>
-<td>journal</td>
-<td><code>/var/log/syslog</code></td>
-<td><code>/var/log/messages</code></td>
-</tr>
-<tr>
-<td>Autentimine (SSH, sudo, su)</td>
-<td>journal</td>
-<td><code>/var/log/auth.log</code></td>
-<td><code>/var/log/secure</code></td>
-</tr>
-<tr>
-<td>Kerneli teated</td>
-<td><code>dmesg</code>, <code>journalctl -k</code></td>
-<td><code>/var/log/kern.log</code></td>
-<td><code>dmesg</code>, <code>journalctl -k</code></td>
-</tr>
-<tr>
-<td>Pakihaldus</td>
-<td><code>/var/log/apt/</code></td>
-<td><code>/var/log/apt/</code></td>
-<td><code>/var/log/dnf.log</code></td>
-</tr>
-<tr>
-<td>Auditilogi</td>
-<td><code>/var/log/audit/audit.log</code> (kui <code>auditd</code> on paigaldatud)</td>
-<td>sama</td>
-<td><code>/var/log/audit/audit.log</code></td>
-</tr>
-<tr>
-<td>Veebiserver</td>
-<td><code>/var/log/nginx/</code>, <code>/var/log/apache2/</code></td>
-<td>sama</td>
-<td><code>/var/log/nginx/</code>, <code>/var/log/httpd/</code></td>
-</tr>
-<tr>
-<td>Sisselogimised</td>
-<td><code>last</code>, <code>lastb</code></td>
-<td>sama</td>
-<td>sama</td>
-</tr>
-</tbody>
-</table>
-<p>Journal'is on kõik need logid olemas kõigis kolmes distros, tekstifailid lisab <strong>rsyslog</strong>, kui see on paigaldatud.</p>
-<div class="language-bash highlight"><pre><span></span><code>last<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w">                          </span><span class="c1"># viimased sisselogimised</span>
-sudo<span class="w"> </span>lastb<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w">                    </span><span class="c1"># ebaõnnestunud sisselogimised</span>
-journalctl<span class="w"> </span><span class="nv">_COMM</span><span class="o">=</span>sshd<span class="w"> </span>--since<span class="w"> </span>today<span class="w"> </span><span class="c1"># SSH logid</span>
-journalctl<span class="w"> </span><span class="nv">_COMM</span><span class="o">=</span>sudo<span class="w">               </span><span class="c1"># sudo kasutamine</span>
-logger<span class="w"> </span>-t<span class="w"> </span>minuskript<span class="w"> </span><span class="s2">"Varundus valmis"</span><span class="w">   </span><span class="c1"># kirjuta logisse oma teade</span>
-journalctl<span class="w"> </span>-t<span class="w"> </span>minuskript
-</code></pre></div>
-<h3 id="journald-seadistus">journald seadistus<a class="headerlink" href="#journald-seadistus" title="Permanent link">&para;</a></h3>
-<p>journald seadistus on failis <code>/etc/systemd/journald.conf</code>. Muudatused kirjutatakse eraldi faili kataloogi <code>/etc/systemd/journald.conf.d/</code>:</p>
-<div class="language-ini highlight"><pre><span></span><code><span class="c1"># /etc/systemd/journald.conf.d/90-labor.conf</span>
-<span class="k">[Journal]</span>
-<span class="na">Storage</span><span class="o">=</span><span class="s">persistent</span>
-<span class="na">SystemMaxUse</span><span class="o">=</span><span class="s">500M</span>
-<span class="na">MaxRetentionSec</span><span class="o">=</span><span class="s">1month</span>
-</code></pre></div>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>systemd-journald
-journalctl<span class="w"> </span>--disk-usage
-sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-size<span class="o">=</span>200M<span class="w">      </span><span class="c1"># kustuta vanimad, kuni maht on alla 200 MB</span>
-sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-time<span class="o">=</span>14d<span class="w">       </span><span class="c1"># kustuta vanemad kui 14 päeva</span>
-</code></pre></div>
-<h3 id="logide-rotatsioon-logrotate">Logide rotatsioon: logrotate<a class="headerlink" href="#logide-rotatsioon-logrotate" title="Permanent link">&para;</a></h3>
-<p>Tekstilogid kasvavad lõputult, kui neid ei piirata. <strong>logrotate</strong> nimetab logid regulaarselt ümber (<code>syslog</code> → <code>syslog.1</code> → <code>syslog.2.gz</code> …), pakib vanad ja kustutab kõige vanemad.</p>
-<p>Seadistus: üldine <code>/etc/logrotate.conf</code> ja teenuste kaupa <code>/etc/logrotate.d/</code>:</p>
-<div class="language-text highlight"><pre><span></span><code># /etc/logrotate.d/minurakendus
-/var/log/minurakendus/*.log {
-    daily
-    rotate 14
-    compress
-    delaycompress
-    missingok
-    notifempty
-    create 0640 root adm
-}
-</code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Valik</th>
-<th>Tähendus</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>daily</code> / <code>weekly</code> / <code>monthly</code></td>
-<td>Kui tihti roteerida</td>
-</tr>
-<tr>
-<td><code>size 100M</code></td>
-<td>Roteeri, kui fail ületab suuruse</td>
-</tr>
-<tr>
-<td><code>rotate 14</code></td>
-<td>Hoia alles 14 vana faili</td>
-</tr>
-<tr>
-<td><code>compress</code>, <code>delaycompress</code></td>
-<td>Paki vanad failid (viimast alles järgmisel korral)</td>
-</tr>
-<tr>
-<td><code>missingok</code>, <code>notifempty</code></td>
-<td>Ära anna viga puuduva faili korral, ära roteeri tühja faili</td>
-</tr>
-<tr>
-<td><code>create 0640 root adm</code></td>
-<td>Loo uus tühi fail nende õigustega</td>
-</tr>
-<tr>
-<td><code>postrotate … endscript</code></td>
-<td>Käsk pärast roteerimist (nt teenusele uue faili kasutamise märku andmine)</td>
-</tr>
-</tbody>
-</table>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>logrotate<span class="w"> </span>-d<span class="w"> </span>/etc/logrotate.d/minurakendus<span class="w">     </span><span class="c1"># proovirežiim</span>
-sudo<span class="w"> </span>logrotate<span class="w"> </span>-f<span class="w"> </span>/etc/logrotate.d/minurakendus<span class="w">     </span><span class="c1"># sunni roteerima</span>
-</code></pre></div>
-<p>logrotate'i käivitab igapäevaselt systemd taimer (<code>logrotate.timer</code>) või cron.</p>
-<details class="note">
-<summary>Loe lähemalt: Tsentraalne logimine</summary>
-<p>Ründaja, kes saab juurkasutaja õigused, võib logid kustutada. Seepärast saadetakse olulistes keskkondades logid <strong>logiserverisse</strong>. Lihtsaim viis on rsyslog:</p>
-<div class="language-text highlight"><pre><span></span><code># /etc/rsyslog.d/90-kaug.conf (kliendis)
-*.* @@logiserver.lab.example:514
-</code></pre></div>
-<p><code>@@</code> tähendab TCP-d, <code>@</code> <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>-d. Suuremates keskkondades kasutatakse logide kogumiseks ja analüüsimiseks lahendusi nagu Graylog, Elasticsearch/OpenSearch või Grafana Loki.</p>
-</details>
-<h2 id="134-fail2ban">13.4 fail2ban<a class="headerlink" href="#134-fail2ban" title="Permanent link">&para;</a></h2>
+<h2 id="133-fail2ban">13.3 fail2ban<a class="headerlink" href="#133-fail2ban" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
 <p><code>fail2ban</code> loeb logisid ja blokeerib tulemüüris IP-aadressid, millelt tuleb liiga palju valesid sisselogimiskatseid. Seadistus käib faili <code>/etc/fail2ban/jail.local</code>, olekut näitab <code>fail2ban-client status sshd</code>.</p>
@@ -2521,6 +2774,7 @@ sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status<span c
 sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status<span class="w"> </span>sshd<span class="w">                  </span><span class="c1"># blokeeritud aadressid</span>
 sudo<span class="w"> </span>fail2ban-client<span class="w"> </span><span class="nb">set</span><span class="w"> </span>sshd<span class="w"> </span>unbanip<span class="w"> </span><span class="m">203</span>.0.113.7<span class="w"> </span><span class="c1"># vabasta aadress</span>
 </code></pre></div>
+<p>Korduvrikkujate jaoks võib aja kasvama panna: <code>bantime.increment = true</code> teeb iga järgmise blokeeringu eelmisest pikemaks.</p>
 <p><img alt="Animatsioon: avatud pordid ja fail2ban" src="../pildid/animatsioonid/m13-avatud-pordid.svg" /></p>
 <p><em>Animatsioon: <code>ss -tulpn</code> näitab, mis teenus millisel pordil kuulab (vt kontrollnimekirja punktis <a href="./#131-turvalisuse-põhimõtted">13.1</a>); fail2ban näitab blokeeritud aadresse.</em></p>
 <details class="note">
@@ -2548,24 +2802,47 @@ sudo<span class="w"> </span>fail2ban-client<span class="w"> </span><span class="
 </tr>
 <tr>
 <td>Hulk servereid, tahetakse jagada teavet ründajatest</td>
-<td>vaata <strong>CrowdSec</strong>-i (fail2ban-i tänapäevane järeltulija, jagab blokeerimisloendeid) või Wazuhi automaatset reageerimist (moodul <a href="../moodul-14-mac-audit/">14</a>, punkt <a href="../moodul-14-mac-audit/#145-turvasündmuste-haldus-wazuh">14.5</a>)</td>
+<td>vaata <strong>CrowdSec</strong>-i (fail2ban-i tänapäevane järeltulija, jagab blokeerimisloendeid) või Wazuhi automaatset reageerimist (moodul <a href="../moodul-15-mac-audit/">15</a>, punkt <a href="../moodul-15-mac-audit/#155-turvasündmuste-haldus-wazuh">15.5</a>)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>OpenSSH 9.8</strong> ja uuemad oskavad ka ise: seade <code>PerSourcePenalties</code> paneb liiga palju vigaseid ühendusi tegevale aadressile ajutise keelu ilma lisatarkvarata. Kontrolli, kas sinu versioonis see on olemas ja sees: <code>ssh -V</code> ja <code>sudo sshd -T | grep -i persourcepenalties</code>. (Ubuntu 24.04 OpenSSH 9.6 seda veel ei toeta.)</p>
 <p>Kokkuvõttes: fail2ban ei asenda võtmepõhist autentimist ega tulemüüri, kuid on lihtne ja levinud vahend paroolidega kaitstud teenuste jaoks - seepärast tasub seda osata.</p>
 </details>
-<h2 id="135-turvaaudit">13.5 Turvaaudit<a class="headerlink" href="#135-turvaaudit" title="Permanent link">&para;</a></h2>
+<h2 id="134-turvaaudit">13.4 Turvaaudit<a class="headerlink" href="#134-turvaaudit" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
-<p><code>lynis audit system</code> kontrollib serverit sadade turvanõuete vastu ja annab soovitusi. Kasuta seda karastamise kontrollnimekirjana.</p>
+<p><code>lynis audit system</code> kontrollib serverit sadade turvanõuete vastu ja annab soovitusi. Lisaks vaata ise üle avatud pordid (<code>ss -tulpn</code>, <code>nmap</code>), käivitatud teenused ja riskantsed õigused (<abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failid, kõigile kirjutatavad failid).</p>
 </div>
+<h3 id="lynis">Lynis<a class="headerlink" href="#lynis" title="Permanent link">&para;</a></h3>
 <p><strong>Lynis</strong> kontrollib süsteemi sadade turvanõuete vastu ja annab soovitusi:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>lynis<span class="w">                     </span><span class="c1"># Ubuntu, Debian</span>
 sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>lynis<span class="w">                     </span><span class="c1"># AlmaLinux (EPEL)</span>
 sudo<span class="w"> </span>lynis<span class="w"> </span>audit<span class="w"> </span>system
+sudo<span class="w"> </span>lynis<span class="w"> </span>show<span class="w"> </span>details<span class="w"> </span>SSH-7408<span class="w">           </span><span class="c1"># ühe testi selgitus (testi ID on aruandes)</span>
 </code></pre></div>
-<p>Tulemuse lõpus on <strong>karastamise indeks</strong> (<em>hardening index</em>) ja soovituste loend. Täielik aruanne on failis <code>/var/log/lynis-report.dat</code>. Kõiki soovitusi ei pea järgima - mõtle iga puhul, kas see on sinu serveri jaoks oluline.</p>
+<p>Tulemuse lõpus on <strong>karastamise indeks</strong> (<em>hardening index</em>) ja soovituste loend. Täielik aruanne on failis <code>/var/log/lynis-report.dat</code>. Kõiki soovitusi ei pea järgima - mõtle iga puhul, kas see on sinu serveri jaoks oluline. Kõrge indeks ei tähenda veel turvalist serverit, vaid seda, et levinud kontrollid on läbitud.</p>
+<h3 id="ründepind-pordid-ja-teenused">Ründepind: pordid ja teenused<a class="headerlink" href="#ründepind-pordid-ja-teenused" title="Permanent link">&para;</a></h3>
+<p>Iga kuulav port on võimalik sisenemistee. Vaata seda nii seestpoolt kui ka väljastpoolt:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>ss<span class="w"> </span>-tulpn<span class="w">                                     </span><span class="c1"># seestpoolt: mis programm millisel aadressil ja pordil kuulab</span>
+systemctl<span class="w"> </span>list-unit-files<span class="w"> </span>--state<span class="o">=</span>enabled<span class="w"> </span>--type<span class="o">=</span>service<span class="w">   </span><span class="c1"># mis käivitub alglaadimisel</span>
+nmap<span class="w"> </span><span class="m">10</span>.0.83.154<span class="w">                                   </span><span class="c1"># väljastpoolt (teisest masinast): mis paistab võrku</span>
+sudo<span class="w"> </span>nmap<span class="w"> </span>-sV<span class="w"> </span><span class="m">10</span>.0.83.154<span class="w">                          </span><span class="c1"># ka tarkvara versioonid</span>
+</code></pre></div>
+<p>Kui teenus kuulab aadressil <code>0.0.0.0</code> või <code>[::]</code>, on see kättesaadav kõigilt liidestelt. Teenus, mida on vaja ainult masinas endas (nt andmebaas), seatakse kuulama <code>127.0.0.1</code> peal.</p>
+<h3 id="riskantsed-õigused">Riskantsed õigused<a class="headerlink" href="#riskantsed-õigused" title="Permanent link">&para;</a></h3>
+<p>Mooduli <a href="../moodul-03-kasutajad-oigused/">3</a> punktis <a href="../moodul-03-kasutajad-oigused/#310-erilised-õigused">3.10</a> nägid, et <strong><abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr></strong>-programm töötab faili omaniku (sageli juurkasutaja) õigustes. Ründaja, kes saab kirjutada <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failina mõne käsuinterpretaatori, saab hiljem alati juurkasutaja õigused. Seepärast vaadatakse auditi käigus üle:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-perm<span class="w"> </span>-4000<span class="w"> </span>-ls<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">       </span><span class="c1"># SUID-failid</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-perm<span class="w"> </span>-2000<span class="w"> </span>-ls<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">       </span><span class="c1"># SGID-failid</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-perm<span class="w"> </span>-0002<span class="w"> </span>-ls<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">       </span><span class="c1"># failid, kuhu igaüks saab kirjutada</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span><span class="se">\(</span><span class="w"> </span>-nouser<span class="w"> </span>-o<span class="w"> </span>-nogroup<span class="w"> </span><span class="se">\)</span><span class="w"> </span>-ls<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w">  </span><span class="c1"># failid, mille omanikku pole olemas</span>
+</code></pre></div>
+<p><code>-xdev</code> jätab teised failisüsteemid (nt <code>/proc</code>) vahele. Tavalised <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failid on näiteks <code>passwd</code>, <code>sudo</code>, <code>su</code>, <code>mount</code>, <code>chsh</code>. Kahtlased on <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failid kataloogides <code>/tmp</code>, <code>/home</code>, <code>/var/tmp</code> ja <code>/usr/local/bin</code> ning failid, mida ükski pakett ei paigaldanud (<code>dpkg -S fail</code> või <code>rpm -qf fail</code> ei leia neid).</p>
+<p>Kasulik on algseis salvestada ja hiljem võrrelda:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-perm<span class="w"> </span>-4000<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>&gt;<span class="w"> </span>~/suid-algseis.txt
+<span class="c1"># hiljem:</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/<span class="w"> </span>-xdev<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-perm<span class="w"> </span>-4000<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>diff<span class="w"> </span>~/suid-algseis.txt<span class="w"> </span>-
+</code></pre></div>
 <p>Muud kasulikud tööriistad:</p>
 <table>
 <thead>
@@ -2584,10 +2861,6 @@ sudo<span class="w"> </span>lynis<span class="w"> </span>audit<span class="w"> <
 <td>Juurkomplektide (<em>rootkit</em>) otsimine</td>
 </tr>
 <tr>
-<td><code>aide</code></td>
-<td>Failide terviklikkuse kontroll: märkab, kui süsteemifaile on muudetud</td>
-</tr>
-<tr>
 <td><abbr title="Center for Internet Security - Organisatsioon, mis avaldab süsteemide karastamise juhiseid (CIS Benchmarks)">CIS</abbr> Benchmarks</td>
 <td>Rahvusvaheliselt tunnustatud karastamise juhendid iga distro jaoks</td>
 </tr>
@@ -2596,6 +2869,62 @@ sudo<span class="w"> </span>lynis<span class="w"> </span>audit<span class="w"> <
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
 <p><strong>Ainult oma süsteemid!</strong> Pordiskannimine ja turvatestimine võõraste süsteemide vastu ilma loata on ebaseaduslik. Kooli laboris tee neid ainult oma virtuaalmasinate vastu või õpetaja loal.</p>
+</div>
+<h2 id="135-pakettide-ja-failide-terviklus">13.5 Pakettide ja failide terviklus<a class="headerlink" href="#135-pakettide-ja-failide-terviklus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Paketihaldur teab iga paigaldatud faili kontrollsummat: <code>dpkg --verify</code> (Debian, Ubuntu) ja <code>rpm -Va</code> (AlmaLinux) näitavad muudetud faile. <strong><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr></strong> salvestab kogu süsteemi failide algseisu andmebaasi ja <code>aide --check</code> näitab hiljem iga lisatud, kustutatud ja muudetud faili.</p>
+</div>
+<p>Ründaja, kes on süsteemi sisse pääsenud, jätab sageli endale tagaukse: muudab mõnda programmi, lisab <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-faili või ajastatud töö. Seda aitab märgata <strong>terviklusekontroll</strong> (<em>file integrity monitoring</em>): võrreldakse failide praegust seisu varem salvestatud usaldusväärse seisuga.</p>
+<h3 id="paketihalduri-kontroll">Paketihalduri kontroll<a class="headerlink" href="#paketihalduri-kontroll" title="Permanent link">&para;</a></h3>
+<p>Iga paketi kohta on teada selle failide kontrollsummad. Nende vastu saab paigaldatud faile kontrollida ilma lisatarkvarata:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dpkg<span class="w"> </span>--verify<span class="w">                    </span><span class="c1"># Debian, Ubuntu: kõik paketid (või: sudo dpkg --verify openssh-server)</span>
+sudo<span class="w"> </span>rpm<span class="w"> </span>-Va<span class="w">                          </span><span class="c1"># AlmaLinux: kõik paketid (või: sudo rpm -V openssh-server)</span>
+</code></pre></div>
+<p>Väljund näitab ainult erinevusi:</p>
+<div class="language-text highlight"><pre><span></span><code>??5??????   /usr/bin/ssh               (dpkg: sisu muutunud)
+??5?????? c /etc/ssh/sshd_config       (c = seadistusfail, muutmine on tavaline)
+S.5....T.  c /etc/ssh/sshd_config       (rpm: suurus, sisu ja aeg muutunud)
+</code></pre></div>
+<p>Täht <code>5</code> tähendab, et faili kontrollsumma erineb paketis olevast. Muudetud <strong>seadistusfail</strong> (<code>c</code>) on tavaline - sina ise muutsid seda. Muudetud <strong>programm</strong> kataloogis <code>/usr/bin</code> või <code>/usr/sbin</code> on aga tõsine hoiatus.</p>
+<div class="admonition warning">
+<p class="admonition-title">Hoiatus</p>
+<p>Ründaja, kellel on juurkasutaja õigused, võib muuta ka paketihalduri andmebaasi. Paketikontroll leiab hooletu ründaja ja kogemata muudetud failid, kuid ei asenda välist terviklusekontrolli ega logide saatmist teise serverisse.</p>
+</div>
+<h3 id="aide-kogu-süsteemi-algseis"><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>: kogu süsteemi algseis<a class="headerlink" href="#aide-kogu-süsteemi-algseis" title="Permanent link">&para;</a></h3>
+<p><strong><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr></strong> (<em>Advanced Intrusion Detection Environment</em>) salvestab valitud kataloogide failide omadused (õigused, omanik, suurus, ajad, kontrollsummad) andmebaasi. Hiljem võrdleb see süsteemi andmebaasiga ja näitab kõik lisatud, kustutatud ja muudetud failid - ka need, mida ükski pakett ei paigaldanud.</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># Debian, Ubuntu</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>aide
+sudo<span class="w"> </span>aideinit<span class="w">                                          </span><span class="c1"># loo andmebaas (võtab mõni minut)</span>
+sudo<span class="w"> </span>cp<span class="w"> </span>-p<span class="w"> </span>/var/lib/aide/aide.db.new<span class="w"> </span>/var/lib/aide/aide.db
+sudo<span class="w"> </span>aide<span class="w"> </span>-c<span class="w"> </span>/etc/aide/aide.conf<span class="w"> </span>--check<span class="w">               </span><span class="c1"># võrdle</span>
+
+<span class="c1"># AlmaLinux</span>
+sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>aide
+sudo<span class="w"> </span>aide<span class="w"> </span>--init
+sudo<span class="w"> </span>mv<span class="w"> </span>/var/lib/aide/aide.db.new.gz<span class="w"> </span>/var/lib/aide/aide.db.gz
+sudo<span class="w"> </span>aide<span class="w"> </span>--check
+</code></pre></div>
+<p>Kui muudatused on oodatud (nt pärast uuendust), loo uus algseis: <code>aide --update</code> kirjutab uue andmebaasi, mille nimetad samamoodi ümber. Debianis ja Ubuntus käivitab pakett kontrolli ka iga päev ise ja saadab tulemuse juurkasutaja e-postile.</p>
+<p>Väljavõte kontrolli tulemusest (lühendatud):</p>
+<div class="language-text highlight"><pre><span></span><code>AIDE found differences between database and filesystem!!
+
+Summary:
+  Total number of entries:      152384
+  Added entries:                2
+  Removed entries:              0
+  Changed entries:              1
+
+Added entries:
+f++++++++++++++++: /usr/local/bin/.abi
+f++++++++++++++++: /etc/cron.d/uuendus
+
+Changed entries:
+f   ...    .C... : /etc/passwd
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">Oluline</p>
+<p>Algseis on usaldusväärne ainult siis, kui see on tehtud <strong>puhtast</strong> süsteemist (kohe pärast paigaldust ja seadistamist). Ründaja, kes pääseb ligi andmebaasile, võib selle üle kirjutada - seepärast hoitakse andmebaasi koopiat ka teises kohas (nt varuserveris või kirjutuskaitstud andmekandjal).</p>
 </div>
 <h2 id="136-kontrollsummad-ja-gnupg">13.6 Kontrollsummad ja GnuPG<a class="headerlink" href="#136-kontrollsummad-ja-gnupg" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -2624,6 +2953,69 @@ gpg<span class="w"> </span>--detach-sign<span class="w"> </span>SHA256SUMS<span 
 gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span class="w"> </span>SHA256SUMS<span class="w">               </span><span class="c1"># kontrolli allkirja: "Good signature from ..."</span>
 </code></pre></div>
 <p>Debiani ISO kontroll näeb välja nii: impordi Debiani allkirjavõti (sõrmejälg on lehel debian.org/CD/verify), kontrolli <code>gpg --verify SHA256SUMS.sign SHA256SUMS</code> ja seejärel <code>sha256sum -c</code>. Võtme ehtsuse kontrollimiseks võrdle alati <strong>sõrmejälge</strong> (<code>gpg --fingerprint</code>) usaldusväärsest allikast saadud väärtusega.</p>
+<h2 id="137-turvaintsidendi-käsitlemine">13.7 Turvaintsidendi käsitlemine<a class="headerlink" href="#137-turvaintsidendi-käsitlemine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kui kahtlustad sissetungi, tegutse plaani järgi: <strong>avasta ja hinda → piira kahju → kogu tõendid → eemalda ja taasta → õpi</strong>. Ära kustuta jälgi enne, kui oled need kirja pannud, ja teavita õigeid inimesi. Ülevõetud serverit ei „puhastata“, vaid see paigaldatakse uuesti ja andmed taastatakse varukoopiast.</p>
+</div>
+<p><strong>Turvaintsident</strong> on sündmus, mis ohustab süsteemi või andmete konfidentsiaalsust, terviklust või käideldavust: sissetung, andmeleke, lunavara, ülevõetud kasutajakonto või teenuse tahtlik ülekoormamine. Paanikas tehtud otsused teevad sageli rohkem kahju kui ründaja, seepärast lepitakse tegutsemise kord kokku <strong>enne</strong> intsidenti.</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart LR
+    A["1. Avasta ja hinda&lt;br&gt;kas see on intsident?"] --&gt; B["2. Piira kahju&lt;br&gt;eralda võrgust, sulge konto"]
+    B --&gt; C["3. Kogu tõendid&lt;br&gt;logid, failid, ajajoon"]
+    C --&gt; D["4. Eemalda ja taasta&lt;br&gt;uus paigaldus, varukoopia"]
+    D --&gt; E["5. Õpi&lt;br&gt;mis juhtus, mida muuta"]
+    E -.-&gt; A</code></pre>
+<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Intsidendi käsitlemise viis etappi ringina: avastamine ja hindamine, kahju piiramine, tõendite kogumine, eemaldamine ja taastamine ning õppetunnid, mis parandavad järgmist avastamist.</p>
+<h3 id="märgid-mis-viitavad-sissetungile">Märgid, mis viitavad sissetungile<a class="headerlink" href="#märgid-mis-viitavad-sissetungile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>tundmatu kasutaja failis <code>/etc/passwd</code> või grupis <code>sudo</code>/<code>wheel</code>;</li>
+<li>uued <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failid, ajastatud tööd (<code>/etc/cron.d/</code>, kasutajate <code>crontab -l</code>, systemd taimerid), SSH-võtmed failis <code>~/.ssh/authorized_keys</code>;</li>
+<li><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr> või <code>dpkg --verify</code> / <code>rpm -Va</code> näitab muudetud programme;</li>
+<li>tundmatu protsess, mis kasutab palju protsessoriaega (sageli krüptorahakaevandaja), või tundmatu ühendus (<code>ss -tunp</code>);</li>
+<li>sisselogimised ebatavalisel ajal või tundmatult aadressilt (<code>last</code>, logid moodulist <a href="../moodul-14-logid/">14</a>);</li>
+<li>logides on auk või logifailid on tühjendatud.</li>
+</ul>
+<h3 id="esimesed-sammud">Esimesed sammud<a class="headerlink" href="#esimesed-sammud" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tee</th>
+<th>Ära tee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pane kohe kirja kellaaeg ja kõik, mida näed ja teed</td>
+<td>Ära lülita masinat kohe välja - mälus olev info (protsessid, ühendused) kaob</td>
+</tr>
+<tr>
+<td>Piira kahju: eralda masin võrgust (tulemüür, virtuaalmasina võrgukaart lahti) või lukusta ülevõetud konto</td>
+<td>Ära kustuta kahtlasi faile ega logisid enne, kui oled neist koopia teinud</td>
+</tr>
+<tr>
+<td>Kogu tõendid teise masinasse: protsessid (<code>ps auxf</code>), ühendused (<code>ss -tunp</code>), sisselogimised (<code>last</code>), logid, kahtlased failid; virtuaalmasinast tee hetktõmmis</td>
+<td>Ära usalda ülevõetud masina tööriistu täielikult - ründaja võib olla neid muutnud</td>
+</tr>
+<tr>
+<td>Teavita juhti ja vastutajat vastavalt kokkulepitud korrale</td>
+<td>Ära hakka ründajaga „suhtlema“ ega vastu ründama</td>
+</tr>
+<tr>
+<td>Paigalda süsteem uuesti, taasta andmed varukoopiast, vaheta kõik paroolid ja võtmed</td>
+<td>Ära jäta ülevõetud süsteemi lihtsalt „puhastatuna“ tööle</td>
+</tr>
+</tbody>
+</table>
+<p>Hetktõmmis virtuaalmasinast (moodul <a href="../moodul-31-virtualiseerimine/">31</a>) ja logid teises serveris (moodul <a href="../moodul-14-logid/">14</a>) on hindamatud: nende põhjal saab hiljem rahulikult uurida, mis juhtus.</p>
+<h3 id="kellele-teatada">Kellele teatada<a class="headerlink" href="#kellele-teatada" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Oma organisatsioonis:</strong> juht, IT-juht või infoturbe eest vastutaja. Koolis õpetaja või IT-juht.</li>
+<li><strong>CERT-EE</strong> (Riigi Infosüsteemi Ameti juures) nõustab ja koordineerib Eestis küberintsidentide lahendamist. Küberturvalisuse seaduse järgi peavad avaliku sektori asutused ja elutähtsate teenuste osutajad olulistest intsidentidest teavitama.</li>
+<li><strong>Andmekaitse Inspektsioon</strong>, kui lekkisid isikuandmed: isikuandmete kaitse üldmäärus (GDPR) nõuab teavitamist 72 tunni jooksul rikkumisest teada saamisest.</li>
+<li>Politsei, kui on toime pandud kuritegu (nt väljapressimine).</li>
+</ul>
+<h3 id="õppetunnid">Õppetunnid<a class="headerlink" href="#õppetunnid" title="Permanent link">&para;</a></h3>
+<p>Pärast intsidenti kirjutatakse lühike <strong>intsidendiaruanne</strong>: ajajoon (mis juhtus ja millal), kuidas ründaja sisse pääses, mida tehti, mis mõju oli ja mida muudetakse, et sama ei korduks. Eesmärk ei ole süüdlase otsimine, vaid kaitse parandamine. Eesti asutuste turvameetmete aluseks on <strong>E-ITS</strong> (Eesti infoturbestandard), mis kirjeldab ka intsidentide käsitlemise korda.</p>
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>
@@ -2643,22 +3035,34 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <td><code>dnf-automatic</code></td>
 </tr>
 <tr>
-<td>Autentimislogi</td>
-<td>journal</td>
-<td><code>/var/log/auth.log</code></td>
-<td><code>/var/log/secure</code></td>
-</tr>
-<tr>
-<td>Üldine logi</td>
-<td>journal</td>
-<td><code>/var/log/syslog</code></td>
-<td><code>/var/log/messages</code></td>
+<td>Taaskäivituse vajadus</td>
+<td><code>needrestart</code> (paigalda)</td>
+<td><code>/var/run/reboot-required</code>, <code>needrestart</code></td>
+<td><code>dnf needs-restarting -r</code></td>
 </tr>
 <tr>
 <td>fail2ban</td>
 <td>Põhihoidla, <code>backend = systemd</code></td>
 <td>Põhihoidla</td>
 <td><abbr title="Extra Packages for Enterprise Linux - RHEL-i perekonna lisapakettide hoidla">EPEL</abbr></td>
+</tr>
+<tr>
+<td>Lynis</td>
+<td>Põhihoidla</td>
+<td>Põhihoidla</td>
+<td><abbr title="Extra Packages for Enterprise Linux - RHEL-i perekonna lisapakettide hoidla">EPEL</abbr></td>
+</tr>
+<tr>
+<td>Pakettide kontroll</td>
+<td><code>dpkg --verify</code></td>
+<td><code>dpkg --verify</code></td>
+<td><code>rpm -Va</code></td>
+</tr>
+<tr>
+<td><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr></td>
+<td><code>aideinit</code>, andmebaas <code>aide.db</code></td>
+<td>sama</td>
+<td><code>aide --init</code>, andmebaas <code>aide.db.gz</code></td>
 </tr>
 <tr>
 <td>Turvateated</td>
@@ -2686,14 +3090,14 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <td><code>freebsd-update cron</code> (laadib alla ja teatab), paketid <code>pkg audit -F</code></td>
 </tr>
 <tr>
-<td>Logid</td>
-<td>journald, rsyslog, logrotate</td>
-<td>syslogd, <code>newsyslog</code></td>
-</tr>
-<tr>
 <td>Igapäevane turvaaruanne</td>
 <td>(eraldi seadistada)</td>
 <td><code>periodic</code> saadab juurkasutajale aruande (<abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failid, sisselogimised, tulemüür)</td>
+</tr>
+<tr>
+<td>Pakettide kontroll</td>
+<td><code>dpkg --verify</code>, <code>rpm -Va</code></td>
+<td><code>pkg check -s</code> (kontrollsummad), baassüsteem <code>freebsd-update IDS</code></td>
 </tr>
 <tr>
 <td>Kohustuslik juurdepääsukontroll</td>
@@ -2703,17 +3107,12 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <tr>
 <td>Isoleerimine</td>
 <td>konteinerid, nimeruumid</td>
-<td>jailid (moodul <a href="../moodul-16-konteinerid/">16</a> ja <a href="../moodul-32-freebsd/">32</a>)</td>
+<td>jailid (moodul <a href="../moodul-17-konteinerid/">17</a> ja <a href="../moodul-33-freebsd/">33</a>)</td>
 </tr>
 <tr>
 <td>Kerneli turvatase</td>
 <td>-</td>
 <td><code>securelevel</code> - kõrgemal tasemel ei saa isegi juurkasutaja muuta nt kaitstud faile</td>
-</tr>
-<tr>
-<td>Auditeerimine</td>
-<td>auditd</td>
-<td><code>auditd</code> (BSM-formaat) baassüsteemis</td>
 </tr>
 <tr>
 <td>fail2ban</td>
@@ -2746,16 +3145,8 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <td>Automaatsed turvauuendused</td>
 </tr>
 <tr>
-<td><code>journalctl</code>, <code>last</code>, <code>lastb</code>, <code>logger</code></td>
-<td>Logide lugemine ja kirjutamine</td>
-</tr>
-<tr>
-<td><code>journald.conf.d/</code>, <code>journalctl --vacuum-size</code></td>
-<td>journal'i haldus</td>
-</tr>
-<tr>
-<td><code>/etc/logrotate.d/</code>, <code>logrotate -d</code></td>
-<td>Logide rotatsioon</td>
+<td><code>/var/run/reboot-required</code>, <code>needrestart</code>, <code>dnf needs-restarting -r</code></td>
+<td>Kas uuendus vajab taaskäivitust</td>
 </tr>
 <tr>
 <td><code>/etc/fail2ban/jail.local</code>, <code>fail2ban-client</code></td>
@@ -2766,8 +3157,28 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <td>Turvaaudit</td>
 </tr>
 <tr>
+<td><code>ss -tulpn</code>, <code>nmap</code></td>
+<td>Ründepind seest ja väljast</td>
+</tr>
+<tr>
+<td><code>find / -xdev -perm -4000</code></td>
+<td><abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failide otsimine</td>
+</tr>
+<tr>
+<td><code>dpkg --verify</code>, <code>rpm -Va</code></td>
+<td>Paigaldatud failide kontroll paketihalduri vastu</td>
+</tr>
+<tr>
+<td><code>aideinit</code> / <code>aide --init</code>, <code>aide --check</code></td>
+<td>Süsteemifailide algseis ja võrdlus</td>
+</tr>
+<tr>
 <td><code>sha256sum -c</code>, <code>gpg --verify</code></td>
 <td>Failide terviklus ja allkirjad</td>
+</tr>
+<tr>
+<td>Avasta → piira → kogu tõendid → taasta → õpi</td>
+<td>Turvaintsidendi käsitlemine</td>
 </tr>
 </tbody>
 </table>
@@ -2776,19 +3187,20 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <!-- seosed -->
 <p><strong>Toetub</strong> (vajadusel korda üle):</p>
 <ul>
-<li><a href="../moodul-02-failid-tekst-torud/#25-teksti-töötlemine">2.5 Teksti töötlemine</a> - logide analüüs <code>grep</code>-i, <code>awk</code>-i ja <code>sort | uniq -c</code>-ga</li>
-<li><a href="../moodul-04-pakihaldus/#49-uuenduste-hea-tava">4.9 Uuenduste hea tava</a> - uuenduste hea tava</li>
-<li><a href="../moodul-05-protsessid-teenused/#57-logid-journalctl">5.7 Logid: journalctl</a> - <code>journalctl</code></li>
+<li><a href="../moodul-03-kasutajad-oigused/#310-erilised-õigused">3.10 Erilised õigused</a> - <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr> ja <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr> - turvaauditil otsitavad erilised õigused</li>
+<li><a href="../moodul-04-pakihaldus/#49-uuenduste-hea-tava">4.9 Uuenduste hea tava</a> - uuenduste hea tava, <code>needrestart</code></li>
 <li><a href="../moodul-07-vork-ssh/#77-ssh-serveri-karastamine">7.7 SSH-serveri karastamine</a> - SSH karastamine</li>
 <li><a href="../moodul-07-vork-ssh/#78-tulemüür">7.8 Tulemüür</a> - tulemüür, millega fail2ban blokeerib</li>
+<li><a href="../moodul-09-varundus/#910-taastamine-ja-taastamistest">9.10 Taastamine ja taastamistest</a> - taastamine - intsidendi järel taastatakse andmed varukoopiast</li>
 </ul>
 <p><strong>Kasutatakse edasi:</strong></p>
 <ul>
-<li><a href="../moodul-14-mac-audit/#141-kohustuslik-juurdepääsukontroll">14.1 Kohustuslik juurdepääsukontroll</a> - kohustuslik juurdepääsukontroll ja audit</li>
-<li><a href="../moodul-14-mac-audit/#145-turvasündmuste-haldus-wazuh">14.5 Turvasündmuste haldus: Wazuh</a> - Wazuh: tsentraalne logianalüüs ja reageerimine</li>
-<li><a href="../moodul-23-seire/#231-miks-seirata">23.1 Miks seirata?</a> - seire ja teavitused</li>
-<li><a href="../moodul-26-e-post/#266-rämpspost-dkim-ja-turvalisus">26.6 Rämpspost, <abbr title="DomainKeys Identified Mail - Väljuva e-kirja krüptograafiline allkiri, mida saaja kontrollib DNS-ist">DKIM</abbr> ja turvalisus</a> (valikmoodul) - e-posti serveri kaitse (fail2ban, rämpspost)</li>
-<li><a href="../moodul-33-sertifikaadikeskus/#338-turvalisus-varundus-ja-rikked">33.8 Turvalisus, varundus ja rikked</a> (valikmoodul) - CA turvalisus</li>
+<li><a href="../moodul-14-logid/#146-tsentraalne-logimine-rsyslogiga">14.6 Tsentraalne logimine rsyslogiga</a> - logid teise serverisse - ründaja ei saa jälgi kustutada</li>
+<li><a href="../moodul-15-mac-audit/#151-kohustuslik-juurdepääsukontroll">15.1 Kohustuslik juurdepääsukontroll</a> - kohustuslik juurdepääsukontroll ja audit</li>
+<li><a href="../moodul-15-mac-audit/#155-turvasündmuste-haldus-wazuh">15.5 Turvasündmuste haldus: Wazuh</a> - Wazuh: tsentraalne turvaseire ja reageerimine</li>
+<li><a href="../moodul-24-seire/#241-miks-seirata">24.1 Miks seirata?</a> - seire ja teavitused</li>
+<li><a href="../moodul-27-e-post/#276-rämpspost-dkim-ja-turvalisus">27.6 Rämpspost, <abbr title="DomainKeys Identified Mail - Väljuva e-kirja krüptograafiline allkiri, mida saaja kontrollib DNS-ist">DKIM</abbr> ja turvalisus</a> (valikmoodul) - e-posti serveri kaitse (fail2ban, rämpspost)</li>
+<li><a href="../moodul-34-sertifikaadikeskus/#348-turvalisus-varundus-ja-rikked">34.8 Turvalisus, varundus ja rikked</a> (valikmoodul) - CA turvalisus</li>
 </ul>
 <!-- /seosed -->
 
@@ -2797,10 +3209,12 @@ gpg<span class="w"> </span>--verify<span class="w"> </span>SHA256SUMS.sig<span c
 <li>Ubuntu Server dokumentatsioon - Security (documentation.ubuntu.com)</li>
 <li><abbr title="Center for Internet Security - Organisatsioon, mis avaldab süsteemide karastamise juhiseid (CIS Benchmarks)">CIS</abbr> Benchmarks (cisecurity.org) - karastamise juhendid</li>
 <li>Debian Securing Manual (debian.org/doc)</li>
-<li><code>man journald.conf</code>, <code>man logrotate</code>, <code>man jail.conf</code></li>
+<li>Red Hati dokumentatsioon - <em>Checking integrity with <abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr></em></li>
+<li>RIA ja CERT-EE (ria.ee) - küberintsidendist teatamine; E-ITS (eits.ria.ee)</li>
+<li><code>man jail.conf</code>, <code>man aide</code>, <code>man dpkg</code> (osa <code>--verify</code>)</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M13%20Teooria%3A%20Turvalisus%20ja%20logid&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-13-turvalisus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M13%20Teooria%3A%20Turvalisus&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-13-turvalisus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

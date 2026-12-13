@@ -1,4 +1,4 @@
-# Laboritöö 21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon - aruanne
+# Laboritöö 21. DHCP-server - aruanne
 
 | | |
 |---|---|
@@ -14,104 +14,83 @@ käsu väljund siia
 
 ## K1 (punkt 1.2)
 
-*Kas tavakasutaja sai faili luua? Mis juhtus juurkasutajana (`sudo touch`)? Miks? (Vihje: `root_squash`.)*
+*Kas nägid kliendi päringuid (DISCOVER)? Kas keegi vastas neile? Miks on see kontroll enne oma DHCP-serveri käivitamist oluline?*
 
 **Vastus:**
 
 
 ## K2 (punkt 1.3)
 
-*Mis numbriline omanik (UID) on kliendis loodud failidel serveris? Kas see vastab serveris samale kasutajale? Miks võib see olla probleem?*
+*Mitu rida on näidisseadistuses? Miks on parem kirjutada oma lühike seadistus kui muuta pikka näidisfaili?*
 
 **Vastus:**
 
 
 ## K3 (punkt 1.5)
 
-*Milline NFS-i versioon ja millised haakimisvalikud (`vers`, `hard`/`soft`, `proto`) on kasutusel? Mida tähendab `hard` ja mis juhtub `ls /mnt/nfs`-iga, kui server on maas? Milleks on fstab-reas `_netdev` ja `nofail`?*
+*Mida näitas kontroll vea korral? Miks on JSON-i puhul nii lihtne viga teha?*
 
 **Vastus:**
 
 
-## K4 (punkt 2.2)
+## K4 (punkt 2.1)
 
-*Mida näitas `ls /mnt/kool` enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?*
-
-**Vastus:**
-
-
-## K5 (punkt 3.3)
-
-*Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised `smb.conf` valikud seda mõjutasid?*
+*Leia logist DHCP-sõnumite vahetus (DISCOVER, OFFER, REQUEST, ACK - Kea logis `DHCP4_PACKET_RECEIVED`, `DHCP4_LEASE_ALLOC` vms). Millise aadressi, vaikelüüsi ja DNS-serveri klient sai?*
 
 **Vastus:**
 
 
-## K6 (punkt 3.4)
+## K5 (punkt 2.3)
 
-*Kellele kuulub fail kliendis ja kellele serveris? Miks need võivad erineda (`uid=` valik, Samba kasutaja)? Miks hoitakse parooli eraldi failis õigustega `600`, mitte fstab-is? Mis eelis on Linuxi kliendil SMB-l NFS-i ees ja mis puudus?*
-
-**Vastus:**
-
-
-## K7 (punkt 4.3)
-
-*Millised olid Aini loodud faili grupp ja ACL? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi ACL-ita, kui Aini `umask` on `022`?*
+*Kas nägid leviedastusi (`255.255.255.255`)? Millised DHCP-valikud olid serveri vastuses (ruuter, DNS, domeen, rendiaeg)?*
 
 **Vastus:**
 
 
-## K8 (punkt 5.3)
+## K6 (punkt 2.4)
 
-*Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail `/var/log/cups/page_log` (või `access_log`)? Miks on see haldurile kasulik?*
-
-**Vastus:**
-
-
-## K9 (punkt 5.4)
-
-*Mida näitas `lpstat -o` peatatud järjekorra ajal? Mis sai tühistamata tööst pärast `cupsenable`-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.*
+*Millise aadressi sai `alma`? Mis juhtuks teenustega, mida teised masinad kasutavad `alma` vana aadressi kaudu? Miks on serveritel staatiline aadress?*
 
 **Vastus:**
 
 
-## K10 (punkt 6.3)
+## K7 (punkt 3.1)
 
-*Miks varundatakse andmebaas `mariadb-dump`-iga, mitte kataloogi `/var/lib/mysql` kopeerides? Miks varundatakse ka `/root/ca`?*
-
-**Vastus:**
-
-
-## K11 (punkt 6.5)
-
-*Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?*
+*Kas klient sai reserveeritud aadressi kohe? Kui ei, miks (vihje: olemasolev rent)? Kuidas probleemi lahendasid?*
 
 **Vastus:**
 
 
-## K12 (punkt 6.5)
+## K8 (punkt 3.2)
 
-*Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? (Vihje: restic toetab SFTP-hoidlat - Ubuntu masin võiks olla varuserver.)*
-
-**Vastus:**
-
-
-## K13 (punkt 7.1)
-
-*Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?*
+*Kui tihti klient nüüd renti uuendab? Millal on lühike rendiaeg kasulik ja mis on selle hind?*
 
 **Vastus:**
 
 
-## K14 (punkt 7.1)
+## K9 (punkt 4.1)
 
-*Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?*
+*Mis juhtus kliendi aadressiga, kui DHCP-server ei vastanud? Miks ei kaota klient aadressi kohe?*
 
 **Vastus:**
 
 
-## K15 (punkt 7.1)
+## K10 (punkt 4.2)
 
-*Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus valikmoodulisse 25.)*
+*Mida näitas `systemctl status` ja mida logi? Kuidas leidsid vea põhjuse? Paranda seadistus.*
+
+**Vastus:**
+
+
+## K11 (punkt 4.3)
+
+*Mis juhtuks, kui pinginaaber ühendaks oma DHCP-serveri sinuga samasse võrku? Kuidas saaksid `tcpdump`-iga kindlaks teha, milline server kliendile vastas?*
+
+**Vastus:**
+
+
+## K12 (punkt 5.2)
+
+*Lisa aruandesse oma võrguplaan: staatilised aadressid, DHCP vahemik, reserveeringud, DHCP-serveri aadress ja jagatavad valikud (vaikelüüs, DNS, domeen, NTP). Kas staatilised aadressid ja DHCP vahemik kattuvad?*
 
 **Vastus:**

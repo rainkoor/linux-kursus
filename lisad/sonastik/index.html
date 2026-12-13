@@ -366,7 +366,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -645,7 +645,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1092,6 +1092,11 @@
 <td>Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)</td>
 </tr>
 <tr>
+<td><abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr></td>
+<td>Advanced Intrusion Detection Environment</td>
+<td>Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi</td>
+</tr>
+<tr>
 <td>ajastaja</td>
 <td>scheduler</td>
 <td>Programm, mis käivitab töid kindlal ajal (cron)</td>
@@ -1320,6 +1325,11 @@
 <td>chroot</td>
 <td>chroot</td>
 <td>Protsessi juurkataloogi vahetamine; kasutatakse süsteemi parandamiseks taastemeedialt ja <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>-kasutajate piiramiseks, konteinerite eelkäija</td>
+</tr>
+<tr>
+<td>CIA kolmik</td>
+<td>CIA triad</td>
+<td>Infoturbe kolm kaitstavat omadust: konfidentsiaalsus, terviklus ja käideldavus</td>
 </tr>
 <tr>
 <td><abbr title="Common Internet File System - SMB vanem nimetus; Linuxis haakimise tüüp cifs">CIFS</abbr></td>
@@ -1609,7 +1619,7 @@
 <tr>
 <td>failide tervikluse seire</td>
 <td>file integrity monitoring (FIM)</td>
-<td>Oluliste failide muutumise jälgimine kontrollsummade abil (AIDE, Wazuh)</td>
+<td>Oluliste failide muutumise jälgimine kontrollsummade abil (<abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>, Wazuh)</td>
 </tr>
 <tr>
 <td>failisüsteem</td>
@@ -1977,6 +1987,16 @@
 <td><abbr title="Virtual Private Network - Krüpteeritud tunnel võrkude või seadmete vahel">VPN</abbr>, millega üksik kasutaja ühendub asutuse võrku</td>
 </tr>
 <tr>
+<td>konfidentsiaalsus</td>
+<td>confidentiality</td>
+<td>Andmeid näevad ainult need, kellel on selleks õigus</td>
+</tr>
+<tr>
+<td>käideldavus</td>
+<td>availability</td>
+<td>Teenus ja andmed on kättesaadavad, kui neid vaja on</td>
+</tr>
+<tr>
 <td>k3s</td>
 <td>k3s</td>
 <td>Kerge sertifitseeritud Kubernetese distributsioon ühe binaarfailina</td>
@@ -2257,6 +2277,11 @@
 <td>Võimalused, mis teevad süsteemi kasutatavaks erivajadusega inimestele (ekraanilugeja, luup, kleepuvad klahvid)</td>
 </tr>
 <tr>
+<td>ligipääsuvõti (<abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>)</td>
+<td>access key</td>
+<td><abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-teenuse võtmepaar (Access Key ID ja Secret Access Key), millele antakse õigused ämbritele</td>
+</tr>
+<tr>
 <td>liides</td>
 <td>interface</td>
 <td>Võrguühenduse lõpp-punkt (nt <code>ens18</code>)</td>
@@ -2305,6 +2330,16 @@
 <td>logide rotatsioon</td>
 <td>log rotation</td>
 <td>Logifailide regulaarne ümbernimetamine, pakkimine ja kustutamine</td>
+</tr>
+<tr>
+<td>logiplatvorm</td>
+<td>log management platform</td>
+<td>Logide kogumise, otsingu ja analüüsi süsteem veebiliidesega (Grafana Loki, Graylog, OpenSearch)</td>
+</tr>
+<tr>
+<td>logiserver</td>
+<td>log server, central log host</td>
+<td>Server, mis võtab vastu ja säilitab teiste masinate logid (nt rsyslog, <code>imtcp</code>)</td>
 </tr>
 <tr>
 <td>logrotate</td>
@@ -2567,9 +2602,19 @@
 <td>Kellaaja sünkroniseerimise protokoll (port 123/udp)</td>
 </tr>
 <tr>
+<td>objektisalvestus</td>
+<td>object storage</td>
+<td>Andmete hoidmine ämbrites objektidena, kasutatakse HTTP kaudu (<abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-protokoll)</td>
+</tr>
+<tr>
 <td>objektiklass</td>
 <td>object class</td>
 <td><abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>-kirje tüüp, mis määrab kohustuslikud ja lubatud atribuudid</td>
+</tr>
+<tr>
+<td>ohumudel</td>
+<td>threat model</td>
+<td>Ülevaade, mille ja kelle eest süsteemi kaitstakse ning kui tõenäolised ja mõjukad ohud on</td>
 </tr>
 <tr>
 <td>olekuleht</td>
@@ -2927,6 +2972,11 @@
 <td>Podmani viis kirjeldada konteinereid systemd üksustena (<code>.container</code> failid)</td>
 </tr>
 <tr>
+<td>rajatis (syslog)</td>
+<td>facility</td>
+<td>Syslogi teate päritolu liik: <code>auth</code>, <code>cron</code>, <code>kern</code>, <code>mail</code>, <code>local0</code>-<code>local7</code> jne</td>
+</tr>
+<tr>
 <td>rc.conf</td>
 <td>rc.conf</td>
 <td>FreeBSD peamine seadistusfail: hostinimi, võrk ja lubatud teenused</td>
@@ -3070,6 +3120,11 @@
 <td>saaleala</td>
 <td>swap</td>
 <td>Kettaruum, mida kasutatakse mälu laiendusena</td>
+</tr>
+<tr>
+<td><abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr></td>
+<td>Simple Storage Service</td>
+<td>Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)</td>
 </tr>
 <tr>
 <td><abbr title="Subject Alternative Name - Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib">SAN</abbr></td>
@@ -3492,6 +3547,16 @@
 <td>HashiCorpi tööriist infrastruktuuri deklaratiivseks loomiseks koodi järgi (BSL-litsents)</td>
 </tr>
 <tr>
+<td>terviklus</td>
+<td>integrity</td>
+<td>Andmeid ja süsteemi ei muudeta loata ega märkamatult</td>
+</tr>
+<tr>
+<td>terviklusekontroll</td>
+<td>file integrity monitoring</td>
+<td>Failide praeguse seisu võrdlemine varem salvestatud usaldusväärse seisuga (<abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>, <code>dpkg --verify</code>)</td>
+</tr>
+<tr>
 <td>tervisekontroll</td>
 <td>health check</td>
 <td>Taustserveri kättesaadavuse regulaarne kontroll</td>
@@ -3519,7 +3584,7 @@
 <tr>
 <td>toru</td>
 <td>pipe</td>
-<td>Ühe käsu väljundi suunamine teise sisendiks (<code>\|</code>)</td>
+<td>Ühe käsu väljundi suunamine teise sisendiks (<code>|</code>)</td>
 </tr>
 <tr>
 <td><abbr title="Time-based One-Time Password - Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel">TOTP</abbr></td>
@@ -3567,6 +3632,11 @@
 <td>Teenus, mis rakendab süsteemile jõudlusprofiile (<code>tuned-adm</code>)</td>
 </tr>
 <tr>
+<td>turvaintsident</td>
+<td>security incident</td>
+<td>Sündmus, mis ohustab süsteemi või andmete konfidentsiaalsust, terviklust või käideldavust</td>
+</tr>
+<tr>
 <td>turvakontekst</td>
 <td>security context</td>
 <td>SELinuxi märgis failil, protsessil või pordil</td>
@@ -3580,6 +3650,11 @@
 <td>turvauuendus</td>
 <td>security update</td>
 <td>Turvaauku parandav tarkvarauuendus</td>
+</tr>
+<tr>
+<td>tõsidusaste (logis)</td>
+<td>severity, priority</td>
+<td>Logiteate tõsidus <code>emerg</code> (0) kuni <code>debug</code> (7)</td>
 </tr>
 <tr>
 <td>täisvarundus</td>
@@ -3897,6 +3972,11 @@
 <td>Lugemis-, kirjutus- ja käivitusõigus (<code>rwx</code>)</td>
 </tr>
 <tr>
+<td>ämber</td>
+<td>bucket</td>
+<td><abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-objektisalvestuse objektide konteiner (nt <code>varud</code>)</td>
+</tr>
+<tr>
 <td>ühendus (NetworkManager)</td>
 <td>connection</td>
 <td>NetworkManageri salvestatud võrguseadistus, mis on seotud liidesega</td>
@@ -3964,7 +4044,7 @@
 </tbody>
 </table>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20S%C3%B5nastik&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/sonastik/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20S%C3%B5nastik&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/sonastik/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

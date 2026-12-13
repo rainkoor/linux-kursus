@@ -1,4 +1,4 @@
-# Laboritöö 17. Veebiserverid (kooli väikeserver, I osa) - aruanne
+# Laboritöö 17. Konteinerid - aruanne
 
 | | |
 |---|---|
@@ -12,99 +12,71 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 0.2)
+## K1 (punkt 2.1)
 
-*Millised teenused käivitusid pärast paigaldamist automaatselt? Millistel portidel need kuulavad (`sudo ss -tulpn`)?*
-
-**Vastus:**
-
-
-## K2 (punkt 1.4)
-
-*Mida näitas kolmas päring ja miks? (Vihje: kui ükski `server_name` ei sobi, kasutab nginx pordi **vaikeserverit** - kumb plokk see on?)*
+*Milline distro oli konteineri sees ja milline hostis? Mis oli kerneli versioon konteineris ja hostis? Mida see konteinerite kohta näitab?*
 
 **Vastus:**
 
 
-## K3 (punkt 1.5)
+## K2 (punkt 2.2)
 
-*Mida näitas `nginx -t`? Miks on oluline kontrollida süntaksit enne `reload`-i?*
-
-**Vastus:**
-
-
-## K4 (punkt 3.5)
-
-*Mida vastas esimene päring (olekukood ja päis `Location`)? Mis veateate andis teine päring ja miks?*
+*Mitu protsessi nägid konteineris? Kes oli konteineri sees kasutaja? Võrdle hostis: `podman unshare id` ja `id`. Mis on juurkasutajata konteineri eelis?*
 
 **Vastus:**
 
 
-## K5 (punkt 3.6)
+## K3 (punkt 2.5)
 
-*Mida näitas `openssl s_client` väljundis `Verify return code`? Miks ei tohi CA privaatvõtit (`labori-ca.key`) kunagi serverist välja anda?*
+*Mis juhtus muudatusega pärast konteineri uuesti loomist? Miks? Kuidas hoida konteineri andmeid püsivalt?*
+
+**Vastus:**
+
+
+## K4 (punkt 2.6)
+
+*Kas hostis tehtud muudatus oli kohe konteineris nähtav? Mida tegid valikud `ro` ja `Z`? Mis juhtub ilma `Z`-ta (proovi)?*
+
+**Vastus:**
+
+
+## K5 (punkt 3.3)
+
+*Mis on pildi suurus (`podman images`)? Mida näitab `podman history`? Miks on kasulik hoida `Containerfile` Gitis, aga mitte pilti ennast?*
 
 **Vastus:**
 
 
 ## K6 (punkt 4.2)
 
-*Mis vastuse said ja miks? Leia põhjus `sudo ausearch -m AVC -ts recent` abil ja paranda see püsivalt (`semanage fcontext` + `restorecon`, moodul 14).*
+*Miks on Adminerisse sisselogimisel serveri nimi `db`, mitte `localhost`? Kas MariaDB port 3306 on hostis avatud (`ss -tlpn | grep 3306`)? Miks see hea on?*
 
 **Vastus:**
 
 
 ## K7 (punkt 4.3)
 
-*Mis olekukoodi said? Miks ei saa nginx `.htaccess`-faile kasutada ja miks peetakse neid jõudluse mõttes halvemaks?*
+*Kas andmed jäid alles? Miks? Mis juhtuks käsuga `podman-compose down -v`?*
 
 **Vastus:**
 
 
 ## K8 (punkt 5.3)
 
-*Mitu rida oli Caddyfile'is ja mitu rida vajaks sama nginx-is (koos sertifikaadi loomisega)? Kes oli sertifikaadi väljaandja? Mis juhtuks, kui nimi oleks avalik (nt `www.example.ee`) ja server internetis?*
+*Mille poolest erineb teenuse `veeb` haldamine tavalisest systemd teenusest? Kas konteiner käivitus pärast taaskäivitust? Miks ei näe `podman ps` (ilma `sudo`-ta) seda konteinerit?*
 
 **Vastus:**
 
 
-## K9 (punkt 6.2)
+## K9 (6. osa)
 
-*Kuidas päringud serverite vahel jagunesid? Miks oli vaja saata päis `Host:`?*
-
-**Vastus:**
-
-
-## K10 (punkt 6.3)
-
-*Mida näitas statistikaleht? Mitu päringut ebaõnnestus pärast Apache'i peatamist ja kui kiiresti HAProxy rikke avastas (`option httpchk`, `check`)?*
+*Võrdle konteinerit ja virtuaalmasinat: millal kasutaksid kumba? Too näide kooli Proxmoxi laborist.*
 
 **Vastus:**
 
 
-## K11 (punkt 6.4)
+## K10 (6. osa)
 
-*Miks on logis HAProxy aadress, mitte kliendi oma? Kuidas saab taustserver teada kliendi tegeliku IP (vihje: `X-Forwarded-For`, HAProxy `option forwardfor`)?*
-
-**Vastus:**
-
-
-## K12 (punkt 7.2)
-
-*Kes väljastas `www.debian.org` sertifikaadi? Mitu sertifikaati oli ahelas ja mis on vahesertifikaadi roll? Mitu päeva sertifikaat kokku kehtib ja mitu on veel jäänud?*
-
-**Vastus:**
-
-
-## K13 (punkt 7.2)
-
-*Mida näitas crt.sh? Miks ei tasu sisevõrgu masinate nimedele (`proxmox1.lab.kool.ee`) avalikke sertifikaate küsida? Mis oleks lahendus, kui siiski on vaja avalikult usaldatud sertifikaati sisevõrgu serverile?*
-
-**Vastus:**
-
-
-## K14 (8. osa)
-
-*Täida tabel: nginx, Apache, Caddy, HAProxy - milleks kasutasid, seadistusfail, süntaksi kontrolli käsk, logide asukoht. Millise valiksid kooli uuele veebisaidile ja millise mõne konteineris töötava haldusliidese ette?*
+*Mida peaks hoidma Gitis (Containerfile, `compose.yaml`, Quadlet-failid, andmed, pildid, paroolid) ja mida mitte? Põhjenda.*
 
 **Vastus:**

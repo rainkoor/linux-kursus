@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="2" data-selgitus="Nii ei hävita üks rike, õnnetus ega lunavara kõiki koopiaid korraga.">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nii ei hävita üks rike, õnnetus ega lunavara kõiki koopiaid korraga.">
 <p><strong>1.</strong> Mida tähendab varunduse 3-2-1 reegel?</p>
 <ul>
 <li>3 täisvarundust nädalas, 2 juurdekasvu päevas, 1 kuus</li>
@@ -1716,7 +1716,7 @@
 <li>3 kuud säilitust, 2 kontrolli, 1 taastamistest</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Peegel kordab algse olukorra - ka vead. Varukoopia peab võimaldama minna tagasi varasemasse olekusse.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Peegel kordab algse olukorra - ka vead. Varukoopia peab võimaldama minna tagasi varasemasse olekusse.">
 <p><strong>2.</strong> Miks ei ole <code>rsync --delete</code> peegel varukoopia?</p>
 <ul>
 <li>See on liiga aeglane</li>
@@ -1725,13 +1725,76 @@
 <li>See töötab ainult samas masinas</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="3" data-selgitus="Ainult taastamine näitab, kas koopias on õiged andmed ja kas oskad neid kiiresti tagasi saada.">
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="Ainult taastamine näitab, kas koopias on õiged andmed ja kas oskad neid kiiresti tagasi saada.">
 <p><strong>3.</strong> Mis näitab tegelikult, et varundus töötab?</p>
 <ul>
 <li>Varundusskripti väljumiskood 0</li>
 <li>Varukoopia faili suurus</li>
 <li>Taastamistest</li>
 <li>Teade logis „backup complete“</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Taastamise aeg on RTO.">
+<p><strong>4.</strong> Mis on <strong><abbr title="Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada">RPO</abbr></strong>?</p>
+<ul>
+<li>Kui kaua taastamine aega võtab</li>
+<li>Kui palju andmeid võib halvimal juhul kaduda (aeg viimasest varukoopiast)</li>
+<li>Varukoopiate arv</li>
+<li>Varundusserveri nimi</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Juurdekasvust taastamiseks on vaja täisvarundust ja kõiki järgnevaid juurdekasve.">
+<p><strong>5.</strong> Mis vahe on <strong>juurdekasvu-</strong> ja <strong>diferentsiaalvarundusel</strong>?</p>
+<ul>
+<li>Vahet ei ole</li>
+<li>Juurdekasv sisaldab muutusi eelmisest varundusest, diferentsiaal muutusi viimasest täisvarundusest</li>
+<li>Diferentsiaal on alati väiksem</li>
+<li>Juurdekasv sisaldab kõiki faile</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nii võtavad paljud päevased koopiad vähe ruumi (restic, Borg, PBS).">
+<p><strong>6.</strong> Mida tähendab varunduses <strong>deduplitseerimine</strong>?</p>
+<ul>
+<li>Varukoopiate kustutamine</li>
+<li>Sama sisu salvestatakse ainult üks kord</li>
+<li>Varukoopia krüpteerimine</li>
+<li>Varukoopia kahekordistamine</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Siis võrdle (`diff`) ja kopeeri ainult vajalik.">
+<p><strong>7.</strong> Miks taastatakse varukoopia kõigepealt ajutisse kataloogi?</p>
+<ul>
+<li>Nii on kiirem</li>
+<li>Et mitte kirjutada üle praegusi faile, enne kui oled kindel, et taastad õiget versiooni</li>
+<li>Ajutist kataloogi ei varundata</li>
+<li>Nii nõuab <code>tar</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Teenuse seade `OnFailure=` saab ebaõnnestumisel käivitada teavituse.">
+<p><strong>8.</strong> Mida teeb systemd taimeris <code>Persistent=true</code>?</p>
+<ul>
+<li>Hoiab varukoopiat igavesti</li>
+<li>Käivitab töö hiljem, kui masin oli määratud ajal välja lülitatud</li>
+<li>Keelab töö peatamise</li>
+<li>Teeb töö kaks korda</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Näiteks varundusserver tõmbab andmed ise või hoidla on *append-only*.">
+<p><strong>9.</strong> Kuidas kaitsta varukoopiaid lunavara eest?</p>
+<ul>
+<li>Hoida neid samal kettal</li>
+<li>Hoida vähemalt üks koopia muudetamatu või võrgust eraldatuna, nii et varundatav masin seda kustutada ei saa</li>
+<li>Kasutada ainult <code>rsync --delete</code></li>
+<li>Kasutada RAID-i</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Hoidla terviklust kontrollib `restic check`.">
+<p><strong>10.</strong> Mida teeb restic'u <code>forget --prune</code>?</p>
+<ul>
+<li>Kustutab kogu hoidla</li>
+<li>Kustutab säilitusreeglitest välja jäävad hetktõmmised ja vabastab nende ruumi</li>
+<li>Kontrollib hoidla terviklust</li>
+<li>Taastab failid</li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1790,7 +1853,7 @@
 <p><strong>11.</strong> Kuidas kaitsta varukoopiaid lunavara eest?</p>
 <details class="success">
 <summary>Vastus</summary>
-<p>Vähemalt üks koopia peab olema muudetamatu või võrgust eraldatud: varundusserver tõmbab andmed ise (<em>pull</em>), <em>append-only</em> hoidla, S3 <em>Object Lock</em>, lahtiühendatud ketas; varundusserveri paroolid ja võtmed ei tohi olla varundatavas masinas kättesaadavad kustutamiseks.</p>
+<p>Vähemalt üks koopia peab olema muudetamatu või võrgust eraldatud: varundusserver tõmbab andmed ise (<em>pull</em>), <em>append-only</em> hoidla, <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr> <em>Object Lock</em>, lahtiühendatud ketas; varundusserveri paroolid ja võtmed ei tohi olla varundatavas masinas kättesaadavad kustutamiseks.</p>
 </details>
 <p><strong>12.</strong> Mis on taastamistest ja kui tihti seda tehakse?</p>
 <details class="success">
@@ -1833,8 +1896,16 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>restore<span class="w"> </span>&lt;eelviimase<span class="w"> </span>ID&gt;<span class="w"> </span>--target<span class="w"> </span>/tmp/taaste<span class="w"> </span>--include<span class="w"> </span>/etc/nginx
 </code></pre></div>
 </details>
+<p><strong>5.</strong> Taasta varukoopiast <code>/varu/etc-2026-11-03.tar.gz</code> ainult fail <code>etc/ssh/sshd_config</code> ajutisse kataloogi ja võrdle seda praegusega.</p>
+<details class="success">
+<summary>Lahendus</summary>
+<div class="language-bash highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp/taaste
+sudo<span class="w"> </span>tar<span class="w"> </span>-xzpf<span class="w"> </span>/varu/etc-2026-11-03.tar.gz<span class="w"> </span>-C<span class="w"> </span>/tmp/taaste<span class="w"> </span>etc/ssh/sshd_config
+diff<span class="w"> </span>-u<span class="w"> </span>/etc/ssh/sshd_config<span class="w"> </span>/tmp/taaste/etc/ssh/sshd_config
+</code></pre></div>
+</details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M9%20Enesekontroll%3A%20Varundus%20ja%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-09-varundus/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M9%20Enesekontroll%3A%20Varundus%20ja%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-09-varundus/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1967,7 +1967,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2959,7 +2959,7 @@ cat<span class="w"> </span>/etc/network/interfaces<span class="w">            </
 <ol>
 <li>
 <p>Vaata, mis fail seal on ja mida see sisaldab:</p>
-<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/etc/netplan/<span class="w">                  </span><span class="c1"># nt 50-cloud-init.yaml (24.04) või 00-installer-config.yaml (22.04)</span>
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/etc/netplan/<span class="w">                  </span><span class="c1"># nt 50-cloud-init.yaml (25.04) või 00-installer-config.yaml (23.04)</span>
 sudo<span class="w"> </span>cat<span class="w"> </span>/etc/netplan/50-cloud-init.yaml
 </code></pre></div>
 </li>
@@ -3192,12 +3192,12 @@ host<span class="w"> </span>www.debian.org<span class="w">                  </sp
 </thead>
 <tbody>
 <tr>
-<td>22</td>
+<td>23</td>
 <td>TCP</td>
 <td>SSH</td>
 </tr>
 <tr>
-<td>25</td>
+<td>26</td>
 <td>TCP</td>
 <td>SMTP (e-post)</td>
 </tr>
@@ -3756,7 +3756,7 @@ sudo<span class="w"> </span>nft<span class="w"> </span>list<span class="w"> </sp
 <ul>
 <li>logide sündmusi ei saa eri masinate vahel ajaliselt kõrvutada;</li>
 <li><abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>-sertifikaate peetakse kehtetuks („not yet valid“ või „expired“);</li>
-<li>Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul <a href="../moodul-28-samba-ad/">28</a>);</li>
+<li>Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul <a href="../moodul-29-samba-ad/">29</a>);</li>
 <li>ajastatud tööd (cron, systemd taimerid) käivituvad valel ajal;</li>
 <li>failide muutmisajad, varundus ja replikatsioon lähevad sassi.</li>
 </ul>
@@ -3791,7 +3791,7 @@ sudo<span class="w"> </span>timedatectl<span class="w"> </span>set-timezone<span
 <tbody>
 <tr>
 <td><strong>systemd-timesyncd</strong></td>
-<td>Debian, Ubuntu 24.04</td>
+<td>Debian, Ubuntu 25.04</td>
 <td>lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server</td>
 </tr>
 <tr>
@@ -3836,7 +3836,7 @@ local stratum 10            # anna aega ka siis, kui internet on maas
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">10</span>.0.83.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">123</span><span class="w"> </span>proto<span class="w"> </span>udp
 chronyc<span class="w"> </span>clients<span class="w">             </span><span class="c1"># kes on aega küsinud</span>
 </code></pre></div>
-<p>Kliendid saavad ajaserveri aadressi ka <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-st (valik 42, moodul <a href="../moodul-20-dhcp/">20</a>).</p>
+<p>Kliendid saavad ajaserveri aadressi ka <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-st (valik 42, moodul <a href="../moodul-21-dhcp/">21</a>).</p>
 <blockquote>
 <p><strong>Virtuaalmasinad:</strong> Proxmoxi VM-ides tuleb <abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr> klient hoida tööl ka siis, kui kasutatakse <abbr title="Quick Emulator - Riistvara emulaator, mis koos KVM-iga käitab virtuaalmasinaid">QEMU</abbr> agenti. Pärast hetktõmmise taastamist võib kell olla väga vale - chrony parandab selle (<code>makestep</code> seadistusfailis lubab suure hüppe esimestel uuendustel).</p>
 </blockquote>
@@ -3886,7 +3886,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <tr>
 <td>Ajasünkroonimine</td>
 <td><code>systemd-timesyncd</code></td>
-<td><code>systemd-timesyncd</code> (24.04)</td>
+<td><code>systemd-timesyncd</code> (25.04)</td>
 <td><code>chronyd</code></td>
 </tr>
 </tbody>
@@ -3897,7 +3897,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 </div>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
-<p>Võrgu põhimõtted (aadress, mask, lüüs, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul <a href="../moodul-32-freebsd/">32</a>, punktid <a href="../moodul-32-freebsd/#328-võrk">32.8</a> ja 29.10):</p>
+<p>Võrgu põhimõtted (aadress, mask, lüüs, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul <a href="../moodul-33-freebsd/">33</a>, punktid <a href="../moodul-33-freebsd/#338-võrk">33.8</a> ja 30.10):</p>
 <table>
 <thead>
 <tr>
@@ -3954,7 +3954,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 </tr>
 </tbody>
 </table>
-<p>pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib <strong>viimane sobiv reegel</strong>, kui reeglil pole võtmesõna <code>quick</code>. Sama pf on OPNsense'i tulemüüri aluseks (moodul <a href="../moodul-24-opnsense/">24</a>).</p>
+<p>pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib <strong>viimane sobiv reegel</strong>, kui reeglil pole võtmesõna <code>quick</code>. Sama pf on OPNsense'i tulemüüri aluseks (moodul <a href="../moodul-25-opnsense/">25</a>).</p>
 </details>
 <hr />
 <h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
@@ -4020,7 +4020,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 </tr>
 </tbody>
 </table>
-<p><strong>Järgmised sammud:</strong> kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil (kiirtest näitab kohe, mida veel korrata) ja tee siis <a href="labor/">laboritöö</a>. IPv6, sild, <abbr title="Virtual LAN - Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus">VLAN</abbr>, bond ja WireGuard <abbr title="Virtual Private Network - Krüpteeritud tunnel võrkude või seadmete vahel">VPN</abbr> on süvendusosa moodulis <a href="../moodul-15-vorgu-suvendus/">15</a>; lokaat ja klaviatuur moodulis <a href="../moodul-03-kasutajad-oigused/">3</a>.</p>
+<p><strong>Järgmised sammud:</strong> kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil (kiirtest näitab kohe, mida veel korrata) ja tee siis <a href="labor/">laboritöö</a>. IPv6, sild, <abbr title="Virtual LAN - Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus">VLAN</abbr>, bond ja WireGuard <abbr title="Virtual Private Network - Krüpteeritud tunnel võrkude või seadmete vahel">VPN</abbr> on süvendusosa moodulis <a href="../moodul-16-vorgu-suvendus/">16</a>; lokaat ja klaviatuur moodulis <a href="../moodul-03-kasutajad-oigused/">3</a>.</p>
 <h2 id="seosed-teiste-moodulitega">Seosed teiste moodulitega<a class="headerlink" href="#seosed-teiste-moodulitega" title="Permanent link">&para;</a></h2>
 <!-- seosed -->
 <p><strong>Toetub</strong> (vajadusel korda üle):</p>
@@ -4033,11 +4033,11 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <p><strong>Kasutatakse edasi:</strong></p>
 <ul>
 <li><a href="../moodul-09-varundus/#97-rsync-koopia-teise-masinasse">9.7 rsync: koopia teise masinasse</a> - <code>rsync</code> üle SSH varukoopia teise masinasse</li>
-<li><a href="../moodul-13-turvalisus/#134-fail2ban">13.4 fail2ban</a> - fail2ban blokeerib SSH paroolirünnakuid</li>
-<li><a href="../moodul-15-vorgu-suvendus/#151-ipv6">15.1 IPv6</a> - võrgu süvendus: IPv6, sild, <abbr title="Virtual LAN - Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus">VLAN</abbr>, <abbr title="Virtual Private Network - Krüpteeritud tunnel võrkude või seadmete vahel">VPN</abbr></li>
-<li><a href="../moodul-17-veebiserverid/#171-serveriteenuste-ülevaade">17.1 Serveriteenuste ülevaade</a> - serveriteenused kuulavad porte, mida tulemüür lubab</li>
-<li><a href="../moodul-19-dns/#191-nimelahendus-linuxis">19.1 Nimelahendus Linuxis</a> - nimelahendus Linuxis ja oma <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-server</li>
-<li><a href="../moodul-20-dhcp/#204-klient-ja-rendid">20.4 Klient ja rendid</a> - staatilise aadressi asemel <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> klient</li>
+<li><a href="../moodul-13-turvalisus/#133-fail2ban">13.3 fail2ban</a> - fail2ban blokeerib SSH paroolirünnakuid</li>
+<li><a href="../moodul-16-vorgu-suvendus/#161-ipv6">16.1 IPv6</a> - võrgu süvendus: IPv6, sild, <abbr title="Virtual LAN - Loogiline kohtvõrk, mis eraldab liikluse sildiga (802.1Q) samas füüsilises võrgus">VLAN</abbr>, <abbr title="Virtual Private Network - Krüpteeritud tunnel võrkude või seadmete vahel">VPN</abbr></li>
+<li><a href="../moodul-18-veebiserverid/#181-serveriteenuste-ülevaade">18.1 Serveriteenuste ülevaade</a> - serveriteenused kuulavad porte, mida tulemüür lubab</li>
+<li><a href="../moodul-20-dns/#201-nimelahendus-linuxis">20.1 Nimelahendus Linuxis</a> - nimelahendus Linuxis ja oma <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-server</li>
+<li><a href="../moodul-21-dhcp/#214-klient-ja-rendid">21.4 Klient ja rendid</a> - staatilise aadressi asemel <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> klient</li>
 </ul>
 <!-- /seosed -->
 
@@ -4049,7 +4049,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <li>Linux Upskill Challenge - SSH ja tulemüüri päevad</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

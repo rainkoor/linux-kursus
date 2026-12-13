@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1566,7 +1566,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2319,7 +2319,7 @@ sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><s
 <ol>
 <li>Loo SSH tunnel, mis teeb sinu arvutis aadressil <code>http://localhost:8080</code> kättesaadavaks Ubuntu nginx-i, kuigi ufw lubab ainult SSH-d. (Eemalda ajutiselt reegel "Nginx HTTP".)</li>
 <li>Debiani masinas: seadista <code>nftables</code> nii, et sissetulev on lubatud ainult SSH ja ICMP. Kontrolli Ubuntust, et <code>ping</code> töötab, kuid <code>nc -zv debian1 80</code> mitte.</li>
-<li>Paigalda <code>fail2ban</code> (põhjalikumalt moodulis <a href="../../moodul-13-turvalisus/">13</a>, punkt <a href="../../moodul-13-turvalisus/#134-fail2ban">13.4</a>) Ubuntu masinasse ja uuri, kuidas see SSH paroolirünnakuid blokeerib (<code>sudo fail2ban-client status sshd</code>). (Pärast punkti 7 on paroolirünnakud niikuinii võimatud - miks on <code>fail2ban</code> ikkagi kasulik?)</li>
+<li>Paigalda <code>fail2ban</code> (põhjalikumalt moodulis <a href="../../moodul-13-turvalisus/">13</a>, punkt <a href="../../moodul-13-turvalisus/#133-fail2ban">13.3</a>) Ubuntu masinasse ja uuri, kuidas see SSH paroolirünnakuid blokeerib (<code>sudo fail2ban-client status sshd</code>). (Pärast punkti 7 on paroolirünnakud niikuinii võimatud - miks on <code>fail2ban</code> ikkagi kasulik?)</li>
 <li><strong>ProxyJump:</strong> seadista <code>~/.ssh/config</code>-is Debiani masinale ligipääs läbi Ubuntu masina (<code>ProxyJump</code>) ja kontrolli <code>ssh -v</code> väljundist, et ühendus läks läbi hüppeserveri.</li>
 <li><strong><abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr> chroot:</strong> loo Ubuntu masinas grupp <code>sftp-kasutajad</code> ja kasutaja <code>partner</code>, kes saab ainult <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr> kaudu faile laadida kataloogi <code>/srv/sftp/partner/failid</code> (teooria punkt <a href="../#77-ssh-serveri-karastamine">7.7</a>). Kontrolli Debianist: <code>sftp partner@ubuntusrv</code> töötab ja <code>ls /</code> näitab ainult <code>failid</code>, <code>ssh partner@ubuntusrv</code> ei anna käsurida. Muuda siis meelega <code>sudo chmod 775 /srv/sftp/partner</code>, proovi uuesti ühenduda ja leia põhjus logist (<code>journalctl -u ssh</code>).</li>
 <li><strong><abbr title="Time-based One-Time Password - Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel">TOTP</abbr>:</strong> seadista Ubuntu masinas oma kasutajale kaheastmeline autentimine (võti + kood telefonist, teooria punkt <a href="../#77-ssh-serveri-karastamine">7.7</a>). Kontrolli uues aknas, et küsitakse koodi. Mis juhtub, kui Ubuntu kell on 2 minutit vale (<code>sudo timedatectl set-ntp false; sudo date -s '+2 min'</code>)? Taasta lõpuks <code>sudo timedatectl set-ntp true</code>.</li>
@@ -2359,7 +2359,7 @@ sleep<span class="w"> </span><span class="m">10</span><span class="p">;</span><s
 <p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
 </div>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Labor%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Labor%3A%20V%C3%B5rk%20ja%20SSH&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

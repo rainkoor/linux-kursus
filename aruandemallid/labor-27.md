@@ -1,4 +1,4 @@
-# Laboritöö 27. OpenLDAP-kataloog ja Linuxi kliendid - aruanne
+# Laboritöö 27. E-posti server - aruanne
 
 | | |
 |---|---|
@@ -12,113 +12,85 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.3)
+## K1 (punkt 0.2)
 
-*Millised kirjed on kataloogis kohe pärast paigaldust? Millised skeemid on laaditud (`cn=schema,cn=config` alt)?*
-
-**Vastus:**
-
-
-## K2 (punkt 2.2)
-
-*Kirjuta aruandesse ühe kasutaja LDIF (räsi võid lühendada). Miks on igal kasutajal kolm objektiklassi?*
+*Miks peab MX-kirje osutama nimele, millel on A-kirje, mitte IP-aadressile ega CNAME-ile? Mida tähendab SPF-kirjes `-all` ja mida `~all`?*
 
 **Vastus:**
 
 
-## K3 (punkt 2.3)
+## K2 (punkt 1.3)
 
-*Mis veateate said? Kust tuleb nõue, et atribuut on kohustuslik?*
-
-**Vastus:**
-
-
-## K4 (punkt 3.1)
-
-*Kirjuta kõik neli käsku.*
+*Leia logist ühe kirja järjekorra ID ja kirjelda selle järgi kirja teekonda (`smtpd`, `cleanup`, `qmgr`, `local`). Mis oli lõplik `status=`?*
 
 **Vastus:**
 
 
-## K5 (punkt 3.3)
+## K3 (punkt 1.3)
 
-*Kas anonüümne kasutaja nägi räsi? Kas Mari nägi oma räsi? Milline `olcAccess` reegel seda määrab?*
+*Millised päised lisas Postfix kirjale (`Received:`, `Return-Path:`, `Message-Id:`)? Mida näitab `Received:` rida?*
 
 **Vastus:**
 
 
-## K6 (punkt 4.2)
+## K4 (punkt 1.4)
 
-*Miks esimene käsk õnnestus, aga teine ebaõnnestus? (Vihje: sertifikaadi SAN.)*
+*Mis vastuse said? Milline seade selle põhjustas ja miks on see e-posti serveri kõige olulisem turvaseade?*
+
+**Vastus:**
+
+
+## K5 (punkt 2.3)
+
+*Mida vastas server ilma TLS-ita (port 143) ühendusele? Miks on `disable_plaintext_auth = yes` oluline? Kus asuvad kirjad serveris ja mis juhtub failiga `Maildir/new/…` pärast lugemist?*
+
+**Vastus:**
+
+
+## K6 (punkt 3.2)
+
+*Kas võõrasse domeeni saatmine õnnestus nüüd (vaata `mailq` ja logi)? Miks kiri tegelikult kohale ei jõua? Mis vahe on portidel 25 ja 587?*
 
 **Vastus:**
 
 
 ## K7 (punkt 4.3)
 
-*Mida nägid krüpteerimata ühenduse puhul? Miks on TLS LDAP-i puhul kohustuslik?*
+*Mida näitas `opendkim-testkey` ja milliseid välju sisaldab `DKIM-Signature` päis (`d=`, `s=`, `h=`, `b=`)? Mida teeks saaja server, kui keegi muudaks kirja teemat teel?*
 
 **Vastus:**
 
 
-## K8 (punkt 5.2)
+## K8 (punkt 4.3)
 
-*Millise UID-numbri LAM andis? Milliseid atribuute lisas LAM, mida sina käsitsi ei lisanud?*
-
-**Vastus:**
-
-
-## K9 (punkt 6.1)
-
-*Mida näitas `id mari`? Kust see info tuli (vaata `/etc/nsswitch.conf` rida `passwd:`)?*
+*Miks alustatakse DMARC-poliitikaga `p=none` ja mida saadetakse `rua` aadressile? Millal võiks minna üle `p=reject`-ile?*
 
 **Vastus:**
 
 
-## K10 (punkt 6.2)
+## K9 (punkt 5.1)
 
-*Kas kodukataloog loodi automaatselt? Mis on faili `test.txt` numbriline omanik? Miks on see oluline NFS-i puhul (moodul 21)?*
-
-**Vastus:**
-
-
-## K11 (punkt 6.4)
-
-*Kas sisselogimine õnnestus, kui server oli maas? Miks? Milline `sssd.conf` valik seda mõjutab?*
+*Mitme vale katse järel aadress blokeeriti? Miks rünnatakse e-posti servereid paroolide arvamisega eriti palju?*
 
 **Vastus:**
 
 
-## K12 (punkt 6.5)
+## K10 (punkt 5.2)
 
-*Kas `kati` sai `sudo` kasutada? Kas `mari` sai? Miks on parem anda õigused grupi kaudu?*
-
-**Vastus:**
-
-
-## K13 (punkt 6.6)
-
-*Mis juhtus? Mis on teised võimalused konto keelamiseks?*
+*Mida teeb `reject_rbl_client` ja milline on selle risk (vihje: avalikud DNS-resolverid ja Spamhausi kasutustingimused)?*
 
 **Vastus:**
 
 
-## K14 (punkt 7.2)
+## K11 (punkt 6.2)
 
-*Kas `kati` taastus? Miks on vaja eraldi varundada `cn=config` (`-n 0`) ja andmed (`-n 1`)?*
-
-**Vastus:**
-
-
-## K15 (8. osa)
-
-*Joonista skeem: kuidas jõuab `ssh mari@ubuntuklient` sisselogimine LDAP-serverini (SSH → PAM → SSSD → TLS → slapd)?*
+*Kas Jaani kirjad on IMAP-is jälle näha? Miks on DKIM-i privaatvõti varunduses oluline? Miks on Maildiri vorming varundamiseks mugavam kui üks suur postkastifail?*
 
 **Vastus:**
 
 
-## K16 (8. osa)
+## K12 (punkt 6.2)
 
-*Mis juhtuks koolis, kui ainus LDAP-server rikneks? Kuidas seda riski vähendada?*
+*Kool kaalub, kas pidada oma e-posti serverit või kasutada pilveposti. Too kummagi poolt vähemalt kolm argumenti, arvestades selle laboritöö kogemust (töö, turvalisus, kättetoimetavus, andmete asukoht, hind).*
 
 **Vastus:**

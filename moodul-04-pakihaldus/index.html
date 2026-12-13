@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1805,7 +1805,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2997,7 +2997,7 @@ cat<span class="w"> </span>/etc/debian_version
 <p>Lõpuks eemalda pakid, mida enam ei vajata: <code>sudo apt autoremove --purge</code>.</p>
 </details>
 <details class="note">
-<summary>Loe lähemalt: Ubuntu 22.04 → 24.04</summary>
+<summary>Loe lähemalt: Ubuntu 23.04 → 25.04</summary>
 <p>Ubuntul on selleks eraldi tööriist, mis kontrollib eeldusi, muudab hoidlad ja teeb uuenduse:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>full-upgrade
 sudo<span class="w"> </span>do-release-upgrade
@@ -3076,7 +3076,7 @@ sudo<span class="w"> </span>reboot
 </table>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
-<p>FreeBSD-s on tarkvara jagatud kaheks (vt moodul <a href="../moodul-32-freebsd/">32</a>, punkt <a href="../moodul-32-freebsd/#325-tarkvara-ja-uuendused">32.5</a>):</p>
+<p>FreeBSD-s on tarkvara jagatud kaheks (vt moodul <a href="../moodul-33-freebsd/">33</a>, punkt <a href="../moodul-33-freebsd/#335-tarkvara-ja-uuendused">33.5</a>):</p>
 <ul>
 <li><strong>Baassüsteem</strong> (kernel, põhikäsud, <code>/etc</code>) arendatakse ühes projektis ja seda uuendab <code>freebsd-update</code>.</li>
 <li><strong>Lisatarkvara</strong> (nginx, bash, Python) paigaldab pakihaldur <code>pkg</code> ja see läheb kataloogi <code>/usr/local</code>, seadistus <code>/usr/local/etc</code>.</li>
@@ -3216,8 +3216,8 @@ sudo<span class="w"> </span>reboot
 <li><a href="../moodul-11-kernel-systemd/#114-kernelite-haldus-ja-kompileerimine">11.4 Kernelite haldus ja kompileerimine</a> - kernelipaketid ja vanade kernelite eemaldamine</li>
 <li><a href="../moodul-13-turvalisus/#132-automaatsed-turvauuendused">13.2 Automaatsed turvauuendused</a> - turvauuendused automaatselt: <code>unattended-upgrades</code>, <code>dnf-automatic</code></li>
 <li><a href="../moodul-13-turvalisus/#136-kontrollsummad-ja-gnupg">13.6 Kontrollsummad ja GnuPG</a> - pakettide ja hoidlate allkirjade kontroll GnuPG-ga</li>
-<li><a href="../moodul-29-toolaud-wsl/#294-tarkvara-paigaldamine-töölaual">29.4 Tarkvara paigaldamine töölaual</a> (valikmoodul) - töölaual: Flatpak, Snap ja tarkvarakeskused</li>
-<li><a href="../moodul-32-freebsd/#325-tarkvara-ja-uuendused">32.5 Tarkvara ja uuendused</a> (valikmoodul) - FreeBSD <code>pkg</code> ja portid võrdluseks</li>
+<li><a href="../moodul-30-toolaud-wsl/#304-tarkvara-paigaldamine-töölaual">30.4 Tarkvara paigaldamine töölaual</a> (valikmoodul) - töölaual: Flatpak, Snap ja tarkvarakeskused</li>
+<li><a href="../moodul-33-freebsd/#335-tarkvara-ja-uuendused">33.5 Tarkvara ja uuendused</a> (valikmoodul) - FreeBSD <code>pkg</code> ja portid võrdluseks</li>
 </ul>
 <!-- /seosed -->
 
@@ -3228,7 +3228,7 @@ sudo<span class="w"> </span>reboot
 <li>AlmaLinux Wiki (wiki.almalinux.org) ja <abbr title="Extra Packages for Enterprise Linux - RHEL-i perekonna lisapakettide hoidla">EPEL</abbr>-i dokumentatsioon (docs.fedoraproject.org/en-US/epel)</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M4%20Teooria%3A%20Tarkvara%20ja%20pakihaldus&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-04-pakihaldus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M4%20Teooria%3A%20Tarkvara%20ja%20pakihaldus&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-04-pakihaldus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

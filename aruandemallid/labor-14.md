@@ -1,4 +1,4 @@
-# Laboritöö 14. SELinux, AppArmor ja audit - aruanne
+# Laboritöö 14. Tsentraalne logiserver - aruanne
 
 | | |
 |---|---|
@@ -14,146 +14,97 @@ käsu väljund siia
 
 ## K1 (punkt 1.1)
 
-*Mis režiimis SELinux töötab? Mis on poliitika nimi (`Loaded policy name`)?*
+*Millistes masinates on failid `syslog`/`messages` ja `auth.log`/`secure` ning millistes mitte? Miks? Kas journal on kõigis püsiv?*
 
 **Vastus:**
 
 
 ## K2 (punkt 1.2)
 
-*Mis tüüp on failidel `/etc/shadow` ja `/etc/passwd`? Mis tüüp on kataloogil `/srv`? Mis kontekstis töötab `sshd`?*
+*Millised väljad on kirjel? Mis vahe on alakriipsuga (`_PID`) ja alakriipsuta (`SYSLOG_IDENTIFIER`) väljadel? Mida näitas `_UID` filter?*
 
 **Vastus:**
 
 
-## K3 (punkt 2.3)
+## K3 (punkt 2.2)
 
-*Mida server vastas? Failiõigused on `644` - miks ei saa veebiserver faili lugeda?*
-
-**Vastus:**
-
-
-## K4 (punkt 2.4)
-
-*Kirjuta AVC teatest välja: protsess (`comm`), tegevus (`{ ... }`), allika tüüp (`scontext`) ja sihi tüüp (`tcontext`). Mida soovitab `setroubleshoot`?*
+*Kus teade „Pärast reeglit“ lõpuks oli: journal'is, failis `labor.log`, failis `syslog`? Mida tegi rida `& stop`? Mida näitas `rsyslogd -N1`?*
 
 **Vastus:**
 
 
-## K5 (punkt 2.6)
+## K4 (punkt 2.3)
 
-*Mis muutus faili kontekstis? Miks oli `index.html` kontekst algselt just selline (vihje: kus fail loodi)? Mis vahe on `semanage fcontext` ja `chcon` vahel?*
-
-**Vastus:**
-
-
-## K6 (punkt 2.7)
-
-*Millise konteksti sai uus fail ja miks ei olnud seekord `restorecon`-i vaja?*
+*Kas teade sildiga `muu` jõudis faili `labor.log`? Millal on mõistlik valida teated rajatise ja millal programmi nime järgi?*
 
 **Vastus:**
 
 
-## K7 (punkt 3.1)
+## K5 (punkt 3.2)
 
-*Mis juhtus? Leia põhjus käskudega `systemctl status httpd`, `journalctl -u httpd -n 20` ja `ausearch -m AVC -ts recent`.*
-
-**Vastus:**
-
-
-## K8 (punkt 3.2)
-
-*Millised pordid olid algselt `http_port_t` loendis? Miks piirab SELinux ka porte?*
+*Mitu faili jäi lõpuks alles ja millised neist on pakitud? Mida tegid `rotate 3` ja `delaycompress`? Mis juhtuks ilma `postrotate` plokita?*
 
 **Vastus:**
 
 
-## K9 (punkt 4.2)
+## K6 (punkt 4.3)
 
-*Mis vastuse said? Mida näitab `ausearch -m AVC -ts recent`?*
-
-**Vastus:**
-
-
-## K10 (punkt 4.3)
-
-*Mida tähendab võti `-P`? Miks on see tõeväärtus vaikimisi väljas? (Mõtle, mida saaks ründaja teha ülevõetud veebiserveriga, mis tohib igale poole ühenduda.)*
+*Mis kasutaja all ja millisel aadressil rsyslog porti 514 kuulab (`ss -tlnp`)? Miks kasutame eraldi reeglistikku `kaug`, mitte ei kirjuta kaugteateid lihtsalt faili `/var/log/syslog`? Miks ei tohi logiserveri port olla kõigile avatud?*
 
 **Vastus:**
 
 
-## K11 (punkt 5.2)
+## K7 (punkt 5.3)
 
-*Millised programmid muutsid faili `/etc/passwd`? Mis on sündmuste juures välja `auid` väärtus ja miks on see oluline, kuigi käsud käivitati `sudo`-ga?*
-
-**Vastus:**
-
-
-## K12 (punkt 5.3)
-
-*Kus asub auditilogi fail? Miks võib olla hea saata auditilogid teise serverisse?*
+*Millised kataloogid tekkisid kausta `/var/log/kaug`? Mitu programmi faili on iga masina all? Kopeeri aruandesse kõigi kolme kliendi `kaugtest` read koos ajaga.*
 
 **Vastus:**
 
 
-## K13 (punkt 6.1)
+## K8 (punkt 5.4)
 
-*Mitu profiili on laaditud? Mitu on enforce- ja mitu complain-režiimis? Nimeta kolm programmi, millel on profiil.*
-
-**Vastus:**
-
-
-## K14 (punkt 6.4)
-
-*Milliseid faile skript sai lugeda ja milliseid mitte? Kas `sudo` aitas faili `/etc/shadow` lugeda? Miks? Kirjuta üks `DENIED` logirida aruandesse.*
+*Mis nimega failidesse SSH teated kolmes distros jõudsid (`sshd.log` või `sshd-session.log`)? Miks erinevad nimed? Kuidas seda analüüsis arvestada?*
 
 **Vastus:**
 
 
-## K15 (punkt 6.5)
+## K9 (punkt 6.3)
 
-*Mis vahe oli complain- ja enforce-režiimil? Milleks on complain-režiim kasulik?*
-
-**Vastus:**
-
-
-## K16 (7. osa)
-
-*Täida tabel: SELinuxi probleem → tunnus → lahendus.*
+*Kas kõik viis teadet jõudsid lõpuks logiserverisse? Mida näitas kliendi `journalctl -u rsyslog` katkestuse ajal? Mis juhtuks, kui klient taaskäivitataks enne, kui server tagasi tuleb, ja kuidas seda vältida (teooria punkt 14.6)?*
 
 **Vastus:**
 
 
-## K17 (7. osa)
+## K10 (punkt 7.3)
 
-*Võrdle SELinuxit (osad 1–4) ja AppArmorit: mis on nende põhimõtteline erinevus? Kumba oli sinu arvates lihtsam kasutada?*
-
-**Vastus:**
-
-
-## W1
-
-**(Lisaülesanne (valikuline): Wazuh SIEM)* Milliste reeglite (reegli ID ja tase) alla sinu tekitatud sündmused liigitati?*
+*Millistes masinates ründekatsed logiti? Mitu katset tuli igalt aadressilt ja mitu jõudis iga sihtmasinani? Kirjuta üles käsk, mis andis kõige kasulikuma vastuse.*
 
 **Vastus:**
 
 
-## W2
+## K11 (punkt 7.4)
 
-**(Lisaülesanne (valikuline): Wazuh SIEM)* Milliseid haavatavusi (*Vulnerability Detection*) leiti agentidega masinates? Milliseid CIS-i soovitusi (*Configuration Assessment*) Debiani masin ei täitnud?*
-
-**Vastus:**
-
-
-## W3
-
-**(Lisaülesanne (valikuline): Wazuh SIEM)* Võrdle Wazuhi fail2ban-i ja `auditd`-ga, mida kasutasid laboritöödes 13 ja 14: mida pakub tsentraalne süsteem, mida üksikud tööriistad ei paku?*
+*Millal rünnak algas ja lõppes (aeg kahe masina logides)? Kas kellaajad eri masinates klapivad? Kontrolli kõigis neljas masinas `timedatectl` ja kirjuta, kas kell on sünkroonis ja millise teenusega (teooria punkt 14.9).*
 
 **Vastus:**
 
 
-## W4
+## K12 (8. osa)
 
-**(Lisaülesanne (valikuline): Wazuh SIEM)* Kas ründav aadress blokeeriti ja kui kauaks? Mille poolest erineb Wazuhi reageerimine fail2ban-ist (kus otsus tehakse, kus blokeeritakse)?*
+*Kirjuta kooli väikeserveri jaoks logide säilitamise kokkulepe (5-7 rida): milliseid logisid kogutakse, kus neid hoitakse, kui kaua, kes neid näeb ja kuidas need on kaitstud. Arvesta isikuandmete kaitsega (teooria punkt 14.9).*
+
+**Vastus:**
+
+
+## K13 (8. osa)
+
+*Ründaja sai `debian1`-s juurkasutaja õigused ja kustutas seal kõik logid. Mida saad tema tegevuse kohta veel teada ja kust? Mida ei saa teada, kui ta lülitas rsyslogi kohe esimese asjana välja?*
+
+**Vastus:**
+
+
+## K14 (8. osa)
+
+*Võrdle oma rsyslogi logiserverit logiplatvormiga (Loki, Graylog või OpenSearch, teooria punkt 14.8): kaks eelist ja kaks puudust kummalgi.*
 
 **Vastus:**

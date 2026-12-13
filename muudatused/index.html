@@ -364,7 +364,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -643,7 +643,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1167,20 +1167,25 @@
 <li>Iga laboritöö juures on allalaaditav aruande mall (Markdown ja ODT) ning osade kaupa ajakulu hinnang.</li>
 <li>Kopeerimisnupp kopeerib konsoolinäidetest ainult käsud, mitte viipa ega väljundit.</li>
 <li>Sõnastiku lühendid (SSH, LVM, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> jt) näitavad hõljumisel selgitust.</li>
-<li>Enesekontrollis on kiirtest: valikvastustega küsimused, mida kontrollitakse kohe brauseris.</li>
+<li>Enesekontrollid on ühetaolised: igas moodulis kiirtest (5 juhuslikku küsimust 10-st pangast, vastused segatud), 12 küsimust vastustega ja 5 praktilist miniülesannet lahendustega. Liiga peensusi küsivad küsimused on välja võetud.</li>
 <li>Lehti saab printida või salvestada PDF-ina (nupp lehe ülaosas); avatavad plokid avanevad printimisel.</li>
 <li>Kursusest on võrguta versioon (ZIP), mis töötab ka ilma internetita.</li>
 <li>Diagrammidel on tekstiline kirjeldus.</li>
 </ul>
 <p><strong>Sisu</strong></p>
 <ul>
-<li>Ühised <a href="../lisad/harjutusfailid/">harjutusfailid</a> (moodul 2), mida kasutatakse ka moodulites 3, 6, 9 ja 17.</li>
+<li><strong>Endine moodul 13 „Turvalisus ja logid“ on jagatud kaheks mooduliks</strong> ja mõlemat on laiendatud. Kõigi järgnevate moodulite numbrid suurenesid ühe võrra: SELinux on nüüd moodul 15, kooli väikeserveri moodulid 18-22, seire 24 ja valikmoodulid 25-34.</li>
+<li><a href="../moodul-13-turvalisus/">Moodul 13. Turvalisus</a>: lisaks endisele sisule konfidentsiaalsus, terviklus ja käideldavus, ohumudel, taaskäivituse vajaduse kontroll, <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>-failide ja riskantsete õiguste audit, pakettide ja failide terviklus (<code>dpkg --verify</code>, <code>rpm -Va</code>, <abbr title="Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi">AIDE</abbr>) ning turvaintsidendi käsitlemine. Laboritöös uuritakse simuleeritud sissetungi.</li>
+<li><a href="../moodul-14-logid/">Moodul 14. Logid ja tsentraalne logimine</a>: tõsidusastmed ja rajatised, journald süvitsi, rsyslogi reeglid, logrotate, <strong>oma logiserver rsyslogiga</strong>, kuhu saadavad logid Debian, Ubuntu ja AlmaLinux, logide analüüs, logiplatvormid (Grafana Loki ja Alloy, Graylog, OpenSearch), ajasünkroon ja isikuandmete kaitse.</li>
+<li>Mõlemad moodulid on 6 tundi (5 kontakttundi + 1 h iseseisvat tööd). Selleks lühenesid moodulid 16, 17, 18 ja 20 ühe kontakttunni võrra ning süvendusosa lõpuprojekt 16 tunnilt 14 tunnile; õppeaasta maht on endiselt 80 + 24 tundi.</li>
+<li>Moodulis 22 uus punkt 22.8 <strong>Objektisalvestus: <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr></strong> (Garage konteineris, <code>rclone</code>, restic <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-hoidlasse) ja laboritöö 7. osa; moodulis 9 restic <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-hoidlasse. Mooduli 22 järgmised punktid nihkusid ühe võrra (<abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr> 22.9, varundus 22.10, dokumenteerimine 22.11).</li>
+<li>Ühised <a href="../lisad/harjutusfailid/">harjutusfailid</a> (moodul 2), mida kasutatakse ka moodulites 3, 6, 9 ja 18.</li>
 <li><em>Here document</em> (<code>&lt;&lt;'EOF'</code>) on nüüd õpetatud punktis 2.3.</li>
 <li>Iga mooduli lõpus on jaotis <strong>Seosed teiste moodulitega</strong>: millele moodul toetub ja kus seda hiljem kasutatakse.</li>
 <li>Iga mooduli alguses on kast <strong>Päriselust</strong> - üks tegelik tööolukord.</li>
-<li>Uued terminalianimatsioonid ja infograafikad moodulites 1-25 ning interaktiivsed tööriistad (chmod, alamvõrk, cron).</li>
-<li>Uus valikmoodul 33: oma sertifikaadikeskus (step-ca, <abbr title="Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)">ACME</abbr>, CA usaldamine Linuxis ja Windowsis).</li>
-<li>Moodulis 6 aliased ja kestafunktsioonid; moodulis 21 <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> Windowsis ja Samba Linuxis.</li>
+<li>Uued terminalianimatsioonid ja infograafikad moodulites 1-26 ning interaktiivsed tööriistad (chmod, alamvõrk, cron).</li>
+<li>Uus valikmoodul 34: oma sertifikaadikeskus (step-ca, <abbr title="Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)">ACME</abbr>, CA usaldamine Linuxis ja Windowsis).</li>
+<li>Moodulis 6 aliased ja kestafunktsioonid; moodulis 22 <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> Windowsis ja Samba Linuxis.</li>
 <li>Kõigis moodulites kihiline ülesehitus: <strong>Lühidalt</strong> kastid ja peidetud taustaselgitused.</li>
 <li>Tunnijaotus: kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd; põhiosa lõpuprojekt.</li>
 </ul>
@@ -1190,7 +1195,7 @@
 <li>Moodulid jagati kolme ossa: põhiosa (1. aasta), süvendusosa (2. aasta) ja valikmoodulid.</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Muudatuste%20logi&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/muudatused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Muudatuste%20logi&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/muudatused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

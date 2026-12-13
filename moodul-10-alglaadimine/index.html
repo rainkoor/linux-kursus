@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1678,7 +1678,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2560,7 +2560,7 @@ sudo<span class="w"> </span>mount<span class="w"> </span>/dev/sda2<span class="w
 <p><strong>AlmaLinux</strong> kasutab käske <code>grub2-install</code> ja <code>grub2-mkconfig -o /boot/grub2/grub.cfg</code>. <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr>-süsteemis ei käivitata RHEL-i perekonnas <code>grub2-install</code>-i, vaid paigaldatakse alglaadija paketid uuesti: <code>dnf reinstall grub2-efi-x64 shim-x64</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
-<p>Püsivara saab süsteemi käivitada ka <strong>võrgust</strong> (<abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (<abbr title="Free Open-source Ghost - Kettatõmmiste salvestamise ja masspaigalduse lahendus üle võrgu">FOG</abbr>) ja ka võrgust käivitatavad taastetööriistad - vt moodul <a href="../moodul-22-pxe-iscsi/">22</a>.</p>
+<p>Püsivara saab süsteemi käivitada ka <strong>võrgust</strong> (<abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (<abbr title="Free Open-source Ghost - Kettatõmmiste salvestamise ja masspaigalduse lahendus üle võrgu">FOG</abbr>) ja ka võrgust käivitatavad taastetööriistad - vt moodul <a href="../moodul-23-pxe-iscsi/">23</a>.</p>
 </div>
 <!-- PILT: ../pildid/m10-debiani-taastamisreziim.png | Debiani paigaldusmeedia *Rescue mode*: juurfailisüsteemi valik -->
 
@@ -2675,8 +2675,8 @@ sudo<span class="w"> </span>grubby<span class="w"> </span>--info<span class="o">
 <li><a href="../moodul-11-kernel-systemd/#114-kernelite-haldus-ja-kompileerimine">11.4 Kernelite haldus ja kompileerimine</a> - kernelite haldus ja vaikimisi kerneli valik GRUB-is</li>
 <li><a href="../moodul-11-kernel-systemd/#115-systemd-süvitsi">11.5 systemd süvitsi</a> - systemd süvitsi: sõltuvused ja järjekord</li>
 <li><a href="../moodul-12-raid-zfs/#121-raid-ja-mdadm">12.1 RAID ja mdadm</a> - RAID-ilt alglaadimine ja initramfs</li>
-<li><a href="../moodul-22-pxe-iscsi/#221-pxe---alglaadimine-üle-võrgu">22.1 <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> - alglaadimine üle võrgu</a> - <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>: alglaadimine üle võrgu</li>
-<li><a href="../moodul-32-freebsd/#329-zfs-ja-alglaadimiskeskkonnad">32.9 <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> ja alglaadimiskeskkonnad</a> (valikmoodul) - FreeBSD alglaadimiskeskkonnad (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>)</li>
+<li><a href="../moodul-23-pxe-iscsi/#231-pxe---alglaadimine-üle-võrgu">23.1 <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> - alglaadimine üle võrgu</a> - <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>: alglaadimine üle võrgu</li>
+<li><a href="../moodul-33-freebsd/#339-zfs-ja-alglaadimiskeskkonnad">33.9 <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> ja alglaadimiskeskkonnad</a> (valikmoodul) - FreeBSD alglaadimiskeskkonnad (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>)</li>
 </ul>
 <!-- /seosed -->
 
@@ -2687,7 +2687,7 @@ sudo<span class="w"> </span>grubby<span class="w"> </span>--info<span class="o">
 <li><code>man bootup</code>, <code>man systemd.special</code>, <code>man grub-install</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M10%20Teooria%3A%20Alglaadimine%20ja%20s%C3%BCsteemi%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-10-alglaadimine/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M10%20Teooria%3A%20Alglaadimine%20ja%20s%C3%BCsteemi%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-10-alglaadimine/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

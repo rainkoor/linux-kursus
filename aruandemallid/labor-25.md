@@ -1,4 +1,4 @@
-# Laboritöö 25. Ansible ja Vagrant - aruanne
+# Laboritöö 25. OPNsense laborivõrgu tulemüürina - aruanne
 
 | | |
 |---|---|
@@ -12,78 +12,113 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.3)
+## K1 (punkt 1.2)
 
-*Mida vastas `ping`? Milliseid distro fakte Ansible kogus? Mida tegi `-b -K`?*
-
-**Vastus:**
-
-
-## K2 (punkt 1.7)
-
-*Kopeeri mõlema käivituse lõpukokkuvõte (`PLAY RECAP`) aruandesse. Mille poolest need erinevad? Mida tähendab idempotentsus?*
+*Kirjuta aruandesse virtuaalmasina riistvara seaded ja selgita, miks vajab tulemüür kahte võrguliidest.*
 
 **Vastus:**
 
 
-## K3 (punkt 1.8)
+## K2 (punkt 2.3)
 
-*Mida näitas veebileht kummaski serveris? Kas sisselogimisel ilmus teade? Kuidas sai sama mall eri serverites eri sisu?*
-
-**Vastus:**
-
-
-## K4 (punkt 1.9)
-
-*Mida Ansible tegi? Mis on „seadistuse triiv“ (*configuration drift*) ja kuidas Ansible seda lahendab?*
+*Millise WAN-aadressi sai OPNsense? Milline liides on WAN ja milline LAN (konsooli kokkuvõte)?*
 
 **Vastus:**
 
 
-## K5 (punkt 1.10)
+## K3 (punkt 3.1)
 
-*Mis juhtus AlmaLinuxis? Milline ülesanne ebaõnnestus ja miks? (Vihje: kas AlmaLinuxi nginx kasutab kataloogi `sites-available`?) Kuidas peaks mänguraamatut muutma, et see töötaks ka AlmaLinuxis? (Vihje: `when: ansible_os_family == "Debian"` ja `/etc/nginx/conf.d/`.)*
-
-**Vastus:**
-
-
-## K6 (punkt 3.4)
-
-*Mida näitab veebileht nüüd kooli nimena - rolli vaikeväärtust või `group_vars` väärtust? Miks? Mis juhtub, kui käivitad `ansible-playbook site.yml -K -e kooli_nimi=Test`?*
+*Millise aadressi, vaikelüüsi ja DNS-serveri Ubuntu sai? Kas internet töötas? Mille kaudu (vt `tracepath -n 1.1.1.1`)?*
 
 **Vastus:**
 
 
-## K7 (punkt 3.5)
+## K4 (punkt 4.2)
 
-*Milliseid leide `ansible-lint` andis (reegli nimed)? Kas mõni neist oleks võinud põhjustada päris vea?*
-
-**Vastus:**
-
-
-## K8 (punkt 3.6)
-
-*Mida näitas idempotentsuse kontroll enne ja pärast parandust? Miks loeb Ansible `shell`-ülesande alati muutunuks?*
+*Miks lülitasime laboris välja „Block private networks from entering via WAN“? Miks ei tohi seda teha päris interneti ühenduse korral?*
 
 **Vastus:**
 
 
-## K9 (4. osa)
+## K5 (punkt 5.2)
 
-*Võrdle laboritöid 15–19 (käsitsi seadistatud server) ja selle laboritöö 1. osa (Ansible). Kui kaua kuluks kummalgi viisil 20 ühesuguse serveri seadistamiseks? Millised on automatiseerimise eelised ja puudused?*
-
-**Vastus:**
-
-
-## K10 (4. osa)
-
-*Kirjelda, kuidas kasutaksid Giti, konteinereid ja Ansible'it koos, et laboritööde 17–21 server oleks võimalik ühe tunniga nullist uuesti üles ehitada.*
+*Kas Ubuntu sai reserveeritud aadressi? Miks kasutatakse serveritel siiski pigem staatilist aadressi kui DHCP reserveeringut?*
 
 **Vastus:**
 
 
-## K11 (4. osa)
+## K6 (punkt 5.3)
 
-*Koosta `git log --oneline --graph` väljund oma hoidlast. Mitu sissekannet tegid? Kas sissekannete kirjeldused on arusaadavad ka kellelegi teisele?*
+*Kas DHCP-kliendi nimi (`ubuntuklient`) lahenes? Kes vastas DNS-päringutele?*
+
+**Vastus:**
+
+
+## K7 (punkt 6.3)
+
+*Kas leht avanes? Millise WAN-i reegli OPNsense automaatselt lõi (*Firewall* → *Rules* → *WAN*)? Mida näitas *Live View* logi ühendumise ajal?*
+
+**Vastus:**
+
+
+## K8 (punkt 6.4)
+
+*Kas SSH keelati ja veeb töötas? Mis vahe on *Block* ja *Reject* vahel (proovi mõlemat ja vaata, kuidas `ssh` käitub)?*
+
+**Vastus:**
+
+
+## K9 (punkt 6.5)
+
+*Mis juhtus? Selgita, kuidas reeglite järjekord mõjutab tulemust.*
+
+**Vastus:**
+
+
+## K10 (punkt 7.1)
+
+*Täida tabel: milline FreeBSD käsk vastab Linuxi käsule `ip a`, `ip r`, `ss -tulpn`, `nft list ruleset`, `systemctl list-units`, `lsblk`? Mis on FreeBSD versioon?*
+
+**Vastus:**
+
+
+## K11 (punkt 7.1)
+
+*Leia `pfctl -sr` väljundist oma osa 6.4 reegel. Kuidas see erineb veebiliideses nähtust?*
+
+**Vastus:**
+
+
+## K12 (punkt 8.1)
+
+*Mis vormingus on seadistusfail? Miks peab seda hoidma turvaliselt (vihje: mis seal veel on)?*
+
+**Vastus:**
+
+
+## K13 (punkt 8.3)
+
+*Mis vahe on OPNsense'i seadistuse varukoopial ja virtuaalmasina hetktõmmisel? Millal kumbagi kasutada?*
+
+**Vastus:**
+
+
+## K14 (9. osa)
+
+*Joonista oma laborivõrgu skeem: OPNsense (WAN- ja LAN-aadress), kõik masinad koos aadressidega, pordisuunamine.*
+
+**Vastus:**
+
+
+## K15 (9. osa)
+
+*Too kolm näidet, kus OPNsense'i ja Linuxi serveri (moodul 7 - `ufw`, `firewalld`, `nftables`) tulemüüri ülesanded erinevad.*
+
+**Vastus:**
+
+
+## K16 (9. osa)
+
+*Mida tuleks teha, enne kui sellist OPNsense'i kasutatakse päris ettevõtte internetiühenduse ees?*
 
 **Vastus:**

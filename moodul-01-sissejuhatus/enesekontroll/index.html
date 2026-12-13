@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="2" data-selgitus="Linux on kernel; distro (nt Debian, Ubuntu, AlmaLinux) lisab sellele tööriistad, programmid ja pakihalduri.">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Linux on kernel; distro (nt Debian, Ubuntu, AlmaLinux) lisab sellele tööriistad, programmid ja pakihalduri.">
 <p><strong>1.</strong> Mis on <strong>distro</strong>?</p>
 <ul>
 <li>Linuxi kernel ilma muude programmideta</li>
@@ -1716,7 +1716,7 @@
 <li>Linuxi tasuline äriversioon</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="1" data-selgitus="`..` on ülemkataloog: esimene `..` viib kataloogi `/home/mari`, teine kataloogi `/home`.">
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`..` on ülemkataloog: esimene `..` viib kataloogi `/home/mari`, teine kataloogi `/home`.">
 <p><strong>2.</strong> Oled kataloogis <code>/home/mari/projekt</code>. Kuhu viib käsk <code>cd ../..</code>?</p>
 <ul>
 <li><code>/home</code></li>
@@ -1725,7 +1725,7 @@
 <li><code>/home/mari/projekt/..</code></li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="3" data-selgitus="`/etc` on seadistuse koht, `/var/log` logide, `/usr/bin` programmide ja `/home` kasutajate failide koht.">
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`/etc` on seadistuse koht, `/var/log` logide, `/usr/bin` programmide ja `/home` kasutajate failide koht.">
 <p><strong>3.</strong> Kus asuvad süsteemi seadistusfailid?</p>
 <ul>
 <li><code>/var/log</code></li>
@@ -1734,13 +1734,67 @@
 <li><code>/home</code></li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="`uname -r` näitab kerneli versiooni, mitte distrot. Distro nime ja versiooni on failis `/etc/os-release`.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`uname -r` näitab kerneli versiooni, mitte distrot. Distro nime ja versiooni on failis `/etc/os-release`.">
 <p><strong>4.</strong> Milline käsk näitab kõige kindlamalt, mis distro ja versioon masinas on?</p>
 <ul>
 <li><code>uname -r</code></li>
 <li><code>cat /etc/os-release</code></li>
 <li><code>lscpu</code></li>
 <li><code>hostname</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Terminal näitab teksti ja võtab klahvivajutusi; käsud käivitab kest.">
+<p><strong>5.</strong> Mis vahe on <strong>terminalil</strong> ja <strong>kestal</strong>?</p>
+<ul>
+<li>Terminal on aken, kuhu kirjutad; kest (nt <code>bash</code>) tõlgendab ja käivitab käsud</li>
+<li>Need on sama asja kaks nime</li>
+<li>Kest on graafiline, terminal tekstipõhine</li>
+<li>Terminal töötab ainult serveris</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Tavakasutaja viip lõpeb tavaliselt `$`-ga, juurkasutaja oma `#`-ga - siis tasub iga käsku kaks korda mõelda.">
+<p><strong>6.</strong> Mida tähendab viiba lõpus olev märk <code>#</code> (nt <code>root@server:/etc#</code>)?</p>
+<ul>
+<li>Oled tavakasutaja</li>
+<li>Oled juurkasutaja</li>
+<li>Käsk ootab jätku</li>
+<li>Oled kommentaarirežiimis</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`man` ja `--help` eeldavad, et tead käsu nime; `apropos` otsib kasutusjuhendite kirjeldustest.">
+<p><strong>7.</strong> Kuidas leida käsu kohta abi, kui <strong>ei tea</strong> käsu nime?</p>
+<ul>
+<li><code>man käsk</code></li>
+<li><code>apropos märksõna</code> või <code>man -k märksõna</code></li>
+<li><code>käsk --help</code></li>
+<li><code>whoami</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Absoluutne tee (nt `/etc/ssh`) kehtib igast kohast; suhteline (nt `../ssh`) sõltub praegusest kataloogist.">
+<p><strong>8.</strong> Mis on <strong>absoluutne</strong> tee?</p>
+<ul>
+<li>Tee, mis algab juurkataloogist <code>/</code></li>
+<li>Tee praegusest kataloogist</li>
+<li>Tee, mis algab <code>~</code>-ga</li>
+<li>Tee ainult failini, mitte kataloogini</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Punktiga algavaid faile (nt `.bashrc`) näitab `ls -a`.">
+<p><strong>9.</strong> Kuidas tunned Linuxis ära peidetud faili?</p>
+<ul>
+<li>Selle nimi algab punktiga</li>
+<li>Sellel on õigus <code>h</code></li>
+<li>Selle laiend on <code>.hidden</code></li>
+<li>See on kataloogis <code>/hidden</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Enne kontrolli `pwd`-ga, kus oled, ja `ls`-ga, mida `*` hõlmab.">
+<p><strong>10.</strong> Miks on <code>rm -r *</code> ohtlik?</p>
+<ul>
+<li>See kustutab ainult peidetud failid</li>
+<li>Prügikasti pole: kõik praeguse kataloogi failid ja alamkataloogid kustuvad jäädavalt</li>
+<li>See kustutab ka juurkataloogi</li>
+<li>See töötab ainult juurkasutajal</li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1766,80 +1820,45 @@
 <summary>Vastus</summary>
 <p>Kasutaja on <code>root</code> (juurkasutaja), masina nimi on <code>server</code>, praegune kataloog on <code>/etc</code> ja märk <code>#</code> näitab, et töötad juurkasutaja õigustes.</p>
 </details>
-<p><strong>5.</strong> Kas <code>ls -la</code> ja <code>ls -l -a</code> annavad sama tulemuse? Miks?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Jah. Lühikesi võtmeid võib kirjutada kokku, nii et <code>-la</code> on sama mis <code>-l -a</code>.</p>
-</details>
-<p><strong>6.</strong> Kuidas leida käsu kohta abi, kui sa tead käsu nime? Aga kui sa ei tea?</p>
+<p><strong>5.</strong> Kuidas leida käsu kohta abi, kui sa tead käsu nime? Aga kui sa ei tea?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Kui nimi on teada: <code>man käsk</code> või <code>käsk --help</code>. Kui nimi pole teada: <code>man -k märksõna</code> (ingliskeelne märksõna) või otsing distro dokumentatsioonist.</p>
 </details>
-<p><strong>7.</strong> Millises kataloogis asuvad tavaliselt süsteemi konfiguratsioonifailid? Aga logifailid?</p>
+<p><strong>6.</strong> Millises kataloogis asuvad tavaliselt süsteemi konfiguratsioonifailid? Aga logifailid?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Konfiguratsioonifailid asuvad kataloogis <code>/etc</code>, logifailid kataloogis <code>/var/log</code>.</p>
 </details>
-<p><strong>8.</strong> Mis vahe on absoluutsel ja suhtelisel teel? Too kummagi kohta näide.</p>
+<p><strong>7.</strong> Mis vahe on absoluutsel ja suhtelisel teel? Too kummagi kohta näide.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><strong>Absoluutne tee</strong> algab juurkataloogist ja kehtib igalt poolt, nt <code>/etc/hostname</code>. <strong>Suhteline tee</strong> algab praegusest kataloogist, nt <code>../pildid</code>.</p>
 </details>
-<p><strong>9.</strong> Oled kataloogis <code>/home/mari/dokumendid</code>. Millisesse kataloogi viib käsk <code>cd ../../jaan</code>?</p>
+<p><strong>8.</strong> Oled kataloogis <code>/home/mari/dokumendid</code>. Millisesse kataloogi viib käsk <code>cd ../../jaan</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Kataloogi <code>/home/jaan</code>.</p>
 </details>
-<p><strong>10.</strong> Mida teeb käsk <code>cd -</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Viib tagasi eelmisesse kataloogi, kus viimati olid.</p>
-</details>
-<p><strong>11.</strong> Kuidas tunned ära peidetud faili? Kuidas seda näha?</p>
+<p><strong>9.</strong> Kuidas tunned ära peidetud faili? Kuidas seda näha?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Peidetud faili nimi algab punktiga (nt <code>.bashrc</code>). Neid näeb käsuga <code>ls -a</code>.</p>
 </details>
-<p><strong>12.</strong> Miks on käsk <code>rm -r *</code> ohtlik? Mida peaks enne selle käivitamist kontrollima?</p>
+<p><strong>10.</strong> Miks on käsk <code>rm -r *</code> ohtlik? Mida peaks enne selle käivitamist kontrollima?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>See kustutab jäädavalt kõik praeguse kataloogi failid ja alamkataloogid koos sisuga ning prügikasti ei ole. Enne tuleb kontrollida käsuga <code>pwd</code>, kus oled, ja käsuga <code>ls</code>, mida kustutad.</p>
 </details>
-<p><strong>13.</strong> Mida tähendavad metamärgid <code>*</code>, <code>?</code> ja <code>[ ]</code>?</p>
+<p><strong>11.</strong> Mida tähendavad metamärgid <code>*</code>, <code>?</code> ja <code>[ ]</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>*</code> - suvaline hulk mis tahes märke (ka null märki); <code>?</code> - täpselt üks suvaline märk; <code>[ ]</code> - üks märk sulgudes toodud loetelust.</p>
 </details>
-<p><strong>14.</strong> Miks ei saa Linuxis faili tüüpi alati laiendi järgi otsustada? Millise käsuga tüüpi kontrollida?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Linuxis on laiend lihtsalt osa failinimest ega määra faili tüüpi. Tüüpi saab kontrollida käsuga <code>file</code>, mis uurib faili sisu.</p>
-</details>
-<p><strong>15.</strong> Kuidas teada saada, milline distro ja versioon on masinal?</p>
+<p><strong>12.</strong> Kuidas teada saada, milline distro ja versioon on masinal?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>cat /etc/os-release</code> või <code>hostnamectl</code>.</p>
-</details>
-<p><strong>16.</strong> Milliste käskudega näed töötavas masinas protsessorit, mälu ja kettaid?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>lscpu</code> (protsessor), <code>free -h</code> (mälu), <code>lsblk</code> ja <code>df -h</code> (kettad ja vaba ruum).</p>
-</details>
-<p><strong>17.</strong> Mille poolest erinevad vastastikune (<abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr>) ja lubav (MIT, <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>, Apache) litsents?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr> nõuab, et muudetud versiooni levitamisel avaldatakse ka lähtekood sama litsentsiga. Lubav litsents lubab koodi kasutada ka kinnises tootes, kui autoriõiguse märge säilib.</p>
-</details>
-<p><strong>18.</strong> Mis vahe on failidel <code>.iso</code>, <code>.img</code> ja <code>.qcow2</code>? Miks kontrollitakse allalaaditud kujutise kontrollsummat?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>.iso</code> on CD/DVD kujutis (paigaldusmeedia), <code>.img</code> ketta või mälupulga toorkujutis, <code>.qcow2</code> virtuaalmasina ketas (<abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>/Proxmox). Kontrollsumma (<code>sha256sum</code>) näitab, et fail ei ole allalaadimisel rikutud ega muudetud.</p>
-</details>
-<p><strong>19.</strong> Mis vahe on <code>man</code>-lehel ja <code>tldr</code>-lehel? Millal kasutad kumba?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>man</code>-leht kirjeldab käsu kõiki võtmeid ja käitumist täpselt (ja vastab paigaldatud versioonile). <code>tldr</code> näitab ainult mõnda levinumat kasutusnäidet. <code>tldr</code> sobib meeldetuletuseks („kuidas tar-arhiivi lahti pakkida?“), <code>man</code> siis, kui tahad täpselt aru saada või vajad harvemat võtit.</p>
 </details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> Loo <strong>ühe käsuga</strong> kataloogid <code>~/test/2024</code>, <code>~/test/2025</code> ja <code>~/test/2026</code>.</p>
@@ -1867,20 +1886,14 @@
 </code></pre></div>
 <p>Võti <code>-d</code> käsus <code>ls -d</code> näitab kataloogi ennast, mitte selle sisu.</p>
 </details>
-<p><strong>5.</strong> Kuva faili <code>/etc/passwd</code> viimased 5 rida.</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>/etc/passwd
-</code></pre></div>
-</details>
-<p><strong>6.</strong> Kustuta kataloog <code>~/test</code> koos kogu sisuga.</p>
+<p><strong>5.</strong> Kustuta kataloog <code>~/test</code> koos kogu sisuga.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code>rm<span class="w"> </span>-r<span class="w"> </span>~/test
 </code></pre></div>
 </details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Enesekontroll%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Enesekontroll%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

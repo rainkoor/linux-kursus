@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="2" data-selgitus="Ketaste avastamise järjekord võib muutuda. Enne taaskäivitust kontrolli `sudo mount -a` ja `findmnt --verify`.">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ketaste avastamise järjekord võib muutuda. Enne taaskäivitust kontrolli `sudo mount -a` ja `findmnt --verify`.">
 <p><strong>1.</strong> Miks haakida failisüsteemid failis <code>/etc/fstab</code> eelistatult <strong><abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr></strong> järgi?</p>
 <ul>
 <li><abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr> on lühem kirjutada</li>
@@ -1716,7 +1716,7 @@
 <li>Ilma <abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr>-ta ei saa failisüsteemi haakida</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Krüpteerimine on LUKS. LVM paneb kettad köiterühma, millest luuakse paindlikud köited.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Krüpteerimine on LUKS. LVM paneb kettad köiterühma, millest luuakse paindlikud köited.">
 <p><strong>2.</strong> Mis on LVM-i suurim eelis?</p>
 <ul>
 <li>Krüpteerib kettad</li>
@@ -1725,13 +1725,76 @@
 <li>Kiirendab kettaid kaks korda</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="`du` näitab kataloogide suurust. `lsblk` näitab seadmeid, `free -h` mälu.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`du` näitab kataloogide suurust. `lsblk` näitab seadmeid, `free -h` mälu.">
 <p><strong>3.</strong> <code>df -h</code> näitab, et failisüsteem on 100% täis. Milline käsk aitab leida, mis ruumi võtab?</p>
 <ul>
 <li><code>lsblk</code></li>
 <li><code>du -sh *</code></li>
 <li><code>mount -a</code></li>
 <li><code>free -h</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`/dev/sdb2` on teise SATA/SCSI ketta teine partitsioon, `/dev/vda1` virtuaalketta esimene.">
+<p><strong>4.</strong> Mida tähendab seadmenimi <code>/dev/nvme0n1p3</code>?</p>
+<ul>
+<li>Esimese NVMe ketta kolmas partitsioon</li>
+<li>Kolmas NVMe ketas</li>
+<li>Võrguketas</li>
+<li>Virtuaalne ketas</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="UEFI kasutab GPT-d.">
+<p><strong>5.</strong> Millised on GPT eelised MBR-i ees?</p>
+<ul>
+<li>GPT on kiirem</li>
+<li>Üle 2 TiB kettad ja palju partitsioone; tabelist on varukoopia ketta lõpus</li>
+<li>GPT ei vaja partitsioone</li>
+<li>GPT töötab ainult Windowsis</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sageli on see põhjus, miks „ketas on täis“, kuigi failisüsteem tundub tühi.">
+<p><strong>6.</strong> Mis juhtub failidega, mis olid kataloogis enne, kui sinna haagiti failisüsteem?</p>
+<ul>
+<li>Need kustutatakse</li>
+<li>Need on peidus, kuni failisüsteem lahti haagitakse</li>
+<li>Need kopeeritakse uuele failisüsteemile</li>
+<li>Need liigutatakse <code>/tmp</code>-i</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`lsof +D /kataloog` või `fuser -vm /kataloog` näitab, kes seda kasutab.">
+<p><strong>7.</strong> Mida tähendab veateade <code>target is busy</code> lahtihaakimisel?</p>
+<ul>
+<li>Ketas on rikkis</li>
+<li>Mõni protsess kasutab failisüsteemi (nt kellegi kest on selles kataloogis)</li>
+<li>Failisüsteem on täis</li>
+<li>Õigusi pole</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Vigane `fstab` võib panna masina alglaadimisel hädaolukorra režiimi.">
+<p><strong>8.</strong> Mida tuleb teha pärast <code>/etc/fstab</code> muutmist <strong>enne</strong> taaskäivitust?</p>
+<ul>
+<li>Mitte midagi</li>
+<li>Kontrollida <code>sudo findmnt --verify</code> ja <code>sudo mount -a</code></li>
+<li>Käivitada <code>update-grub</code></li>
+<li>Vormindada ketas</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Avatud LUKS-ketas on töötavas süsteemis loetav nagu tavaline ketas.">
+<p><strong>9.</strong> Mille eest <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr> <strong>ei</strong> kaitse?</p>
+<ul>
+<li>Varastatud ketta lugemise eest</li>
+<li>Andmete eest töötavas masinas, kuhu ründaja on sisse saanud</li>
+<li>Kasutatud ketta müümise eest</li>
+<li>Varastatud sülearvuti eest</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`lsof +L1` näitab kustutatud, kuid avatud faile; teenuse taaskäivitus vabastab ruumi.">
+<p><strong>10.</strong> <code>df -h</code> näitab, et ketas on täis, kuid <code>du</code> ei leia suuri faile. Mis võib olla põhjus?</p>
+<ul>
+<li>Ketas on rikkis</li>
+<li>Kustutatud faili hoiab mõni protsess veel avatuna</li>
+<li><code>du</code> ei näe faile üle 1 GB</li>
+<li>Saaleala on täis</li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1752,105 +1815,50 @@
 <summary>Vastus</summary>
 <p>Partitsioon on ketta osa (ruum). Failisüsteem on selle ruumi korraldus, mis võimaldab sinna faile salvestada. Partitsioon tuleb enne kasutamist vormindada.</p>
 </details>
-<p><strong>4.</strong> Millist failisüsteemi kasutab AlmaLinux vaikimisi? Millist piirangut tuleb sellega arvestada?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>. <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>-i saab ainult suurendada, mitte vähendada.</p>
-</details>
-<p><strong>5.</strong> Mis juhtub failidega, mis olid haakepunkti kataloogis enne haakimist?</p>
+<p><strong>4.</strong> Mis juhtub failidega, mis olid haakepunkti kataloogis enne haakimist?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Need ei ole haakimise ajal nähtavad, kuid ei kao - need tulevad lahtihaakimisel tagasi.</p>
 </details>
-<p><strong>6.</strong> Mida tähendab veateade <code>target is busy</code> ja kuidas leida põhjus?</p>
+<p><strong>5.</strong> Mida tähendab veateade <code>target is busy</code> ja kuidas leida põhjus?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Mõni protsess kasutab failisüsteemi (nt avatud fail või kest selles kataloogis). Põhjuse leiab käsuga <code>fuser -vm haakepunkt</code> või <code>lsof</code>.</p>
 </details>
-<p><strong>7.</strong> Selgita <code>/etc/fstab</code> rea <code>UUID=1234-abcd /srv/andmed ext4 defaults,nofail 0 2</code> kõiki välju.</p>
+<p><strong>6.</strong> Selgita <code>/etc/fstab</code> rea <code>UUID=1234-abcd /srv/andmed ext4 defaults,nofail 0 2</code> kõiki välju.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>UUID=1234-abcd</code> - failisüsteemi unikaalne tunnus; <code>/srv/andmed</code> - haakepunkt; <code>ext4</code> - failisüsteemi tüüp; <code>defaults,nofail</code> - tavalised valikud ja alglaadimine jätkub, kui seadet pole; <code>0</code> - dump (ei kasutata); <code>2</code> - kontrollitakse alglaadimisel pärast juurfailisüsteemi.</p>
 </details>
-<p><strong>8.</strong> Miks kasutada fstab-is <abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr>-d, mitte seadme nime?</p>
+<p><strong>7.</strong> Miks kasutada fstab-is <abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr>-d, mitte seadme nime?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Seadmenimed võivad ketaste lisamisel või eemaldamisel muutuda, <abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr> on failisüsteemi püsiv tunnus.</p>
 </details>
-<p><strong>9.</strong> Mida tuleks teha pärast fstab-i muutmist enne taaskäivitust?</p>
+<p><strong>8.</strong> Mida tuleks teha pärast fstab-i muutmist enne taaskäivitust?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>findmnt --verify</code>, <code>systemctl daemon-reload</code> ja <code>mount -a</code> ning kontrollida tulemust (<code>df -h</code>).</p>
 </details>
-<p><strong>10.</strong> Mis on saaleala ja millal seda kasutatakse?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Kettaruum, kuhu kernel tõstab vähe kasutatud mälu, kui RAM saab otsa. See hoiab ära mälupuudusest tingitud kokkujooksmise, kuid on RAM-ist palju aeglasem.</p>
-</details>
-<p><strong>11.</strong> Selgita LVM-i kolme kihti: PV, VG ja LV.</p>
+<p><strong>9.</strong> Selgita LVM-i kolme kihti: PV, VG ja LV.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><strong>PV</strong> - LVM-i jaoks ettevalmistatud ketas või partitsioon; <strong>VG</strong> - ühe või mitme PV ühendatud ruum; <strong>LV</strong> - VG-st eraldatud osa, mida kasutatakse nagu partitsiooni.</p>
 </details>
-<p><strong>12.</strong> Nimeta kolm LVM-i eelist tavaliste partitsioonide ees.</p>
+<p><strong>10.</strong> Nimeta kolm LVM-i eelist tavaliste partitsioonide ees.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Näiteks: köiteid saab suurendada töö ajal; köitegruppi saab lisada uusi kettaid; köide võib ulatuda üle mitme ketta; hetktõmmised.</p>
 </details>
-<p><strong>13.</strong> Mida teeb võti <code>-r</code> käsus <code>lvextend</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Suurendab koos köitega ka failisüsteemi.</p>
-</details>
-<p><strong>14.</strong> Mis kaitseb <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr> ja mille eest see ei kaitse?</p>
+<p><strong>11.</strong> Mis kaitseb <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr> ja mille eest see ei kaitse?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr> kaitseb seisvaid andmeid: varastatud või äravisatud kettalt ei saa andmeid lugeda ilma paroolita. See ei kaitse töötavat süsteemi - kui ketas on avatud, näevad seda kõik, kellel on failiõigused, ja ründaja, kes saab süsteemi ligi.</p>
 </details>
-<p><strong>15.</strong> Ketas on <code>df -h</code> järgi täis, kuid <code>du</code> ei leia suuri faile. Mis võib olla põhjus?</p>
+<p><strong>12.</strong> Ketas on <code>df -h</code> järgi täis, kuid <code>du</code> ei leia suuri faile. Mis võib olla põhjus?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Näiteks kustutatud fail, mida mõni protsess veel avatuna hoiab (<code>lsof +L1</code>); i-sõlmed on otsas (<code>df -i</code>); andmed on peidus haakepunkti all; <code>du</code> ei näe faile, millele kasutajal pole lugemisõigust.</p>
-</details>
-<p><strong>16.</strong> Millised failid on vaja muuta, et <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr>-iga krüpteeritud ketas avataks ja haagitaks alglaadimisel?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>/etc/crypttab</code> (<abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr>-seadme avamine: nimi, <abbr title="Universally Unique Identifier - Unikaalne identifikaator, millega nt failisüsteemi /etc/fstab-is tuvastatakse">UUID</abbr>, võti või <code>none</code>) ja <code>/etc/fstab</code> (avatud seadme <code>/dev/mapper/nimi</code> haakimine).</p>
-</details>
-<p><strong>17.</strong> Kuidas muudad olemasoleva ext4-failisüsteemi silti ja juurkasutajale reserveeritud ruumi ilma vormindamata? Kuidas teed <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>-i puhul sildi muutmise?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>sudo tune2fs -L uussilt /dev/sdb1</code> ja <code>sudo tune2fs -m 1 /dev/sdb1</code> (vaikimisi 5%). Andmeid näeb käsuga <code>sudo dumpe2fs -h /dev/sdb1</code>. <abbr title="AlmaLinuxi vaikimisi ajakirjaga failisüsteem; suurendada saab, vähendada mitte">XFS</abbr>: <code>sudo xfs_admin -L uussilt /dev/sdb2</code> (failisüsteem peab olema haakimata).</p>
-</details>
-<p><strong>18.</strong> Mis vahe on läbilaskevõimel, <abbr title="Input/Output Operations Per Second - Ketta sisend-väljundoperatsioonide arv sekundis">IOPS</abbr>-il ja latentsusel?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Läbilaskevõime - MB/s; <abbr title="Input/Output Operations Per Second - Ketta sisend-väljundoperatsioonide arv sekundis">IOPS</abbr> - operatsioone sekundis; latentsus - ühe operatsiooni ooteaeg.</p>
-</details>
-<p><strong>19.</strong> Millise <code>fio</code> testiga mõõdad andmebaasiserveri ketast? Mida teeb valik <code>--direct=1</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Juhuslik 4 KiB lugemine-kirjutamine (<code>--rw=randrw --bs=4k --iodepth=32 --numjobs=4 --direct=1</code>). <code>--direct=1</code> möödub lehevahemälust, et mõõdetaks ketast, mitte RAM-i.</p>
-</details>
-<p><strong>20.</strong> Miks võib <code>dd if=/dev/zero</code> anda ebarealistlikult häid tulemusi?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Nullid on hästi pakitavad (<abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>, mõned <abbr title="Solid State Drive - Pooljuhtketas, ilma liikuvate osadeta">SSD</abbr>-d) ja ilma <code>oflag=dsync</code>/<code>conv=fdatasync</code>-ita mõõdetakse vahemälu.</p>
-</details>
-<p><strong>21.</strong> Millised <abbr title="Self-Monitoring, Analysis and Reporting Technology - Ketaste enesediagnostika (smartctl)">SMART</abbr>-i atribuudid viitavad ketta peatsele rikkele?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>Reallocated_Sector_Ct</code>, <code>Current_Pending_Sector</code>, <code>Offline_Uncorrectable</code>; NVMe-l <code>Media and Data Integrity Errors</code> ja <code>Percentage Used</code>.</p>
-</details>
-<p><strong>22.</strong> Kogemata kustutati kettalt partitsioonitabel. Mida teed ja mida kindlasti ei tee?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Ei kirjuta kettale midagi (ei loo uut partitsiooni ega failisüsteemi); võimalusel teen kettast koopia; taastan partitsioonitabeli TestDiskiga (<em>Analyse</em> → <em>Quick Search</em> → kontroll <strong>P</strong> → <em>Write</em>); faile taastades salvestan need teisele kettale.</p>
-</details>
-<p><strong>23.</strong> Mis vahe on TestDiskil ja PhotoRecil?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>TestDisk taastab partitsioonitabeli ja failisüsteemide asukohad; PhotoRec taastab üksikuid faile nende sisu järgi ka rikutud failisüsteemist.</p>
 </details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> Loo kettale <code>/dev/sdd</code> GPT-tabel ja üks partitsioon, mis võtab kogu ketta.</p>
@@ -1891,28 +1899,8 @@ sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </sp
 sudo<span class="w"> </span>lvextend<span class="w"> </span>-r<span class="w"> </span>-l<span class="w"> </span>+100%FREE<span class="w"> </span>/dev/vg_andmed/lv_logid
 </code></pre></div>
 </details>
-<p><strong>6.</strong> Kontrolli, mitu i-sõlme on juurfailisüsteemis kasutusel.</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>df<span class="w"> </span>-i<span class="w"> </span>/
-</code></pre></div>
-</details>
-<p><strong>7.</strong> Kirjuta <code>fio</code> käsk, mis mõõdab 60 sekundit 4 KiB juhuslikku lugemist failiga <code>/srv/test.fio</code> (1 GiB).</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>fio<span class="w"> </span>--name<span class="o">=</span>lugemine<span class="w"> </span>--filename<span class="o">=</span>/srv/test.fio<span class="w"> </span>--size<span class="o">=</span>1G<span class="w"> </span>--rw<span class="o">=</span>randread<span class="w"> </span>--bs<span class="o">=</span>4k<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--iodepth<span class="o">=</span><span class="m">32</span><span class="w"> </span>--ioengine<span class="o">=</span>libaio<span class="w"> </span>--direct<span class="o">=</span><span class="m">1</span><span class="w"> </span>--runtime<span class="o">=</span><span class="m">60</span><span class="w"> </span>--time_based
-</code></pre></div>
-</details>
-<p><strong>8.</strong> Kontrolli ketta <code>/dev/sda</code> <abbr title="Self-Monitoring, Analysis and Reporting Technology - Ketaste enesediagnostika (smartctl)">SMART</abbr>-i üldist tervist ja käivita lühike enesetest.</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>smartctl<span class="w"> </span>-H<span class="w"> </span>/dev/sda
-sudo<span class="w"> </span>smartctl<span class="w"> </span>-t<span class="w"> </span>short<span class="w"> </span>/dev/sda
-</code></pre></div>
-</details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Enesekontroll%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Enesekontroll%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

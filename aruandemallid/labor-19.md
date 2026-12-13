@@ -1,4 +1,4 @@
-# Laboritöö 19. Kooli väikeserver, III osa: DNS - aruanne
+# Laboritöö 19. Andmebaasid (kooli väikeserver, II osa) - aruanne
 
 | | |
 |---|---|
@@ -14,139 +14,97 @@ käsu väljund siia
 
 ## K1 (punkt 1.2)
 
-*Mida näitab `dig` väljundis `info.lab.example` kohta (sektsioon `ANSWER`)? Kas server lahendab ka internetinimesid? Miks?*
+*Milliseid andmebaase nägi kasutaja `kool`? Millisel aadressil MariaDB kuulab ja miks on see turvaline?*
 
 **Vastus:**
 
 
-## K2 (punkt 1.4)
+## K2 (punkt 1.5)
 
-*Mis juhtub, kui muudad tsoonifaili, kuid seerianumbrit ei suurenda? (Ühe serveriga laboris töötab see sageli ikkagi - miks on seerianumber siiski oluline?)*
-
-**Vastus:**
-
-
-## K3 (punkt 2.2)
-
-*Kas logides ja `last`-i väljundis on nüüd IP-aadressi asemel nimi? Miks on pöördkirje tähtis ka e-posti serverile (vihje: rämpspost)?*
+*Miks kasutab PHP-kood funktsiooni `htmlspecialchars()`? Mis võiks juhtuda, kui andmebaasis oleks õpilase nimi `<script>alert(1)</script>`?*
 
 **Vastus:**
 
 
-## K4 (punkt 3.1)
+## K3 (punkt 1.5)
 
-*Mida näitab `debian2` logi tsooniülekande kohta? Millises vormingus on sekundaari salvestatud tsoonifail (proovi `file` ja `head` - vihje: BIND kasutab vaikimisi binaarvormingut `raw`)?*
-
-**Vastus:**
-
-
-## K5 (punkt 3.3)
-
-*Kas uus kirje jõudis sekundaari kohe? Mis pani selle liikuma (NOTIFY või SOA `refresh`)? Kaua vastab sekundaar ilma primaarita ja milline SOA väli seda määrab? Käivita lõpuks `debian1` BIND9 uuesti.*
+*Parool on PHP-faili sisse kirjutatud. Millised on selle riskid ja kuidas saaks seda paremini teha?*
 
 **Vastus:**
 
 
-## K6 (punkt 4.2)
+## K4 (punkt 1.6)
 
-*Mida näitas `dig` (`NOERROR`, `NXDOMAIN` või `SERVFAIL`) kummalgi juhul ja kuhu osutas CNAME 4.1 juhul? Mis oleks kõige kiiremini vea leidnud?*
-
-**Vastus:**
-
-
-## K7 (punkt 4.3)
-
-*Mis vastuse said (vaata `status:` rida)? Miks ei tohi internetist kättesaadav DNS-server olla avatud resolver?*
+*Mida näitas leht? Millises logis oli viga näha (`/var/log/nginx/kool.error.log`, `journalctl -u php*-fpm`)?*
 
 **Vastus:**
 
 
-## K8 (punkt 5.2)
+## K5 (punkt 2.2)
 
-*Mis on Giti eelis tavalise varukoopia ees DNS-i seadistuse puhul? Miks ei ole sekundaarserver varukoopia?*
-
-**Vastus:**
-
-
-## K9 (punkt 5.2)
-
-*Kui palju DNS-servereid ja millises rollis vajaks väike kool (umbes 300 seadet, oma veebileht ja e-post pilves)? Põhjenda.*
+*Kas lugemine õnnestus? Mis juhtus `DELETE`-iga? Miks on tulemüüri reegel lisaks kasutaja aadressipiirangule ikkagi vajalik?*
 
 **Vastus:**
 
 
-## K10 (punkt 5.2)
+## K6 (punkt 2.3)
 
-*Joonista (või kirjelda) päringu `www.debian.org` teekond Ubuntu kliendist: millised serverid osalevad ja kus hoitakse vahemälu?*
-
-**Vastus:**
-
-
-## D1 (punkt 1.1)
-
-*Milline protsess kuulab pordil 53 ja millisel aadressil? Miks see võib Pi-hole'iga konflikti minna?*
+*Kas MariaDB kuulas taastamise ajal võrgus? Miks on see oluline?*
 
 **Vastus:**
 
 
-## D2 (punkt 1.3)
+## K7 (punkt 3.1)
 
-*Mida skript tegi (paketid, teenused, failid)? Miks on parem skript enne käivitamist läbi lugeda kui kasutada `curl ... | sudo bash`?*
-
-**Vastus:**
-
-
-## D3 (punkt 1.4)
-
-*Mida vastas Pi-hole blokeeritud domeenidele? Mitu domeeni on blokeerimisloendis (veebiliides → *Dashboard* või `pihole status`)?*
+*Miks ei lubanud `peer`-autentimine süsteemikasutajal `postgres` ühenduda andmebaasi kasutajana `kool`? Mis vahe on `peer` ja `scram-sha-256` meetodil?*
 
 **Vastus:**
 
 
-## D4 (punkt 1.5)
+## K8 (punkt 3.3)
 
-*Kas `kool.lab.example` lahenes Pi-hole'i kaudu? Kirjelda päringu teekonda: klient → ? → ?*
-
-**Vastus:**
-
-
-## D5 (punkt 1.6)
-
-*Milliseid päringuid Debian tegi? Mis on Pi-hole'i eelised ja puudused võrreldes brauseri reklaamiblokeerijaga? Milline privaatsusküsimus kaasneb päringute logiga?*
+*Võrdle MariaDB ja PostgreSQL-i: kuidas luuakse kasutaja, kus määratakse, kust võib ühenduda, ja kuidas varundatakse?*
 
 **Vastus:**
 
 
-## D6 (punkt 2.2)
+## K9 (punkt 4.3)
 
-*Kas CoreDNS vastas mõlemale päringule? Millised read tekkisid logis (`log` pistikprogramm)?*
-
-**Vastus:**
-
-
-## D7 (punkt 2.3)
-
-*Kas uus kirje ilmus ilma taaskäivituseta? Mis juhtub, kui seerianumbrit ei suurenda?*
+*Kas leidsid süsteemist mõne SQLite'i faili? Milliste programmide omad? (Kui sul on laboritöö 20B Pi-hole või laboritöö 24 Uptime Kuma, uuri ka nende andmebaase.)*
 
 **Vastus:**
 
 
-## D8 (punkt 2.4)
+## K10 (punkt 4.3)
 
-*Kuidas tagab selline lahendus, et kaks DNS-serverit annavad sama vastuse? Mis on selle eelis ja puudus võrreldes BIND9 primaar-sekundaar tsooniülekandega (AXFR)?*
-
-**Vastus:**
-
-
-## D9 (3. osa)
-
-*Täida tabel: BIND9, dnsmasq, CoreDNS, Pi-hole - kas autoriteetne, kas rekursiivne/edastav, seadistuse vorm, kus sa seda kasutaksid?*
+*Miks ei ole SQLite'il kasutajaid ega porti? Mis on sellest tulenevad eelised ja puudused? Kuidas kaitsta SQLite'i andmeid?*
 
 **Vastus:**
 
 
-## D10 (3. osa)
+## K11 (punkt 5.2)
 
-*Kool tahab laborivõrgule sisevõrgu nimesid ja reklaamide blokeerimist. Kirjelda arhitektuur, kasutades selle laboritöö teenuseid.*
+*Mis juhtus võtmega `seanss:mari` 31 sekundi pärast? Mitu operatsiooni sekundis Valkey tegi? Miks sobib see vahemäluks ja seansside hoidmiseks?*
+
+**Vastus:**
+
+
+## K12 (punkt 5.2)
+
+*Millisel aadressil Valkey kuulab? Mis juhtuks, kui port 6379 oleks internetist ilma paroolita kättesaadav?*
+
+**Vastus:**
+
+
+## K13 (6. osa)
+
+*Täida tabel MariaDB, PostgreSQL, SQLite ja Valkey kohta: tüüp, port, klient, kasutajad ja õigused, varundus, sobiv kasutus.*
+
+**Vastus:**
+
+
+## K14 (6. osa)
+
+*Kooli uus rakendus vajab: kasutajate ja hinnete andmebaasi, kiiret seansside hoidlat kahe veebiserveri taga (laboritöö 18 HAProxy) ja väikest seadistuse hoidlat. Milliseid andmebaase kasutaksid ja miks?*
 
 **Vastus:**

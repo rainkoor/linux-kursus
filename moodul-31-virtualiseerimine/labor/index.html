@@ -1,0 +1,2184 @@
+
+<!doctype html>
+<html lang="et" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kooli serverisaalis on üks võimas füüsiline server, kuid vaja on kümmet erinevat masinat: tulemüür, domeenikontroller, veebiserver, laborimasinad. Virtualiseerimine teeb ühest masinast mitu.">
+      
+      
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-31-virtualiseerimine/labor/">
+      
+      
+        <link rel="prev" href="../enesekontroll/">
+      
+      
+        <link rel="next" href="../../moodul-32-kubernetes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>M31 Labor: Virtualiseerimine: KVM, Proxmox VE ja XCP-ng - Linuxi ja BSD kursus</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/kursus.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M31 Labor: Virtualiseerimine: KVM, Proxmox VE ja XCP-ng">
+  <meta property="og:description" content="Kooli serverisaalis on üks võimas füüsiline server, kuid vaja on kümmet erinevat masinat: tulemüür, domeenikontroller, veebiserver, laborimasinad. Virtualiseerimine teeb ühest masinast mitu.">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-31-virtualiseerimine/labor/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M31 Labor: Virtualiseerimine: KVM, Proxmox VE ja XCP-ng">
+  <meta name="twitter:description" content="Kooli serverisaalis on üks võimas füüsiline server, kuid vaja on kümmet erinevat masinat: tulemüür, domeenikontroller, veebiserver, laborimasinad. Virtualiseerimine teeb ühest masinast mitu.">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#laboritöö-31-kvm-proxmox-ve-ja-xcp-ng" class="md-skip">
+          Keri sisuni
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Päis">
+    <a href="../.." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Linuxi ja BSD kursus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Laboritöö
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Otsi" placeholder="Otsi" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Otsing">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Otsingu lähtestamine
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Linuxi ja BSD kursus
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaleht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kava/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kursuse kava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../moodul-01-sissejuhatus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Põhiosa (1. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../moodul-12-raid-zfs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Süvendusosa (2. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Valikmoodulid
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Valikmoodulid
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 25. BSD praktikas: OPNsense tulemüür
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-26-automatiseerimine/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 26. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-27-e-post/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 27. E-posti server
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-28-openldap/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 28. Kataloogiteenused: OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-29-samba-ad/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 29. Active Directory Linuxis: Samba AD DC
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-30-toolaud-wsl/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 30. Linux töölaual ja WSL
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-osa-kvm-ja-libvirt-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. osa. KVM ja libvirt (Debian)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osa-proxmox-ve-paigaldus-ja-uuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. osa. Proxmox VE paigaldus ja uuendused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osa-virtuaalmasinad-ja-konteinerid-proxmoxis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. osa. Virtuaalmasinad ja konteinerid Proxmoxis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-osa-varundus-mall-kloonid-ja-proxmox-backup-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. osa. Varundus, mall, kloonid ja Proxmox Backup Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-osa-proxmoxi-võrk-sild-ja-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. osa. Proxmoxi võrk: sild ja NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-osa-klaster-valikuline-kaks-proxmoxi-vm-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. osa. Klaster (valikuline, kaks Proxmoxi VM-i)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-osa-xcp-ng-ja-xen-orchestra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. osa. XCP-ng ja Xen Orchestra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-osa-kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. osa. Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#koristamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Koristamine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisaülesanne-valikuline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisaülesanne (valikuline)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aruande-küsimused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aruande küsimused
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-32-kubernetes/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 32. Kubernetes: k3s
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-33-freebsd/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 33. FreeBSD server
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-34-sertifikaadikeskus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 34. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../lisad/paigaldus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lisad
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-osa-kvm-ja-libvirt-debian" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. osa. KVM ja libvirt (Debian)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osa-proxmox-ve-paigaldus-ja-uuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. osa. Proxmox VE paigaldus ja uuendused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osa-virtuaalmasinad-ja-konteinerid-proxmoxis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. osa. Virtuaalmasinad ja konteinerid Proxmoxis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-osa-varundus-mall-kloonid-ja-proxmox-backup-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. osa. Varundus, mall, kloonid ja Proxmox Backup Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-osa-proxmoxi-võrk-sild-ja-nat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. osa. Proxmoxi võrk: sild ja NAT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-osa-klaster-valikuline-kaks-proxmoxi-vm-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. osa. Klaster (valikuline, kaks Proxmoxi VM-i)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-osa-xcp-ng-ja-xen-orchestra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. osa. XCP-ng ja Xen Orchestra
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-osa-kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. osa. Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#koristamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Koristamine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisaülesanne-valikuline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisaülesanne (valikuline)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aruande-küsimused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aruande küsimused
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../moodul-25-opnsense/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Valikmoodulid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-31-virtualiseerimine/labor.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="laboritöö-31-kvm-proxmox-ve-ja-xcp-ng">Laboritöö 31. <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>, Proxmox VE ja XCP-ng<a class="headerlink" href="#laboritöö-31-kvm-proxmox-ve-ja-xcp-ng" title="Permanent link">&para;</a></h1>
+<div class="moodulriba">
+<p><a href="../"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="../enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
+</div>
+<div class="moodulinfo">
+<p><strong>Maht:</strong> 12 tundi · <strong>Laboritöö:</strong> Debian (<abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>), Proxmox VE, XCP-ng · <strong>Eeldused:</strong> moodulid <a href="../../moodul-01-sissejuhatus/">1</a>–<a href="../../moodul-11-kernel-systemd/">11</a>, <a href="../../moodul-17-konteinerid/">17</a> · <strong>Valikmoodul</strong></p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Platvormid</strong></td>
+<td>Debian (<abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr> ja libvirt), Proxmox VE, XCP-ng ja Debian (Xen Orchestra)</td>
+</tr>
+<tr>
+<td><strong>Kestus</strong></td>
+<td>5 × 90 minutit</td>
+</tr>
+<tr>
+<td><strong>Vajalik</strong></td>
+<td>Kooli Proxmoxis pesastatud virtualiseerimisega VM-id (protsessori tüüp <code>host</code>): Debian (2 vCPU, 4 GiB RAM, 20 GiB), Proxmox VE (4 vCPU, 8 GiB RAM, 64 GiB), XCP-ng (2 vCPU, 4 GiB, 64 GiB) Debian Xen Orchestra jaoks (2 vCPU, 3 GiB) ja Proxmox Backup Server (2 vCPU, 4 GiB RAM, süsteemiketas 32 GiB + andmeketas 32 GiB, nt <code>10.0.83.165</code>). Füüsiline server (nt aines „Majutuskeskkonna riistvara“) sobib veel paremini</td>
+</tr>
+<tr>
+<td><strong>Eesmärk</strong></td>
+<td>Mõista, kuidas Linux virtualiseerib, ning paigaldada ja hallata kahte avatud hüperviisorit</td>
+</tr>
+<tr>
+<td><strong>Aruande mall</strong></td>
+<td><a href="../../aruandemallid/labor-31.md" download>Markdown</a> · <a href="../../aruandemallid/labor-31.odt">ODT (LibreOffice, Word)</a> - küsimused on mallis juba sees</td>
+</tr>
+<tr>
+<td><strong>Kui jääd hätta</strong></td>
+<td><a href="../../lisad/torkeotsing/">Tõrkeotsingu töövoog</a> ja <a href="../../lisad/torkeotsing/#levinud-vead-ja-kiirkontroll">levinud vead</a>; sammude juures viidatud teooria punktid</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition kysimus">
+<p class="admonition-title">Aruanne</p>
+<p>Vasta küsimustele <strong>K1–K18</strong>. Kõik küsimused on koos ka lehe lõpus (<a href="#aruande-küsimused">Aruande küsimused</a>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Märkus</p>
+<p>Pesastatud hüperviisor on aeglasem kui päris riistvaral. Kasuta väikeseid testmasinaid (Alpine, Debiani pilvetõmmis) ja lülita masinad pärast tundi välja.</p>
+</div>
+<hr />
+<h2 id="1-osa-kvm-ja-libvirt-debian">1. osa. <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr> ja libvirt (Debian)<a class="headerlink" href="#1-osa-kvm-ja-libvirt-debian" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 85 min</em></p>
+<p><a class="samm" href="#s1-1" id="s1-1" title="Link sellele sammule"><strong>1.1</strong></a> Kontrolli riistvaralist tuge:</p>
+<div class="language-bash highlight"><pre><span></span><code>grep<span class="w"> </span>-cE<span class="w"> </span><span class="s1">'vmx|svm'</span><span class="w"> </span>/proc/cpuinfo
+lscpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s2">"virtualization|model name"</span>
+ls<span class="w"> </span>-l<span class="w"> </span>/dev/kvm
+lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>kvm
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K1</p>
+<p>Kas virtualiseerimise tugi oli VM-is olemas? Mis juhtuks, kui Proxmoxis oleks VM-i protsessori tüüp <code>x86-64-v2-AES</code> (mitte <code>host</code>)?</p>
+</div>
+<p><a class="samm" href="#s1-2" id="s1-2" title="Link sellele sammule"><strong>1.2</strong></a> Paigalda <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr> ja libvirt ning loo masin Debiani pilvetõmmisest (teooria punkt <a href="../#312-kvm-ja-qemu-linuxis">31.2</a>):</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>qemu-system-x86<span class="w"> </span>qemu-utils<span class="w"> </span>libvirt-daemon-system<span class="w"> </span>virtinst
+sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>libvirt,kvm<span class="w"> </span><span class="nv">$USER</span><span class="w">      </span><span class="c1"># logi välja ja uuesti sisse</span>
+virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>net-list<span class="w"> </span>--all
+</code></pre></div>
+<p>Laadi alla pilvetõmmis, loo sellest ketas ja käivita <code>virt-install</code>-iga masin <code>test1</code> (teooria punkt <a href="../#312-kvm-ja-qemu-linuxis">31.2</a>). Kontrolli:</p>
+<div class="language-bash highlight"><pre><span></span><code>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>list<span class="w"> </span>--all
+virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>domifaddr<span class="w"> </span>test1
+virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>console<span class="w"> </span>test1
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span><span class="o">[</span>q<span class="o">]</span>emu-system
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K2</p>
+<p>Mis on <code>test1</code> IP-aadress ja millises võrgus see asub (<code>virbr0</code>)? Kuidas paistab virtuaalmasin hostis (<code>ps</code>)?</p>
+</div>
+<p><a class="samm" href="#s1-3" id="s1-3" title="Link sellele sammule"><strong>1.3</strong></a> Tee hetktõmmis, muuda masinas midagi ja taasta:</p>
+<div class="language-bash highlight"><pre><span></span><code>virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-create-as<span class="w"> </span>test1<span class="w"> </span>puhas
+virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-list<span class="w"> </span>test1
+virsh<span class="w"> </span>-c<span class="w"> </span>qemu:///system<span class="w"> </span>snapshot-revert<span class="w"> </span>test1<span class="w"> </span>puhas
+qemu-img<span class="w"> </span>info<span class="w"> </span>/var/lib/libvirt/images/test1.qcow2
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K3</p>
+<p>Mida näitas <code>qemu-img info</code> ketta tegeliku suuruse ja tagatõmmise (<em>backing file</em>) kohta? Miks oli uue masina loomine nii kiire?</p>
+</div>
+<h2 id="2-osa-proxmox-ve-paigaldus-ja-uuendused">2. osa. Proxmox VE paigaldus ja uuendused<a class="headerlink" href="#2-osa-proxmox-ve-paigaldus-ja-uuendused" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 45 min</em></p>
+<p><a class="samm" href="#s2-1" id="s2-1" title="Link sellele sammule"><strong>2.1</strong></a> Paigalda Proxmox VE VM-i (teooria punkt <a href="../#313-proxmox-ve">31.3</a>): <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> RAID0 või ext4, <strong>staatiline IP</strong> oma võrguplaanist, <abbr title="Fully Qualified Domain Name - Täielik domeeninimi koos kõigi tasemetega (nt dc1.ad.lab.example)">FQDN</abbr> hostinimi (nt <code>pve1.lab.example</code>), e-posti aadress, mis ei lõpe <code>.invalid</code>-iga.</p>
+<p><a class="samm" href="#s2-2" id="s2-2" title="Link sellele sammule"><strong>2.2</strong></a> Logi veebiliidesesse (<code>https://&lt;IP&gt;:8006</code>, <em>Linux <abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr></em>) ja SSH-ga sisse. Seadista no-subscription hoidla, keela enterprise-hoidlad ja uuenda:</p>
+<div class="language-bash highlight"><pre><span></span><code>pveversion<span class="w"> </span>-v<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-5
+apt<span class="w"> </span>update
+apt<span class="w"> </span>full-upgrade
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K4</p>
+<p>Mis viga andis <code>apt update</code> enne hoidlate muutmist ja miks? Millal oleks õige kasutada enterprise-hoidlat?</p>
+</div>
+<p><a class="samm" href="#s2-3" id="s2-3" title="Link sellele sammule"><strong>2.3</strong></a> Uuri Proxmoxi „kapoti all“:</p>
+<div class="language-bash highlight"><pre><span></span><code>systemctl<span class="w"> </span>list-units<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"pve|corosync"</span>
+ls<span class="w"> </span>/etc/pve
+cat<span class="w"> </span>/etc/network/interfaces
+pvesm<span class="w"> </span>status
+zpool<span class="w"> </span>status<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span>lvs
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K5</p>
+<p>Millised on Proxmoxi põhiteenused? Mis on kataloog <code>/etc/pve</code> ja miks on see eriline? Milline sild (<code>vmbr0</code>) ühendab VM-e füüsilise võrguga?</p>
+</div>
+<h2 id="3-osa-virtuaalmasinad-ja-konteinerid-proxmoxis">3. osa. Virtuaalmasinad ja konteinerid Proxmoxis<a class="headerlink" href="#3-osa-virtuaalmasinad-ja-konteinerid-proxmoxis" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 65 min</em></p>
+<p><a class="samm" href="#s3-1" id="s3-1" title="Link sellele sammule"><strong>3.1</strong></a> Laadi ISO-fail (nt Alpine Linux või Debian netinst) salvestusse <em>Download from <abbr title="Uniform Resource Locator - Veebiressursi aadress, nt https://example.com/leht">URL</abbr></em> abil. Loo veebiliideses VM 100 (512 MiB RAM, 4 GiB ketas, <abbr title="Quick Emulator - Riistvara emulaator, mis koos KVM-iga käitab virtuaalmasinaid">QEMU</abbr> agent sees) ja paigalda OS.</p>
+<p><a class="samm" href="#s3-2" id="s3-2" title="Link sellele sammule"><strong>3.2</strong></a> Halda masinat käsurealt:</p>
+<div class="language-bash highlight"><pre><span></span><code>qm<span class="w"> </span>list
+qm<span class="w"> </span>config<span class="w"> </span><span class="m">100</span>
+qm<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">100</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">1024</span><span class="w"> </span>--description<span class="w"> </span><span class="s2">"Labori testmasin"</span>
+qm<span class="w"> </span>snapshot<span class="w"> </span><span class="m">100</span><span class="w"> </span>puhas
+qm<span class="w"> </span>listsnapshot<span class="w"> </span><span class="m">100</span>
+qm<span class="w"> </span>shutdown<span class="w"> </span><span class="m">100</span>
+</code></pre></div>
+<p><a class="samm" href="#s3-3" id="s3-3" title="Link sellele sammule"><strong>3.3</strong></a> Loo <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> konteiner (teooria punkt <a href="../#313-proxmox-ve">31.3</a>):</p>
+<div class="language-bash highlight"><pre><span></span><code>pveam<span class="w"> </span>update
+pveam<span class="w"> </span>available<span class="w"> </span>--section<span class="w"> </span>system<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"debian|alpine"</span>
+pveam<span class="w"> </span>download<span class="w"> </span><span class="nb">local</span><span class="w"> </span>&lt;mallinimi&gt;
+pct<span class="w"> </span>create<span class="w"> </span><span class="m">200</span><span class="w"> </span>local:vztmpl/&lt;mallinimi&gt;<span class="w"> </span>--hostname<span class="w"> </span>ct1<span class="w"> </span>--memory<span class="w"> </span><span class="m">512</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rootfs<span class="w"> </span>local-lvm:4<span class="w"> </span>--net0<span class="w"> </span><span class="nv">name</span><span class="o">=</span>eth0,bridge<span class="o">=</span>vmbr0,ip<span class="o">=</span>dhcp<span class="w"> </span>--unprivileged<span class="w"> </span><span class="m">1</span><span class="w"> </span>--password
+pct<span class="w"> </span>start<span class="w"> </span><span class="m">200</span>
+pct<span class="w"> </span>enter<span class="w"> </span><span class="m">200</span>
+</code></pre></div>
+<p>Konteineris: <code>cat /etc/os-release; uname -r; ps aux</code>. Proxmoxis: <code>uname -r</code>.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K6</p>
+<p>Võrdle VM-i ja <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> konteineri käivitusaega, mälukasutust ja kernelit (<code>uname -r</code>). Millal kasutaksid kumba?</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K7</p>
+<p>Mida tähendab <code>--unprivileged 1</code>? Mis on konteineri <code>root</code>-i <abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr> hostis (vihje: <code>ps -o user,pid,cmd -C bash</code> hostis, kui konteineris töötab kest)?</p>
+</div>
+<h2 id="4-osa-varundus-mall-kloonid-ja-proxmox-backup-server">4. osa. Varundus, mall, kloonid ja Proxmox Backup Server<a class="headerlink" href="#4-osa-varundus-mall-kloonid-ja-proxmox-backup-server" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 105 min</em></p>
+<p><a class="samm" href="#s4-1" id="s4-1" title="Link sellele sammule"><strong>4.1</strong></a> Tee masinast 100 varukoopia ja taasta see uue masinana:</p>
+<div class="language-bash highlight"><pre><span></span><code>vzdump<span class="w"> </span><span class="m">100</span><span class="w"> </span>--mode<span class="w"> </span>stop<span class="w"> </span>--compress<span class="w"> </span>zstd<span class="w"> </span>--storage<span class="w"> </span><span class="nb">local</span>
+ls<span class="w"> </span>-lh<span class="w"> </span>/var/lib/vz/dump/
+qmrestore<span class="w"> </span>/var/lib/vz/dump/vzdump-qemu-100-*.vma.zst<span class="w"> </span><span class="m">110</span><span class="w"> </span>--unique
+qm<span class="w"> </span>config<span class="w"> </span><span class="m">110</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>net0
+qm<span class="w"> </span>config<span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>net0
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K8</p>
+<p>Kas masinate 100 ja 110 MAC-aadressid erinesid? Mis juhtuks samas võrgus kahe sama MAC-aadressiga masinaga?</p>
+</div>
+<p><a class="samm" href="#s4-2" id="s4-2" title="Link sellele sammule"><strong>4.2</strong></a> Muuda masin 110 malliks ja tee sellest üks täielik ja üks lingitud kloon:</p>
+<div class="language-bash highlight"><pre><span></span><code>qm<span class="w"> </span>template<span class="w"> </span><span class="m">110</span>
+qm<span class="w"> </span>clone<span class="w"> </span><span class="m">110</span><span class="w"> </span><span class="m">121</span><span class="w"> </span>--name<span class="w"> </span>kloon-full<span class="w"> </span>--full
+qm<span class="w"> </span>clone<span class="w"> </span><span class="m">110</span><span class="w"> </span><span class="m">122</span><span class="w"> </span>--name<span class="w"> </span>kloon-linked
+pvesm<span class="w"> </span>list<span class="w"> </span>local-lvm
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K9</p>
+<p>Mis vahe oli kloonide loomise kiirusel ja ruumikasutusel? Miks ei tohi lingitud klooni malli kustutada?</p>
+</div>
+<p><strong>4.3 Proxmox Backup Server.</strong> Paigalda PBS ISO-st eraldi VM-i (teooria punkt <a href="../#313-proxmox-ve">31.3</a>, <em>Proxmox Backup Server</em>): staatiline IP (nt <code>10.0.83.165</code>), seejärel ava <code>https://10.0.83.165:8007</code>. Lülita hoidlad <em>no-subscription</em> peale ja uuenda (<code>apt update &amp;&amp; apt full-upgrade</code>). Loo andmekettale andmehoidla <code>andmed</code> (<em>Administration</em> → <em>Storage / Disks</em> → <em>Directory</em>, <em>Add as Datastore</em>).</p>
+<p><a class="samm" href="#s4-4" id="s4-4" title="Link sellele sammule"><strong>4.4</strong></a> PBS-i konsoolis loo Proxmoxi jaoks kasutaja ja vaata sõrmejälge:</p>
+<div class="language-bash highlight"><pre><span></span><code>proxmox-backup-manager<span class="w"> </span>user<span class="w"> </span>create<span class="w"> </span>pve@pbs<span class="w"> </span>--password<span class="w"> </span><span class="s1">'Pikk-parool-2026'</span>
+proxmox-backup-manager<span class="w"> </span>acl<span class="w"> </span>update<span class="w"> </span>/datastore/andmed<span class="w"> </span>DatastoreBackup<span class="w"> </span>--auth-id<span class="w"> </span>pve@pbs
+proxmox-backup-manager<span class="w"> </span>cert<span class="w"> </span>info<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Fingerprint
+</code></pre></div>
+<p>Lisa PBS laboritöö Proxmoxis salvestuseks (<em>Datacenter</em> → <em>Storage</em> → <em>Add</em> → <em>Proxmox Backup Server</em>, ID <code>pbs</code>). <strong>Ära lülita</strong> selles harjutuses krüpteerimist sisse (või salvesta võti kindlasti alles).</p>
+<p><a class="samm" href="#s4-5" id="s4-5" title="Link sellele sammule"><strong>4.5</strong></a> Varunda töötav masin 100 PBS-i kaks korda järjest ja võrdle:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">time</span><span class="w"> </span>vzdump<span class="w"> </span><span class="m">100</span><span class="w"> </span>--storage<span class="w"> </span>pbs<span class="w"> </span>--mode<span class="w"> </span>snapshot
+<span class="nb">time</span><span class="w"> </span>vzdump<span class="w"> </span><span class="m">100</span><span class="w"> </span>--storage<span class="w"> </span>pbs<span class="w"> </span>--mode<span class="w"> </span>snapshot
+pvesm<span class="w"> </span>list<span class="w"> </span>pbs
+</code></pre></div>
+<p>Vaata PBS-i veebiliideses andmehoidla <em>Summary</em> (deduplitseerimistegur) ja <em>Content</em>. Seadista andmehoidlale <em>Prune &amp; GC</em> (nt <em>keep-last 3, keep-daily 7</em>) ja käivita <em>Verify</em> käsitsi.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K10</p>
+<p>Kui kaua võttis esimene ja teine varukoopia ning kui palju andmeid kumbki kord saadeti (vt <code>vzdump</code> väljundit)? Mis on deduplitseerimistegur? Miks oli teine varukoopia kiirem?</p>
+</div>
+<p><a class="samm" href="#s4-6" id="s4-6" title="Link sellele sammule"><strong>4.6</strong></a> Taasta failid ja masin:</p>
+<ol>
+<li>Kustuta masinas 100 mõni fail (nt <code>/etc/motd</code>).</li>
+<li>Proxmoxis vali salvestus <code>pbs</code> → viimane varukoopia → <em>File Restore</em>, leia fail ja laadi see alla.</li>
+<li>Taasta kogu masin uue ID-ga: varukoopia → <em>Restore</em>, VM ID <code>130</code>, märgi <em>Unique</em>. Käivita masin 130 ja kontrolli, et see töötab.</li>
+</ol>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K11</p>
+<p>Mis on PBS-i õiguse <code>DatastoreBackup</code> eelis võrreldes <code>root</code>-iga, kui ründaja saab Proxmoxi enda üle kontrolli? Miks ei ole hea mõte paigaldada PBS samasse Proxmoxi, mida see varundab? Kui kaua võttis kogu masina taastamine?</p>
+</div>
+<h2 id="5-osa-proxmoxi-võrk-sild-ja-nat">5. osa. Proxmoxi võrk: sild ja <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr><a class="headerlink" href="#5-osa-proxmoxi-võrk-sild-ja-nat" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 40 min</em></p>
+<p><a class="samm" href="#s5-1" id="s5-1" title="Link sellele sammule"><strong>5.1</strong></a> Loo sild <code>vmbr10</code> võrguga <code>10.0.222.0/24</code> (Proxmox <code>10.0.222.1</code>) ja <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr> (teooria punkt <a href="../#313-proxmox-ve">31.3</a>). Rakenda <code>ifreload -a</code>.</p>
+<p><a class="samm" href="#s5-2" id="s5-2" title="Link sellele sammule"><strong>5.2</strong></a> Ühenda konteiner 200 sillaga <code>vmbr10</code>, anna talle staatiline aadress <code>10.0.222.10/24</code>, vaikelüüs <code>10.0.222.1</code>, ja kontrolli internetiühendust:</p>
+<div class="language-bash highlight"><pre><span></span><code>pct<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">200</span><span class="w"> </span>--net0<span class="w"> </span><span class="nv">name</span><span class="o">=</span>eth0,bridge<span class="o">=</span>vmbr10,ip<span class="o">=</span><span class="m">10</span>.0.222.10/24,gw<span class="o">=</span><span class="m">10</span>.0.222.1
+pct<span class="w"> </span>enter<span class="w"> </span><span class="m">200</span>
+ping<span class="w"> </span>-c2<span class="w"> </span><span class="m">10</span>.0.222.1
+ping<span class="w"> </span>-c2<span class="w"> </span><span class="m">1</span>.1.1.1
+</code></pre></div>
+<p>Proxmoxis:</p>
+<div class="language-bash highlight"><pre><span></span><code>iptables<span class="w"> </span>-t<span class="w"> </span>nat<span class="w"> </span>-L<span class="w"> </span>POSTROUTING<span class="w"> </span>-n<span class="w"> </span>-v
+sysctl<span class="w"> </span>net.ipv4.ip_forward
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K12</p>
+<p>Kas konteiner pääses internetti? Mida teeb reegel <code>MASQUERADE</code> ja miks oli vaja <code>ip_forward</code>-i? Võrdle seda OPNsense'iga (moodul <a href="../../moodul-25-opnsense/">25</a>).</p>
+</div>
+<h2 id="6-osa-klaster-valikuline-kaks-proxmoxi-vm-i">6. osa. Klaster (valikuline, kaks Proxmoxi VM-i)<a class="headerlink" href="#6-osa-klaster-valikuline-kaks-proxmoxi-vm-i" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 25 min</em></p>
+<p><a class="samm" href="#s6-1" id="s6-1" title="Link sellele sammule"><strong>6.1</strong></a> Paigalda teine Proxmox (<code>pve2</code>). Loo <code>pve1</code>-s klaster ja liida <code>pve2</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>pvecm<span class="w"> </span>create<span class="w"> </span>labor<span class="w">          </span><span class="c1"># pve1</span>
+pvecm<span class="w"> </span>add<span class="w"> </span>&lt;pve1<span class="w"> </span>IP&gt;<span class="w">         </span><span class="c1"># pve2</span>
+pvecm<span class="w"> </span>status
+pvecm<span class="w"> </span>nodes
+</code></pre></div>
+<p><a class="samm" href="#s6-2" id="s6-2" title="Link sellele sammule"><strong>6.2</strong></a> Migreeri konteiner või väljalülitatud VM <code>pve2</code>-le (<em>Migrate</em>). Lülita <code>pve2</code> välja ja vaata <code>pve1</code>-s <code>pvecm status</code>.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K13</p>
+<p>Mitu häält (<em>votes</em>) klastris on ja kas pärast <code>pve2</code> väljalülitamist on kvoorum? Miks on HA jaoks vaja vähemalt kolme sõlme?</p>
+</div>
+<h2 id="7-osa-xcp-ng-ja-xen-orchestra">7. osa. XCP-ng ja Xen Orchestra<a class="headerlink" href="#7-osa-xcp-ng-ja-xen-orchestra" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 30 min</em></p>
+<p><a class="samm" href="#s7-1" id="s7-1" title="Link sellele sammule"><strong>7.1</strong></a> Paigalda XCP-ng VM-i (teooria punkt <a href="../#314-xcp-ng">31.4</a>): staatiline IP, hostinimi, <abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr> <code>pool.ntp.org</code>. Uuri konsoolis <code>xsconsole</code>-i menüüd ning SSH-ga:</p>
+<div class="language-bash highlight"><pre><span></span><code>xe<span class="w"> </span>host-list
+xe<span class="w"> </span>sr-list
+xe<span class="w"> </span>network-list
+xl<span class="w"> </span>info<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">        </span><span class="c1"># Xeni enda tööriist</span>
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K14</p>
+<p>Mis on dom0 ja mille poolest erineb Xeni ülesehitus <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>-ist?</p>
+</div>
+<p><a class="samm" href="#s7-2" id="s7-2" title="Link sellele sammule"><strong>7.2</strong></a> Loo kohalik ISO-repositoorium (teooria punkt <a href="../#314-xcp-ng">31.4</a>) ja kopeeri sinna väike ISO (<code>scp</code>).</p>
+<p><a class="samm" href="#s7-3" id="s7-3" title="Link sellele sammule"><strong>7.3</strong></a> Paigalda Debiani VM-i Xen Orchestra lähtekoodist (teooria punkt <a href="../#314-xcp-ng">31.4</a>), logi sisse, <strong>muuda vaikeparool</strong> ja lisa XCP-ng server.</p>
+<p><a class="samm" href="#s7-4" id="s7-4" title="Link sellele sammule"><strong>7.4</strong></a> Loo Xen Orchestras VM, paigalda OS ja külalistööriistad (<code>guest-tools.iso</code>). Kontrolli, et XO näitab VM-i IP-aadressi.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K15</p>
+<p>Mida näitas XO enne ja pärast külalistööriistade paigaldust? Milline on Proxmoxis samaväärne komponent?</p>
+</div>
+<h2 id="8-osa-kokkuvõte">8. osa. Kokkuvõte<a class="headerlink" href="#8-osa-kokkuvõte" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 10 min</em></p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K16</p>
+<p>Täida tabel Proxmox VE ja XCP-ng kohta: paigaldus, haldusliides, käsurida, konteinerid, varundus, mis meeldis, mis oli keeruline.</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K17</p>
+<p>Kool kaalub laborikeskkonna kolimist VMware'ilt avatud hüperviisorile. Too kolm küsimust, millele peaks enne otsustamist vastama.</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K18</p>
+<p>Selgita, kuidas selle kursuse teemad seostuvad hüperviisoriga: too vähemalt neli näidet (nt Debian ja <code>apt</code>, <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>, Linuxi sillad, <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr>, <code>vzdump</code>, systemd, iSCSI).</p>
+</div>
+<hr />
+<h2 id="koristamine">Koristamine<a class="headerlink" href="#koristamine" title="Permanent link">&para;</a></h2>
+<p>Kustuta testmasinad (<code>virsh undefine test1 --remove-all-storage</code>, <code>qm destroy</code>, <code>pct destroy</code>) ja lülita pesastatud hüperviisorid välja, et need ei kulutaks kooli Proxmoxi ressursse.</p>
+<hr />
+<h2 id="lisaülesanne-valikuline">Lisaülesanne (valikuline)<a class="headerlink" href="#lisaülesanne-valikuline" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>PBS-i krüpteerimine ja teine koopia:</strong> loo PBS-i salvestusele krüpteerimisvõti, tee krüpteeritud varukoopia ja proovi seda taastada. Paigalda teine PBS, lisa esimene sinna <em>Remote</em>'iks ja seadista <em>Sync Job</em>. Varunda <code>proxmox-backup-client</code>-iga ka üks tavaline Linuxi server (nt <code>debian1</code> kataloog <code>/etc</code>).</li>
+<li><strong>Cloud-init mall:</strong> tee Debiani pilvetõmmisest Proxmoxi mall koos cloud-initiga (teooria punkt <a href="../#313-proxmox-ve">31.3</a>, <em>Cloud-init mall</em>) ja klooni sellest kolm masinat, mis saavad kohe õige nime, IP ja SSH-võtme.</li>
+<li><strong>Proxmoxi <abbr title="Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)">API</abbr>:</strong> loo <abbr title="Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)">API</abbr>-võti ja küsi <code>curl</code>-iga masinate loetelu (teooria punkt <a href="../#313-proxmox-ve">31.3</a>, <em><abbr title="Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)">API</abbr> ja skriptid</em>). Kirjuta Bashi skript (moodul <a href="../../moodul-06-bash/">6</a>), mis käivitab kõik ühe kogumi (<em>pool</em>) masinad.</li>
+<li><strong>Ansible ja Proxmox:</strong> kasuta Ansible'i kogumit <code>community.general</code> (moodulid <code>proxmox_kvm</code> ja <code>proxmox</code>), et luua masinaid koodina (moodul <a href="../../moodul-26-automatiseerimine/">26</a>).</li>
+</ol>
+<hr />
+<!-- kysimused -->
+<h2 id="aruande-küsimused">Aruande küsimused<a class="headerlink" href="#aruande-küsimused" title="Permanent link">&para;</a></h2>
+<p>Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures küsimust küsitakse. Kopeeri loend oma aruande alguseks ja kirjuta vastus iga küsimuse alla. Kus küsitakse käsku, kirjuta üles kogu käsk.</p>
+<ul>
+<li><strong>K1.</strong> <em>(punkt <a href="./#s1-1">1.1</a>)</em> Kas virtualiseerimise tugi oli VM-is olemas? Mis juhtuks, kui Proxmoxis oleks VM-i protsessori tüüp <code>x86-64-v2-AES</code> (mitte <code>host</code>)?</li>
+<li><strong>K2.</strong> <em>(punkt <a href="./#s1-2">1.2</a>)</em> Mis on <code>test1</code> IP-aadress ja millises võrgus see asub (<code>virbr0</code>)? Kuidas paistab virtuaalmasin hostis (<code>ps</code>)?</li>
+<li><strong>K3.</strong> <em>(punkt <a href="./#s1-3">1.3</a>)</em> Mida näitas <code>qemu-img info</code> ketta tegeliku suuruse ja tagatõmmise (<em>backing file</em>) kohta? Miks oli uue masina loomine nii kiire?</li>
+<li><strong>K4.</strong> <em>(punkt <a href="./#s2-2">2.2</a>)</em> Mis viga andis <code>apt update</code> enne hoidlate muutmist ja miks? Millal oleks õige kasutada enterprise-hoidlat?</li>
+<li><strong>K5.</strong> <em>(punkt <a href="./#s2-3">2.3</a>)</em> Millised on Proxmoxi põhiteenused? Mis on kataloog <code>/etc/pve</code> ja miks on see eriline? Milline sild (<code>vmbr0</code>) ühendab VM-e füüsilise võrguga?</li>
+<li><strong>K6.</strong> <em>(punkt <a href="./#s3-3">3.3</a>)</em> Võrdle VM-i ja <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> konteineri käivitusaega, mälukasutust ja kernelit (<code>uname -r</code>). Millal kasutaksid kumba?</li>
+<li><strong>K7.</strong> <em>(punkt <a href="./#s3-3">3.3</a>)</em> Mida tähendab <code>--unprivileged 1</code>? Mis on konteineri <code>root</code>-i <abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr> hostis (vihje: <code>ps -o user,pid,cmd -C bash</code> hostis, kui konteineris töötab kest)?</li>
+<li><strong>K8.</strong> <em>(punkt <a href="./#s4-1">4.1</a>)</em> Kas masinate 100 ja 110 MAC-aadressid erinesid? Mis juhtuks samas võrgus kahe sama MAC-aadressiga masinaga?</li>
+<li><strong>K9.</strong> <em>(punkt <a href="./#s4-2">4.2</a>)</em> Mis vahe oli kloonide loomise kiirusel ja ruumikasutusel? Miks ei tohi lingitud klooni malli kustutada?</li>
+<li><strong>K10.</strong> <em>(punkt <a href="./#s4-5">4.5</a>)</em> Kui kaua võttis esimene ja teine varukoopia ning kui palju andmeid kumbki kord saadeti (vt <code>vzdump</code> väljundit)? Mis on deduplitseerimistegur? Miks oli teine varukoopia kiirem?</li>
+<li><strong>K11.</strong> <em>(punkt <a href="./#s4-6">4.6</a>)</em> Mis on PBS-i õiguse <code>DatastoreBackup</code> eelis võrreldes <code>root</code>-iga, kui ründaja saab Proxmoxi enda üle kontrolli? Miks ei ole hea mõte paigaldada PBS samasse Proxmoxi, mida see varundab? Kui kaua võttis kogu masina taastamine?</li>
+<li><strong>K12.</strong> <em>(punkt <a href="./#s5-2">5.2</a>)</em> Kas konteiner pääses internetti? Mida teeb reegel <code>MASQUERADE</code> ja miks oli vaja <code>ip_forward</code>-i? Võrdle seda OPNsense'iga (moodul <a href="../../moodul-25-opnsense/">25</a>).</li>
+<li><strong>K13.</strong> <em>(punkt <a href="./#s6-2">6.2</a>)</em> Mitu häält (<em>votes</em>) klastris on ja kas pärast <code>pve2</code> väljalülitamist on kvoorum? Miks on HA jaoks vaja vähemalt kolme sõlme?</li>
+<li><strong>K14.</strong> <em>(punkt <a href="./#s7-1">7.1</a>)</em> Mis on dom0 ja mille poolest erineb Xeni ülesehitus <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>-ist?</li>
+<li><strong>K15.</strong> <em>(punkt <a href="./#s7-4">7.4</a>)</em> Mida näitas XO enne ja pärast külalistööriistade paigaldust? Milline on Proxmoxis samaväärne komponent?</li>
+<li><strong>K16.</strong> <em>(8. osa)</em> Täida tabel Proxmox VE ja XCP-ng kohta: paigaldus, haldusliides, käsurida, konteinerid, varundus, mis meeldis, mis oli keeruline.</li>
+<li><strong>K17.</strong> <em>(8. osa)</em> Kool kaalub laborikeskkonna kolimist VMware'ilt avatud hüperviisorile. Too kolm küsimust, millele peaks enne otsustamist vastama.</li>
+<li><strong>K18.</strong> <em>(8. osa)</em> Selgita, kuidas selle kursuse teemad seostuvad hüperviisoriga: too vähemalt neli näidet (nt Debian ja <code>apt</code>, <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>, Linuxi sillad, <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr>, <code>vzdump</code>, systemd, iSCSI).</li>
+</ul>
+<!-- /kysimused -->
+
+<hr />
+<div class="admonition note">
+<p class="admonition-title">Õpetajale</p>
+<p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
+</div>
+<div class="lehe-info">
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M31%20Labor%3A%20Virtualiseerimine%3A%20KVM%2C%20Proxmox%20VE%20ja%20XCP-ng&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-31-virtualiseerimine/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Jalus" >
+        
+          
+          <a href="../enesekontroll/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Enesekontroll">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Eelmine
+              </span>
+              <div class="md-ellipsis">
+                Enesekontroll
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../moodul-32-kubernetes/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Teooria">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Järgmine
+              </span>
+              <div class="md-ellipsis">
+                Teooria
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/sorditav.js"></script>
+      
+        <script src="../../javascripts/vidinad.js"></script>
+      
+        <script src="../../javascripts/kopeeri.js"></script>
+      
+        <script src="../../javascripts/kiirtest.js"></script>
+      
+        <script src="../../javascripts/prindi.js"></script>
+      
+    
+  </body>
+</html>

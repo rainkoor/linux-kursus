@@ -1,4 +1,4 @@
-# Laboritöö 24. OPNsense laborivõrgu tulemüürina - aruanne
+# Laboritöö 24. Seire ja jõudlus - aruanne
 
 | | |
 |---|---|
@@ -12,113 +12,113 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.2)
+## K1 (punkt 1.1)
 
-*Kirjuta aruandesse virtuaalmasina riistvara seaded ja selgita, miks vajab tulemüür kahte võrguliidest.*
+*Mitu tuuma masinal on ja mis on koormus? Kui palju mälu on tegelikult vaba (`available`) ja kui palju on failide vahemälus? Kas `top` päises on `st` väärtus suurem kui 0 - mida see Proxmoxi VM-is tähendab?*
 
 **Vastus:**
 
 
 ## K2 (punkt 2.3)
 
-*Millise WAN-aadressi sai OPNsense? Milline liides on WAN ja milline LAN (konsooli kokkuvõte)?*
+*Täida tabel: iga koormuse jaoks - milline tööriist ja milline veerg näitas probleemi kõige selgemini (nt `vmstat` `r`, `wa`, `si/so`, `iostat` `%util`, `await`)?*
 
 **Vastus:**
 
 
-## K3 (punkt 3.1)
+## K3 (punkt 2.3)
 
-*Millise aadressi, vaikelüüsi ja DNS-serveri Ubuntu sai? Kas internet töötas? Mille kaudu (vt `tracepath -n 1.1.1.1`)?*
-
-**Vastus:**
-
-
-## K4 (punkt 4.2)
-
-*Miks lülitasime laboris välja „Block private networks from entering via WAN“? Miks ei tohi seda teha päris interneti ühenduse korral?*
+*Kas mälukoormusel hakkas süsteem kasutama saaleala (`si`/`so`)? Mis juhtub, kui mälu ja saaleala saavad otsa (vaata `journalctl -k | grep -i oom`)?*
 
 **Vastus:**
 
 
-## K5 (punkt 5.2)
+## K4 (punkt 3.1)
 
-*Kas Ubuntu sai reserveeritud aadressi? Miks kasutatakse serveritel siiski pigem staatilist aadressi kui DHCP reserveeringut?*
-
-**Vastus:**
-
-
-## K6 (punkt 5.3)
-
-*Kas DHCP-kliendi nimi (`ubuntuklient`) lahenes? Kes vastas DNS-päringutele?*
+*Kas sar-i ajaloost on näha, millal koormust tekitasid? Mitme minuti järel sysstat andmeid kogub?*
 
 **Vastus:**
 
 
-## K7 (punkt 6.3)
+## K5 (punkt 4.1)
 
-*Kas leht avanes? Millise WAN-i reegli OPNsense automaatselt lõi (*Firewall* → *Rules* → *WAN*)? Mida näitas *Live View* logi ühendumise ajal?*
-
-**Vastus:**
-
-
-## K8 (punkt 6.4)
-
-*Kas SSH keelati ja veeb töötas? Mis vahe on *Block* ja *Reject* vahel (proovi mõlemat ja vaata, kuidas `ssh` käitub)?*
+*Millist faili programm otsis ja mis oli tulemus (`ENOENT`, `EACCES`)? Kuidas probleemi parandaksid?*
 
 **Vastus:**
 
 
-## K9 (punkt 6.5)
+## K6 (punkt 4.2)
 
-*Mis juhtus? Selgita, kuidas reeglite järjekord mõjutab tulemust.*
-
-**Vastus:**
-
-
-## K10 (punkt 7.1)
-
-*Täida tabel: milline FreeBSD käsk vastab Linuxi käsule `ip a`, `ip r`, `ss -tulpn`, `nft list ruleset`, `systemctl list-units`, `lsblk`? Mis on FreeBSD versioon?*
+*Milline protsess hoidis logifaili avatuna? Millised protsessid kuulavad võrgus (võrdle `ss -tlpn` väljundiga)?*
 
 **Vastus:**
 
 
-## K11 (punkt 7.1)
+## K7 (punkt 5.2)
 
-*Leia `pfctl -sr` väljundist oma osa 6.4 reegel. Kuidas see erineb veebiliideses nähtust?*
-
-**Vastus:**
-
-
-## K12 (punkt 8.1)
-
-*Mis vormingus on seadistusfail? Miks peab seda hoidma turvaliselt (vihje: mis seal veel on)?*
+*Kas kõik sihtmärgid olid **UP**? Kui mõni oli **DOWN**, mis oli põhjus (tulemüür, vale IP, eksportija ei tööta)?*
 
 **Vastus:**
 
 
-## K13 (punkt 8.3)
+## K8 (punkt 5.3)
 
-*Mis vahe on OPNsense'i seadistuse varukoopial ja virtuaalmasina hetktõmmisel? Millal kumbagi kasutada?*
-
-**Vastus:**
-
-
-## K14 (9. osa)
-
-*Joonista oma laborivõrgu skeem: OPNsense (WAN- ja LAN-aadress), kõik masinad koos aadressidega, pordisuunamine.*
+*Kirjuta PromQL-päring, mis näitab iga masina vaba mälu protsentides. Mis oli tulemus?*
 
 **Vastus:**
 
 
-## K15 (9. osa)
+## K9 (punkt 5.4)
 
-*Too kolm näidet, kus OPNsense'i ja Linuxi serveri (moodul 7 - `ufw`, `firewalld`, `nftables`) tulemüüri ülesanded erinevad.*
+*Miks on Grafanas andmeallika aadress `http://prometheus:9090`, mitte `http://localhost:9090`? (Vihje: moodul 17, Compose'i võrk.)*
 
 **Vastus:**
 
 
-## K16 (9. osa)
+## K10 (punkt 5.5)
 
-*Mida tuleks teha, enne kui sellist OPNsense'i kasutatakse päris ettevõtte internetiühenduse ees?*
+*Kas häire käivitus? Mida tähendab häire olek *Pending* ja *Firing*? Miks on reeglis `for: 10m` (või *Pending period*)?*
+
+**Vastus:**
+
+
+## K11 (punkt 6.2)
+
+*Kui kaua kulus probleemi märkamiseks? Millest see sõltub? Kas Uptime Kuma näitab ka sertifikaadi aegumist?*
+
+**Vastus:**
+
+
+## K12 (7. osa)
+
+*Kasutaja kaebab, et veebileht on kell 9–10 aeglane. Kirjelda samm-sammult, kuidas põhjust otsiksid (USE meetod, käsud, sar, Grafana).*
+
+**Vastus:**
+
+
+## K13 (7. osa)
+
+*Millised häired seadistaksid kooli laborivõrgule? Too 5 häiret ja põhjenda, miks just need (ja mitte rohkem).*
+
+**Vastus:**
+
+
+## K14 (7. osa)
+
+*Võrdle Prometheust ja Zabbixit: millal valiksid kumma?*
+
+**Vastus:**
+
+
+## K15 (punkt 7.1)
+
+*Koosta tabel vähemalt nelja KPI-ga oma serverile: näitaja, sihtväärtus, millest mõõdad, **tegelik väärtus** selle laboritöö ajal ja kas nõue on täidetud. Vähemalt üks näitaja peab olema kättesaadavus.*
+
+**Vastus:**
+
+
+## K16 (punkt 7.1)
+
+*Sinu 6. osa katses oli teenus mõne minuti maas. Kui see oleks ainus seisak kuus, kas 99,9% kättesaadavuse nõue oleks täidetud? Arvuta. Mida peaks tegema, et jõuda 99,99%-ni, ja kas väikesel koolil on seda vaja?*
 
 **Vastus:**

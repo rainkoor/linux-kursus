@@ -1,0 +1,2932 @@
+
+<!doctype html>
+<html lang="et" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Graafikadisainer tahab Linuxi tööjaama ja arendaja tahab Linuxi tööriistu Windowsi sees. Administraator peab oskama mõlemat toetada: töölaud, rakendused, kaugtöölaud ja WSL.">
+      
+      
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-30-toolaud-wsl/">
+      
+      
+        <link rel="prev" href="../moodul-29-samba-ad/labor/">
+      
+      
+        <link rel="next" href="enesekontroll/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>M30 Teooria: Linux töölaual ja WSL - Linuxi ja BSD kursus</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/kursus.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M30 Teooria: Linux töölaual ja WSL">
+  <meta property="og:description" content="Graafikadisainer tahab Linuxi tööjaama ja arendaja tahab Linuxi tööriistu Windowsi sees. Administraator peab oskama mõlemat toetada: töölaud, rakendused, kaugtöölaud ja WSL.">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-30-toolaud-wsl/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M30 Teooria: Linux töölaual ja WSL">
+  <meta name="twitter:description" content="Graafikadisainer tahab Linuxi tööjaama ja arendaja tahab Linuxi tööriistu Windowsi sees. Administraator peab oskama mõlemat toetada: töölaud, rakendused, kaugtöölaud ja WSL.">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#moodul-30-linux-töölaual-ja-wsl" class="md-skip">
+          Keri sisuni
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Päis">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Linuxi ja BSD kursus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Teooria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Otsi" placeholder="Otsi" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Otsing">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Otsingu lähtestamine
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Linuxi ja BSD kursus
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaleht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kava/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kursuse kava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-01-sissejuhatus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Põhiosa (1. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-12-raid-zfs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Süvendusosa (2. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Valikmoodulid
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Valikmoodulid
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 25. BSD praktikas: OPNsense tulemüür
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-26-automatiseerimine/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 26. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-27-e-post/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 27. E-posti server
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-28-openldap/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 28. Kataloogiteenused: OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-29-samba-ad/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 29. Active Directory Linuxis: Samba AD DC
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 30. Linux töölaual ja WSL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 30. Linux töölaual ja WSL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#301-miks-töölaua-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.1 Miks töölaua Linux?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#302-töölaua-distrod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.2 Töölaua distrod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#303-graafiline-süsteem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.3 Graafiline süsteem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#304-tarkvara-paigaldamine-töölaual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.4 Tarkvara paigaldamine töölaual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#305-mängud-steam-proton-ja-steamos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.5 Mängud: Steam, Proton ja SteamOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#306-töölaua-haldus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.6 Töölaua haldus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30.6 Töölaua haldus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kasutajad-ja-õigused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasutajad ja õigused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uuendused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printerid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ligipääsetavus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ligipääsetavus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varundus-ja-hetktõmmised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varundus ja hetktõmmised
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eesti-id-kaart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eesti ID-kaart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaugtöölaud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaugtöölaud
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#307-distrode-erinevused-töölaual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.7 Distrode erinevused töölaual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#308-kali-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.8 Kali Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#309-wsl---linux-windowsis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.9 WSL - Linux Windowsis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30.9 WSL - Linux Windowsis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paigaldus-ja-põhikäsud-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paigaldus ja põhikäsud (PowerShell)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failid-ja-programmid-kahe-süsteemi-vahel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failid ja programmid kahe süsteemi vahel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seadistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seadistus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mida-wsl-is-õppida-ja-mida-mitte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mida WSL-is õppida ja mida mitte
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-31-virtualiseerimine/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-32-kubernetes/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 32. Kubernetes: k3s
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-33-freebsd/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 33. FreeBSD server
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-34-sertifikaadikeskus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 34. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../lisad/paigaldus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lisad
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#301-miks-töölaua-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.1 Miks töölaua Linux?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#302-töölaua-distrod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.2 Töölaua distrod
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#303-graafiline-süsteem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.3 Graafiline süsteem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#304-tarkvara-paigaldamine-töölaual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.4 Tarkvara paigaldamine töölaual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#305-mängud-steam-proton-ja-steamos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.5 Mängud: Steam, Proton ja SteamOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#306-töölaua-haldus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.6 Töölaua haldus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30.6 Töölaua haldus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kasutajad-ja-õigused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kasutajad ja õigused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uuendused
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#printerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Printerid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ligipääsetavus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ligipääsetavus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varundus-ja-hetktõmmised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varundus ja hetktõmmised
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eesti-id-kaart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eesti ID-kaart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kaugtöölaud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kaugtöölaud
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#307-distrode-erinevused-töölaual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.7 Distrode erinevused töölaual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#308-kali-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.8 Kali Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#309-wsl---linux-windowsis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.9 WSL - Linux Windowsis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30.9 WSL - Linux Windowsis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paigaldus-ja-põhikäsud-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paigaldus ja põhikäsud (PowerShell)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failid-ja-programmid-kahe-süsteemi-vahel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failid ja programmid kahe süsteemi vahel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seadistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seadistus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mida-wsl-is-õppida-ja-mida-mitte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mida WSL-is õppida ja mida mitte
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../moodul-25-opnsense/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Valikmoodulid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 30. Linux töölaual ja WSL
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-30-toolaud-wsl/index.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="moodul-30-linux-töölaual-ja-wsl">Moodul 30. Linux töölaual ja <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr><a class="headerlink" href="#moodul-30-linux-töölaual-ja-wsl" title="Permanent link">&para;</a></h1>
+<div class="moodulriba">
+<p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
+</div>
+<p><strong>Maht:</strong> 8 tundi · <strong>Laboritöö:</strong> Ubuntu Desktop, Kali Linux, Windows (<abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>) · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-05-protsessid-teenused/">5</a>, <a href="../moodul-07-vork-ssh/">7</a> · <strong>Valikmoodul</strong></p>
+<div class="admonition note">
+<p class="admonition-title">HKHK õppijale</p>
+<p>Tööjaamade paigaldust ja seadistust käsitletakse HKHK-s teistes ainetes või eriprojektides, mis seovad õpitud ained tervikuks. See valikmoodul sobib huvilisele süvendamiseks või lõpuprojekti ettevalmistuseks.</p>
+</div>
+<div class="admonition quote">
+<p class="admonition-title">Päriselust</p>
+<p>Graafikadisainer tahab Linuxi tööjaama ja arendaja tahab Linuxi tööriistu Windowsi sees. Administraator peab oskama mõlemat toetada: töölaud, rakendused, kaugtöölaud ja <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>.</p>
+</div>
+<h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
+<p>Mooduli läbinud õppija:</p>
+<ul>
+<li>selgitab, miks töölaua Linux on muutunud olulisemaks (mängud, digitaalne suveräänsus, Windows 10 toe lõpp);</li>
+<li>võrdleb levinumaid töölaua distrosid ja töölauakeskkondi;</li>
+<li>kirjeldab graafilise süsteemi osi (kuvaserver, Wayland ja <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr>, sisselogimishaldur, töölauakeskkond);</li>
+<li>paigaldab tarkvara distro hoidlast, Flatpaki ja Snapiga ning võrdleb neid;</li>
+<li>leiab levinud Windowsi programmidele Linuxi alternatiivid ja selgitab, kuidas töötavad mängud (Proton, SteamOS);</li>
+<li>haldab töölaua Linuxit: printerid, uuendused, varundus, kaugtöölaud, Eesti ID-kaart;</li>
+<li>kasutab Kali Linuxit vastutustundlikult isoleeritud laboris;</li>
+<li>paigaldab ja kasutab <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i ning selgitab selle piiranguid.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis <strong>Seosed teiste moodulitega</strong> näitab, millele teema toetub ja kus seda hiljem vaja läheb.</p>
+</div>
+<hr />
+<h2 id="301-miks-töölaua-linux">30.1 Miks töölaua Linux?<a class="headerlink" href="#301-miks-töölaua-linux" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Linux on töölaual kasvanud mängude (Steam Deck), digitaalse suveräänsuse ja vanade arvutite tõttu. Administraatorile on töölaua Linux oluline, sest selle kasutajaid tuleb samuti toetada.</p>
+</div>
+<p>Serverites on Linux ammu valitsev operatsioonisüsteem. Töölaual on see olnud väike nišš, kuid viimastel aastatel on mitu suundumust Linuxi sinna tagasi toonud:</p>
+<ul>
+<li><strong>Mängud.</strong> Valve'i <strong>Steam Deck</strong> (2022) kasutab <strong>SteamOS</strong>-i - Arch Linuxil põhinevat distrot. Windowsi mängud töötavad seal ühilduvuskihi <strong>Proton</strong> abil. Steami riistvaraküsitluse järgi kasutas 2026. aasta oktoobris Linuxit ligikaudu 4% Steami kasutajatest ja neist umbes viiendik SteamOS-i - see on rohkem kui kunagi varem.</li>
+<li><strong>Digitaalne suveräänsus.</strong> Euroopa avalik sektor arutab, kui palju võib sõltuda väheste (enamasti USA) tarnijate tarkvarast ja pilveteenustest. Seda mõjutavad litsentsikulud, andmekaitse (nt GDPR ja USA <em>CLOUD Act</em>) ning riikidevahelised suhted. Näiteid:<ul>
+<li>Prantsusmaa <strong>Gendarmerie</strong> kasutab töölaual Linuxit alates 2008. aastast (2024. aastal ligi 97% ehk üle 100 000 töökoha);</li>
+<li>Saksamaa liidumaa <strong>Schleswig-Holstein</strong> viib umbes 30 000 töökohta Microsofti tarkvaralt üle LibreOffice'ile ja Linuxile (2025. aasta lõpus kasutas LibreOffice'it liidumaa enda andmetel ~80% töökohtadest);</li>
+<li>Saksamaal arendatakse avaliku sektori avatud tarkvaral põhinevat töökeskkonda <strong>openDesk</strong>;</li>
+<li>Taani digiministeerium alustas 2025. aastal pilootprojekti (mis osutus väiksemaks, kui esialgu uudistes kirjutati), ja Prantsusmaal on 2026. aastal meedias kirjeldatud plaani viia ministeeriumid Windowsilt ära.</li>
+</ul>
+</li>
+<li><strong>Windows 10 toe lõpp</strong> (oktoober 2025): miljonid arvutid ei vasta Windows 11 riistvaranõuetele. Linux annab neile turvauuendustega teise elu.</li>
+<li><strong>Arendajad</strong> - veebi-, pilve- ja konteineritöö käib Linuxi tööriistadega; paljud arendajad kasutavad Linuxit kas otse või <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i kaudu (punkt <a href="./#309-wsl---linux-windowsis">30.9</a>).</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Märkus</p>
+<p>Suveräänsuse küsimused on poliitilised ja muutuvad kiiresti. Siin on toodud näited, mitte hinnang - kontrolli värskeid andmeid ja mõtle, millised on mõlema poole argumendid (ühilduvus, koolituskulud, tugi, turvalisus, sõltumatus).</p>
+</div>
+<hr />
+<h2 id="302-töölaua-distrod">30.2 Töölaua distrod<a class="headerlink" href="#302-töölaua-distrod" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Levinumad töölaua distrod on Ubuntu, Linux Mint, Fedora, Debian ja Zorin OS; kasvavad <strong>muutumatud</strong> distrod (SteamOS, Fedora Silverblue), kus süsteem uueneb tervikuna. Enne paigaldust proovi distrot <strong>live-režiimis</strong>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Distro</th>
+<th>Alus</th>
+<th>Töölaud</th>
+<th>Kellele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ubuntu Desktop</strong></td>
+<td>Debian</td>
+<td>GNOME</td>
+<td>Levinuim; hea riistvaratugi, palju juhendeid (ka HKHK laboris)</td>
+</tr>
+<tr>
+<td><strong>Linux Mint</strong></td>
+<td>Ubuntu</td>
+<td>Cinnamon, MATE, Xfce</td>
+<td>Windowsilt tulijatele: tuttav menüü ja tegumiriba</td>
+</tr>
+<tr>
+<td><strong>Fedora Workstation</strong></td>
+<td>(Red Hat)</td>
+<td>GNOME</td>
+<td>Uusim tarkvara, RHEL-i tulevik; KDE versioon Fedora KDE</td>
+</tr>
+<tr>
+<td><strong>Debian</strong></td>
+<td>-</td>
+<td>valikuline (GNOME, KDE, Xfce …)</td>
+<td>Stabiilsus, vaba tarkvara</td>
+</tr>
+<tr>
+<td><strong>Kubuntu</strong>, <strong>KDE neon</strong></td>
+<td>Ubuntu</td>
+<td>KDE Plasma</td>
+<td>KDE eelistajatele</td>
+</tr>
+<tr>
+<td><strong>Pop!_OS</strong></td>
+<td>Ubuntu</td>
+<td>COSMIC</td>
+<td>Arendajad, NVIDIA graafikakaardid</td>
+</tr>
+<tr>
+<td><strong>Zorin OS</strong>, <strong>elementary OS</strong></td>
+<td>Ubuntu</td>
+<td>oma</td>
+<td>Lihtsus, Windowsi või macOS-i sarnane välimus</td>
+</tr>
+<tr>
+<td><strong>openSUSE</strong> Tumbleweed / Leap</td>
+<td>-</td>
+<td>KDE, GNOME</td>
+<td>Võimas haldustööriist YaST, <em>rolling</em> või stabiilne</td>
+</tr>
+<tr>
+<td><strong>SteamOS</strong></td>
+<td>Arch</td>
+<td>Steam / KDE Plasma (töölauarežiim)</td>
+<td>Mänguseadmed</td>
+</tr>
+<tr>
+<td><strong>Bazzite</strong></td>
+<td>Fedora Atomic</td>
+<td>KDE või GNOME</td>
+<td>Mängud tavalises arvutis</td>
+</tr>
+<tr>
+<td><strong>Kali Linux</strong></td>
+<td>Debian testing</td>
+<td>Xfce</td>
+<td>Turvatestimine - mitte igapäevaseks kasutuseks (punkt <a href="./#308-kali-linux">30.8</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>Kasutusel on ka <strong>muutumatud</strong> (<em>immutable</em>, <em>atomic</em>) distrod: SteamOS, Fedora Silverblue/Kinoite, Bazzite, openSUSE Aeon. Neis on süsteemi osa ainult lugemiseks, uuendus paigaldatakse tervikuna (sageli A/B-skeemiga) ja ebaõnnestumise korral saab eelmise versiooni käivitada. Programmid paigaldatakse Flatpakina või konteineritesse (Distrobox, Toolbx).</p>
+<p>Töölaua paigaldus käib samamoodi nagu serveril (vt <a href="../lisad/paigaldus/">paigalduslisa</a>), lisaks pakub enamik distrosid <strong>live-režiimi</strong>: süsteemi saab enne paigaldust USB-mälupulgalt proovida.</p>
+<hr />
+<h2 id="303-graafiline-süsteem">30.3 Graafiline süsteem<a class="headerlink" href="#303-graafiline-süsteem" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaud koosneb kihtidest: kerneli graafikadraiverid, kuvaprotokoll (<strong>Wayland</strong> või vana <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr>), töölauakeskkond (GNOME, KDE Plasma, Xfce) ja rakendused. Sisselogimishaldur käivitub <code>graphical.target</code>-iga.</p>
+</div>
+<p>Linuxi töölaud koosneb mitmest vahetatavast kihist:</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart TB
+    A["rakendused&lt;br&gt;Firefox, LibreOffice, …"]
+    B["töölauakeskkond (GNOME, KDE Plasma, Xfce, …)&lt;br&gt;+ aknahaldur/komposiitor"]
+    C["kuvaprotokoll: Wayland (uus) või X11 (vana)&lt;br&gt;XWayland ühilduvuseks"]
+    D["kerneli graafikadraiverid&lt;br&gt;DRM/KMS: i915/xe, amdgpu, nouveau/nvidia"]
+    E["riistvara"]
+    A --- B --- C --- D --- E</code></pre>
+<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Töölaua kihid alt üles: riistvara, kerneli graafikadraiverid, kuvaprotokoll (Wayland või <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr>), töölauakeskkond koos aknahalduriga ja rakendused.</p>
+<table>
+<thead>
+<tr>
+<th>Kiht</th>
+<th>Näited</th>
+<th>Märkus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sisselogimishaldur (<em>display manager</em>)</td>
+<td>GDM (GNOME), SDDM (KDE), LightDM</td>
+<td>Käivitub <code>graphical.target</code>-iga (moodul <a href="../moodul-10-alglaadimine/">10</a>)</td>
+</tr>
+<tr>
+<td>Töölauakeskkond</td>
+<td>GNOME, KDE Plasma, Xfce, Cinnamon, MATE, LXQt, COSMIC</td>
+<td>Mitu võib olla paigaldatud korraga; valitakse sisselogimisel</td>
+</tr>
+<tr>
+<td>Kuvaprotokoll</td>
+<td><strong>Wayland</strong>, <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr> (Xorg)</td>
+<td>Uuemad GNOME ja KDE versioonid loobuvad <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr>-seansist</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wayland</strong> asendab 1980. aastatest pärit <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr>-t. Wayland on turvalisem (rakendus ei näe teiste akende sisu ega klaviatuurisisestust) ja paremini sobiv tänapäeva ekraanidele (eri skaleerimisega monitorid, kõrge värskendussagedus). Vanemad <abbr title="X Window System - Vana Unixi graafiline kuvasüsteem">X11</abbr> programmid töötavad Waylandis kihi <strong>XWayland</strong> kaudu. Mõned vanad tööriistad (nt ekraanipildistajad, kaugtöölaua serverid) vajavad Waylandiga uuemat versiooni.</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$XDG_SESSION_TYPE</span><span class="w">           </span><span class="c1"># wayland või x11</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$XDG_CURRENT_DESKTOP</span><span class="w">        </span><span class="c1"># nt ubuntu:GNOME</span>
+loginctl<span class="w">                         </span><span class="c1"># sisselogimisseansid</span>
+systemctl<span class="w"> </span>get-default<span class="w">            </span><span class="c1"># graphical.target</span>
+systemctl<span class="w"> </span>status<span class="w"> </span>gdm<span class="w">             </span><span class="c1"># Ubuntu/Debian GNOME-iga; KDE-ga sddm</span>
+</code></pre></div>
+<p>Töölauakeskkondade võrdlus:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GNOME</th>
+<th>KDE Plasma</th>
+<th>Xfce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filosoofia</td>
+<td>lihtne, vähe seadeid, tegevuste ülevaade</td>
+<td>väga seadistatav, Windowsi sarnane</td>
+<td>kerge ja traditsiooniline</td>
+</tr>
+<tr>
+<td>Mälu (ligikaudu, tühjalt)</td>
+<td>1–1,5 GiB</td>
+<td>~1 GiB</td>
+<td>~0,5 GiB</td>
+</tr>
+<tr>
+<td>Vaikimisi</td>
+<td>Ubuntu, Fedora, Debian</td>
+<td>Kubuntu, SteamOS, openSUSE</td>
+<td>Kali, Xubuntu</td>
+</tr>
+</tbody>
+</table>
+<!-- PILT: ../pildid/m30-gnome-toolaud.png | Ubuntu GNOME töölaud (*Activities* vaade) -->
+
+<hr />
+<h2 id="304-tarkvara-paigaldamine-töölaual">30.4 Tarkvara paigaldamine töölaual<a class="headerlink" href="#304-tarkvara-paigaldamine-töölaual" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaual paigaldatakse tarkvara lisaks distro hoidlale <strong>Flatpakina</strong> (Flathub) või Snapina - need töötavad kõigis distrodes ja on liivakastis. Windowsi programmidele leidub sageli vaba alternatiiv.</p>
+</div>
+<p>Töölaual on lisaks distro hoidlale (moodul <a href="../moodul-04-pakihaldus/">4</a>) levinud <strong>universaalsed paketid</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Distro hoidla (<code>apt</code>, <code>dnf</code>)</th>
+<th><strong>Flatpak</strong> (Flathub)</th>
+<th><strong>Snap</strong> (Snap Store)</th>
+<th><strong>AppImage</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kes haldab</td>
+<td>distro</td>
+<td>rakenduse arendaja või kogukond</td>
+<td>Canonical (Ubuntu)</td>
+<td>arendaja</td>
+</tr>
+<tr>
+<td>Versioonid</td>
+<td>distro väljalaske järgi</td>
+<td>uusim</td>
+<td>uusim</td>
+<td>uusim</td>
+</tr>
+<tr>
+<td>Isoleerimine</td>
+<td>ei</td>
+<td>liivakast (portaalid)</td>
+<td>liivakast (AppArmor)</td>
+<td>ei</td>
+</tr>
+<tr>
+<td>Uuendus</td>
+<td>süsteemiga</td>
+<td><code>flatpak update</code></td>
+<td>automaatne</td>
+<td>käsitsi</td>
+</tr>
+<tr>
+<td>Kus vaikimisi</td>
+<td>kõik</td>
+<td>Fedora, Mint, SteamOS jt</td>
+<td>Ubuntu</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Flatpak Ubuntus:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>flatpak<span class="w"> </span>gnome-software-plugin-flatpak
+flatpak<span class="w"> </span>remote-add<span class="w"> </span>--if-not-exists<span class="w"> </span>flathub<span class="w"> </span>https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak<span class="w"> </span>install<span class="w"> </span>flathub<span class="w"> </span>org.gimp.GIMP
+flatpak<span class="w"> </span>run<span class="w"> </span>org.gimp.GIMP
+flatpak<span class="w"> </span>list
+flatpak<span class="w"> </span>info<span class="w"> </span>--show-permissions<span class="w"> </span>org.gimp.GIMP
+flatpak<span class="w"> </span>update
+flatpak<span class="w"> </span>uninstall<span class="w"> </span>--unused
+</code></pre></div>
+<p>Flatpaki rakenduse õigusi (failisüsteem, võrk, seadmed) saab vaadata ja muuta graafilise tööriistaga <strong>Flatseal</strong>.</p>
+<details class="note">
+<summary>Loe lähemalt: Levinud alternatiivid</summary>
+<table>
+<thead>
+<tr>
+<th>Windowsis</th>
+<th>Linuxis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Office</td>
+<td>LibreOffice, OnlyOffice; veebis Collabora Online, openDesk; Microsoft 365 brauseris</td>
+</tr>
+<tr>
+<td>Outlook</td>
+<td>Thunderbird, Evolution</td>
+</tr>
+<tr>
+<td>Teams, Zoom</td>
+<td>brauseris; Zoomil on Linuxi klient; avatud alternatiivid Jitsi, Element (Matrix)</td>
+</tr>
+<tr>
+<td>Photoshop</td>
+<td>GIMP, Krita (joonistamine)</td>
+</tr>
+<tr>
+<td>Illustrator</td>
+<td>Inkscape</td>
+</tr>
+<tr>
+<td>Premiere</td>
+<td>Kdenlive, Shotcut; DaVinci Resolve (ka Linuxile)</td>
+</tr>
+<tr>
+<td>Visual Studio</td>
+<td>VS Code / VSCodium, JetBrainsi IDE-d (ka Linuxile)</td>
+</tr>
+<tr>
+<td>AutoCAD</td>
+<td>FreeCAD, LibreCAD</td>
+</tr>
+<tr>
+<td>7-Zip, WinRAR</td>
+<td>failihalduri arhiivitööriist, <code>7z</code></td>
+</tr>
+<tr>
+<td>KeePass</td>
+<td>KeePassXC, Bitwarden</td>
+</tr>
+</tbody>
+</table>
+<p>Kui programmi Linuxi versiooni pole, aitab mõnikord <strong>Wine</strong> (Windowsi <abbr title="Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)">API</abbr> ühilduvuskiht; graafiliselt Bottles, Lutris) või virtuaalmasin.</p>
+</details>
+<!-- PILT: ../pildid/m30-tarkvarakeskus.png | Ubuntu tarkvarakeskus (*App Center*) või GNOME Software koos Flathubi rakendusega -->
+
+<hr />
+<h2 id="305-mängud-steam-proton-ja-steamos">30.5 Mängud: Steam, Proton ja SteamOS<a class="headerlink" href="#305-mängud-steam-proton-ja-steamos" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Windowsi mängud töötavad Linuxis Valve'i ühilduvuskihiga <strong>Proton</strong> (Steamis sisse ehitatud). Kui hästi konkreetne mäng töötab, näitab ProtonDB; probleeme teevad petuvastusega mitmikmängud.</p>
+</div>
+<p><strong>Proton</strong> on Valve'i loodud Wine'il ja muudel vabadel komponentidel (DXVK, VKD3D - DirectX → Vulkan) põhinev ühilduvuskiht, mis on Steami kliendisse sisse ehitatud. Kasutaja jaoks näeb Windowsi mäng välja nagu Linuxi mäng.</p>
+<ul>
+<li>Steam Linuxil: Ubuntus <code>sudo apt install steam-installer</code> (või Flatpak <code>com.valvesoftware.Steam</code>); <em>Settings</em> → <em>Compatibility</em> → <em>Enable Steam Play for all other titles</em>.</li>
+<li><strong>ProtonDB</strong> (protondb.com) - kasutajate hinnangud, kui hästi mäng töötab.</li>
+<li>Muud poed: <strong>Heroic</strong> (Epic, GOG), <strong>Lutris</strong>.</li>
+<li><strong>Piirangud:</strong> osa võistlusmänge keelab Linuxi petmisvastase süsteemi (<em>anti-cheat</em>) tõttu; uusimad graafikakaardid ja funktsioonid võivad vajada uuemat kernelit ja Mesa draiverit.</li>
+</ul>
+<p><strong>SteamOS 3</strong> on muutumatu Arch-põhine distro: mängurežiim (Steam) ja töölauarežiim (KDE Plasma). Seda kasutavad Steam Deck, mõned teiste tootjate pihuarvutid ja Valve'i uued seadmed. Valve'i panus on parandanud ka Linuxi graafikadraivereid, KDE-d ja Wine'i, millest võidavad kõik töölaua kasutajad.</p>
+<hr />
+<h2 id="306-töölaua-haldus">30.6 Töölaua haldus<a class="headerlink" href="#306-töölaua-haldus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölauda hallatakse samade vahenditega nagu serverit: kasutajad ja grupid, automaatsed uuendused, printerid (<abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr>), varundus ja hetktõmmised (Timeshift). Eestis on oluline ID-kaardi tarkvara.</p>
+</div>
+<h3 id="kasutajad-ja-õigused">Kasutajad ja õigused<a class="headerlink" href="#kasutajad-ja-õigused" title="Permanent link">&para;</a></h3>
+<p>Graafilises seadete rakenduses loodud kasutajad on tavalised Linuxi kasutajad (moodul <a href="../moodul-03-kasutajad-oigused/">3</a>). Administraator on kasutaja, kes kuulub gruppi <code>sudo</code> (Ubuntu, Debian) või <code>wheel</code> (Fedora, AlmaLinux).</p>
+<h3 id="uuendused">Uuendused<a class="headerlink" href="#uuendused" title="Permanent link">&para;</a></h3>
+<p>Ubuntu teavitab uuendustest rakendusega <em>Software Updater</em> ja paigaldab turvauuendused automaatselt (<code>unattended-upgrades</code>, moodul <a href="../moodul-13-turvalisus/">13</a>). Snapid uuenevad ise, Flatpakid <code>flatpak update</code> või tarkvarakeskuse kaudu. Püsivara (<abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr>/<abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr>, <abbr title="Solid State Drive - Pooljuhtketas, ilma liikuvate osadeta">SSD</abbr>, dokid) uuendusi pakub <strong>fwupd</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code>fwupdmgr<span class="w"> </span>get-devices
+fwupdmgr<span class="w"> </span>refresh
+fwupdmgr<span class="w"> </span>get-updates
+</code></pre></div>
+<h3 id="printerid">Printerid<a class="headerlink" href="#printerid" title="Permanent link">&para;</a></h3>
+<p>Linuxi printimissüsteem on <strong><abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr></strong>. Uuemad võrguprinterid töötavad ilma draiverita (<em><abbr title="Internet Printing Protocol - Võrguprintimise protokoll (port 631), mida kasutab CUPS">IPP</abbr> Everywhere</em>, <em>driverless</em>) ja leitakse automaatselt.</p>
+<div class="language-bash highlight"><pre><span></span><code>lpstat<span class="w"> </span>-p<span class="w"> </span>-d<span class="w">                  </span><span class="c1"># printerid ja vaikeprinter</span>
+lp<span class="w"> </span>-d<span class="w"> </span>PRINTER<span class="w"> </span>fail.pdf<span class="w">        </span><span class="c1"># prindi</span>
+</code></pre></div>
+<p>Veebiliides: <code>http://localhost:631</code>. Virtuaalne PDF-printer: <code>sudo apt install printer-driver-cups-pdf</code>.</p>
+<h3 id="ligipääsetavus">Ligipääsetavus<a class="headerlink" href="#ligipääsetavus" title="Permanent link">&para;</a></h3>
+<p>Kõigil suurematel töölaudadel on ligipääsetavuse seaded (GNOME: <em>Settings</em> → <em>Accessibility</em>, KDE: <em>System Settings</em> → <em>Accessibility</em>):</p>
+<ul>
+<li><strong>ekraanilugeja Orca</strong> loeb ekraanil olevat teksti ette (GNOME-s sisse/välja <span class="keys"><kbd class="key-windows">Win</kbd><span>+</span><kbd class="key-alt">Alt</kbd><span>+</span><kbd class="key-s">S</kbd></span>);</li>
+<li><strong>ekraaniluup</strong>, suur tekst ja <strong>suur kontrastsus</strong> nägemispuudega kasutajale;</li>
+<li><strong>ekraaniklaviatuur</strong>, <strong>kleepuvad klahvid</strong> (klahvikombinatsioone saab vajutada ükshaaval), <strong>aeglased klahvid</strong> ja klaviatuuriga hiire juhtimine liikumispuudega kasutajale;</li>
+<li>visuaalsed hoiatused helisignaalide asemel kuulmispuudega kasutajale.</li>
+</ul>
+<p>Administraatorina tasub teada, et need seaded on kasutaja kontol ja et ekraanilugeja vajab heliväljundit ka kaugtöölaual.</p>
+<h3 id="varundus-ja-hetktõmmised">Varundus ja hetktõmmised<a class="headerlink" href="#varundus-ja-hetktõmmised" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Timeshift</strong> teeb süsteemifailidest hetktõmmiseid (rsync või Btrfs) - saab taastada pärast ebaõnnestunud uuendust;</li>
+<li><strong>Déjà Dup</strong> (<em>Backups</em>) varundab kodukataloogi;</li>
+<li><strong><abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr></strong> ketta krüpteerimine valitakse paigaldamisel - sülearvutitel kohustuslik hea tava.</li>
+</ul>
+<h3 id="eesti-id-kaart">Eesti ID-kaart<a class="headerlink" href="#eesti-id-kaart" title="Permanent link">&para;</a></h3>
+<p>Eesti ID-kaardi tarkvara (DigiDoc4, ID-kaardi haldusvahend ja brauserilaiend <strong>Web eID</strong>) on Linuxile olemas. Riigi Infosüsteemi Amet pakub ametlikult tuge Ubuntu <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr>-versioonidele: paigaldusjuhend ja skript on lehel <strong>id.ee</strong> (<em>ID-tarkvara paigaldamine Ubuntu</em>). Teistes distrodes on paketid sageli distro hoidlas (nt <code>qdigidoc4</code>, <code>web-eid</code>). Kaardilugeja vajab teenust <code>pcscd</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>systemctl<span class="w"> </span>status<span class="w"> </span>pcscd
+pcsc_scan<span class="w">                     </span><span class="c1"># pakett pcsc-tools: kas lugeja ja kaart on näha</span>
+</code></pre></div>
+<p>Virtuaalmasinas tuleb USB-kaardilugeja VM-ile edasi suunata (Proxmox: <em>Hardware</em> → <em>Add</em> → <em>USB Device</em>, või <abbr title="Simple Protocol for Independent Computing Environments - Virtuaalmasina graafilise konsooli protokoll (Proxmox, virt-manager)">SPICE</abbr>-i USB-suunamine).</p>
+<h3 id="kaugtöölaud">Kaugtöölaud<a class="headerlink" href="#kaugtöölaud" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Viis</th>
+<th>Protokoll</th>
+<th>Märkus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxmoxi konsool</td>
+<td>noVNC, <strong><abbr title="Simple Protocol for Independent Computing Environments - Virtuaalmasina graafilise konsooli protokoll (Proxmox, virt-manager)">SPICE</abbr></strong></td>
+<td><abbr title="Simple Protocol for Independent Computing Environments - Virtuaalmasina graafilise konsooli protokoll (Proxmox, virt-manager)">SPICE</abbr>: parem pilt, lõikelaud, USB; kliendis <code>virt-viewer</code>, VM-is <code>spice-vdagent</code></td>
+</tr>
+<tr>
+<td>GNOME Remote Desktop</td>
+<td><strong><abbr title="Remote Desktop Protocol - Microsofti kaugtöölaua protokoll">RDP</abbr></strong></td>
+<td>Ubuntu 25.04: <em>Settings</em> → <em>System</em> → <em>Remote Desktop</em>; Windowsist <code>mstsc</code></td>
+</tr>
+<tr>
+<td>xrdp</td>
+<td><abbr title="Remote Desktop Protocol - Microsofti kaugtöölaua protokoll">RDP</abbr></td>
+<td>Töötab nt Xfce-ga, eraldi seanss igale kasutajale</td>
+</tr>
+<tr>
+<td><abbr title="Virtual Network Computing - Graafilise töölaua kaugjuhtimise protokoll (nt Proxmoxi konsool)">VNC</abbr> (TigerVNC jt)</td>
+<td><abbr title="Virtual Network Computing - Graafilise töölaua kaugjuhtimise protokoll (nt Proxmoxi konsool)">VNC</abbr></td>
+<td>Lihtne, kuid krüpteeri SSH tunneliga</td>
+</tr>
+<tr>
+<td>RustDesk, Remmina</td>
+<td>erinev</td>
+<td>Kasutajatoe ja klientprogrammid</td>
+</tr>
+</tbody>
+</table>
+<p>Proxmoxis valitakse VM-ile graafikaadapter <em>Hardware</em> → <em>Display</em>: töölaua VM-ile sobib <strong><abbr title="Simple Protocol for Independent Computing Environments - Virtuaalmasina graafilise konsooli protokoll (Proxmox, virt-manager)">SPICE</abbr> (qxl)</strong> või <strong>VirtIO-GPU</strong>.</p>
+<hr />
+<h2 id="307-distrode-erinevused-töölaual">30.7 Distrode erinevused töölaual<a class="headerlink" href="#307-distrode-erinevused-töölaual" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Töölaual erinevad distrod peamiselt töölauakeskkonna, väljalasketsükli ja tarkvara paigaldamise poolest. Serverisse graafilist keskkonda ei paigaldata.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Ubuntu Desktop</th>
+<th>Debian</th>
+<th>AlmaLinux / Fedora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vaikimisi töölaud</td>
+<td>GNOME (Ubuntu kohandustega)</td>
+<td>paigaldusel valitav, vaikimisi GNOME</td>
+<td>AlmaLinux: „Workstation“ / „Server with GUI“ (GNOME); Fedora Workstation</td>
+</tr>
+<tr>
+<td>Graafika lisamine serverile</td>
+<td><code>sudo apt install ubuntu-desktop-minimal</code></td>
+<td><code>sudo tasksel</code> → valik töölaud</td>
+<td><code>sudo dnf groupinstall "Server with GUI"</code>, <code>systemctl set-default graphical.target</code></td>
+</tr>
+<tr>
+<td>Universaalsed paketid</td>
+<td>Snap vaikimisi, Flatpak lisatav</td>
+<td>Flatpak lisatav</td>
+<td>Flatpak vaikimisi (Fedora)</td>
+</tr>
+<tr>
+<td>Kolmandate osapoolte draiverid</td>
+<td><code>ubuntu-drivers autoinstall</code></td>
+<td><code>non-free-firmware</code>, <code>nvidia-driver</code></td>
+<td>RPM Fusion (Fedora), ELRepo (Alma)</td>
+</tr>
+<tr>
+<td>Kellele</td>
+<td>töölaud, arendajad</td>
+<td>stabiilsus</td>
+<td>Fedora - uusim tarkvara; AlmaLinux - tööjaamad ettevõttes</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Server ja töölaud</p>
+<p>Serverisse graafilist keskkonda ei paigaldata - see kulutab ressursse, suurendab ründepinda ja uuenduste mahtu. Serverit hallatakse SSH ja veebiliideste kaudu.</p>
+</div>
+<hr />
+<h2 id="308-kali-linux">30.8 Kali Linux<a class="headerlink" href="#308-kali-linux" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Kali Linux</strong> on Debianil põhinev turvatestimise distro sadade tööriistadega. Kasuta seda <strong>ainult isoleeritud laborivõrgus</strong> ja ainult süsteemide vastu, mille testimiseks on sul luba.</p>
+</div>
+<p><strong>Kali Linux</strong> (arendaja OffSec) on Debian testing'ul põhinev distro <strong>turvatestimiseks ja digiekspertiisiks</strong>. Sellesse on eelnevalt paigaldatud sadu tööriistu:</p>
+<table>
+<thead>
+<tr>
+<th>Valdkond</th>
+<th>Tööriistad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Võrgu uurimine</td>
+<td><code>nmap</code>, Wireshark, <code>netdiscover</code></td>
+</tr>
+<tr>
+<td>Veebirakendused</td>
+<td>Burp Suite, <code>nikto</code>, <code>sqlmap</code>, <code>gobuster</code></td>
+</tr>
+<tr>
+<td>Paroolid</td>
+<td><code>john</code>, <code>hashcat</code>, <code>hydra</code></td>
+</tr>
+<tr>
+<td>Ärakasutamine</td>
+<td>Metasploit Framework</td>
+</tr>
+<tr>
+<td>Traadita võrgud</td>
+<td>Aircrack-ng</td>
+</tr>
+<tr>
+<td>Ekspertiis</td>
+<td>Autopsy, <code>binwalk</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kali on <em>rolling</em>-väljalaskega, vaikimisi Xfce töölauaga ja tavakasutajaga (<code>kali</code>, mitte <code>root</code>). Tööriistad on rühmitatud metapakettidesse (<code>kali-linux-default</code>, <code>kali-tools-web</code> jt).</p>
+<p>Head tavad:</p>
+<ul>
+<li><strong>Kali ei ole igapäevane töölaud</strong> - see on tööriistakast. Igapäevaseks kasutuseks sobib tavaline distro.</li>
+<li>Kasuta Kalit <strong>isoleeritud laborivõrgus</strong> koos harjutussihtmärkidega (nt Metasploitable). HKHK Proxmoxi laboris on selleks eraldi isoleeritud <abbr title="Software-Defined Networking - Tarkvaraliselt hallatav võrk (Proxmoxis tsoonid ja VNet-id kogu klastris)">SDN</abbr>-võrk koos Kali ja Metasploitable 3 masinatega.</li>
+<li><strong>Testi ainult süsteeme, mille testimiseks on sul luba</strong> (vt ka moodul <a href="../moodul-13-turvalisus/">13</a>). Võõraste süsteemide skannimine või ründamine on ebaseaduslik ka siis, kui „ainult proovid“.</li>
+<li>Muuda vaikeparool ja hoia masin uuendatud (<code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>).</li>
+</ul>
+<p>Sarnane distro on <strong>Parrot Security OS</strong>.</p>
+<hr />
+<h2 id="309-wsl---linux-windowsis">30.9 <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> - Linux Windowsis<a class="headerlink" href="#309-wsl---linux-windowsis" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> 2</strong> käitab päris Linuxi kernelit Windowsis kerges virtuaalmasinas. See sobib käsurea, skriptide ja arendamise õppimiseks, kuid mitte serverihalduse teemade jaoks, mis vajavad päris masinat (alglaadimine, kettad, võrk, tulemüür).</p>
+</div>
+<p><strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></strong> (<em>Windows Subsystem for Linux</em>) võimaldab käivitada Linuxi distrot otse Windowsis. Praegune versioon <strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> 2</strong> käitab päris Linuxi kernelit kerges Hyper-V virtuaalmasinas, mis käivitub sekunditega ja jagab Windowsiga failisüsteemi, võrku ja kuva. <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> on alates 2025. aastast avatud lähtekoodiga.</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-2"><code>flowchart TD
+    W["Windows 11"] --&gt; P["Windowsi programmid&lt;br&gt;PowerShell, VS Code, brauser"]
+    W --&gt; V["WSL 2 kerge VM&lt;br&gt;Microsofti Linuxi kernel"]
+    V --&gt; U["Ubuntu"]
+    V --&gt; D["Debian"]
+    V --&gt; A["AlmaLinux"]
+    N["iga distro on eraldi failisüsteem,&lt;br&gt;aga sama kernel ja võrk"] -.- V</code></pre>
+<p class="joonise-kirjeldus" id="joonis-2"><em>Joonise kirjeldus:</em> <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> 2: Windows 11 käitab kerges virtuaalmasinas Microsofti Linuxi kernelit; selle peal töötavad eraldi failisüsteemidega distrod (Ubuntu, Debian, AlmaLinux), mis jagavad sama kernelit ja võrku.</p>
+<h3 id="paigaldus-ja-põhikäsud-powershell">Paigaldus ja põhikäsud (PowerShell)<a class="headerlink" href="#paigaldus-ja-põhikäsud-powershell" title="Permanent link">&para;</a></h3>
+<div class="language-powershell highlight"><pre><span></span><code><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>                     <span class="c"># WSL + Ubuntu (vaikimisi), vajab taaskäivitust</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-online</span>               <span class="c"># saadaolevad distrod</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Debian</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>              <span class="c"># paigaldatud distrod, olek ja WSL-i versioon</span>
+<span class="n">wsl</span> <span class="n">-d</span> <span class="n">Debian</span>                     <span class="c"># käivita kindel distro</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-set-default</span> <span class="n">Debian</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>                    <span class="c"># peata kõik distrod ja WSL-i VM</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-update</span>                      <span class="c"># uuenda WSL-i ja kernelit</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-export</span> <span class="n">Debian</span> <span class="n">D</span><span class="p">:\</span><span class="n">varu</span><span class="p">\</span><span class="n">debian</span><span class="p">.</span><span class="n">tar</span>          <span class="c"># varundus</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-import</span> <span class="n">Debian2</span> <span class="n">D</span><span class="p">:\</span><span class="n">WSL</span><span class="p">\</span><span class="n">Debian2</span> <span class="n">D</span><span class="p">:\</span><span class="n">varu</span><span class="p">\</span><span class="n">debian</span><span class="p">.</span><span class="n">tar</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-unregister</span> <span class="n">Debian2</span>          <span class="c"># KUSTUTAB distro koos kõigi andmetega!</span>
+</code></pre></div>
+<p>Esimesel käivitamisel luuakse Linuxi kasutaja ja parool (eraldi Windowsi omast). Sealt edasi on tegemist tavalise distroga: <code>sudo apt update &amp;&amp; sudo apt upgrade</code>, paigalda tarkvara, kirjuta skripte.</p>
+<!-- PILT: ../pildid/m30-wsl-terminal.png | Windows Terminal: PowerShell `wsl -l -v` ja Ubuntu vahekaart -->
+
+<h3 id="failid-ja-programmid-kahe-süsteemi-vahel">Failid ja programmid kahe süsteemi vahel<a class="headerlink" href="#failid-ja-programmid-kahe-süsteemi-vahel" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kust</th>
+<th>Kuhu</th>
+<th>Kuidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linuxist</td>
+<td>Windowsi failid</td>
+<td><code>/mnt/c/Users/&lt;nimi&gt;/</code></td>
+</tr>
+<tr>
+<td>Windowsist</td>
+<td>Linuxi failid</td>
+<td>Exploreris <code>\\wsl.localhost\Debian\home\&lt;nimi&gt;</code> või Linuxis <code>explorer.exe .</code></td>
+</tr>
+<tr>
+<td>Linuxist</td>
+<td>Windowsi programm</td>
+<td><code>notepad.exe fail.txt</code>, <code>code .</code> (VS Code <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i laiendiga)</td>
+</tr>
+<tr>
+<td>Windowsist</td>
+<td>Linuxi käsk</td>
+<td><code>wsl ls -la</code>, <code>wsl -d Debian -- uname -r</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Jõudlus</p>
+<p>Hoia Linuxi projekte Linuxi failisüsteemis (<code>~/</code>), mitte <code>/mnt/c</code> all - üle piiri failide lugemine on mitu korda aeglasem.</p>
+</div>
+<h3 id="seadistus">Seadistus<a class="headerlink" href="#seadistus" title="Permanent link">&para;</a></h3>
+<p>Distro sees <code>/etc/wsl.conf</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="k">[boot]</span>
+<span class="na">systemd</span><span class="o">=</span><span class="s">true</span><span class="w">          </span><span class="c1"># systemd PID 1-na (uutes Ubuntu paigaldustes vaikimisi sees)</span>
+
+<span class="k">[user]</span>
+<span class="na">default</span><span class="o">=</span><span class="s">mari</span>
+
+<span class="k">[network]</span>
+<span class="na">hostname</span><span class="o">=</span><span class="s">wsl-debian</span>
+</code></pre></div>
+<p>Kogu <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i jaoks Windowsis <code>%UserProfile%\.wslconfig</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="k">[wsl2]</span>
+<span class="na">memory</span><span class="o">=</span><span class="s">4GB</span>
+<span class="na">processors</span><span class="o">=</span><span class="s">2</span>
+<span class="na">networkingMode</span><span class="o">=</span><span class="s">mirrored</span><span class="w">     </span><span class="c1"># Linux kasutab Windowsi võrguliideseid (lihtsam VPN-i ja pordiga)</span>
+</code></pre></div>
+<p>Muudatused jõustuvad pärast <code>wsl --shutdown</code>.</p>
+<p><strong>WSLg</strong> võimaldab käivitada ka Linuxi graafilisi programme - need avanevad tavaliste Windowsi akendena (<code>sudo apt install gedit</code>, <code>gedit &amp;</code>).</p>
+<h3 id="mida-wsl-is-õppida-ja-mida-mitte">Mida <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-is õppida ja mida mitte<a class="headerlink" href="#mida-wsl-is-õppida-ja-mida-mitte" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sobib hästi</th>
+<th>Ei sobi või töötab teisiti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>käsurida, failid, torud (moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-02-failid-tekst-torud/">2</a>)</td>
+<td>alglaadimine, GRUB, kernel (moodulid <a href="../moodul-10-alglaadimine/">10</a> ja <a href="../moodul-11-kernel-systemd/">11</a>)</td>
+</tr>
+<tr>
+<td>kasutajad ja õigused (moodul <a href="../moodul-03-kasutajad-oigused/">3</a>)</td>
+<td>kettad, partitsioonid, LVM (moodul <a href="../moodul-08-kettad-lvm/">8</a>)</td>
+</tr>
+<tr>
+<td>pakihaldus (moodul <a href="../moodul-04-pakihaldus/">4</a>)</td>
+<td>võrguseadistus, Netplan (moodul <a href="../moodul-07-vork-ssh/">7</a>)</td>
+</tr>
+<tr>
+<td>Bash ja Git (moodul <a href="../moodul-06-bash/">6</a>), Docker/Podman (moodul <a href="../moodul-17-konteinerid/">17</a>), Ansible'i juhtmasin (moodul <a href="../moodul-26-automatiseerimine/">26</a>)</td>
+<td>tulemüür, SELinux/AppArmor (moodul <a href="../moodul-15-mac-audit/">15</a>)</td>
+</tr>
+<tr>
+<td>SSH klient, arendustööriistad</td>
+<td>teenused, mis peavad olema võrgust kättesaadavad 24/7</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> virtuaalmasinas</p>
+<p>Kui Windows ise töötab Proxmoxi VM-is (nt laboris <code>winklient</code>), vajab <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> 2 <strong>pesastatud virtualiseerimist</strong> (<em>nested virtualization</em>): VM-i protsessori tüüp peab olema <code>host</code> ja Proxmoxi sõlmes peab pesastatud virtualiseerimine olema lubatud. Muidu annab <code>wsl --install</code> vea virtualiseerimise puudumise kohta.</p>
+</div>
+<p>Alternatiivid Windowsis: virtuaalmasin (Hyper-V, VirtualBox), Docker Desktop (kasutab ise <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i), MSYS2/Git Bash (ainult tööriistad, mitte päris Linux).</p>
+<hr />
+<h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Teema</th>
+<th>Käsk või tööriist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seansi tüüp</td>
+<td><code>echo $XDG_SESSION_TYPE</code>, <code>loginctl</code></td>
+</tr>
+<tr>
+<td>Graafiline režiim</td>
+<td><code>systemctl get-default</code>, <code>systemctl set-default graphical.target</code></td>
+</tr>
+<tr>
+<td>Töölaua lisamine</td>
+<td><code>apt install ubuntu-desktop-minimal</code>, <code>tasksel</code>, <code>dnf groupinstall "Server with GUI"</code></td>
+</tr>
+<tr>
+<td>Flatpak</td>
+<td><code>flatpak remote-add … flathub</code>, <code>flatpak install</code>, <code>flatpak info --show-permissions</code></td>
+</tr>
+<tr>
+<td>Snap</td>
+<td><code>snap list</code>, <code>snap install</code></td>
+</tr>
+<tr>
+<td>Püsivara</td>
+<td><code>fwupdmgr get-updates</code></td>
+</tr>
+<tr>
+<td>Printerid</td>
+<td><abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr>, <code>lpstat -p</code>, <code>http://localhost:631</code></td>
+</tr>
+<tr>
+<td>Kaugtöölaud</td>
+<td><abbr title="Simple Protocol for Independent Computing Environments - Virtuaalmasina graafilise konsooli protokoll (Proxmox, virt-manager)">SPICE</abbr> + <code>spice-vdagent</code>, GNOME Remote Desktop (<abbr title="Remote Desktop Protocol - Microsofti kaugtöölaua protokoll">RDP</abbr>), <code>xrdp</code></td>
+</tr>
+<tr>
+<td>ID-kaart</td>
+<td>id.ee paigaldusjuhend, <code>pcscd</code>, <code>pcsc_scan</code></td>
+</tr>
+<tr>
+<td><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></td>
+<td><code>wsl --install -d</code>, <code>wsl -l -v</code>, <code>wsl --shutdown</code>, <code>/etc/wsl.conf</code>, <code>.wslconfig</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Järgmised sammud:</strong> kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil (kiirtest näitab kohe, mida veel korrata) ja tee siis <a href="labor/">laboritöö</a>.</p>
+<h2 id="seosed-teiste-moodulitega">Seosed teiste moodulitega<a class="headerlink" href="#seosed-teiste-moodulitega" title="Permanent link">&para;</a></h2>
+<!-- seosed -->
+<p><strong>Toetub</strong> (vajadusel korda üle):</p>
+<ul>
+<li><a href="../moodul-04-pakihaldus/#48-universaalsed-paketid-snap-ja-flatpak">4.8 Universaalsed paketid: Snap ja Flatpak</a> - Snap ja Flatpak</li>
+<li><a href="../moodul-06-bash/#614-git">6.14 Git</a> - Git</li>
+<li><a href="../moodul-17-konteinerid/#172-podmani-kasutamine">17.2 Podmani kasutamine</a> - Podman <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-is</li>
+<li><a href="../moodul-26-automatiseerimine/#262-ansible">26.2 Ansible</a> - Ansible'i juhtmasin <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-is (valikmoodul)</li>
+</ul>
+<p><strong>Kasutatakse edasi:</strong> see on üks kursuse viimastest teemadest - selle mooduli oskused tulevad kasutusele lõpuprojektis ja päristöös.</p>
+<!-- /seosed -->
+
+<h2 id="lisamaterjal">Lisamaterjal<a class="headerlink" href="#lisamaterjal" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ubuntu Desktop dokumentatsioon (help.ubuntu.com)</li>
+<li>Flathub (flathub.org) ja Flatpaki dokumentatsioon (docs.flatpak.org)</li>
+<li>ProtonDB (protondb.com)</li>
+<li>Kali Linuxi dokumentatsioon (kali.org/docs)</li>
+<li>Microsoft Learn: <em>Windows Subsystem for Linux Documentation</em></li>
+<li>ID-tarkvara paigaldamine Linuxis (id.ee)</li>
+</ul>
+<div class="lehe-info">
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M30%20Teooria%3A%20Linux%20t%C3%B6%C3%B6laual%20ja%20WSL&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-30-toolaud-wsl/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Jalus" >
+        
+          
+          <a href="../moodul-29-samba-ad/labor/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Laboritööd">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Eelmine
+              </span>
+              <div class="md-ellipsis">
+                Laboritööd
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="enesekontroll/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Enesekontroll">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Järgmine
+              </span>
+              <div class="md-ellipsis">
+                Enesekontroll
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
+      
+        <script src="../javascripts/kopeeri.js"></script>
+      
+        <script src="../javascripts/kiirtest.js"></script>
+      
+        <script src="../javascripts/prindi.js"></script>
+      
+    
+  </body>
+</html>

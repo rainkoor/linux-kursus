@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1794,7 +1794,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -3083,7 +3083,7 @@ andmed            UUID=&lt;luks-partitsiooni-UUID&gt;   none    luks
 <p class="admonition-title">Lühidalt</p>
 <p>Ketta kiirust mõõdetakse <strong>läbilaskevõime</strong> (MB/s) ja <strong><abbr title="Input/Output Operations Per Second - Ketta sisend-väljundoperatsioonide arv sekundis">IOPS</abbr></strong>-i järgi. <code>dd</code> annab kiire hinnangu, <code>fio</code> täpse mõõtmise, <code>iostat -xz</code> näitab koormust töö ajal.</p>
 </div>
-<p>Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik <abbr title="Solid State Drive - Pooljuhtketas, ilma liikuvate osadeta">SSD</abbr>, Proxmoxi Ceph, iSCSI - moodul <a href="../moodul-22-pxe-iscsi/">22</a>) või kui kahtlustatakse riistvara riket. Olulised näitajad:</p>
+<p>Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik <abbr title="Solid State Drive - Pooljuhtketas, ilma liikuvate osadeta">SSD</abbr>, Proxmoxi Ceph, iSCSI - moodul <a href="../moodul-23-pxe-iscsi/">23</a>) või kui kahtlustatakse riistvara riket. Olulised näitajad:</p>
 <table>
 <thead>
 <tr>
@@ -3197,7 +3197,7 @@ sudo<span class="w"> </span>smartctl<span class="w"> </span>-t<span class="w"> <
 sudo<span class="w"> </span>smartctl<span class="w"> </span>-a<span class="w"> </span>/dev/nvme0<span class="w">               </span><span class="c1"># NVMe kettad</span>
 </code></pre></div>
 <p>Olulised atribuudid (HDD/SATA <abbr title="Solid State Drive - Pooljuhtketas, ilma liikuvate osadeta">SSD</abbr>): <code>Reallocated_Sector_Ct</code>, <code>Current_Pending_Sector</code>, <code>Offline_Uncorrectable</code> - kui need kasvavad, tuleb ketas vahetada. NVMe puhul vaata <code>Percentage Used</code> ja <code>Media and Data Integrity Errors</code>.</p>
-<p>Teenus <code>smartd</code> jälgib kettaid pidevalt ja saadab probleemist teate (<code>/etc/smartd.conf</code>, e-post - moodul <a href="../moodul-23-seire/">23</a>). Proxmox ja TrueNAS näitavad <abbr title="Self-Monitoring, Analysis and Reporting Technology - Ketaste enesediagnostika (smartctl)">SMART</abbr>-i olekut veebiliideses.</p>
+<p>Teenus <code>smartd</code> jälgib kettaid pidevalt ja saadab probleemist teate (<code>/etc/smartd.conf</code>, e-post - moodul <a href="../moodul-24-seire/">24</a>). Proxmox ja TrueNAS näitavad <abbr title="Self-Monitoring, Analysis and Reporting Technology - Ketaste enesediagnostika (smartctl)">SMART</abbr>-i olekut veebiliideses.</p>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
 <p><strong>Virtuaalmasinas</strong> ei ole <abbr title="Self-Monitoring, Analysis and Reporting Technology - Ketaste enesediagnostika (smartctl)">SMART</abbr>-i infot - virtuaalne ketas ei ole füüsiline seade. Ketaste tervist jälgitakse hüperviisori (Proxmoxi sõlme) tasemel.</p>
@@ -3294,7 +3294,7 @@ sudo<span class="w"> </span>testdisk<span class="w"> </span>/dev/sdb
 </div>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
-<p>FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, <code>/etc/fstab</code>, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht <strong>GEOM</strong> ja eelkõige <strong><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></strong>, mida paigaldaja pakub vaikimisi (vt moodul <a href="../moodul-32-freebsd/">32</a>, punkt <a href="../moodul-32-freebsd/#329-zfs-ja-alglaadimiskeskkonnad">32.9</a>).</p>
+<p>FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, <code>/etc/fstab</code>, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht <strong>GEOM</strong> ja eelkõige <strong><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></strong>, mida paigaldaja pakub vaikimisi (vt moodul <a href="../moodul-33-freebsd/">33</a>, punkt <a href="../moodul-33-freebsd/#339-zfs-ja-alglaadimiskeskkonnad">33.9</a>).</p>
 <table>
 <thead>
 <tr>
@@ -3429,9 +3429,9 @@ sudo<span class="w"> </span>testdisk<span class="w"> </span>/dev/sdb
 <li><a href="../moodul-09-varundus/#91-miks-varundada-ja-mis-ei-ole-varukoopia">9.1 Miks varundada ja mis ei ole varukoopia?</a> - mida varundada ja kuhu: eraldi ketas, LVM-i hetktõmmis</li>
 <li><a href="../moodul-10-alglaadimine/#106-süsteemi-taastamine">10.6 Süsteemi taastamine</a> - vigane <code>/etc/fstab</code> ja hädaolukorra režiim</li>
 <li><a href="../moodul-12-raid-zfs/#121-raid-ja-mdadm">12.1 RAID ja mdadm</a> - RAID ja <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>: salvestuse süvendus</li>
-<li><a href="../moodul-21-failiserverid/#212-nfs-failide-jagamine-linuxile">21.2 <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>: failide jagamine Linuxile</a> - võrgukettad <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> ja Samba haakimine <code>fstab</code>-is</li>
-<li><a href="../moodul-22-pxe-iscsi/#222-iscsi">22.2 iSCSI</a> - iSCSI: plokkseade üle võrgu</li>
-<li><a href="../moodul-30-virtualiseerimine/#303-proxmox-ve">30.3 Proxmox VE</a> (valikmoodul) - virtuaalmasinate kettad Proxmoxis</li>
+<li><a href="../moodul-22-failiserverid/#222-nfs-failide-jagamine-linuxile">22.2 <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>: failide jagamine Linuxile</a> - võrgukettad <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> ja Samba haakimine <code>fstab</code>-is</li>
+<li><a href="../moodul-23-pxe-iscsi/#232-iscsi">23.2 iSCSI</a> - iSCSI: plokkseade üle võrgu</li>
+<li><a href="../moodul-31-virtualiseerimine/#313-proxmox-ve">31.3 Proxmox VE</a> (valikmoodul) - virtuaalmasinate kettad Proxmoxis</li>
 </ul>
 <!-- /seosed -->
 
@@ -3445,7 +3445,7 @@ sudo<span class="w"> </span>testdisk<span class="w"> </span>/dev/sdb
 <li><code>man fio</code>, <code>man smartctl</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Teooria%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Teooria%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

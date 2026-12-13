@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1883,7 +1883,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2700,7 +2700,7 @@
 <ul>
 <li><strong>HKHK Proxmoxi labor</strong> - õppija saab oma virtuaalmasinad (Debian, Ubuntu, AlmaLinux) ja need on kursuse laboritööde põhikeskkond. Masinate loomine, paigaldus ja võrguplaan on kirjeldatud lisas <a href="../lisad/paigaldus/">Laborikeskkond ja paigaldus</a>.</li>
 <li><strong>Oma arvuti virtuaalmasin</strong> - VirtualBox, VMware Workstation, Hyper-V või macOS-is UTM. Sobib iseõppijale ja koduseks tööks.</li>
-<li><strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></strong> (<em>Windows Subsystem for Linux</em>) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): <code>wsl --install -d Debian</code> (või <code>Ubuntu</code>, <code>AlmaLinux-10</code>; valikud näitab <code>wsl --list --online</code>). <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–<a href="../moodul-04-pakihaldus/">4</a> ja <a href="../moodul-06-bash/">6</a>, osaliselt 16 ja 22), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.</li>
+<li><strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></strong> (<em>Windows Subsystem for Linux</em>) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): <code>wsl --install -d Debian</code> (või <code>Ubuntu</code>, <code>AlmaLinux-10</code>; valikud näitab <code>wsl --list --online</code>). <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–<a href="../moodul-04-pakihaldus/">4</a> ja <a href="../moodul-06-bash/">6</a>, osaliselt 17 ja 26), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.</li>
 <li><strong>Pilveserver</strong> - väike virtuaalserver mõne teenusepakkuja juures. Arvesta, et see on kohe internetis ja vajab algusest peale turvalist seadistust (moodulid <a href="../moodul-07-vork-ssh/">7</a> ja <a href="../moodul-13-turvalisus/">13</a>).</li>
 </ul>
 </details>
@@ -3261,12 +3261,12 @@ ip<span class="w"> </span>-br<span class="w"> </span>link<span class="w">       
 <tr>
 <td><strong>Pilvepilt</strong> (<em>cloud image</em>) + cloud-init</td>
 <td>valmis kettakujutis, seadistus esimesel käivitusel</td>
-<td>pilv ja automatiseerimine (moodul <a href="../moodul-25-automatiseerimine/">25</a>)</td>
+<td>pilv ja automatiseerimine (moodul <a href="../moodul-26-automatiseerimine/">26</a>)</td>
 </tr>
 <tr>
 <td><strong>Võrgust alglaadimine</strong> (<abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>) + vastustefail</td>
 <td>paigaldus ilma käsitsi vastamata</td>
-<td>klassiruum, kümned arvutid (moodul <a href="../moodul-22-pxe-iscsi/">22</a>)</td>
+<td>klassiruum, kümned arvutid (moodul <a href="../moodul-23-pxe-iscsi/">23</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -3469,7 +3469,7 @@ ip<span class="w"> </span>-br<span class="w"> </span>link<span class="w">       
 <li><a href="../moodul-04-pakihaldus/#41-kuidas-linuxis-tarkvara-paigaldatakse">4.1 Kuidas Linuxis tarkvara paigaldatakse?</a> - distrode perekonnad (punkt <a href="./#12-distributsioonid">1.2</a>) määravad paketihalduri: <code>apt</code> või <code>dnf</code></li>
 <li><a href="../moodul-07-vork-ssh/#76-ssh-lähemalt">7.6 SSH lähemalt</a> - SSH-ühendus (punkt <a href="./#14-ühendumine-serveriga-ssh-kaudu">1.4</a>) saab võtmepõhiseks ja turvaliseks</li>
 <li><a href="../moodul-10-alglaadimine/#102-püsivara-bios-ja-uefi">10.2 Püsivara: <abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr> ja <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr></a> - riistvara ja püsivara (punkt <a href="./#111-riistvara-paigaldus-ja-litsentsid">1.11</a>) on alglaadimise alus</li>
-<li><a href="../moodul-32-freebsd/#321-bsd-ja-freebsd">32.1 <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja FreeBSD</a> (valikmoodul) - <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja Linuxi erinevused (punkt <a href="./#12-distributsioonid">1.2</a>) saavad praktiliseks FreeBSD moodulis</li>
+<li><a href="../moodul-33-freebsd/#331-bsd-ja-freebsd">33.1 <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja FreeBSD</a> (valikmoodul) - <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> ja Linuxi erinevused (punkt <a href="./#12-distributsioonid">1.2</a>) saavad praktiliseks FreeBSD moodulis</li>
 </ul>
 <!-- /seosed -->
 
@@ -3480,7 +3480,7 @@ ip<span class="w"> </span>-br<span class="w"> </span>link<span class="w">       
 <li>Linux Foundation, „Introduction to Linux“ (LFS101, tasuta edX-is)</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Teooria%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Teooria%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

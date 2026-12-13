@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1873,7 +1873,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -2682,7 +2682,7 @@ ls<span class="w"> </span>--version<span class="w">                </span><span 
 <tr>
 <td>FreeBSD, macOS</td>
 <td><abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr></td>
-<td>Võtmed osaliselt erinevad (<code>sed -i ''</code>, <code>ls -G</code>), vt moodul <a href="../moodul-32-freebsd/">32</a></td>
+<td>Võtmed osaliselt erinevad (<code>sed -i ''</code>, <code>ls -G</code>), vt moodul <a href="../moodul-33-freebsd/">33</a></td>
 </tr>
 <tr>
 <td>Alpine, konteinerid, ruuterid</td>
@@ -2755,7 +2755,7 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>tekst.txt<span class="w">
 <span class="s"># Haapsalu õppekooli serverite märkmed</span>
 <span class="s"># Read, mis algavad trellidega, on kommentaarid</span>
 <span class="s">server1    vana    Debian     12</span>
-<span class="s">server2    uus     Ubuntu     24.04</span>
+<span class="s">server2    uus     Ubuntu     25.04</span>
 <span class="s">server3    vana    AlmaLinux  9</span>
 <span class="s"># NB! vana tähendab, et server ootab uuendust</span>
 <span class="s">server4    uus     Debian     13</span>
@@ -3184,7 +3184,7 @@ awk<span class="w"> </span>-F:<span class="w"> </span><span class="s1">'$3 &gt;=
 <span class="go">      4 10.0.83.121</span>
 <span class="go">      3 172.16.5.2</span>
 </code></pre></div>
-<p>Aadress <code>10.0.0.7</code> küsis lehti nagu <code>/wp-login.php</code>, <code>/phpmyadmin</code> ja <code>/.env</code> - nii näeb välja automaatne turvaaukude otsimine. Päris veebiserveri logis (<code>/var/log/nginx/access.log</code>, moodul <a href="../moodul-17-veebiserverid/">17</a>) leiad samade käskudega samasuguseid ridu ja moodul <a href="../moodul-13-turvalisus/">13</a> näitab, kuidas <code>fail2ban</code> selliseid aadresse automaatselt blokeerib.</p>
+<p>Aadress <code>10.0.0.7</code> küsis lehti nagu <code>/wp-login.php</code>, <code>/phpmyadmin</code> ja <code>/.env</code> - nii näeb välja automaatne turvaaukude otsimine. Päris veebiserveri logis (<code>/var/log/nginx/access.log</code>, moodul <a href="../moodul-18-veebiserverid/">18</a>) leiad samade käskudega samasuguseid ridu ja moodul <a href="../moodul-13-turvalisus/">13</a> näitab, kuidas <code>fail2ban</code> selliseid aadresse automaatselt blokeerib.</p>
 <p>Millised kested on süsteemis kasutusel ja kui paljudel kasutajatel?</p>
 <div class="language-bash highlight"><pre><span></span><code>cut<span class="w"> </span>-d:<span class="w"> </span>-f7<span class="w"> </span>/etc/passwd<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
 </code></pre></div>
@@ -3289,9 +3289,9 @@ awk<span class="w"> </span>-F:<span class="w"> </span><span class="s1">'$3 &gt;=
 <td><code>[0-9]{3}</code></td>
 </tr>
 <tr>
-<td><code>\|</code></td>
+<td><code>|</code></td>
 <td>Või</td>
-<td><code>error\|warning</code></td>
+<td><code>error|warning</code></td>
 </tr>
 <tr>
 <td><code>( )</code></td>
@@ -3715,7 +3715,7 @@ mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><sp
 </tr>
 </tbody>
 </table>
-<p>Torud, ümbersuunamine, <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>awk</code> ja regulaaravaldised töötavad samamoodi. FreeBSD-ga tutvume moodulis <a href="../moodul-32-freebsd/">32</a>.</p>
+<p>Torud, ümbersuunamine, <code>grep</code>, <code>sort</code>, <code>uniq</code>, <code>cut</code>, <code>awk</code> ja regulaaravaldised töötavad samamoodi. FreeBSD-ga tutvume moodulis <a href="../moodul-33-freebsd/">33</a>.</p>
 </details>
 <hr />
 <h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
@@ -3736,7 +3736,7 @@ mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><sp
 <td>Väljundi ja veateadete ümbersuunamine</td>
 </tr>
 <tr>
-<td><code>\|</code></td>
+<td><code>|</code></td>
 <td>Toru: väljund järgmise käsu sisendiks</td>
 </tr>
 <tr>
@@ -3792,7 +3792,7 @@ mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><sp
 <td>Failide võrdlemine ja paigad</td>
 </tr>
 <tr>
-<td><code>find … -print0 \| xargs -0 käsk</code></td>
+<td><code>find … -print0 | xargs -0 käsk</code></td>
 <td>Väljund argumentideks</td>
 </tr>
 <tr>
@@ -3815,8 +3815,8 @@ mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><sp
 <li><a href="../moodul-06-bash/#67-tsüklid">6.7 Tsüklid</a> - skriptid loevad harjutusfaile rea kaupa ja kasutavad samu torusid</li>
 <li><a href="../moodul-06-bash/#614-git">6.14 Git</a> - <code>diff -u</code> vorming on ka Giti muudatuste vorming</li>
 <li><a href="../moodul-09-varundus/#96-tar-arhiiv-varukoopiana">9.6 tar: arhiiv varukoopiana</a> - <code>tar</code> varundusvahendina koos õiguste ja juurdekasvuga</li>
-<li><a href="../moodul-13-turvalisus/#133-logid">13.3 Logid</a> - logifailid ja journald, mida filtreerid samade käskudega</li>
-<li><a href="../moodul-17-veebiserverid/#172-veebiserver-nginx">17.2 Veebiserver nginx</a> - nginx-i juurdepääsulogi on sama vorminguga nagu harjutusfail <code>juurdepaas.log</code></li>
+<li><a href="../moodul-14-logid/#147-logide-analüüs">14.7 Logide analüüs</a> - logide analüüs samade käskudega: <code>grep</code>, <code>awk</code>, <code>sort | uniq -c</code></li>
+<li><a href="../moodul-18-veebiserverid/#182-veebiserver-nginx">18.2 Veebiserver nginx</a> - nginx-i juurdepääsulogi on sama vorminguga nagu harjutusfail <code>juurdepaas.log</code></li>
 </ul>
 <!-- /seosed -->
 
@@ -3828,7 +3828,7 @@ mcedit<span class="w"> </span>/etc/hosts<span class="w">              </span><sp
 <li><code>vimtutor</code> - interaktiivne vim-i õpetus</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M2%20Teooria%3A%20Failid%2C%20tekst%20ja%20torud&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-02-failid-tekst-torud/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M2%20Teooria%3A%20Failid%2C%20tekst%20ja%20torud&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-02-failid-tekst-torud/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

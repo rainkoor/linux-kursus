@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="2" data-selgitus="`&gt;` kirjutab faili üle ilma küsimata. Lõppu lisamiseks on `&gt;&gt;`, veateadete suunamiseks `2&gt;`.">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`&gt;` kirjutab faili üle ilma küsimata. Lõppu lisamiseks on `&gt;&gt;`, veateadete suunamiseks `2&gt;`.">
 <p><strong>1.</strong> Mida teeb <code>käsk &gt; fail.txt</code>, kui <code>fail.txt</code> on juba olemas?</p>
 <ul>
 <li>Lisab väljundi faili lõppu</li>
@@ -1716,7 +1716,7 @@
 <li>Kirjutab faili ainult veateated</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="1" data-selgitus="`uniq` võrdleb iga rida eelmisega. Sorteerimine paneb samad read kõrvuti, nii et kõik kordused loendatakse.">
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`uniq` võrdleb iga rida eelmisega. Sorteerimine paneb samad read kõrvuti, nii et kõik kordused loendatakse.">
 <p><strong>2.</strong> Miks on käsus <code>sort nimed.txt | uniq -c</code> vaja enne <code>uniq</code>-i <code>sort</code>-i?</p>
 <ul>
 <li><code>uniq</code> loendab ainult <strong>järjestikuseid</strong> korduvaid ridu</li>
@@ -1725,7 +1725,7 @@
 <li>Ilma <code>sort</code>-ita loendab <code>uniq</code> tähti, mitte ridu</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="3" data-selgitus="`^` tähendab rea algust ja `$` rea lõppu. `[root]` sobib ühe märgiga loetelust r, o või t.">
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`^` tähendab rea algust ja `$` rea lõppu. `[root]` sobib ühe märgiga loetelust r, o või t.">
 <p><strong>3.</strong> Milline regulaaravaldis leiab read, mis <strong>algavad</strong> sõnaga <code>root</code>?</p>
 <ul>
 <li><code>root$</code></li>
@@ -1734,13 +1734,67 @@
 <li><code>[root]</code></li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Nimeviit osutab teele ja jääb katki, kui algne fail kustutatakse. Kõvaviit on sama andmetega teine nimi.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nimeviit osutab teele ja jääb katki, kui algne fail kustutatakse. Kõvaviit on sama andmetega teine nimi.">
 <p><strong>4.</strong> Mis vahe on nimeviidal (<code>ln -s</code>) ja kõvaviidal (<code>ln</code>)?</p>
 <ul>
 <li>Kõvaviit töötab ka kataloogidega, nimeviit ainult failidega</li>
 <li>Nimeviit on otsetee teisele failinimele; kõvaviit on sama faili teine nimi</li>
 <li>Nimeviit kopeerib faili sisu</li>
 <li>Vahet ei ole, <code>-s</code> teeb käsu lihtsalt kiiremaks</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`:wq` ja `:x` salvestavad ja väljuvad; `:q!` väljub ilma salvestamata.">
+<p><strong>5.</strong> Kuidas väljuda vim-ist muudatusi <strong>salvestamata</strong>?</p>
+<ul>
+<li><code>:wq</code></li>
+<li><code>:q!</code></li>
+<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span></li>
+<li><code>:x</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Voog 2 on veateated; `/dev/null` neelab kõik sinna kirjutatu.">
+<p><strong>6.</strong> Mida teeb <code>2&gt;/dev/null</code>?</p>
+<ul>
+<li>Kustutab faili</li>
+<li>Suunab veateated prügikasti</li>
+<li>Suunab väljundi teise faili</li>
+<li>Peatab käsu 2 sekundiks</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Toru ühendab programmid ahelaks, ümbersuunamine ühendab programmi failiga.">
+<p><strong>7.</strong> Mis vahe on ümbersuunamisel <code>&gt;</code> ja torul <code>|</code>?</p>
+<ul>
+<li>Vahet ei ole</li>
+<li><code>&gt;</code> kirjutab väljundi faili, <code>|</code> annab selle sisendiks järgmisele käsule</li>
+<li><code>|</code> kirjutab faili, <code>&gt;</code> järgmisele käsule</li>
+<li><code>&gt;</code> töötab ainult veateadetega</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`-v` pöörab valiku ümber; `-i` on tõstutundetu, `-c` loendab.">
+<p><strong>8.</strong> Mida teeb <code>grep -v viga logi.txt</code>?</p>
+<ul>
+<li>Näitab ridu, kus on sõna <code>viga</code></li>
+<li>Näitab ridu, kus <strong>ei ole</strong> sõna <code>viga</code></li>
+<li>Loendab ridu</li>
+<li>Otsib tõstutundetult</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`c` loob, `x` pakib lahti, `t` näitab sisu, `z` kasutab gzip-i, `f` annab faili nime.">
+<p><strong>9.</strong> Mida teeb <code>tar -czf varu.tar.gz kataloog/</code>?</p>
+<ul>
+<li>Pakib arhiivi lahti</li>
+<li>Loob gzip-iga pakitud arhiivi</li>
+<li>Näitab arhiivi sisu</li>
+<li>Kontrollib arhiivi</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`sed -i.bak` teeb koopia ise.">
+<p><strong>10.</strong> Miks teha enne <code>sed -i</code> käsku koopia või proovida muster ilma <code>-i</code>-ta?</p>
+<ul>
+<li><code>sed -i</code> on aeglane</li>
+<li><code>sed -i</code> muudab faili kohe ja tagasivõtmist pole</li>
+<li>Ilma <code>-i</code>-ta ei tööta regulaaravaldised</li>
+<li><code>-i</code> kustutab faili</li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1776,75 +1830,35 @@
 <summary>Vastus</summary>
 <p><code>uniq</code> eemaldab ainult <strong>järjestikused</strong> korduvad read. Kui sisend pole sorteeritud, jäävad mittekõrvuti asuvad kordused alles.</p>
 </details>
-<p><strong>7.</strong> Mida teeb käsk <code>cut -d: -f1,3 /etc/passwd</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Kuvab failist <code>/etc/passwd</code> 1. välja (kasutajanimi) ja 3. välja (<abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr>), kasutades eraldajana koolonit.</p>
-</details>
-<p><strong>8.</strong> Mida teevad <code>grep</code> võtmed <code>-i</code>, <code>-v</code>, <code>-c</code> ja <code>-r</code>?</p>
+<p><strong>7.</strong> Mida teevad <code>grep</code> võtmed <code>-i</code>, <code>-v</code>, <code>-c</code> ja <code>-r</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>-i</code> - tõstutundetu otsing, <code>-v</code> - näita ridu, mis mustrile ei vasta, <code>-c</code> - loenda vastavad read, <code>-r</code> - otsi rekursiivselt kõigist kataloogi failidest.</p>
 </details>
-<p><strong>9.</strong> Mida tähendavad regulaaravaldises <code>^</code>, <code>$</code>, <code>.</code> ja <code>*</code>?</p>
+<p><strong>8.</strong> Mida tähendavad regulaaravaldises <code>^</code>, <code>$</code>, <code>.</code> ja <code>*</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>^</code> - rea algus, <code>$</code> - rea lõpp, <code>.</code> - üks suvaline märk, <code>*</code> - eelmine märk null või rohkem korda.</p>
 </details>
-<p><strong>10.</strong> Miks võib <code>*</code> tähendada kestas ja regulaaravaldises eri asju? Too näide.</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Kestas on <code>*</code> metamärk, mis tähendab „suvaline hulk mis tahes märke failinimes“ (nt <code>*.txt</code>). Regulaaravaldises tähendab <code>*</code> „eelmine märk null või rohkem korda“ (nt <code>ko*t</code> sobib sõnadega <code>kt</code>, <code>kot</code>, <code>koot</code>). Seepärast tuleb regulaaravaldised panna ülakomadesse, et kest neid ei laiendaks.</p>
-</details>
-<p><strong>11.</strong> Mis vahe on sümbolviidal ja kõvaviidal?</p>
+<p><strong>9.</strong> Mis vahe on sümbolviidal ja kõvaviidal?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Sümbolviit viitab faili <strong>nimele</strong> ja läheb katki, kui algne fail kustutatakse; see võib viidata kataloogile ja teisele failisüsteemile. Kõvaviit on sama andmete (i-sõlme) teine nimi; andmed jäävad alles, kuni viimane nimi on kustutatud; see ei saa viidata kataloogile ega teisele failisüsteemile.</p>
 </details>
-<p><strong>12.</strong> Mida tähendavad <code>tar</code> võtmed <code>c</code>, <code>x</code>, <code>t</code>, <code>z</code> ja <code>f</code>?</p>
+<p><strong>10.</strong> Mida tähendavad <code>tar</code> võtmed <code>c</code>, <code>x</code>, <code>t</code>, <code>z</code> ja <code>f</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>c</code> - loo arhiiv, <code>x</code> - paki lahti, <code>t</code> - näita sisu, <code>z</code> - kasuta gzip-pakkimist, <code>f</code> - järgneb arhiivifaili nimi.</p>
 </details>
-<p><strong>13.</strong> Mis juhtub algse failiga, kui pakid selle käsuga <code>gzip</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Algne fail asendatakse pakitud failiga (<code>fail</code> → <code>fail.gz</code>).</p>
-</details>
-<p><strong>14.</strong> Kuidas muuta failis kõik sõnad <code>http</code> sõnadeks <code>https</code> nii, et muudatus salvestatakse faili? Mida peaks enne tegema?</p>
+<p><strong>11.</strong> Kuidas muuta failis kõik sõnad <code>http</code> sõnadeks <code>https</code> nii, et muudatus salvestatakse faili? Mida peaks enne tegema?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>sed -i 's/http/https/g' fail</code> - kuid enne tuleb muster ilma võtmeta <code>-i</code> läbi proovida ja/või failist koopia teha. Tähelepanu: muster <code>http</code> sobib ka olemasolevale sõnale <code>https</code>, millest saaks <code>httpss</code>. Täpsem muster oleks nt <code>s|http://|https://|g</code>.</p>
 </details>
-<p><strong>15.</strong> Mida teeb käsk <code>sort | uniq -c | sort -rn | head -5</code>?</p>
+<p><strong>12.</strong> Mida teeb käsk <code>sort | uniq -c | sort -rn | head -5</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Loendab, mitu korda iga rida esineb, ja kuvab 5 kõige sagedamini esinevat rida koos nende arvuga.</p>
-</details>
-<p><strong>16.</strong> Milleks kasutatakse <code>diff -u</code> ja <code>patch</code>-i? Mida tähendavad <code>+</code> ja <code>-</code> read?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>diff -u</code> näitab failide erinevusi ühtses vormingus (paik); <code>patch</code> rakendab selle teisele failile. <code>-</code> on eemaldatud rida, <code>+</code> lisatud rida.</p>
-</details>
-<p><strong>17.</strong> Mida teeb <code>xargs</code> ja miks kasutatakse koos sellega <code>find -print0</code> ja <code>xargs -0</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>xargs</code> loeb sisendist sõnu/ridu ja annab need käsule argumentideks. <code>-print0</code>/<code>-0</code> eraldavad failinimed nullmärgiga, nii et tühikute ja erimärkidega failinimed ei lähe katki.</p>
-</details>
-<p><strong>18.</strong> Selgita <abbr title="1969. aastal Bell Labsis loodud operatsioonisüsteem, Linuxi ja BSD eeskuju">UNIX</abbr>-i filosoofia põhimõtteid käsuahela <code>cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn</code> näitel.</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Iga käsk teeb üht asja (<code>cut</code> võtab välja, <code>sort</code> sorteerib, <code>uniq -c</code> loendab, <code>sort -rn</code> järjestab arvu järgi), käsud töötavad koos torude kaudu ja nende vaheline liides on tekst. Ükski käsk ei tea, et tegu on kestadega - sama ahelaga saab loendada ka logide IP-aadresse.</p>
-</details>
-<p><strong>19.</strong> Kust pärinevad käsud <code>ls</code>, <code>find</code> ja <code>mount</code>? Kuidas leiad, millisest paketist mõni käsk pärineb?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>ls</code> on <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr> paketis <code>coreutils</code>, <code>find</code> <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr> paketis <code>findutils</code> ja <code>mount</code> Linuxi projekti paketis <code>util-linux</code>. Paketi leiab Debianis/Ubuntus käsuga <code>dpkg -S /usr/bin/ls</code>, AlmaLinuxis <code>rpm -qf /usr/bin/ls</code>; <code>type käsk</code> näitab enne, kas tegu on üldse programmiga.</p>
-</details>
-<p><strong>20.</strong> Miks võib Linuxis töötav skript FreeBSD-s, macOS-is või Alpine'i konteineris vea anda?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Linuxi distrodes on <abbr title="GNU's Not Unix - Vaba tarkvara projekt, mille tööriistad (bash, coreutils, gcc) moodustavad koos Linuxi kerneliga tavalise Linuxi süsteemi">GNU</abbr> tööriistad, millel on lisavõtmeid (<code>sed -i</code>, <code>grep -P</code>, <code>date -d</code>, pikad võtmed), mida <abbr title="Portable Operating System Interface - Standard, mis kirjeldab Unixi-laadse süsteemi käske, kesta ja liideseid; POSIX-ile vastav skript töötab eri süsteemides">POSIX</abbr> ei nõua. FreeBSD-s ja macOS-is on <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr> tööriistad, Alpine'is BusyBox, kus neid võtmeid pole või need töötavad teisiti. Kõikjal töötav skript peab kasutama ainult <abbr title="Portable Operating System Interface - Standard, mis kirjeldab Unixi-laadse süsteemi käske, kesta ja liideseid; POSIX-ile vastav skript töötab eri süsteemides">POSIX</abbr>-võtmeid.</p>
 </details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> Loenda, mitu kasutajat on failis <code>/etc/passwd</code>.</p>
@@ -1866,13 +1880,7 @@
 </code></pre></div>
 <p>Võti <code>-maxdepth 1</code> piirab otsingu ainult kataloogi <code>/etc</code> enda sisuga.</p>
 </details>
-<p><strong>4.</strong> Kuva käsu <code>df -h</code> väljundist ainult failisüsteemi nimi ja kasutuse protsent.</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>df<span class="w"> </span>-h<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $1, $5}'</span>
-</code></pre></div>
-</details>
-<p><strong>5.</strong> Asenda failis <code>test.txt</code> (loo see enne) kõik sõnad <code>kass</code> sõnaga <code>koer</code>, kontrollides tulemust enne faili muutmist.</p>
+<p><strong>4.</strong> Asenda failis <code>test.txt</code> (loo see enne) kõik sõnad <code>kass</code> sõnaga <code>koer</code>, kontrollides tulemust enne faili muutmist.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"minu kass ja naabri kass"</span><span class="w"> </span>&gt;<span class="w"> </span>test.txt
@@ -1880,7 +1888,7 @@ sed<span class="w"> </span><span class="s1">'s/kass/koer/g'</span><span class="w
 sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/kass/koer/g'</span><span class="w"> </span>test.txt<span class="w">       </span><span class="c1"># muuda</span>
 </code></pre></div>
 </details>
-<p><strong>6.</strong> Loo kataloogist <code>/etc/ssh</code> arhiiv <code>ssh-varu.tar.gz</code> oma kodukataloogi. <span class="vihje" title="Vihje">mõnele failile pole tavakasutajal lugemisõigust - mida teed veateadetega?</span></p>
+<p><strong>5.</strong> Loo kataloogist <code>/etc/ssh</code> arhiiv <code>ssh-varu.tar.gz</code> oma kodukataloogi. <span class="vihje" title="Vihje">mõnele failile pole tavakasutajal lugemisõigust - mida teed veateadetega?</span></p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code>tar<span class="w"> </span>-czf<span class="w"> </span>~/ssh-varu.tar.gz<span class="w"> </span>/etc/ssh<span class="w"> </span><span class="m">2</span>&gt;/dev/null
@@ -1888,7 +1896,7 @@ sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/kass/ko
 <p>Privaatvõtmed (<code>ssh_host_*_key</code>) jäävad arhiivist välja, sest tavakasutajal pole neile lugemisõigust. Õigustest räägime moodulis <a href="../../moodul-03-kasutajad-oigused/">3</a>.</p>
 </details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M2%20Enesekontroll%3A%20Failid%2C%20tekst%20ja%20torud&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-02-failid-tekst-torud/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M2%20Enesekontroll%3A%20Failid%2C%20tekst%20ja%20torud&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-02-failid-tekst-torud/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

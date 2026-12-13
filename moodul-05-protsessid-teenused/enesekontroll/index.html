@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="3" data-selgitus="`kill PID` saadab `TERM`-i ja palub viisakalt lõpetada. `kill -9` (KILL) lõpetab kohe - kasuta viimase võimalusena.">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`kill PID` saadab `TERM`-i ja palub viisakalt lõpetada. `kill -9` (KILL) lõpetab kohe - kasuta viimase võimalusena.">
 <p><strong>1.</strong> Milline signaal lõpetab protsessi jõuga, ilma et protsess saaks ise koristada?</p>
 <ul>
 <li><code>TERM</code> (15)</li>
@@ -1716,7 +1716,7 @@
 <li><code>STOP</code> (19)</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Mõlemat korraga teeb `systemctl enable --now`.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Mõlemat korraga teeb `systemctl enable --now`.">
 <p><strong>2.</strong> Mis vahe on käskudel <code>systemctl start</code> ja <code>systemctl enable</code>?</p>
 <ul>
 <li>Vahet ei ole</li>
@@ -1725,7 +1725,7 @@
 <li><code>start</code> töötab ainult juurkasutajal</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="1" data-selgitus="`-u` valib teenuse ja `-f` jälgib reaalajas. `-p err` näitab kõigi teenuste vigu.">
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`-u` valib teenuse ja `-f` jälgib reaalajas. `-p err` näitab kõigi teenuste vigu.">
 <p><strong>3.</strong> Kuidas näed ainult teenuse <code>nginx</code> logi ja jälgid seda reaalajas?</p>
 <ul>
 <li><code>journalctl -u nginx -f</code></li>
@@ -1734,13 +1734,67 @@
 <li><code>journalctl -p err</code></li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Taimeri töö väljund on journal'is ja `Persistent=true` käivitab masina väljalülituse ajal vahele jäänud töö.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Taimeri töö väljund on journal'is ja `Persistent=true` käivitab masina väljalülituse ajal vahele jäänud töö.">
 <p><strong>4.</strong> Mis eelis on systemd taimeril cron'i ees?</p>
 <ul>
 <li>Taimer töötab ainult töölaual</li>
 <li>Taimer logib journal'isse ja saab vahele jäänud töö hiljem käivitada</li>
 <li>Cron ei oska töid kindlal kellaajal käivitada</li>
 <li>Taimer ei vaja üksuse faile</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Iga protsess on loodud teise protsessi poolt; `ps -ef` näitab ka PPID-d.">
+<p><strong>5.</strong> Mis on <strong>PPID</strong>?</p>
+<ul>
+<li>Protsessi prioriteet</li>
+<li>Vanemprotsessi ID</li>
+<li>Protsessi mälukasutus</li>
+<li>Protsessi kasutaja ID</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="systemd käivitab teised teenused ja võtab üle orvuks jäänud protsessid.">
+<p><strong>6.</strong> Mis protsess on <strong><abbr title="process ID - Protsessi numbriline tunnus">PID</abbr> 1</strong> tänapäeva Linuxis?</p>
+<ul>
+<li><code>bash</code></li>
+<li><code>systemd</code></li>
+<li><code>kernel</code></li>
+<li><code>sshd</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Koormust võrreldakse tuumade arvuga; `nproc` näitab tuumi.">
+<p><strong>7.</strong> Masinal on 2 protsessorituuma ja koormus (<em>load average</em>) on püsivalt 6. Mida see tähendab?</p>
+<ul>
+<li>Kõik on korras</li>
+<li>Töid on palju rohkem, kui tuumad jõuavad teha - masin on ülekoormatud</li>
+<li>Masinal on 6 tuuma</li>
+<li>Mälu on täis</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ctrl+Z peatab töö, `bg` jätkab seda taustal.">
+<p><strong>8.</strong> Kuidas saata juba töötav käsk taustale?</p>
+<ul>
+<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-c">C</kbd></span> ja siis <code>&amp;</code></li>
+<li><span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> ja siis <code>bg</code></li>
+<li><code>fg</code></li>
+<li><code>kill -9</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`reload` töötab ainult teenustega, mis seda toetavad (nt nginx).">
+<p><strong>9.</strong> Mis vahe on <code>systemctl restart</code> ja <code>systemctl reload</code>?</p>
+<ul>
+<li>Vahet ei ole</li>
+<li><code>restart</code> peatab ja käivitab teenuse uuesti; <code>reload</code> laeb seadistuse ilma ühendusi katkestamata</li>
+<li><code>reload</code> taaskäivitab kogu serveri</li>
+<li><code>restart</code> töötab ainult taimeritel</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`systemctl edit` loob drop-in-faili kataloogi `/etc/systemd/system/teenus.service.d/`, mida paketiuuendus üle ei kirjuta.">
+<p><strong>10.</strong> Kuidas muuta teenuse seadistust õigesti, ilma faile kataloogis <code>/usr/lib/systemd/system/</code> muutmata?</p>
+<ul>
+<li><code>systemctl edit teenus</code></li>
+<li><code>nano /usr/lib/systemd/system/teenus.service</code></li>
+<li><code>systemctl reload teenus</code></li>
+<li><code>apt purge teenus</code></li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1776,60 +1830,35 @@
 <summary>Vastus</summary>
 <p>Vajuta <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-z">Z</kbd></span> (peatab) ja kirjuta <code>bg</code> (jätkab taustal).</p>
 </details>
-<p><strong>7.</strong> Miks lõpevad kesta taustatööd väljalogimisel? Kuidas seda vältida?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Väljalogimisel saavad kesta tööd signaali <code>SIGHUP</code>. Vältimiseks: <code>nohup</code>, <code>tmux</code>/<code>screen</code> või püsiva programmi puhul systemd teenus.</p>
-</details>
-<p><strong>8.</strong> Mida tähendab nice-väärtus 19? Kes saab nice-väärtust vähendada?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Madalaim prioriteet - protsess annab protsessori meelsasti teistele. Nice-väärtust vähendada (prioriteeti tõsta) saab ainult juurkasutaja.</p>
-</details>
-<p><strong>9.</strong> Mis vahe on käskudel <code>systemctl start</code> ja <code>systemctl enable</code>?</p>
+<p><strong>7.</strong> Mis vahe on käskudel <code>systemctl start</code> ja <code>systemctl enable</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>start</code> käivitab teenuse kohe. <code>enable</code> määrab, et teenus käivitub automaatselt alglaadimisel. Kumbki ei tee teise tööd; mõlema jaoks korraga on <code>enable --now</code>.</p>
 </details>
-<p><strong>10.</strong> Mis vahe on käskudel <code>systemctl restart</code> ja <code>systemctl reload</code>?</p>
+<p><strong>8.</strong> Mis vahe on käskudel <code>systemctl restart</code> ja <code>systemctl reload</code>?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>restart</code> peatab teenuse ja käivitab uuesti (lühike katkestus). <code>reload</code> palub teenusel seadistus uuesti lugeda ilma peatumata (kui teenus seda toetab).</p>
 </details>
-<p><strong>11.</strong> Miks ei tohi muuta faile kataloogis <code>/usr/lib/systemd/system/</code>? Kuidas teenuse seadistust õigesti muuta?</p>
+<p><strong>9.</strong> Miks ei tohi muuta faile kataloogis <code>/usr/lib/systemd/system/</code>? Kuidas teenuse seadistust õigesti muuta?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Paketi uuendus kirjutab need failid üle ja muudatus kaob. Õige viis: <code>systemctl edit teenus</code> (loob muudatusfaili kataloogis <code>/etc/systemd/system/teenus.service.d/</code>) või koopia kataloogis <code>/etc/systemd/system/</code>.</p>
 </details>
-<p><strong>12.</strong> Millal on vaja käivitada <code>systemctl daemon-reload</code>?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>Pärast üksuse failide käsitsi loomist või muutmist (<code>systemctl edit</code> teeb selle ise).</p>
-</details>
-<p><strong>13.</strong> Kuidas näha teenuse <code>nginx</code> viimase tunni logisid?</p>
+<p><strong>10.</strong> Kuidas näha teenuse <code>nginx</code> viimase tunni logisid?</p>
 <details class="success">
 <summary>Vastus</summary>
 <p><code>journalctl -u nginx --since "1 hour ago"</code></p>
 </details>
-<p><strong>14.</strong> Selgita crontab'i rida <code>15 3 * * 1 /usr/local/bin/puhastus.sh</code>.</p>
+<p><strong>11.</strong> Selgita crontab'i rida <code>15 3 * * 1 /usr/local/bin/puhastus.sh</code>.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Iga esmaspäeva kell 03:15 käivitatakse skript <code>/usr/local/bin/puhastus.sh</code>.</p>
 </details>
-<p><strong>15.</strong> Nimeta kaks systemd taimeri eelist cron'i ees.</p>
+<p><strong>12.</strong> Nimeta kaks systemd taimeri eelist cron'i ees.</p>
 <details class="success">
 <summary>Vastus</summary>
 <p>Näiteks: logid on automaatselt journal'is; <code>Persistent=true</code> käivitab vahelejäänud töö; olekut ja järgmist käivitust näeb käsuga <code>systemctl list-timers</code>; töö saab käivitada käsitsi <code>systemctl start</code>-iga.</p>
-</details>
-<p><strong>16.</strong> Mis vahe on cron-il, systemd taimeril ja <code>at</code>-il?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p>cron ja taimer käivitavad tööd korduvalt kindla ajakava järgi; <code>at</code> käivitab töö ühe korra määratud ajal.</p>
-</details>
-<p><strong>17.</strong> Miks ei mõju <code>/etc/security/limits.conf</code> systemd teenustele ja kuidas teenuse ressursse piirata?</p>
-<details class="success">
-<summary>Vastus</summary>
-<p><code>limits.conf</code>-i rakendab <code>pam_limits</code> kasutaja sisselogimisel; teenused käivitab systemd ilma <abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr>-ita. Teenustele: üksuse seaded <code>MemoryMax=</code>, <code>CPUQuota=</code>, <code>TasksMax=</code>, <code>LimitNOFILE=</code> (<code>systemctl edit</code> või <code>set-property</code>).</p>
 </details>
 <h2 id="praktilised-miniülesanded">Praktilised miniülesanded<a class="headerlink" href="#praktilised-miniülesanded" title="Permanent link">&para;</a></h2>
 <p><strong>1.</strong> Leia kolm kõige rohkem protsessorit kasutavat protsessi.</p>
@@ -1838,32 +1867,26 @@
 <div class="language-bash highlight"><pre><span></span><code>ps<span class="w"> </span>-eo<span class="w"> </span>pid,%cpu,cmd<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-4
 </code></pre></div>
 </details>
-<p><strong>2.</strong> Leia, mitu protsessi töötab juurkasutaja õigustes.</p>
-<details class="success">
-<summary>Lahendus</summary>
-<div class="language-bash highlight"><pre><span></span><code>ps<span class="w"> </span>-U<span class="w"> </span>root<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>--no-headers<span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
-</code></pre></div>
-</details>
-<p><strong>3.</strong> Käivita <code>sleep 500</code> taustal madalaima prioriteediga ja kontrolli selle nice-väärtust.</p>
+<p><strong>2.</strong> Käivita <code>sleep 500</code> taustal madalaima prioriteediga ja kontrolli selle nice-väärtust.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code>nice<span class="w"> </span>-n<span class="w"> </span><span class="m">19</span><span class="w"> </span>sleep<span class="w"> </span><span class="m">500</span><span class="w"> </span><span class="p">&amp;</span>
 ps<span class="w"> </span>-o<span class="w"> </span>pid,ni,cmd<span class="w"> </span>-C<span class="w"> </span>sleep
 </code></pre></div>
 </details>
-<p><strong>4.</strong> Leia kõik teenused, mis on lubatud automaatselt käivituma.</p>
+<p><strong>3.</strong> Leia kõik teenused, mis on lubatud automaatselt käivituma.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code>systemctl<span class="w"> </span>list-unit-files<span class="w"> </span>--type<span class="o">=</span>service<span class="w"> </span>--state<span class="o">=</span>enabled
 </code></pre></div>
 </details>
-<p><strong>5.</strong> Kuva praeguse alglaadimise hoiatused ja vead.</p>
+<p><strong>4.</strong> Kuva praeguse alglaadimise hoiatused ja vead.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <div class="language-bash highlight"><pre><span></span><code>journalctl<span class="w"> </span>-b<span class="w"> </span>-p<span class="w"> </span>warning
 </code></pre></div>
 </details>
-<p><strong>6.</strong> Loo crontab'i kirje, mis kustutab iga päev kell 04:00 kataloogist <code>~/tmp</code> failid, mis on vanemad kui 7 päeva.</p>
+<p><strong>5.</strong> Loo crontab'i kirje, mis kustutab iga päev kell 04:00 kataloogist <code>~/tmp</code> failid, mis on vanemad kui 7 päeva.</p>
 <details class="success">
 <summary>Lahendus</summary>
 <p>Crontab'i kirje (<code>crontab -e</code>):</p>
@@ -1871,7 +1894,7 @@ ps<span class="w"> </span>-o<span class="w"> </span>pid,ni,cmd<span class="w"> <
 </code></pre></div>
 </details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M5%20Enesekontroll%3A%20Protsessid%2C%20teenused%20ja%20systemd&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-05-protsessid-teenused/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M5%20Enesekontroll%3A%20Protsessid%2C%20teenused%20ja%20systemd&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-05-protsessid-teenused/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

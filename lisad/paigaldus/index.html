@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/lisad/paigaldus/">
       
       
-        <link rel="prev" href="../../moodul-33-sertifikaadikeskus/labor/">
+        <link rel="prev" href="../../moodul-34-sertifikaadikeskus/labor/">
       
       
         <link rel="next" href="../torkeotsing/">
@@ -366,7 +366,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -645,7 +645,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -936,10 +936,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-ubuntu-server-2404-lts-paigaldus" class="md-nav__link">
+  <a href="#5-ubuntu-server-2504-lts-paigaldus" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Ubuntu Server 24.04 LTS paigaldus
+        5. Ubuntu Server 25.04 LTS paigaldus
       
     </span>
   </a>
@@ -1451,10 +1451,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-ubuntu-server-2404-lts-paigaldus" class="md-nav__link">
+  <a href="#5-ubuntu-server-2504-lts-paigaldus" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Ubuntu Server 24.04 LTS paigaldus
+        5. Ubuntu Server 25.04 LTS paigaldus
       
     </span>
   </a>
@@ -1668,7 +1668,7 @@
 <p>Kursuse laboritööd eeldavad, et sul on olemas <strong>Debiani</strong>, <strong>Ubuntu</strong> ja <strong>AlmaLinuxi</strong> virtuaalmasinad, millele saad SSH kaudu ligi. See lisa kirjeldab, kuidas laborikeskkond planeerida, virtuaalmasinad luua ja kõik kolm distrot serveriks paigaldada.</p>
 <div class="admonition note">
 <p class="admonition-title">Märkus</p>
-<p><strong>HKHK õppijale: masinad on enamasti juba olemas.</strong> Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - <strong>ise ei pea midagi paigaldama</strong>. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul <a href="../../moodul-22-pxe-iscsi/">22</a> <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>-paigaldus, moodul <a href="../../moodul-30-virtualiseerimine/">30</a>, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.</p>
+<p><strong>HKHK õppijale: masinad on enamasti juba olemas.</strong> Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - <strong>ise ei pea midagi paigaldama</strong>. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul <a href="../../moodul-23-pxe-iscsi/">23</a> <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr>-paigaldus, moodul <a href="../../moodul-31-virtualiseerimine/">31</a>, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.</p>
 </div>
 <p>Juhend on kirjutatud eelkõige <strong>Proxmox VE</strong> jaoks (HKHK labor), kuid lisatud on ka märkused <strong>VirtualBoxi</strong> ja <strong><abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr>-i</strong> kasutajatele.</p>
 <hr />
@@ -1720,7 +1720,7 @@ passwd
 </tr>
 </tbody>
 </table>
-<p><strong>Alguses ei ole võrgus <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-serverit</strong>, sest õppija seadistab selle ise (moodul <a href="../../moodul-20-dhcp/">20</a>). Värskelt loodud masinal seega <strong>võrku ei ole</strong>: ei saa uuendada, pakette paigaldada ega SSH-ga ühenduda.</p>
+<p><strong>Alguses ei ole võrgus <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-serverit</strong>, sest õppija seadistab selle ise (moodul <a href="../../moodul-21-dhcp/">21</a>). Värskelt loodud masinal seega <strong>võrku ei ole</strong>: ei saa uuendada, pakette paigaldada ega SSH-ga ühenduda.</p>
 <div class="admonition info">
 <p class="admonition-title">Oluline</p>
 <p><strong>HKHK õppes seadistame võrgu kohe alguses, enne moodulit <a href="../../moodul-01-sissejuhatus/">1</a>.</strong> Pärast kursuse sissejuhatust ja esimesi käske (sisselogimine virtuaalmasina konsoolis, <code>ip -br a</code>, tekstiredaktor <code>nano</code>) näitab ja selgitab õpetaja Proxmoxi konsoolis ette, kuidas staatiline IP-aadress seadistada. Õppijad teevad sama juhendi järgi kaasa kõigis kolmes esimeses masinas (Debian, Ubuntu, AlmaLinux). Eesmärk on saada masinatele võrk, et saaks hiljem kasutada SSH-d, paigaldada uuendusi ja teha laboritöid; praegu ei pea võrgu seadistuse kõiki üksikasju iseseisvalt mõistma. Võrgu põhimõtteid ja eri distrode seadistusi õpime põhjalikult moodulis <a href="../../moodul-07-vork-ssh/">7</a>.</p>
@@ -1808,7 +1808,7 @@ passwd
 </tbody>
 </table>
 <h3 id="ip-aadresside-plaan">IP-aadresside plaan<a class="headerlink" href="#ip-aadresside-plaan" title="Permanent link">&para;</a></h3>
-<p>Kursuse laboritööd kasutavad seda plaani. Sama masin teenib mitut laboritööd: nt <code>debian1</code> on veebi-, andmebaasi-, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>- ja failiserver (laboritööd <a href="../../moodul-17-veebiserverid/labor/">17</a>–21), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server (20) ja <abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>-server (27).</p>
+<p>Kursuse laboritööd kasutavad seda plaani. Sama masin teenib mitut laboritööd: nt <code>debian1</code> on veebi-, andmebaasi-, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>- ja failiserver (laboritööd <a href="../../moodul-18-veebiserverid/labor/">18</a>–22), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server (21) ja <abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>-server (28).</p>
 <table>
 <thead>
 <tr>
@@ -1823,78 +1823,78 @@ passwd
 <td><code>debian1-IT24-MariMaasikas</code></td>
 <td><code>debian1</code></td>
 <td><code>10.0.83.152</code></td>
-<td>SSH, varundus (9), veeb (17), andmebaasid (18), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (19), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (20), failiserver (21), <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> (22), <abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr> (27)</td>
+<td>SSH, varundus (9), logiklient (14), veeb (18), andmebaasid (19), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (20), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (21), failiserver ja <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr> (22), <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> (23), <abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr> (28)</td>
 </tr>
 <tr>
 <td><code>debian2-IT24-MariMaasikas</code></td>
 <td><code>debian2</code></td>
 <td><code>10.0.83.153</code></td>
-<td>SSH, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i sekundaarserver (19), kaugvarundus (21), iSCSI (22), sertifikaadikeskus step-ca (33)</td>
+<td>SSH, logiserver (14), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i sekundaarserver (20), kaugvarundus (22), iSCSI (23), sertifikaadikeskus step-ca (34)</td>
 </tr>
 <tr>
 <td><code>ubuntu-IT24-MariMaasikas</code></td>
 <td><code>ubuntusrv</code> (ka <code>mail</code>)</td>
 <td><code>10.0.83.154</code></td>
-<td>SSH, tulemüür (7, 13), varuserver (9), võrgu süvendus (15), konteinerid (16), Pi-hole (19B), seire (23), e-post (26)</td>
+<td>SSH, tulemüür (7, 13), varuserver (9), logiklient (14), võrgu süvendus (16), konteinerid (17), Pi-hole (20B), seire (24), e-post (27)</td>
 </tr>
 <tr>
 <td><code>alma-IT24-MariMaasikas</code></td>
 <td><code>alma</code></td>
 <td><code>10.0.83.155</code></td>
-<td>SSH, SELinux (14), võrgu süvendus (15), konteinerid ja Ansible'i juhtmasin (16, 25), Apache (17)</td>
+<td>SSH, logiklient (14), SELinux (15), võrgu süvendus (16), konteinerid ja Ansible'i juhtmasin (17, 26), Apache (18)</td>
 </tr>
 <tr>
 <td><code>dc1-IT24-MariMaasikas</code></td>
 <td><code>dc1</code></td>
 <td><code>10.0.83.156</code></td>
-<td>Samba AD DC (28)</td>
+<td>Samba AD DC (29)</td>
 </tr>
 <tr>
 <td><code>ubuntuklient-IT24-MariMaasikas</code></td>
 <td><code>ubuntuklient</code></td>
 <td><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (<code>10.0.83.198</code> reserveeritud)</td>
-<td>töölaud (29), domeeni liige (27–28)</td>
+<td>töölaud (30), domeeni liige (28–29)</td>
 </tr>
 <tr>
 <td><code>winklient-IT24-MariMaasikas</code></td>
 <td><code>winklient</code></td>
 <td><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (<code>10.0.83.199</code> reserveeritud)</td>
-<td>Windowsi klient (21, 28, 29)</td>
+<td>Windowsi klient (22, 29, 30)</td>
 </tr>
 <tr>
 <td><code>k3s1-IT24-MariMaasikas</code> … <code>k3s3-…</code></td>
 <td><code>k3s1</code>, <code>k3s2</code>, <code>k3s3</code></td>
 <td><code>10.0.83.161</code>–<code>10.0.83.163</code></td>
-<td>Kubernetese klaster (31)</td>
+<td>Kubernetese klaster (32)</td>
 </tr>
 <tr>
 <td><code>pbs-IT24-MariMaasikas</code></td>
 <td><code>pbs</code></td>
 <td><code>10.0.83.165</code></td>
-<td>Proxmox Backup Server (30)</td>
+<td>Proxmox Backup Server (31)</td>
 </tr>
 <tr>
 <td><code>fbsd-IT24-MariMaasikas</code></td>
 <td><code>fbsd</code></td>
 <td><code>10.0.83.166</code> (jail <code>www</code>: <code>10.0.83.167</code>)</td>
-<td>FreeBSD server (32)</td>
+<td>FreeBSD server (33)</td>
 </tr>
 <tr>
 <td>-</td>
 <td>-</td>
 <td><code>10.0.83.150</code></td>
-<td>virtuaalne IP (keepalived, 17)</td>
+<td>virtuaalne IP (keepalived, 18)</td>
 </tr>
 <tr>
 <td>-</td>
 <td>-</td>
 <td><code>10.0.83.164</code></td>
-<td>k3s klastri virtuaalne IP (31, lisaülesanne)</td>
+<td>k3s klastri virtuaalne IP (32, lisaülesanne)</td>
 </tr>
 </tbody>
 </table>
-<p>Võrgu süvenduse laboris (15) kasutatakse lisaks IPv6 <abbr title="Unique Local Address - IPv6 privaatvõrgu aadress (fd00::/8), IPv4 10.0.0.0/8 vaste">ULA</abbr>-võrku <code>fd83::/64</code> (masina number nagu IPv4-s) ning lisavõrke <code>10.20.0.0/24</code>, <code>10.30.0.0/24</code>, <code>10.40.0.0/24</code> ja <code>10.99.0.0/24</code> (WireGuard).</p>
-<p>Ruuteriks (<code>.1</code>) on Proxmoxi sild või moodulis <a href="../../moodul-24-opnsense/">24</a> sinu enda OPNsense. <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> vahemikku hakkab jagama sinu enda <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server (moodul <a href="../../moodul-20-dhcp/">20</a>).</p>
+<p>Võrgu süvenduse laboris (16) kasutatakse lisaks IPv6 <abbr title="Unique Local Address - IPv6 privaatvõrgu aadress (fd00::/8), IPv4 10.0.0.0/8 vaste">ULA</abbr>-võrku <code>fd83::/64</code> (masina number nagu IPv4-s) ning lisavõrke <code>10.20.0.0/24</code>, <code>10.30.0.0/24</code>, <code>10.40.0.0/24</code> ja <code>10.99.0.0/24</code> (WireGuard).</p>
+<p>Ruuteriks (<code>.1</code>) on Proxmoxi sild või moodulis <a href="../../moodul-25-opnsense/">25</a> sinu enda OPNsense. <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> vahemikku hakkab jagama sinu enda <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server (moodul <a href="../../moodul-21-dhcp/">21</a>).</p>
 <p>Head tavad:</p>
 <ul>
 <li><strong>serveritel staatilised aadressid</strong>, klientidel <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>;</li>
@@ -2021,7 +2021,7 @@ passwd
 <td>debian.org/distrib</td>
 </tr>
 <tr>
-<td>Ubuntu Server 24.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr></td>
+<td>Ubuntu Server 25.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr></td>
 <td><code>ubuntu-24.04.x-live-server-amd64.iso</code></td>
 <td>ubuntu.com/download/server</td>
 </tr>
@@ -2052,7 +2052,7 @@ passwd
 </ol>
 <!-- PILT: ../pildid/lisa-debian-tarkvara-valik.png | Debiani paigaldaja tarkvara valik: ainult *SSH server* ja *standard system utilities* -->
 
-<h2 id="5-ubuntu-server-2404-lts-paigaldus">5. Ubuntu Server 24.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr> paigaldus<a class="headerlink" href="#5-ubuntu-server-2404-lts-paigaldus" title="Permanent link">&para;</a></h2>
+<h2 id="5-ubuntu-server-2504-lts-paigaldus">5. Ubuntu Server 25.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr> paigaldus<a class="headerlink" href="#5-ubuntu-server-2504-lts-paigaldus" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Keel:</strong> English (eesti keelt paigaldaja ei paku). <strong>Klaviatuur:</strong> Estonian.</li>
 <li><strong>Paigalduse tüüp:</strong> <em>Ubuntu Server</em> (mitte <em>Minimized</em> - sealt puuduvad paljud haldustööriistad). Kolmanda osapoole draivereid pole vaja.</li>
@@ -2192,7 +2192,7 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span class="w"> </span>uusnimi
 </code></pre></div>
 <p>Kui masina-ID on sama, saavad kloonid <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-serverilt (mis kasutab masina-ID-st tuletatud tunnust) <strong>sama IP-aadressi</strong> - see on klassikaline laboriprobleem.</p>
-<p>Suuremas mahus kasutatakse <strong>cloud-init</strong>-i (Proxmoxis <em>Cloud-Init</em> vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning <strong>Vagrantit</strong> või <strong>Ansible'it</strong> (moodul <a href="../../moodul-25-automatiseerimine/">25</a>).</p>
+<p>Suuremas mahus kasutatakse <strong>cloud-init</strong>-i (Proxmoxis <em>Cloud-Init</em> vaheleht), mis seadistab kloonile esimesel käivitusel nime, kasutaja, SSH-võtme ja IP-aadressi automaatselt, ning <strong>Vagrantit</strong> või <strong>Ansible'it</strong> (moodul <a href="../../moodul-26-automatiseerimine/">26</a>).</p>
 <hr />
 <h2 id="9-virtualboxi-kasutajale">9. VirtualBoxi kasutajale<a class="headerlink" href="#9-virtualboxi-kasutajale" title="Permanent link">&para;</a></h2>
 <p>Kursuse laboreid saab teha ka oma arvutis VirtualBoxiga.</p>
@@ -2233,8 +2233,8 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <span class="n">wsl</span> <span class="n">-d</span> <span class="n">Debian</span>                    <span class="c"># käivita distro</span>
 <span class="n">wsl</span> <span class="p">-</span><span class="n">-shutdown</span>                   <span class="c"># peata kõik</span>
 </code></pre></div>
-<p>Windowsi kettad on Linuxis kataloogis <code>/mnt/c</code>, Linuxi failid Windowsis aadressil <code>\\wsl.localhost\Debian</code>. Täpsemalt (seadistus, systemd, failid, varundus) vt valikmoodul <a href="../../moodul-29-toolaud-wsl/">29</a>, punkt <a href="../../moodul-29-toolaud-wsl/#299-wsl---linux-windowsis">29.9</a>.</p>
-<p><strong>Piirangud:</strong> <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> sobib moodulitele 1–4 ja 6 (osaliselt 16 ja 22), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr>-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad (punktid 3–7) - VirtualBoxis (punkt 9) või oma Proxmoxis.</p>
+<p>Windowsi kettad on Linuxis kataloogis <code>/mnt/c</code>, Linuxi failid Windowsis aadressil <code>\\wsl.localhost\Debian</code>. Täpsemalt (seadistus, systemd, failid, varundus) vt valikmoodul <a href="../../moodul-30-toolaud-wsl/">30</a>, punkt <a href="../../moodul-29-samba-ad/#299-veaotsing">29.9</a>.</p>
+<p><strong>Piirangud:</strong> <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr> sobib moodulitele 1–4 ja 6 (osaliselt 17 ja 26), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr>-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad (punktid 3–7) - VirtualBoxis (punkt 9) või oma Proxmoxis.</p>
 <hr />
 <h2 id="11-testitud-versioonid">11. Testitud versioonid<a class="headerlink" href="#11-testitud-versioonid" title="Permanent link">&para;</a></h2>
 <p>Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfaili vormingut või käsu väljundit. Seepärast on siin kirjas, <strong>millise versiooniga iga laboritöö viimati algusest lõpuni läbi tehti</strong>. Täida tabelit enne iga kursuse algust: tee laboritöö puhtast hetktõmmisest läbi ja kirjuta üles versioon (<code>cat /etc/os-release</code>, FreeBSD-s <code>freebsd-version</code>), kuupäev ja leitud probleemid.</p>
@@ -2255,7 +2255,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 </tr>
 <tr>
 <td>Ubuntu Server</td>
-<td>24.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr></td>
+<td>25.04 <abbr title="Long Term Support - Pika toega väljalase (nt Ubuntu LTS - 5 aastat tavatuge)">LTS</abbr></td>
 <td>ubuntu.com/about/release-cycle</td>
 </tr>
 <tr>
@@ -2372,147 +2372,154 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-13-turvalisus/labor/">13. Turvalisus ja logid</a></td>
-<td>Ubuntu, AlmaLinux</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../../moodul-14-mac-audit/labor/">14. SELinux, AppArmor ja audit</a></td>
-<td>AlmaLinux, Ubuntu</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><a href="../../moodul-15-vorgu-suvendus/labor/">15. Võrgu süvendus</a></td>
+<td><a href="../../moodul-13-turvalisus/labor/">13. Serveri turvamine ja intsidendi uurimine</a></td>
 <td>Ubuntu, AlmaLinux, Debian</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-16-konteinerid/labor/">16. Konteinerid</a></td>
+<td><a href="../../moodul-14-logid/labor/">14. Tsentraalne logiserver</a></td>
+<td>Debian (logiserver), Debian, Ubuntu ja AlmaLinux (kliendid)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../../moodul-15-mac-audit/labor/">15. SELinux, AppArmor ja audit</a></td>
+<td>AlmaLinux, Ubuntu</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../../moodul-16-vorgu-suvendus/labor/">16. Võrgu süvendus</a></td>
+<td>Ubuntu, AlmaLinux, Debian</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="../../moodul-17-konteinerid/labor/">17. Konteinerid</a></td>
 <td>AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-17-veebiserverid/labor/">17. Veebiserverid (kooli väikeserver, I osa)</a></td>
+<td><a href="../../moodul-18-veebiserverid/labor/">18. Veebiserverid (kooli väikeserver, I osa)</a></td>
 <td>Debian, AlmaLinux, Ubuntu</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-18-andmebaasid/labor/">18. Andmebaasid (kooli väikeserver, II osa)</a></td>
+<td><a href="../../moodul-19-andmebaasid/labor/">19. Andmebaasid (kooli väikeserver, II osa)</a></td>
 <td>Debian, AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-19-dns/labor/">19. Kooli väikeserver, III osa: <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr></a></td>
+<td><a href="../../moodul-20-dns/labor/">20. Kooli väikeserver, III osa: <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr></a></td>
 <td>Debian, klient Ubuntu</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-20-dhcp/labor/">20. <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server</a></td>
+<td><a href="../../moodul-21-dhcp/labor/">21. <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server</a></td>
 <td>Debian, Ubuntu ja AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-21-failiserverid/labor/">21. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon</a></td>
+<td><a href="../../moodul-22-failiserverid/labor/">22. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon</a></td>
 <td>Debian, klient Ubuntu, Windows</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-22-pxe-iscsi/labor/">22. <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> ja iSCSI</a></td>
+<td><a href="../../moodul-23-pxe-iscsi/labor/">23. <abbr title="Preboot Execution Environment - Arvuti käivitamine võrgust">PXE</abbr> ja iSCSI</a></td>
 <td>Debian, AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-23-seire/labor/">23. Seire ja jõudlus</a></td>
+<td><a href="../../moodul-24-seire/labor/">24. Seire ja jõudlus</a></td>
 <td>Debian, Ubuntu, AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-24-opnsense/labor/">24. OPNsense laborivõrgu tulemüürina</a></td>
+<td><a href="../../moodul-25-opnsense/labor/">25. OPNsense laborivõrgu tulemüürina</a></td>
 <td>OPNsense</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-25-automatiseerimine/labor/">25. Ansible ja Vagrant</a></td>
+<td><a href="../../moodul-26-automatiseerimine/labor/">26. Ansible ja Vagrant</a></td>
 <td>AlmaLinux, Debian ja Ubuntu</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-26-e-post/labor/">26. E-posti server</a></td>
-<td>Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud</td>
+<td><a href="../../moodul-27-e-post/labor/">27. E-posti server</a></td>
+<td>Ubuntu 25.04, Debian, klient: Debian või Ubuntu töölaud</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-27-openldap/labor/">27. OpenLDAP-kataloog ja Linuxi kliendid</a></td>
+<td><a href="../../moodul-28-openldap/labor/">28. OpenLDAP-kataloog ja Linuxi kliendid</a></td>
 <td>Debian, Ubuntu ja AlmaLinux</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-28-samba-ad/labor/">28. Samba AD domeen</a></td>
+<td><a href="../../moodul-29-samba-ad/labor/">29. Samba AD domeen</a></td>
 <td>Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-29-toolaud-wsl/labor/">29. Linux töölaual, Kali ja <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></a></td>
-<td>Ubuntu Desktop 24.04, Kali Linux, Windows 11</td>
+<td><a href="../../moodul-30-toolaud-wsl/labor/">30. Linux töölaual, Kali ja <abbr title="Windows Subsystem for Linux - Linuxi käitamine Windowsi sees">WSL</abbr></a></td>
+<td>Ubuntu Desktop 25.04, Kali Linux, Windows 11</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-30-virtualiseerimine/labor/">30. <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>, Proxmox VE ja XCP-ng</a></td>
+<td><a href="../../moodul-31-virtualiseerimine/labor/">31. <abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr>, Proxmox VE ja XCP-ng</a></td>
 <td>Proxmox VE, XCP-ng</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-31-kubernetes/labor/">31. k3s klaster</a></td>
+<td><a href="../../moodul-32-kubernetes/labor/">32. k3s klaster</a></td>
 <td>Debian 13</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-32-freebsd/labor/">32. FreeBSD server</a></td>
+<td><a href="../../moodul-33-freebsd/labor/">33. FreeBSD server</a></td>
 <td>FreeBSD 15</td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
-<td><a href="../../moodul-33-sertifikaadikeskus/labor/">33. Oma sertifikaadikeskus: step-ca, <abbr title="Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)">ACME</abbr> ja usaldamine</a></td>
+<td><a href="../../moodul-34-sertifikaadikeskus/labor/">34. Oma sertifikaadikeskus: step-ca, <abbr title="Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)">ACME</abbr> ja usaldamine</a></td>
 <td>Debian (CA), Ubuntu, AlmaLinux, Windows</td>
 <td></td>
 <td></td>
@@ -2536,7 +2543,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 </table>
 <p>Tühi rida tähendab, et laboritöö on kirjutatud dokumentatsiooni ja kogemuse põhjal, kuid pole veel päris masinas algusest lõpuni läbi tehtud. Kui leiad laboritööst vea, anna õpetajale teada (või tee GitHubis <em>issue</em>).</p>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Laborikeskkond%20ja%20paigaldus&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/paigaldus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Laborikeskkond%20ja%20paigaldus&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/paigaldus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 
@@ -2574,7 +2581,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
       <nav class="md-footer__inner md-grid" aria-label="Jalus" >
         
           
-          <a href="../../moodul-33-sertifikaadikeskus/labor/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Laboritöö">
+          <a href="../../moodul-34-sertifikaadikeskus/labor/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Laboritöö">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>

@@ -1,0 +1,2897 @@
+
+<!doctype html>
+<html lang="et" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Arendaja ütleb: „minu arvutis töötab“. Konteinerisse pakitud rakendus töötab ühtemoodi tema sülearvutis, testserveris ja tootmises, ning uue versiooni paigaldamine ja vajadusel tagasi pööramine võt...">
+      
+      
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-17-konteinerid/">
+      
+      
+        <link rel="prev" href="../moodul-16-vorgu-suvendus/labor/">
+      
+      
+        <link rel="next" href="enesekontroll/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>M17 Teooria: Konteinerid - Linuxi ja BSD kursus</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/kursus.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M17 Teooria: Konteinerid">
+  <meta property="og:description" content="Arendaja ütleb: „minu arvutis töötab“. Konteinerisse pakitud rakendus töötab ühtemoodi tema sülearvutis, testserveris ja tootmises, ning uue versiooni paigaldamine ja vajadusel tagasi pööramine võt...">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-17-konteinerid/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M17 Teooria: Konteinerid">
+  <meta name="twitter:description" content="Arendaja ütleb: „minu arvutis töötab“. Konteinerisse pakitud rakendus töötab ühtemoodi tema sülearvutis, testserveris ja tootmises, ning uue versiooni paigaldamine ja vajadusel tagasi pööramine võt...">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#moodul-17-konteinerid" class="md-skip">
+          Keri sisuni
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Päis">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Linuxi ja BSD kursus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Teooria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Otsi" placeholder="Otsi" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Otsing">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Otsingu lähtestamine
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Linuxi ja BSD kursus
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaleht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kava/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kursuse kava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-01-sissejuhatus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Põhiosa (1. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Süvendusosa (2. aasta)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Süvendusosa (2. aasta)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-12-raid-zfs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 12. Salvestuse süvendus: RAID ja ZFS
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-13-turvalisus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 13. Turvalisus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-14-logid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 14. Logid ja tsentraalne logimine
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-15-mac-audit/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 15. SELinux, AppArmor ja audit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-16-vorgu-suvendus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 17. Konteinerid
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 17. Konteinerid
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#171-konteinerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.1 Konteinerid
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.1 Konteinerid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mis-on-konteiner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mis on konteiner?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eelkäija-chroot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eelkäija: chroot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pildid-ja-registrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pildid ja registrid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#podman-ja-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podman ja Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#172-podmani-kasutamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.2 Podmani kasutamine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.2 Podmani kasutamine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#konteinerite-käivitamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konteinerite käivitamine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haldus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Haldus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#andmed-ja-köited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Andmed ja köited
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#juurkasutajata-rootless-konteinerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Juurkasutajata (rootless) konteinerid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#173-oma-konteinerpilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.3 Oma konteinerpilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#174-mitu-konteinerit-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.4 Mitu konteinerit: Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#175-konteiner-systemd-teenusena-quadlet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.5 Konteiner systemd teenusena: Quadlet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.5 Konteiner systemd teenusena: Quadlet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automaatsed-pildiuuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automaatsed pildiuuendused
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distrode-erinevused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distrode erinevused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-18-veebiserverid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 18. Veebiserverid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-19-andmebaasid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 19. Andmebaasid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-20-dns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 20. DNS ja nimelahendus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-21-dhcp/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 21. DHCP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-22-failiserverid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 22. Faili- ja prindiserverid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-23-pxe-iscsi/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-24-seire/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 24. Seire ja jõudlus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proovieksam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proovieksam: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Valikmoodulid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../lisad/paigaldus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lisad
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#171-konteinerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.1 Konteinerid
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.1 Konteinerid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mis-on-konteiner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mis on konteiner?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eelkäija-chroot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eelkäija: chroot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pildid-ja-registrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pildid ja registrid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#podman-ja-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Podman ja Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#172-podmani-kasutamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.2 Podmani kasutamine
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.2 Podmani kasutamine">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#konteinerite-käivitamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konteinerite käivitamine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haldus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Haldus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#andmed-ja-köited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Andmed ja köited
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#juurkasutajata-rootless-konteinerid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Juurkasutajata (rootless) konteinerid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#173-oma-konteinerpilt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.3 Oma konteinerpilt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#174-mitu-konteinerit-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.4 Mitu konteinerit: Compose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#175-konteiner-systemd-teenusena-quadlet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.5 Konteiner systemd teenusena: Quadlet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17.5 Konteiner systemd teenusena: Quadlet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#automaatsed-pildiuuendused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automaatsed pildiuuendused
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distrode-erinevused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distrode erinevused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../moodul-12-raid-zfs/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Süvendusosa (2. aasta)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 17. Konteinerid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-17-konteinerid/index.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="moodul-17-konteinerid">Moodul 17. Konteinerid<a class="headerlink" href="#moodul-17-konteinerid" title="Permanent link">&para;</a></h1>
+<div class="moodulriba">
+<p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
+</div>
+<p><strong>Maht:</strong> 6 tundi (kontakttunnid) · <strong>Laboritöö:</strong> AlmaLinux · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-15-mac-audit/">15</a></p>
+<div class="admonition quote">
+<p class="admonition-title">Päriselust</p>
+<p>Arendaja ütleb: „minu arvutis töötab“. Konteinerisse pakitud rakendus töötab ühtemoodi tema sülearvutis, testserveris ja tootmises, ning uue versiooni paigaldamine ja vajadusel tagasi pööramine võtab sekundeid.</p>
+</div>
+<h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
+<p>Mooduli läbinud õppija:</p>
+<ul>
+<li>selgitab konteinerite toimimist ja erinevust virtuaalmasinatest;</li>
+<li>käivitab ja haldab konteinereid Podmaniga (ja tunneb Dockeri vasteid);</li>
+<li>koostab oma konteinerpildi;</li>
+<li>käivitab mitmest konteinerist koosneva rakenduse Compose-failiga;</li>
+<li>käivitab konteineri systemd teenusena (Quadlet) ja seadistab pildi automaatse uuendamise.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis <strong>Seosed teiste moodulitega</strong> näitab, millele teema toetub ja kus seda hiljem vaja läheb.</p>
+</div>
+<hr />
+<h2 id="171-konteinerid">17.1 Konteinerid<a class="headerlink" href="#171-konteinerid" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Konteiner on isoleeritud protsess, mis jagab hosti kernelit, kuid näeb oma failisüsteemi, protsesse ja võrku. See käivitub <strong>pildist</strong> (<em>image</em>), mis tuleb registrist. Podman ja Docker kasutavad samu pilte ja peaaegu samu käske.</p>
+</div>
+<p>Konteinerid on tänapäeva serverihalduse igapäevane tööriist. Õpime neid enne serveriteenuseid, sest järgmistes moodulites käivitatakse osa teenuseid (CoreDNS, Pi-hole, Mailpit, Adminer, Prometheus, Grafana, Uptime Kuma) just konteineritena.</p>
+<h3 id="mis-on-konteiner">Mis on konteiner?<a class="headerlink" href="#mis-on-konteiner" title="Permanent link">&para;</a></h3>
+<p><strong>Konteiner</strong> on isoleeritud protsess (või protsesside rühm), millel on oma failisüsteem, võrk ja protsessipuu, kuid mis kasutab <strong>hostmasina kernelit</strong>. Konteineri <strong>pilt</strong> (<em>image</em>) sisaldab rakendust koos kõigi teekide ja sõltuvustega - seepärast töötab see igas Linuxis ühtemoodi.</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart TB
+    subgraph KO ["Konteinerid"]
+        direction TB
+        K1["Rakendus&lt;br&gt;Teegid"] --- M
+        K2["Rakendus&lt;br&gt;Teegid"] --- M
+        K3["Rakendus&lt;br&gt;Teegid"] --- M
+        M["Konteinerimootor (Podman)"] --- OS["Hosti OS ja kernel"] --- HW2["Riistvara"]
+    end
+    subgraph VM ["Virtuaalmasinad"]
+        direction TB
+        V1["Rakendus&lt;br&gt;Teegid&lt;br&gt;OS"] --- H
+        V2["Rakendus&lt;br&gt;Teegid&lt;br&gt;OS"] --- H
+        V3["Rakendus&lt;br&gt;Teegid&lt;br&gt;OS"] --- H
+        H["Hüperviisor (Proxmox)"] --- HW1["Riistvara"]
+    end</code></pre>
+<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Võrdlus: virtuaalmasinas on igal rakendusel oma operatsioonisüsteem hüperviisori peal; konteinerid jagavad hosti kernelit ja konteinerimootor eraldab ainult rakenduse ja selle teegid.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Virtuaalmasin</strong></th>
+<th><strong>Konteiner</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Igal masinal oma</td>
+<td>Jagatud hostiga</td>
+</tr>
+<tr>
+<td>Käivitusaeg</td>
+<td>Kümned sekundid</td>
+<td>Alla sekundi</td>
+</tr>
+<tr>
+<td>Maht</td>
+<td>Gigabaidid</td>
+<td>Megabaidid</td>
+</tr>
+<tr>
+<td>Isolatsioon</td>
+<td>Väga tugev (riistvara tasemel)</td>
+<td>Tugev, kuid ühine kernel</td>
+</tr>
+<tr>
+<td>Kasutus</td>
+<td>Erinevad OS-id, tugev eraldatus</td>
+<td>Rakenduste pakendamine ja käivitamine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eelkäija-chroot">Eelkäija: chroot<a class="headerlink" href="#eelkäija-chroot" title="Permanent link">&para;</a></h3>
+<p>Konteinerite idee on vana. Juba 1979. aastal lisati Unixisse <strong><code>chroot</code></strong> (<em>change root</em>): käsk, mis käivitab protsessi nii, et mingi kataloog paistab talle juurkataloogina <code>/</code>. Protsess ei näe faile väljaspool seda kataloogi. Sama käsuga parandad moodulis <a href="../moodul-10-alglaadimine/">10</a> alglaadijat taastemeedialt.</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/proov
+sudo<span class="w"> </span>debootstrap<span class="w"> </span>stable<span class="w"> </span>/srv/proov<span class="w">    </span><span class="c1"># minimaalne Debian kataloogi (Debian/Ubuntu)</span>
+sudo<span class="w"> </span>chroot<span class="w"> </span>/srv/proov<span class="w"> </span>/bin/bash<span class="w">      </span><span class="c1"># sees: cat /etc/os-release, ls /</span>
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">                         </span><span class="c1"># protsessid on ikka kõik nähtavad!</span>
+<span class="nb">exit</span>
+</code></pre></div>
+<p><code>chroot</code> eraldab ainult <strong>failisüsteemi</strong>. Protsessid, võrk, kasutajad ja ressursid on hostiga ühised ning juurkasutaja saab <code>chroot</code>-ist lihtsalt välja murda. Seega ei ole <code>chroot</code> turvapiir. Konteiner lisab sellele ülejäänud isolatsiooni:</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-2"><code>flowchart LR
+    A["1979&lt;br&gt;chroot&lt;br&gt;ainult failisüsteem"] --&gt; B["2000&lt;br&gt;FreeBSD jail&lt;br&gt;+ protsessid, võrk"]
+    B --&gt; C["2002-2008&lt;br&gt;Linuxi nimeruumid&lt;br&gt;ja cgroups"]
+    C --&gt; D["2008&lt;br&gt;LXC"]
+    D --&gt; E["2013&lt;br&gt;Docker&lt;br&gt;pildid ja register"]
+    E --&gt; F["2018-&lt;br&gt;Podman, Kubernetes"]</code></pre>
+<p class="joonise-kirjeldus" id="joonis-2"><em>Joonise kirjeldus:</em> Konteinerite ajalugu: chroot (1979), FreeBSD jail (2000), Linuxi nimeruumid ja cgroup'id (2002-2008), <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> (2008), Docker (2013) ning Podman ja Kubernetes (alates 2018).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>chroot</code></th>
+<th>Konteiner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Failisüsteem</td>
+<td>eraldi juur</td>
+<td>eraldi juur (pildist)</td>
+</tr>
+<tr>
+<td>Protsessid</td>
+<td>näeb kõiki hosti protsesse</td>
+<td>näeb ainult enda omi</td>
+</tr>
+<tr>
+<td>Võrk</td>
+<td>hosti võrk</td>
+<td>oma võrguliides ja aadress</td>
+</tr>
+<tr>
+<td>Ressursipiirangud</td>
+<td>puuduvad</td>
+<td>cgroups</td>
+</tr>
+<tr>
+<td>Turvapiir</td>
+<td>ei</td>
+<td>jah (ühine kernel jääb siiski nõrgaks kohaks)</td>
+</tr>
+</tbody>
+</table>
+<p>Tänapäeval kasutatakse <code>chroot</code>-i peamiselt süsteemi parandamiseks, pakettide ehitamiseks ja failiedastuse kasutajate piiramiseks (<abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>, moodul <a href="../moodul-07-vork-ssh/">7</a>).</p>
+<details class="note">
+<summary>Loe lähemalt: FreeBSD jail</summary>
+<p>Esimene päris konteinerilahendus oli <strong>FreeBSD jail</strong> (FreeBSD 4.0, 2000). See lisas <code>chroot</code>-ile eraldatud protsessid, oma IP-aadressi ja piiratud juurkasutaja: jaili sees olev root ei saa muuta kernelit ega näha teisi jaile. Linuxi nimeruumid ja cgroups jõudsid sama tasemeni alles aastaid hiljem.</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/jail.conf (FreeBSD)
+www {
+    path = "/usr/local/jails/www";
+    ip4.addr = "vtnet0|10.0.83.167/24";
+    host.hostname = "www.lab.example";
+    exec.start = "/bin/sh /etc/rc";
+    exec.stop = "/bin/sh /etc/rc.shutdown";
+}
+</code></pre></div>
+<div class="language-sh highlight"><pre><span></span><code>service<span class="w"> </span>jail<span class="w"> </span>start<span class="w"> </span>www
+jls<span class="w">                    </span><span class="c1"># töötavad jailid (nagu podman ps)</span>
+jexec<span class="w"> </span>www<span class="w"> </span>sh<span class="w">           </span><span class="c1"># kest jaili sees (nagu podman exec -it)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Linuxi konteiner (Podman)</th>
+<th>FreeBSD jail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tüüpiline kasutus</td>
+<td>üks rakendus pildist</td>
+<td>terve väike FreeBSD-süsteem</td>
+</tr>
+<tr>
+<td>Pildid ja register</td>
+<td>jah (OCI, Docker Hub)</td>
+<td>traditsiooniliselt ei; abitööriistad nt Bastille</td>
+</tr>
+<tr>
+<td>Linuxi pildid</td>
+<td>jah</td>
+<td>ei (sama kernel = FreeBSD)</td>
+</tr>
+</tbody>
+</table>
+<p>Jaile käsitleme lähemalt moodulis <a href="../moodul-33-freebsd/">33</a> (punkt <a href="../moodul-33-freebsd/#3311-jailid">33.11</a>).</p>
+</details>
+<details class="note">
+<summary>Loe lähemalt: Millel konteinerid põhinevad</summary>
+<p>Konteinerid põhinevad Linuxi kerneli võimalustel:</p>
+<ul>
+<li><strong>nimeruumid</strong> (<em>namespaces</em>) - konteiner näeb ainult oma protsesse, võrguliideseid, haakepunkte ja kasutajaid;</li>
+<li><strong>cgroups</strong> - piiravad konteineri protsessori-, mälu- ja kettakasutust;</li>
+<li><strong>SELinux/AppArmor</strong> ja <strong>seccomp</strong> - lisapiirangud.</li>
+</ul>
+<p>Proxmoxis on kahte liiki virtualiseerimist: <strong><abbr title="Kernel-based Virtual Machine - Linuxi kerneli virtualiseerimismoodul">KVM</abbr></strong> virtuaalmasinad ja <strong><abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr></strong> konteinerid. <abbr title="Linux Containers - Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox)">LXC</abbr> konteiner on terve „kerge Linuxi süsteem“, Dockeri/Podmani konteiner on tavaliselt üks rakendus.</p>
+<pre class="mermaid" role="img" aria-describedby="joonis-3"><code>flowchart LR
+    CF["Containerfile&lt;br&gt;retsept"] -- "podman build" --&gt; I["Pilt&lt;br&gt;(image)"]
+    REG[("Register&lt;br&gt;docker.io, quay.io")] -- "podman pull" --&gt; I
+    I -- "podman push" --&gt; REG
+    I -- "podman run" --&gt; C1["Konteiner 1"]
+    I -- "podman run" --&gt; C2["Konteiner 2"]
+    C1 -. "andmed" .-&gt; V[("Köide&lt;br&gt;(volume)")]</code></pre>
+<p class="joonise-kirjeldus" id="joonis-3"><em>Joonise kirjeldus:</em> Pildi elutsükkel: <code>Containerfile</code>-ist ehitatakse pilt, pilt lükatakse registrisse või tõmmatakse sealt ja sellest käivitatakse konteinerid; püsivad andmed on köites.</p>
+</details>
+<h3 id="pildid-ja-registrid">Pildid ja registrid<a class="headerlink" href="#pildid-ja-registrid" title="Permanent link">&para;</a></h3>
+<p>Konteinerpildid laaditakse <strong>registritest</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Aadress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker Hub</td>
+<td><code>docker.io</code></td>
+</tr>
+<tr>
+<td>Quay</td>
+<td><code>quay.io</code></td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><code>ghcr.io</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pildi nimi: <code>register/nimeruum/nimi:silt</code>, nt <code>docker.io/library/nginx:1.27-alpine</code>. <strong>Silt</strong> (<em>tag</em>) tähistab versiooni. Silt <code>latest</code> tähendab lihtsalt „uusim“ - tootmises kasuta konkreetset versiooni, et uus versioon ei tuleks ootamatult.</p>
+<div class="admonition warning">
+<p class="admonition-title">Hoiatus</p>
+<p><strong>Usalda ainult ametlikke ja tuntud pilte.</strong> Registrites on ka pahatahtlikke pilte. Eelista ametlikke pilte (<code>docker.io/library/...</code>) või tarkvara tootja enda pilte.</p>
+</div>
+<h3 id="podman-ja-docker">Podman ja Docker<a class="headerlink" href="#podman-ja-docker" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Podman</strong></th>
+<th><strong>Docker</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arendaja</td>
+<td>Red Hat</td>
+<td>Docker Inc.</td>
+</tr>
+<tr>
+<td>Taustateenus</td>
+<td>Puudub (<em>daemonless</em>)</td>
+<td><code>dockerd</code> töötab juurkasutajana</td>
+</tr>
+<tr>
+<td>Juurkasutajata konteinerid</td>
+<td>Vaikimisi (<em>rootless</em>)</td>
+<td>Võimalik, kuid lisaseadistusega</td>
+</tr>
+<tr>
+<td>systemd integratsioon</td>
+<td>Quadlet</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Käsud</td>
+<td><code>podman ...</code></td>
+<td><code>docker ...</code></td>
+</tr>
+<tr>
+<td>Vaikimisi</td>
+<td>AlmaLinux, RHEL, Fedora</td>
+<td>Levinuim Ubuntus ja Debianis (paigaldatakse Dockeri hoidlast)</td>
+</tr>
+</tbody>
+</table>
+<p>Käsud on peaaegu identsed - <code>alias docker=podman</code> töötab enamasti. Selles moodulis kasutame Podmani.</p>
+<h2 id="172-podmani-kasutamine">17.2 Podmani kasutamine<a class="headerlink" href="#172-podmani-kasutamine" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><code>podman run -d --name veeb -p 8080:80 nginx</code> käivitab konteineri, <code>podman ps</code> näitab töötavaid, <code>podman logs</code> logisid, <code>podman exec -it</code> avab kesta. Andmed hoia köites (<code>-v</code>), muidu kaovad need konteineri kustutamisel.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>podman
+podman<span class="w"> </span>--version
+podman<span class="w"> </span>info<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+</code></pre></div>
+<h3 id="konteinerite-käivitamine">Konteinerite käivitamine<a class="headerlink" href="#konteinerite-käivitamine" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code>podman<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>docker.io/library/alpine:latest<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Tere konteinerist"</span>
+podman<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>docker.io/library/alpine:latest<span class="w"> </span>sh<span class="w">      </span><span class="c1"># interaktiivne kest</span>
+podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>veeb<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>docker.io/library/nginx:alpine
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Võti</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d</code></td>
+<td>Käivita taustal (<em>detached</em>)</td>
+</tr>
+<tr>
+<td><code>-it</code></td>
+<td>Interaktiivne terminal</td>
+</tr>
+<tr>
+<td><code>--rm</code></td>
+<td>Kustuta konteiner pärast lõpetamist</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>Konteineri nimi</td>
+</tr>
+<tr>
+<td><code>-p 8080:80</code></td>
+<td>Suuna hosti port 8080 konteineri porti 80</td>
+</tr>
+<tr>
+<td><code>-v /host/kat:/konteineri/kat:Z</code></td>
+<td>Haagi hosti kataloog konteinerisse (<code>:Z</code> - SELinuxi märgis)</td>
+</tr>
+<tr>
+<td><code>-e MUUTUJA=väärtus</code></td>
+<td>Keskkonnamuutuja</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Täielikud pildinimed</p>
+<p>AlmaLinuxis ja RHEL-is küsib Podman lühinime (<code>nginx</code>) korral, millisest registrist pilti otsida. Kirjuta alati täielik nimi koos registriga (<code>docker.io/library/nginx</code>).</p>
+</div>
+<h3 id="haldus">Haldus<a class="headerlink" href="#haldus" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code>podman<span class="w"> </span>ps<span class="w">                    </span><span class="c1"># töötavad konteinerid</span>
+podman<span class="w"> </span>ps<span class="w"> </span>-a<span class="w">                 </span><span class="c1"># kõik konteinerid</span>
+podman<span class="w"> </span>logs<span class="w"> </span>veeb<span class="w">             </span><span class="c1"># konteineri väljund</span>
+podman<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>veeb<span class="w">          </span><span class="c1"># jälgi</span>
+podman<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>veeb<span class="w"> </span>sh<span class="w">      </span><span class="c1"># käivita käsk töötavas konteineris</span>
+podman<span class="w"> </span>stop<span class="w"> </span>veeb<span class="w">             </span><span class="c1"># peata</span>
+podman<span class="w"> </span>start<span class="w"> </span>veeb<span class="w">            </span><span class="c1"># käivita uuesti</span>
+podman<span class="w"> </span>rm<span class="w"> </span>veeb<span class="w">               </span><span class="c1"># kustuta (peatatud) konteiner</span>
+podman<span class="w"> </span>images<span class="w">                </span><span class="c1"># kohalikud pildid</span>
+podman<span class="w"> </span>rmi<span class="w"> </span>nginx:alpine<span class="w">      </span><span class="c1"># kustuta pilt</span>
+podman<span class="w"> </span>stats<span class="w">                 </span><span class="c1"># ressursikasutus</span>
+podman<span class="w"> </span>system<span class="w"> </span>prune<span class="w">          </span><span class="c1"># koristamine</span>
+</code></pre></div>
+<h3 id="andmed-ja-köited">Andmed ja köited<a class="headerlink" href="#andmed-ja-köited" title="Permanent link">&para;</a></h3>
+<p>Konteiner on <strong>ajutine</strong>: kui see kustutatakse, kaob kõik, mis konteineri sisse kirjutati. Püsivad andmed hoitakse <strong>köidetes</strong> (<em>volumes</em>) või hosti kataloogides:</p>
+<div class="language-bash highlight"><pre><span></span><code>podman<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>dbandmed
+podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>db<span class="w"> </span>-v<span class="w"> </span>dbandmed:/var/lib/mysql<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-e<span class="w"> </span><span class="nv">MARIADB_ROOT_PASSWORD</span><span class="o">=</span>Salajane-123<span class="w"> </span>docker.io/library/mariadb:11
+podman<span class="w"> </span>volume<span class="w"> </span>ls
+podman<span class="w"> </span>volume<span class="w"> </span>inspect<span class="w"> </span>dbandmed
+</code></pre></div>
+<h3 id="juurkasutajata-rootless-konteinerid">Juurkasutajata (rootless) konteinerid<a class="headerlink" href="#juurkasutajata-rootless-konteinerid" title="Permanent link">&para;</a></h3>
+<p>Podman käivitab tavakasutaja konteinerid <strong>ilma juurkasutaja õigusteta</strong>. Konteineri sees võib protsess olla <code>root</code>, kuid hostis töötab see sinu kasutajana. Kui ründaja konteinerist välja murrab, on tal ainult sinu kasutaja õigused.</p>
+<p>Piirangud: tavakasutaja ei saa avada porte alla 1024 (kasuta nt 8080) ja tema konteinerid töötavad ainult siis, kui ta on sisse logitud (või kui on lubatud <code>loginctl enable-linger kasutaja</code>).</p>
+<h2 id="173-oma-konteinerpilt">17.3 Oma konteinerpilt<a class="headerlink" href="#173-oma-konteinerpilt" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Oma pilt kirjeldatakse failis <code>Containerfile</code> (<code>FROM</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>) ja ehitatakse käsuga <code>podman build -t nimi .</code>.</p>
+</div>
+<p>Pilt kirjeldatakse failis <strong><code>Containerfile</code></strong> (Dockeri terminoloogias <code>Dockerfile</code> - mõlemad nimed töötavad):</p>
+<div class="language-dockerfile highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">docker.io/library/nginx:1.27-alpine</span>
+<span class="k">LABEL</span><span class="w"> </span><span class="nv">maintainer</span><span class="o">=</span><span class="s2">"mari@hkhk.edu.ee"</span>
+<span class="k">COPY</span><span class="w"> </span>sait/<span class="w"> </span>/usr/share/nginx/html/
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">80</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Käsk</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>Alus-pilt</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>Käivita käsk pildi ehitamisel (nt paketi paigaldus)</td>
+</tr>
+<tr>
+<td><code>COPY</code></td>
+<td>Kopeeri failid pildi sisse</td>
+</tr>
+<tr>
+<td><code>ENV</code></td>
+<td>Keskkonnamuutuja</td>
+</tr>
+<tr>
+<td><code>WORKDIR</code></td>
+<td>Töökataloog</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td>Dokumenteeri, millist porti rakendus kasutab</td>
+</tr>
+<tr>
+<td><code>USER</code></td>
+<td>Kasutaja, kellena rakendus töötab</td>
+</tr>
+<tr>
+<td><code>CMD</code></td>
+<td>Vaikimisi käivitatav käsk</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code>podman<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>minu-sait:1.0<span class="w"> </span>.
+podman<span class="w"> </span>images
+podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>minusait<span class="w"> </span>-p<span class="w"> </span><span class="m">8081</span>:80<span class="w"> </span>minu-sait:1.0
+curl<span class="w"> </span>http://localhost:8081
+</code></pre></div>
+<p>Pildi saab saata registrisse (<code>podman push</code>), et seda saaks kasutada ka teistes masinates.</p>
+<h2 id="174-mitu-konteinerit-compose">17.4 Mitu konteinerit: Compose<a class="headerlink" href="#174-mitu-konteinerit-compose" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Mitme konteineri rakendus kirjeldatakse failis <code>compose.yaml</code>. <code>podman compose up -d</code> käivitab kõik korraga, <code>down</code> peatab.</p>
+</div>
+<p>Tegelik rakendus koosneb sageli mitmest konteinerist (veebirakendus, andmebaas, vahemälu). Need kirjeldatakse ühes failis <strong><code>compose.yaml</code></strong>:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.io/library/mariadb:11</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">MARIADB_ROOT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Juur-Parool-123</span>
+<span class="w">      </span><span class="nt">MARIADB_DATABASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kool</span>
+<span class="w">      </span><span class="nt">MARIADB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kool</span>
+<span class="w">      </span><span class="nt">MARIADB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Kool-Parool-123</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbandmed:/var/lib/mysql</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+
+<span class="w">  </span><span class="nt">adminer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker.io/library/adminer:latest</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8082:8080"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dbandmed</span><span class="p">:</span>
+</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>podman-compose<span class="w">              </span><span class="c1"># AlmaLinuxis EPEL-ist</span>
+podman-compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w">                         </span><span class="c1"># käivita kõik</span>
+podman-compose<span class="w"> </span>ps
+podman-compose<span class="w"> </span>logs<span class="w"> </span>-f
+podman-compose<span class="w"> </span>down<span class="w">                          </span><span class="c1"># peata ja kustuta konteinerid (köited jäävad)</span>
+</code></pre></div>
+<p>Compose'i võrgus leiavad konteinerid üksteist <strong>teenuse nime</strong> järgi: Adminer ühendub andmebaasiga aadressil <code>db</code>. Dockeriga on sama käsk <code>docker compose up -d</code>.</p>
+<h2 id="175-konteiner-systemd-teenusena-quadlet">17.5 Konteiner systemd teenusena: Quadlet<a class="headerlink" href="#175-konteiner-systemd-teenusena-quadlet" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p><strong>Quadlet</strong> teeb konteinerist systemd teenuse: fail <code>/etc/containers/systemd/nimi.container</code>, siis <code>systemctl daemon-reload</code> ja <code>systemctl start nimi</code>. Konteiner käivitub alglaadimisel ja taaskäivitub vea korral.</p>
+</div>
+<p>Serveris peavad konteinerid käivituma koos süsteemiga ja taaskäivituma vea korral - täpselt nagu tavalised teenused. Podmani <strong>Quadlet</strong> võimaldab kirjeldada konteineri systemd üksusena:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="c1"># /etc/containers/systemd/veeb.container</span>
+<span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">Kooli veebisait konteineris</span>
+
+<span class="k">[Container]</span>
+<span class="na">Image</span><span class="o">=</span><span class="s">docker.io/library/nginx:1.27-alpine</span>
+<span class="na">PublishPort</span><span class="o">=</span><span class="s">8080:80</span>
+<span class="na">Volume</span><span class="o">=</span><span class="s">/srv/veeb:/usr/share/nginx/html:ro,Z</span>
+
+<span class="k">[Service]</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w">                 </span><span class="c1"># Quadlet genereerib faili veeb.service</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>veeb
+systemctl<span class="w"> </span>status<span class="w"> </span>veeb
+journalctl<span class="w"> </span>-u<span class="w"> </span>veeb
+</code></pre></div>
+<p>Kasutaja konteinerite jaoks pannakse fail kataloogi <code>~/.config/containers/systemd/</code> ja kasutatakse käske <code>systemctl --user</code>.</p>
+<p>Kõik moodulis <a href="../moodul-05-protsessid-teenused/">5</a> õpitu (<code>status</code>, <code>journalctl</code>, <code>Restart=</code>, sõltuvused) kehtib ka konteinerite kohta.</p>
+<h3 id="automaatsed-pildiuuendused">Automaatsed pildiuuendused<a class="headerlink" href="#automaatsed-pildiuuendused" title="Permanent link">&para;</a></h3>
+<p>Konteinerpilt ei uuene ise - kui pildi tootja parandab turvavea, tuleb uus pilt alla laadida ja konteiner uuesti luua. Podman oskab seda teha automaatselt Quadleti konteinerite jaoks. Lisa <code>[Container]</code> plokki:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="na">AutoUpdate</span><span class="o">=</span><span class="s">registry</span>
+</code></pre></div>
+<p>Pildi nimi peab olema täielik (<code>docker.io/library/nginx:1.27-alpine</code>, mitte lihtsalt <code>nginx</code>). Seejärel:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>podman<span class="w"> </span>auto-update<span class="w"> </span>--dry-run<span class="w">              </span><span class="c1"># millised konteinerid saaks uuendada</span>
+sudo<span class="w"> </span>podman<span class="w"> </span>auto-update<span class="w">                        </span><span class="c1"># uuenda kohe</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>podman-auto-update.timer<span class="w">   </span><span class="c1"># uuenda iga päev automaatselt</span>
+</code></pre></div>
+<p><code>podman auto-update</code> laadib registrist sama sildiga uuema pildi, taaskäivitab teenuse ja <strong>võtab muudatuse tagasi</strong> (<em>rollback</em>), kui teenus uue pildiga ei käivitu. Mida täpsem on silt, seda väiksem on üllatuste oht: <code>nginx:1.27-alpine</code> saab ainult paranduspaiku, <code>nginx:latest</code> võib tuua uue põhiversiooni.</p>
+<div class="admonition note">
+<p class="admonition-title">Märkus</p>
+<p>Usaldusväärsemaks muudab tagasivõtmise tervisekontroll (<code>HealthCmd=</code> Quadleti failis): siis loetakse uuendus õnnestunuks alles siis, kui rakendus päriselt vastab.</p>
+</div>
+<hr />
+<h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Debian</strong></th>
+<th><strong>Ubuntu</strong></th>
+<th><strong>AlmaLinux</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Konteinerid</td>
+<td><code>podman</code> või Docker (Dockeri hoidlast)</td>
+<td><code>podman</code> või Docker (Dockeri hoidlast)</td>
+<td><code>podman</code> (vaikimisi); Dockerit saab paigaldada Dockeri hoidlast, kuid distro seda ei toeta</td>
+</tr>
+<tr>
+<td>Compose</td>
+<td><code>podman-compose</code>, <code>docker compose</code></td>
+<td><code>podman-compose</code>, <code>docker compose</code></td>
+<td><code>podman-compose</code> (<abbr title="Extra Packages for Enterprise Linux - RHEL-i perekonna lisapakettide hoidla">EPEL</abbr>)</td>
+</tr>
+<tr>
+<td>Konteinerid ja MAC</td>
+<td>AppArmor</td>
+<td>AppArmor</td>
+<td>SELinux - kasuta köidetel <code>:Z</code> või <code>:z</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Käsk</th>
+<th>Tegevus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>podman run -d --name -p -v</code></td>
+<td>Käivita konteiner</td>
+</tr>
+<tr>
+<td><code>podman ps</code>, <code>logs</code>, <code>exec</code>, <code>stop</code>, <code>rm</code></td>
+<td>Konteinerite haldus</td>
+</tr>
+<tr>
+<td><code>podman build -t</code>, <code>Containerfile</code></td>
+<td>Oma pilt</td>
+</tr>
+<tr>
+<td><code>podman-compose up -d</code>, <code>compose.yaml</code></td>
+<td>Mitu konteinerit</td>
+</tr>
+<tr>
+<td><code>/etc/containers/systemd/*.container</code></td>
+<td>Konteiner teenusena (Quadlet)</td>
+</tr>
+<tr>
+<td><code>AutoUpdate=registry</code>, <code>podman auto-update</code>, <code>podman-auto-update.timer</code></td>
+<td>Automaatsed pildiuuendused</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Järgmised sammud:</strong> kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil (kiirtest näitab kohe, mida veel korrata) ja tee siis <a href="labor/">laboritöö</a>. Konteinerite käitamine mitme serveri klastris on valikmoodulis <a href="../moodul-32-kubernetes/">32. Kubernetes: k3s</a>.</p>
+<h2 id="seosed-teiste-moodulitega">Seosed teiste moodulitega<a class="headerlink" href="#seosed-teiste-moodulitega" title="Permanent link">&para;</a></h2>
+<!-- seosed -->
+<p><strong>Toetub</strong> (vajadusel korda üle):</p>
+<ul>
+<li><a href="../moodul-05-protsessid-teenused/#56-systemd-ja-teenused">5.6 systemd ja teenused</a> - systemd teenused</li>
+<li><a href="../moodul-06-bash/#614-git">6.14 Git</a> - Compose-failid Gitis</li>
+<li><a href="../moodul-07-vork-ssh/#74-pordid-ja-ühendused">7.4 Pordid ja ühendused</a> - pordid ja <code>ss</code></li>
+<li><a href="../moodul-11-kernel-systemd/#111-proc-ja-sys">11.1 /proc ja /sys</a> - kerneli nimeruumid ja cgroup'id</li>
+<li><a href="../moodul-16-vorgu-suvendus/#162-sild-bridge">16.2 Sild (bridge)</a> - sild ja <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr> konteinerite võrgus</li>
+</ul>
+<p><strong>Kasutatakse edasi:</strong></p>
+<ul>
+<li><a href="../moodul-18-veebiserverid/#187-pöördpuhvrid-ja-koormuse-jaotus">18.7 Pöördpuhvrid ja koormuse jaotus</a> - pöördpuhver konteinerite ees</li>
+<li><a href="../moodul-20-dns/#206-teised-dns-serverid">20.6 Teised <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-serverid</a> - <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-server konteineris (CoreDNS)</li>
+<li><a href="../moodul-22-failiserverid/#228-objektisalvestus-s3">22.8 Objektisalvestus: <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr></a> - <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-server Garage konteineris</li>
+<li><a href="../moodul-24-seire/#245-prometheus-node_exporter-ja-grafana">24.5 Prometheus, node_exporter ja Grafana</a> - Prometheus ja Grafana Compose'iga</li>
+<li><a href="../moodul-32-kubernetes/#321-miks-orkestreerimine">32.1 Miks orkestreerimine?</a> (valikmoodul) - konteinerite orkestreerimine Kubernetesega</li>
+</ul>
+<!-- /seosed -->
+
+<h2 id="lisamaterjal">Lisamaterjal<a class="headerlink" href="#lisamaterjal" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Podmani dokumentatsioon (docs.podman.io), sh Quadlet (<code>man podman-systemd.unit</code>)</li>
+<li>Dockeri dokumentatsioon (docs.docker.com)</li>
+<li>„Podman in Action“ (D. Walsh) - tasuta e-raamat Red Hatilt</li>
+</ul>
+<div class="lehe-info">
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M17%20Teooria%3A%20Konteinerid&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-17-konteinerid/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Jalus" >
+        
+          
+          <a href="../moodul-16-vorgu-suvendus/labor/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Laboritöö">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Eelmine
+              </span>
+              <div class="md-ellipsis">
+                Laboritöö
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="enesekontroll/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Enesekontroll">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Järgmine
+              </span>
+              <div class="md-ellipsis">
+                Enesekontroll
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
+      
+        <script src="../javascripts/kopeeri.js"></script>
+      
+        <script src="../javascripts/kiirtest.js"></script>
+      
+        <script src="../javascripts/prindi.js"></script>
+      
+    
+  </body>
+</html>

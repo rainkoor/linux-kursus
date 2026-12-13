@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1456,7 +1456,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1706,8 +1706,8 @@
 <p>Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava selle all olev <strong>Vastus</strong> ja võrdle.</p>
 <h2 id="kiirtest">Kiirtest<a class="headerlink" href="#kiirtest" title="Permanent link">&para;</a></h2>
 <!-- kiirtest -->
-<p>Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)</p>
-<div class="kiirtest" data-oige="2" data-selgitus="Püsivara (BIOS/UEFI) leiab alglaadija, GRUB laadib kerneli ja initramfs-i, kernel käivitab systemd (PID 1).">
+<p>Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp <strong>Uued küsimused</strong> annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)</p>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Püsivara (BIOS/UEFI) leiab alglaadija, GRUB laadib kerneli ja initramfs-i, kernel käivitab systemd (PID 1).">
 <p><strong>1.</strong> Milline on alglaadimise etappide õige järjekord?</p>
 <ul>
 <li>GRUB → püsivara → kernel → systemd</li>
@@ -1716,7 +1716,7 @@
 <li>Püsivara → systemd → GRUB → kernel</li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Muudatus jõuab GRUB-i seadistusse alles pärast `update-grub` (AlmaLinuxis `grub2-mkconfig`).">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Muudatus jõuab GRUB-i seadistusse alles pärast `update-grub` (AlmaLinuxis `grub2-mkconfig`).">
 <p><strong>2.</strong> Muutsid faili <code>/etc/default/grub</code> Debianis. Mida pead veel tegema?</p>
 <ul>
 <li>Mitte midagi</li>
@@ -1725,13 +1725,76 @@
 <li>Kustutama <code>/boot/grub</code></li>
 </ul>
 </div>
-<div class="kiirtest" data-oige="2" data-selgitus="Kui juurfailisüsteem on nt LVM-il või RAID-il, on selle haakimiseks vaja draivereid initramfs-ist.">
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kui juurfailisüsteem on nt LVM-il või RAID-il, on selle haakimiseks vaja draivereid initramfs-ist.">
 <p><strong>3.</strong> Milleks on <strong>initramfs</strong>?</p>
 <ul>
 <li>Kasutajate failide ajutine koopia</li>
 <li>Väike ajutine juurfailisüsteem draiveritega, millega haakida päris juurfailisüsteem</li>
 <li>GRUB-i varukoopia</li>
 <li>systemd logifail</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kui kataloog `/sys/firmware/efi` on olemas, käivitus masin UEFI-ga.">
+<p><strong>4.</strong> Mis vahe on <abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr>-il ja <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr>-l?</p>
+<ul>
+<li>Vahet ei ole</li>
+<li><abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr> on uuem püsivara: GPT, ESP partitsioon, turvaline alglaadimine; <abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr> on vana</li>
+<li><abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr> on uuem</li>
+<li><abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr> töötab ainult serverites</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Muudatus kehtib ainult sellel alglaadimisel.">
+<p><strong>5.</strong> Kuidas muuta kerneli parameetreid <strong>ainult üheks</strong> alglaadimiseks?</p>
+<ul>
+<li>Muuta <code>/etc/default/grub</code></li>
+<li>Vajutada GRUB-i menüüs <code>e</code> ja muuta rida <code>linux</code></li>
+<li>Käivitada <code>sysctl</code></li>
+<li>Muuta <code>/etc/fstab</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`emergency` sobib, kui viga on failisüsteemides (nt `fstab`).">
+<p><strong>6.</strong> Mis vahe on eesmärkidel <code>rescue.target</code> ja <code>emergency.target</code>?</p>
+<ul>
+<li>Vahet ei ole</li>
+<li><code>rescue</code> haagib failisüsteemid ja käivitab põhiteenused; <code>emergency</code> ainult juurfailisüsteemi (kirjutuskaitstult)</li>
+<li><code>emergency</code> käivitab graafilise liidese</li>
+<li><code>rescue</code> töötab ainult <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr>-ga</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`systemd-analyze critical-chain` näitab kõige aeglasemat sõltuvuste ahelat.">
+<p><strong>7.</strong> Kuidas leida, milline teenus alglaadimist kõige rohkem aeglustab?</p>
+<ul>
+<li><code>systemd-analyze blame</code></li>
+<li><code>top</code></li>
+<li><code>journalctl -f</code></li>
+<li><code>uptime</code></li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Paranda `fstab`, lisa vajadusel `nofail` ja kontrolli `mount -a`.">
+<p><strong>8.</strong> Mis on hädaolukorra režiimi kõige sagedasem põhjus?</p>
+<ul>
+<li>Vale parool</li>
+<li>Viga failis <code>/etc/fstab</code> (nt olematu ketas)</li>
+<li>Täis mälu</li>
+<li>Puuduv internet</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ilma selleta ei pruugi sisselogimine töötada.">
+<p><strong>9.</strong> Miks käivitatakse AlmaLinuxis pärast parooli lähtestamist <code>touch /.autorelabel</code>?</p>
+<ul>
+<li>Et parool kehtiks</li>
+<li>Et SELinux märgistaks järgmisel alglaadimisel failid uuesti - muudetud <code>/etc/shadow</code>-l võib olla vale kontekst</li>
+<li>Et GRUB uueneks</li>
+<li>Et kustutada logid</li>
+</ul>
+</div>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sageli on vaja ka `--rbind` ja LVM-i korral `vgchange -ay`.">
+<p><strong>10.</strong> Miks seotakse enne <code>chroot</code>-i kataloogid <code>/dev</code>, <code>/proc</code> ja <code>/sys</code>?</p>
+<ul>
+<li>Nii nõuab <code>chroot</code></li>
+<li>Et chroot'i sees töötavad tööriistad (nt <code>grub-install</code>, <code>update-initramfs</code>) näeksid seadmeid ja kerneli infot</li>
+<li>Et vabastada ruumi</li>
+<li>Et kaitsta faile</li>
 </ul>
 </div>
 <!-- /kiirtest -->
@@ -1815,8 +1878,21 @@
 <summary>Lahendus</summary>
 <p>Muuda failis <code>/etc/default/grub</code> rida <code>GRUB_CMDLINE_LINUX="nomodeset"</code> ja käivita <code>sudo update-grub</code>. Kontrolli pärast taaskäivitust käsuga <code>cat /proc/cmdline</code>. (<code>GRUB_CMDLINE_LINUX</code> kehtib kõigile kirjetele, ka taastamisrežiimile, <code>GRUB_CMDLINE_LINUX_DEFAULT</code> ainult tavalisele käivitusele.)</p>
 </details>
+<p><strong>4.</strong> Muuda vaikimisi eesmärgiks <code>multi-user.target</code> (ilma graafilise liideseta) ja kontrolli tulemust.</p>
+<details class="success">
+<summary>Lahendus</summary>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>set-default<span class="w"> </span>multi-user.target
+systemctl<span class="w"> </span>get-default
+</code></pre></div>
+</details>
+<p><strong>5.</strong> Leia ühe käsureaga, kas masin käivitus <abbr title="Unified Extensible Firmware Interface - Tänapäevane püsivara liides, mis asendab BIOS-i; alglaadija on EFI süsteemipartitsioonil">UEFI</abbr> või <abbr title="Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga">BIOS</abbr>-iga.</p>
+<details class="success">
+<summary>Lahendus</summary>
+<div class="language-bash highlight"><pre><span></span><code><span class="o">[</span><span class="w"> </span>-d<span class="w"> </span>/sys/firmware/efi<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>UEFI<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>BIOS
+</code></pre></div>
+</details>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M10%20Enesekontroll%3A%20Alglaadimine%20ja%20s%C3%BCsteemi%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-10-alglaadimine/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M10%20Enesekontroll%3A%20Alglaadimine%20ja%20s%C3%BCsteemi%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-10-alglaadimine/enesekontroll/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

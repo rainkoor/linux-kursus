@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1855,7 +1855,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -3214,7 +3214,7 @@ ls<span class="w"> </span>-la<span class="w"> </span>/home/testija
     A3 -.- M3["pam_pwquality"]
     A4 -.- M4["pam_mkhomedir&lt;br&gt;pam_limits"]</code></pre>
 <p class="joonise-kirjeldus" id="joonis-2"><em>Joonise kirjeldus:</em> Programmid nagu <code>login</code>, <code>sshd</code> ja <code>sudo</code> küsivad <abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr>-ilt (<code>/etc/pam.d/</code>) nelja asja: kes sa oled (auth), kas tohid (account), parooli muutmine (password) ja seansi algus (session). Iga etapi teevad moodulid, nt <code>pam_unix</code>, <code>pam_faillock</code>, <code>pam_pwquality</code>.</p>
-<p>Näiteks moodulid: <code>pam_unix</code> (tavaline parool), <code>pam_pwquality</code> (parooli tugevus), <code>pam_faillock</code> (lukustamine valede katsete järel), <code>pam_limits</code> (ressursipiirangud, moodul <a href="../moodul-05-protsessid-teenused/">5</a>), <code>pam_mkhomedir</code> (kodukataloog, moodulid <a href="../moodul-27-openldap/">27</a>–<a href="../moodul-28-samba-ad/">28</a>), <code>pam_sss</code> (<abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>/AD).</p>
+<p>Näiteks moodulid: <code>pam_unix</code> (tavaline parool), <code>pam_pwquality</code> (parooli tugevus), <code>pam_faillock</code> (lukustamine valede katsete järel), <code>pam_limits</code> (ressursipiirangud, moodul <a href="../moodul-05-protsessid-teenused/">5</a>), <code>pam_mkhomedir</code> (kodukataloog, moodulid <a href="../moodul-28-openldap/">28</a>–<a href="../moodul-29-samba-ad/">29</a>), <code>pam_sss</code> (<abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>/AD).</p>
 <blockquote>
 <p><strong>Hoiatus:</strong> vigane <abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr>-i seadistus võib takistada <strong>kõigil</strong> sisselogimist, ka <code>sudo</code>-t. Hoia muutmise ajal teises aknas juurkasutaja kest lahti ja testi uues aknas. Debianis ja Ubuntus muuda <abbr title="Pluggable Authentication Modules - Linuxi moodulipõhine autentimise raamistik (/etc/pam.d/)">PAM</abbr>-i võimalusel käsuga <code>pam-auth-update</code>, AlmaLinuxis käsuga <code>authselect</code>, mitte faile käsitsi.</p>
 </blockquote>
@@ -3329,7 +3329,7 @@ sudo<span class="w"> </span>localectl<span class="w"> </span>set-x11-keymap<span
 </tr>
 </tbody>
 </table>
-<p>Seepärast kasuta skriptides ja juhendites alati täielikku kuju <code>useradd -m -s /bin/bash</code>, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis <a href="../moodul-14-mac-audit/">14</a>.</p>
+<p>Seepärast kasuta skriptides ja juhendites alati täielikku kuju <code>useradd -m -s /bin/bash</code>, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis <a href="../moodul-15-mac-audit/">15</a>.</p>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 <p>Kasutajate ja õiguste põhimõtted (omanik, grupp, <code>rwx</code>, <code>chmod</code>, <code>chown</code>, <code>umask</code>, <abbr title="set user ID - Programm töötab faili omaniku õigustes">SUID</abbr>/<abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr>/sticky bit) on FreeBSD-s samad, sest need pärinevad ühisest Unixi taustast. Erinevad on haldustööriistad:</p>
@@ -3369,7 +3369,7 @@ sudo<span class="w"> </span>localectl<span class="w"> </span>set-x11-keymap<span
 </tr>
 </tbody>
 </table>
-<p>Lähemalt vt moodul <a href="../moodul-32-freebsd/">32</a>, punkt <a href="../moodul-32-freebsd/#327-kasutajad-ja-halduriõigused">32.7</a>.</p>
+<p>Lähemalt vt moodul <a href="../moodul-33-freebsd/">33</a>, punkt <a href="../moodul-32-kubernetes/#327-seadistus-ja-saladused-configmap-ja-secret">32.7</a>.</p>
 </details>
 <hr />
 <h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
@@ -3461,9 +3461,9 @@ sudo<span class="w"> </span>localectl<span class="w"> </span>set-x11-keymap<span
 <li><a href="../moodul-06-bash/#67-tsüklid">6.7 Tsüklid</a> - kasutajate loomine skriptiga <abbr title="Comma-Separated Values - Tekstivormingus tabel, kus väljad on eraldatud komaga">CSV</abbr>-failist (laboritöö <a href="../moodul-06-bash/labor/">6</a>)</li>
 <li><a href="../moodul-07-vork-ssh/#76-ssh-lähemalt">7.6 SSH lähemalt</a> - SSH-võtmete failide õigused (<code>chmod 600</code>, <code>~/.ssh</code> 700)</li>
 <li><a href="../moodul-09-varundus/#96-tar-arhiiv-varukoopiana">9.6 tar: arhiiv varukoopiana</a> - varundamisel tuleb säilitada õigused, omanikud ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>-id</li>
-<li><a href="../moodul-14-mac-audit/#141-kohustuslik-juurdepääsukontroll">14.1 Kohustuslik juurdepääsukontroll</a> - SELinux ja AppArmor lisavad tavaõigustele teise kaitsekihi</li>
-<li><a href="../moodul-21-failiserverid/#215-ühiskausta-õigused-sgid-ja-acl">21.5 Ühiskausta õigused: <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr> ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr></a> - ühiskausta <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr> ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr> failiserveris</li>
-<li><a href="../moodul-27-openldap/#271-miks-tsentraalne-autentimine">27.1 Miks tsentraalne autentimine?</a> (valikmoodul) - kasutajad ja grupid kesksest kataloogist (<abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>)</li>
+<li><a href="../moodul-15-mac-audit/#151-kohustuslik-juurdepääsukontroll">15.1 Kohustuslik juurdepääsukontroll</a> - SELinux ja AppArmor lisavad tavaõigustele teise kaitsekihi</li>
+<li><a href="../moodul-22-failiserverid/#225-ühiskausta-õigused-sgid-ja-acl">22.5 Ühiskausta õigused: <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr> ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr></a> - ühiskausta <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr> ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr> failiserveris</li>
+<li><a href="../moodul-28-openldap/#281-miks-tsentraalne-autentimine">28.1 Miks tsentraalne autentimine?</a> (valikmoodul) - kasutajad ja grupid kesksest kataloogist (<abbr title="Lightweight Directory Access Protocol - Kataloogiteenuse päringuprotokoll">LDAP</abbr>)</li>
 </ul>
 <!-- /seosed -->
 
@@ -3474,7 +3474,7 @@ sudo<span class="w"> </span>localectl<span class="w"> </span>set-x11-keymap<span
 <li><code>man 5 passwd</code>, <code>man 5 shadow</code>, <code>man sudoers</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M3%20Teooria%3A%20Kasutajad%2C%20grupid%20ja%20%C3%B5igused&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-03-kasutajad-oigused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M3%20Teooria%3A%20Kasutajad%2C%20grupid%20ja%20%C3%B5igused&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-03-kasutajad-oigused/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

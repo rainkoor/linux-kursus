@@ -1,4 +1,4 @@
-# Laboritöö 31. k3s klaster - aruanne
+# Laboritöö 31. KVM, Proxmox VE ja XCP-ng - aruanne
 
 | | |
 |---|---|
@@ -12,99 +12,127 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.2)
+## K1 (punkt 1.1)
 
-*Milline Kubernetese versioon paigaldati? Milliseid pode on nimeruumis `kube-system` ja mis on igaühe ülesanne (teooria punkt 31.4)? Milline protsess kuulab pordil 6443?*
-
-**Vastus:**
-
-
-## K2 (punkt 2.3)
-
-*Milline on iga sõlme roll (`ROLES`), sisemine IP ja konteinerikäitur (`CONTAINER-RUNTIME`)? Kui palju mälu ja protsessorit on sõlmel `k3s2` podide jaoks saadaval (`Allocatable`)? Miks on agendi liitumisluba saladus?*
+*Kas virtualiseerimise tugi oli VM-is olemas? Mis juhtuks, kui Proxmoxis oleks VM-i protsessori tüüp `x86-64-v2-AES` (mitte `host`)?*
 
 **Vastus:**
 
 
-## K3 (punkt 3.1)
+## K2 (punkt 1.2)
 
-*Millistes sõlmedes podid töötavad? Milline IP-aadress on igal podil ja milline teenusel `kool`? Millisest võrgust need aadressid on (teooria punkt 31.4)?*
-
-**Vastus:**
-
-
-## K4 (punkt 3.3)
-
-*Mis juhtus pärast podi kustutamist ja kui kiiresti? Milline Kubernetese komponent selle tegi ja miks (soovitud ja tegelik olek)?*
+*Mis on `test1` IP-aadress ja millises võrgus see asub (`virbr0`)? Kuidas paistab virtuaalmasin hostis (`ps`)?*
 
 **Vastus:**
 
 
-## K5 (punkt 4.2)
+## K3 (punkt 1.3)
 
-*Mitu podi töötas vigase uuenduse ajal ja milline oli uue podi olek (`STATUS`) ning sündmus `describe` väljundis? Kas teenus katkes? Miks?*
-
-**Vastus:**
-
-
-## K6 (punkt 4.3)
-
-*Miks tuleb muudatus lõpuks teha manifesti, kui sama tulemuse saab ka käsuga `kubectl scale` või `set image`?*
+*Mida näitas `qemu-img info` ketta tegeliku suuruse ja tagatõmmise (*backing file*) kohta? Miks oli uue masina loomine nii kiire?*
 
 **Vastus:**
 
 
-## K7 (punkt 5.3)
+## K4 (punkt 2.2)
 
-*Kas lehe muudatus jõudis podidesse ilma taaskäivituseta (vihje: kulub kuni minut)? Milleks on `rollout restart`? Mida näitas Secret'i YAML ja miks ei tohi Secret'i manifesti Giti panna?*
-
-**Vastus:**
-
-
-## K8 (punkt 6.3)
-
-*Kas HTTPS töötas ilma hoiatuseta? Viimane käsk saatis päringu sõlmele `k3s3` - kas vastus tuli, isegi kui sellel sõlmel ei pruugi `kool` podi olla? Miks? Milline komponent päringu vastu võttis?*
+*Mis viga andis `apt update` enne hoidlate muutmist ja miks? Millal oleks õige kasutada enterprise-hoidlat?*
 
 **Vastus:**
 
 
-## K9 (punkt 6.4)
+## K5 (punkt 2.3)
 
-*Kui kiiresti muutus `k3s3` olekuks `NotReady`? Millal käivitati selle podid teistes sõlmedes ja miks just siis? Kas veebileht vastas kogu aja jooksul aadressil `kool.k8s.lab.example` (kliendi `hosts` failis on `k3s1`)? Mis oleks juhtunud, kui välja oleks lülitatud `k3s1`?*
-
-**Vastus:**
-
-
-## K10 (punkt 7.2)
-
-*Mis olekus oli PVC enne Deploymenti loomist ja pärast (vihje: `WaitForFirstConsumer`)? Kas andmed säilisid podi kustutamisel? Millises sõlmes ja kataloogis andmed asuvad ning mis juhtub selle sõlme rikke korral?*
+*Millised on Proxmoxi põhiteenused? Mis on kataloog `/etc/pve` ja miks on see eriline? Milline sild (`vmbr0`) ühendab VM-e füüsilise võrguga?*
 
 **Vastus:**
 
 
-## K11 (punkt 8.2)
+## K6 (punkt 3.3)
 
-*Mitu Kubernetese objekti lõi üks `helm install` (`kubectl get all -n demo`)? Mis muutus pärast `upgrade` ja `rollback` käske? Kuidas hoiaksid Helmi paigalduse seadeid korratavana?*
-
-**Vastus:**
-
-
-## K12 (punkt 9.3)
-
-*Millised podid jäid `k3s2`-sse pärast `drain`-i ja miks (vihje: DaemonSet)? Kas veebileht vastas `k3s1` teenuse peatamise ajal? Mis on sinu varukoopias ja mida see **ei** sisalda?*
+*Võrdle VM-i ja LXC konteineri käivitusaega, mälukasutust ja kernelit (`uname -r`). Millal kasutaksid kumba?*
 
 **Vastus:**
 
 
-## K13 (10. osa)
+## K7 (punkt 3.3)
 
-*Võrdle laboritöö 16 (Podman, Compose, Quadlet) ja selle laboritöö lahendust: mida Kubernetes juurde andis ja mis läks keerulisemaks? Millises olukorras soovitaksid kooli serverile Quadletti ja millises Kubernetest?*
+*Mida tähendab `--unprivileged 1`? Mis on konteineri `root`-i UID hostis (vihje: `ps -o user,pid,cmd -C bash` hostis, kui konteineris töötab kest)?*
 
 **Vastus:**
 
 
-## K14 (10. osa)
+## K8 (punkt 4.1)
 
-*Joonista (ASCII või Mermaid) oma klastri skeem: sõlmed ja IP-d, Traefik, teenus `kool`, podid, PVC ja klient. Märgi joonisele kõik üksikud rikkepunktid ja kirjuta iga juurde, kuidas selle kõrvaldaksid.*
+*Kas masinate 100 ja 110 MAC-aadressid erinesid? Mis juhtuks samas võrgus kahe sama MAC-aadressiga masinaga?*
+
+**Vastus:**
+
+
+## K9 (punkt 4.2)
+
+*Mis vahe oli kloonide loomise kiirusel ja ruumikasutusel? Miks ei tohi lingitud klooni malli kustutada?*
+
+**Vastus:**
+
+
+## K10 (punkt 4.5)
+
+*Kui kaua võttis esimene ja teine varukoopia ning kui palju andmeid kumbki kord saadeti (vt `vzdump` väljundit)? Mis on deduplitseerimistegur? Miks oli teine varukoopia kiirem?*
+
+**Vastus:**
+
+
+## K11 (punkt 4.6)
+
+*Mis on PBS-i õiguse `DatastoreBackup` eelis võrreldes `root`-iga, kui ründaja saab Proxmoxi enda üle kontrolli? Miks ei ole hea mõte paigaldada PBS samasse Proxmoxi, mida see varundab? Kui kaua võttis kogu masina taastamine?*
+
+**Vastus:**
+
+
+## K12 (punkt 5.2)
+
+*Kas konteiner pääses internetti? Mida teeb reegel `MASQUERADE` ja miks oli vaja `ip_forward`-i? Võrdle seda OPNsense'iga (moodul 25).*
+
+**Vastus:**
+
+
+## K13 (punkt 6.2)
+
+*Mitu häält (*votes*) klastris on ja kas pärast `pve2` väljalülitamist on kvoorum? Miks on HA jaoks vaja vähemalt kolme sõlme?*
+
+**Vastus:**
+
+
+## K14 (punkt 7.1)
+
+*Mis on dom0 ja mille poolest erineb Xeni ülesehitus KVM-ist?*
+
+**Vastus:**
+
+
+## K15 (punkt 7.4)
+
+*Mida näitas XO enne ja pärast külalistööriistade paigaldust? Milline on Proxmoxis samaväärne komponent?*
+
+**Vastus:**
+
+
+## K16 (8. osa)
+
+*Täida tabel Proxmox VE ja XCP-ng kohta: paigaldus, haldusliides, käsurida, konteinerid, varundus, mis meeldis, mis oli keeruline.*
+
+**Vastus:**
+
+
+## K17 (8. osa)
+
+*Kool kaalub laborikeskkonna kolimist VMware'ilt avatud hüperviisorile. Too kolm küsimust, millele peaks enne otsustamist vastama.*
+
+**Vastus:**
+
+
+## K18 (8. osa)
+
+*Selgita, kuidas selle kursuse teemad seostuvad hüperviisoriga: too vähemalt neli näidet (nt Debian ja `apt`, ZFS, Linuxi sillad, LXC, `vzdump`, systemd, iSCSI).*
 
 **Vastus:**

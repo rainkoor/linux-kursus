@@ -1,0 +1,3766 @@
+
+<!doctype html>
+<html lang="et" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Esmaspäeva hommikul helistab õpetaja: „kooli Moodle ei tööta ja reedel ka ei töötanud korralikult“. Kooli serveripargis on kümme masinat. Kui iga masina logid on ainult masinas endas, logid igasse ...">
+      
+      
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-14-logid/">
+      
+      
+        <link rel="prev" href="../moodul-13-turvalisus/labor/">
+      
+      
+        <link rel="next" href="enesekontroll/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>M14 Teooria: Logid ja tsentraalne logimine - Linuxi ja BSD kursus</title>
+  
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/kursus.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M14 Teooria: Logid ja tsentraalne logimine">
+  <meta property="og:description" content="Esmaspäeva hommikul helistab õpetaja: „kooli Moodle ei tööta ja reedel ka ei töötanud korralikult“. Kooli serveripargis on kümme masinat. Kui iga masina logid on ainult masinas endas, logid igasse ...">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-14-logid/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M14 Teooria: Logid ja tsentraalne logimine">
+  <meta name="twitter:description" content="Esmaspäeva hommikul helistab õpetaja: „kooli Moodle ei tööta ja reedel ka ei töötanud korralikult“. Kooli serveripargis on kümme masinat. Kui iga masina logid on ainult masinas endas, logid igasse ...">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#moodul-14-logid-ja-tsentraalne-logimine" class="md-skip">
+          Keri sisuni
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Päis">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Linuxi ja BSD kursus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Teooria
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Otsi" placeholder="Otsi" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Otsing">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Otsingu lähtestamine
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Linuxi ja BSD kursus
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaleht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kava/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kursuse kava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-01-sissejuhatus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Põhiosa (1. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Süvendusosa (2. aasta)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Süvendusosa (2. aasta)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-12-raid-zfs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 12. Salvestuse süvendus: RAID ja ZFS
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-13-turvalisus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 13. Turvalisus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 14. Logid ja tsentraalne logimine
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 14. Logid ja tsentraalne logimine
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#141-logid-ja-nende-ülesehitus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Logid ja nende ülesehitus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 Logid ja nende ülesehitus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logikirje-anatoomia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logikirje anatoomia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logide-teekond" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logide teekond
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olulisemad-logid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olulisemad logid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-tõsidusastmed-ja-rajatised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Tõsidusastmed ja rajatised
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 Tõsidusastmed ja rajatised">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oma-teated-logisse-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oma teated logisse: logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-journald-süvitsi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 journald süvitsi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 journald süvitsi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#väljad-ja-filtrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Väljad ja filtrid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alglaadimised-ja-püsivus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alglaadimised ja püsivus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journald-seadistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        journald seadistus
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-rsyslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 rsyslog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 rsyslog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reeglid-valija-ja-tegevus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reeglid: valija ja tegevus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rainerscript-programmi-järgi-filtreerimine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RainerScript: programmi järgi filtreerimine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-logide-rotatsioon-logrotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 Logide rotatsioon: logrotate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 Logide rotatsioon: logrotate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kuidas-programm-uue-faili-kasutusele-võtab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kuidas programm uue faili kasutusele võtab?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-tsentraalne-logimine-rsyslogiga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 Tsentraalne logimine rsyslogiga
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6 Tsentraalne logimine rsyslogiga">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transport-udp-tcp-relp-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport: UDP, TCP, RELP, TLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logiserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logiserver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kliendid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kliendid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tõrkeotsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tõrkeotsing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147-logide-analüüs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 Logide analüüs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.7 Logide analüüs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#küsimused-millele-logid-vastavad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Küsimused, millele logid vastavad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journali-analüüs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal'i analüüs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teenuste-oma-logid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teenuste oma logid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#148-logiplatvormid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.8 Logiplatvormid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#149-aeg-säilitamine-ja-privaatsus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.9 Aeg, säilitamine ja privaatsus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.9 Aeg, säilitamine ja privaatsus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajasünkroon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajasünkroon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#säilitamine-ja-ligipääs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Säilitamine ja ligipääs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logid-ja-isikuandmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logid ja isikuandmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distrode-erinevused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distrode erinevused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="labor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-15-mac-audit/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 15. SELinux, AppArmor ja audit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-16-vorgu-suvendus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-17-konteinerid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 17. Konteinerid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-18-veebiserverid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 18. Veebiserverid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-19-andmebaasid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 19. Andmebaasid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-20-dns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 20. DNS ja nimelahendus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-21-dhcp/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 21. DHCP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-22-failiserverid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 22. Faili- ja prindiserverid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-23-pxe-iscsi/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../moodul-24-seire/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 24. Seire ja jõudlus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proovieksam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proovieksam: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lopuprojekt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Valikmoodulid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../lisad/paigaldus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lisad
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#õpiväljundid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Õpiväljundid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#141-logid-ja-nende-ülesehitus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Logid ja nende ülesehitus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 Logid ja nende ülesehitus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logikirje-anatoomia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logikirje anatoomia
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logide-teekond" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logide teekond
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#olulisemad-logid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Olulisemad logid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-tõsidusastmed-ja-rajatised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Tõsidusastmed ja rajatised
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 Tõsidusastmed ja rajatised">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#oma-teated-logisse-logger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oma teated logisse: logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-journald-süvitsi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 journald süvitsi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 journald süvitsi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#väljad-ja-filtrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Väljad ja filtrid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alglaadimised-ja-püsivus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alglaadimised ja püsivus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journald-seadistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        journald seadistus
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-rsyslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 rsyslog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 rsyslog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reeglid-valija-ja-tegevus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reeglid: valija ja tegevus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rainerscript-programmi-järgi-filtreerimine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RainerScript: programmi järgi filtreerimine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-logide-rotatsioon-logrotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 Logide rotatsioon: logrotate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 Logide rotatsioon: logrotate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kuidas-programm-uue-faili-kasutusele-võtab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kuidas programm uue faili kasutusele võtab?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-tsentraalne-logimine-rsyslogiga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 Tsentraalne logimine rsyslogiga
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6 Tsentraalne logimine rsyslogiga">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transport-udp-tcp-relp-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transport: UDP, TCP, RELP, TLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logiserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logiserver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kliendid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kliendid
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tõrkeotsing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tõrkeotsing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147-logide-analüüs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 Logide analüüs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.7 Logide analüüs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#küsimused-millele-logid-vastavad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Küsimused, millele logid vastavad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#journali-analüüs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal'i analüüs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#teenuste-oma-logid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teenuste oma logid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#148-logiplatvormid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.8 Logiplatvormid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#149-aeg-säilitamine-ja-privaatsus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.9 Aeg, säilitamine ja privaatsus
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.9 Aeg, säilitamine ja privaatsus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ajasünkroon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ajasünkroon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#säilitamine-ja-ligipääs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Säilitamine ja ligipääs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logid-ja-isikuandmed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logid ja isikuandmed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#distrode-erinevused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Distrode erinevused
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kokkuvõte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kokkuvõte
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seosed-teiste-moodulitega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seosed teiste moodulitega
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisamaterjal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisamaterjal
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../moodul-12-raid-zfs/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Süvendusosa (2. aasta)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 14. Logid ja tsentraalne logimine
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-14-logid/index.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="moodul-14-logid-ja-tsentraalne-logimine">Moodul 14. Logid ja tsentraalne logimine<a class="headerlink" href="#moodul-14-logid-ja-tsentraalne-logimine" title="Permanent link">&para;</a></h1>
+<div class="moodulriba">
+<p><a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a href="labor/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
+</div>
+<p><strong>Maht:</strong> 6 tundi (5 kontakttundi + 1 h iseseisvat tööd) · <strong>Laboritöö:</strong> Debian (logiserver), Ubuntu, AlmaLinux · <strong>Eeldused:</strong> moodulid <a href="../moodul-01-sissejuhatus/">1</a>–<a href="../moodul-13-turvalisus/">13</a> (eriti <a href="../moodul-02-failid-tekst-torud/">2</a> ja <a href="../moodul-05-protsessid-teenused/">5</a>)</p>
+<div class="admonition quote">
+<p class="admonition-title">Päriselust</p>
+<p>Esmaspäeva hommikul helistab õpetaja: „kooli Moodle ei tööta ja reedel ka ei töötanud korralikult“. Kooli serveripargis on kümme masinat. Kui iga masina logid on ainult masinas endas, logid igasse eraldi sisse ja otsid nõela heinakuhjast. Kui logid jõuavad ühte logiserverisse, leiad ühe otsinguga, milline masin reedel kell 14.05 esimesena vigu andis. Ja kui ründaja oleks serveris oma jäljed kustutanud, oleks logiserveris koopia alles.</p>
+</div>
+<h2 id="õpiväljundid">Õpiväljundid<a class="headerlink" href="#õpiväljundid" title="Permanent link">&para;</a></h2>
+<p>Mooduli läbinud õppija:</p>
+<ul>
+<li>selgitab, milleks logisid kasutatakse, ja leiab kolmes distros olulised logid;</li>
+<li>kasutab syslogi tõsidusastmeid ja rajatisi ning kirjutab logisse oma teateid;</li>
+<li>otsib journal'ist välja- ja ajapõhiste filtritega ning seadistab journald-i püsivust ja mahtu;</li>
+<li>seadistab rsyslogi reegleid ja logide rotatsiooni (<code>logrotate</code>);</li>
+<li>ehitab rsyslogiga tsentraalse logiserveri ja saadab sinna mitme masina logid;</li>
+<li>analüüsib mitme masina logisid käsurea vahenditega ja tunneb suuremaid logiplatvorme (Loki, Graylog, OpenSearch);</li>
+<li>arvestab logide säilitamisel ajasünkrooni, ligipääsuõigusi ja isikuandmete kaitset.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Kuidas seda lehte lugeda</p>
+<p>Iga teema algab kastiga <strong>Lühidalt</strong> - seal on kõige tähtsam paari lausega. Käsud ja näited on alati näha. Pikemad selgitused ja taust on peidetud plokkidesse <strong>Loe lähemalt</strong> - ava need, kui tahad teemast rohkem teada või kui laboritöös midagi ei õnnestu. Lehe lõpus olev jaotis <strong>Seosed teiste moodulitega</strong> näitab, millele teema toetub ja kus seda hiljem vaja läheb.</p>
+</div>
+<hr />
+<h2 id="141-logid-ja-nende-ülesehitus">14.1 Logid ja nende ülesehitus<a class="headerlink" href="#141-logid-ja-nende-ülesehitus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Logid näitavad, mis süsteemis juhtus. Iga kirje sisaldab vähemalt <strong>aega, masinat, programmi ja teadet</strong>. Kõik logid jõuavad journal'isse (<code>journalctl</code>); tekstifailid kataloogis <code>/var/log</code> lisab <strong>rsyslog</strong> - Ubuntus ja AlmaLinuxis on see vaikimisi olemas, Debianis mitte.</p>
+</div>
+<p>Logisid on vaja kolmel põhjusel:</p>
+<table>
+<thead>
+<tr>
+<th>Eesmärk</th>
+<th>Näide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tõrkeotsing</strong></td>
+<td>Miks nginx ei käivitu? Miks varundus öösel ebaõnnestus?</td>
+</tr>
+<tr>
+<td><strong>Turvalisus</strong></td>
+<td>Kes logis sisse? Kust tulid paroolirünnakud? Kas keegi muutis faili <code>/etc/sudoers</code>?</td>
+</tr>
+<tr>
+<td><strong>Aruandlus ja vastavus</strong></td>
+<td>Kui palju oli veebilehel külastusi? Kas suudame näidata, kes andmetele ligi pääses?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logikirje-anatoomia">Logikirje anatoomia<a class="headerlink" href="#logikirje-anatoomia" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code>2026-11-16T09:14:02.481+02:00 ubuntusrv sshd[1532]: Failed password for mari from 10.0.83.153 port 51220 ssh2
+└────────── aeg ────────────┘ └─ host ─┘ └ programm[PID] ┘ └──────────────────── teade ─────────────────────────┘
+</code></pre></div>
+<p>Lisaks näha olevale on igal kirjel <strong>tõsidusaste</strong> (kui tõsine see on) ja <strong>rajatis</strong> (millisest süsteemi osast see tuli) - neist punktis <a href="./#142-tõsidusastmed-ja-rajatised">14.2</a>.</p>
+<h3 id="logide-teekond">Logide teekond<a class="headerlink" href="#logide-teekond" title="Permanent link">&para;</a></h3>
+<pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart LR
+    P["programmid ja teenused&lt;br&gt;sshd, nginx, sudo"] --&gt; J["systemd-journald&lt;br&gt;journalctl"]
+    K["kernel"] --&gt; J
+    J --&gt; R["rsyslog"]
+    R --&gt; F["/var/log/*&lt;br&gt;tekstifailid"]
+    F --&gt; LR["logrotate&lt;br&gt;pakib ja kustutab vanad"]
+    R -- "TCP 514" --&gt; S[("logiserver")]
+    N["nginx, MariaDB jt"] -. "oma logifailid" .-&gt; F</code></pre>
+<p class="joonise-kirjeldus" id="joonis-1"><em>Joonise kirjeldus:</em> Programmid ja kernel saadavad logid journald-ile (<code>journalctl</code>). rsyslog saab teated journald-ilt ja kirjutab need tekstifailidesse kataloogis <code>/var/log</code>, mida <code>logrotate</code> pöörab, ning saadab need võrgu kaudu logiserverisse. Mõni teenus (nginx, MariaDB) kirjutab ka ise oma logifailidesse.</p>
+<h3 id="olulisemad-logid">Olulisemad logid<a class="headerlink" href="#olulisemad-logid" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Logi</th>
+<th>Debian</th>
+<th>Ubuntu</th>
+<th>AlmaLinux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Üldine süsteemilogi</td>
+<td>journal</td>
+<td><code>/var/log/syslog</code></td>
+<td><code>/var/log/messages</code></td>
+</tr>
+<tr>
+<td>Autentimine (SSH, sudo, su)</td>
+<td>journal</td>
+<td><code>/var/log/auth.log</code></td>
+<td><code>/var/log/secure</code></td>
+</tr>
+<tr>
+<td>Kerneli teated</td>
+<td><code>dmesg</code>, <code>journalctl -k</code></td>
+<td><code>/var/log/kern.log</code></td>
+<td><code>dmesg</code>, <code>journalctl -k</code></td>
+</tr>
+<tr>
+<td>Ajastatud tööd (cron)</td>
+<td>journal</td>
+<td><code>/var/log/syslog</code></td>
+<td><code>/var/log/cron</code></td>
+</tr>
+<tr>
+<td>Pakihaldus</td>
+<td><code>/var/log/apt/</code></td>
+<td><code>/var/log/apt/</code></td>
+<td><code>/var/log/dnf.log</code></td>
+</tr>
+<tr>
+<td>Auditilogi</td>
+<td><code>/var/log/audit/audit.log</code> (kui <code>auditd</code> on paigaldatud)</td>
+<td>sama</td>
+<td><code>/var/log/audit/audit.log</code></td>
+</tr>
+<tr>
+<td>Veebiserver</td>
+<td><code>/var/log/nginx/</code>, <code>/var/log/apache2/</code></td>
+<td>sama</td>
+<td><code>/var/log/nginx/</code>, <code>/var/log/httpd/</code></td>
+</tr>
+<tr>
+<td>Sisselogimised</td>
+<td><code>last</code>, <code>lastb</code></td>
+<td>sama</td>
+<td>sama</td>
+</tr>
+</tbody>
+</table>
+<p>Journal'is on kõik süsteemi logid olemas kõigis kolmes distros. Debian 12 ja uuemad ei paigalda enam vaikimisi rsyslogi, seepärast puuduvad seal failid <code>syslog</code> ja <code>auth.log</code> - kui neid on vaja, paigalda <code>rsyslog</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code>last<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w">                          </span><span class="c1"># viimased sisselogimised (fail /var/log/wtmp)</span>
+sudo<span class="w"> </span>lastb<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w">                    </span><span class="c1"># ebaõnnestunud sisselogimised (fail /var/log/btmp)</span>
+journalctl<span class="w"> </span><span class="nv">_COMM</span><span class="o">=</span>sudo<span class="w"> </span>--since<span class="w"> </span>today<span class="w"> </span><span class="c1"># sudo kasutamine</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Märkus</p>
+<p>Programmide nimed logis muutuvad. Näiteks OpenSSH 9.8 ja uuemad (Debian 13, AlmaLinux 10) logivad sisselogimise üksikasjad programmi nimega <code>sshd-session</code>, vanemad (Ubuntu 24.04) nimega <code>sshd</code>. Kui otsing ei leia midagi, vaata, mis nimega teade tegelikult logis on.</p>
+</div>
+<h2 id="142-tõsidusastmed-ja-rajatised">14.2 Tõsidusastmed ja rajatised<a class="headerlink" href="#142-tõsidusastmed-ja-rajatised" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Igal logikirjel on <strong>tõsidusaste</strong> (<code>emerg</code> 0 kuni <code>debug</code> 7) ja <strong>rajatis</strong> (<code>auth</code>, <code>cron</code>, <code>kern</code>, <code>mail</code>, <code>daemon</code>, <code>local0</code>-<code>local7</code> jne). Nende järgi saab logisid filtreerida ja suunata. Oma teate kirjutad käsuga <code>logger -p rajatis.aste -t silt "teade"</code>.</p>
+</div>
+<p>Tõsidusastmed (<em>severity</em>, <em>priority</em>) tulevad syslogi standardist ja on kasutusel ka journal'is:</p>
+<table>
+<thead>
+<tr>
+<th>Nr</th>
+<th>Nimi</th>
+<th>Tähendus</th>
+<th>Näide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>emerg</code></td>
+<td>Süsteem on kasutuskõlbmatu</td>
+<td>kernel panic</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>alert</code></td>
+<td>Tuleb kohe tegutseda</td>
+<td>andmebaas rikutud</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>crit</code></td>
+<td>Kriitiline seisund</td>
+<td>kõvaketta riistvaraviga</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>err</code></td>
+<td>Viga</td>
+<td>teenus ei käivitu</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>warning</code></td>
+<td>Hoiatus</td>
+<td>ketas on 90% täis</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>notice</code></td>
+<td>Tavaline, kuid tähelepanuväärne</td>
+<td>kasutaja muutis parooli</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>info</code></td>
+<td>Teave</td>
+<td>ühendus avati</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>debug</code></td>
+<td>Silumisinfo</td>
+<td>programmi sisemine olek</td>
+</tr>
+</tbody>
+</table>
+<p>Filtrid töötavad „antud tase ja tõsisemad“ põhimõttel: <code>journalctl -p warning</code> näitab astmeid 0-4.</p>
+<p><strong>Rajatis</strong> (<em>facility</em>) näitab, millisest süsteemi osast teade tuli:</p>
+<table>
+<thead>
+<tr>
+<th>Rajatis</th>
+<th>Kasutus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kern</code></td>
+<td>kernel</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>tavalised programmid (vaikimisi <code>logger</code>-i puhul)</td>
+</tr>
+<tr>
+<td><code>mail</code></td>
+<td>e-posti server</td>
+</tr>
+<tr>
+<td><code>daemon</code></td>
+<td>taustateenused</td>
+</tr>
+<tr>
+<td><code>auth</code>, <code>authpriv</code></td>
+<td>autentimine (SSH, sudo, su, login)</td>
+</tr>
+<tr>
+<td><code>cron</code></td>
+<td>ajastatud tööd</td>
+</tr>
+<tr>
+<td><code>local0</code> … <code>local7</code></td>
+<td>vabaks kasutuseks: oma rakendused ja skriptid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="oma-teated-logisse-logger">Oma teated logisse: logger<a class="headerlink" href="#oma-teated-logisse-logger" title="Permanent link">&para;</a></h3>
+<p>Skriptid ja administraator saavad logisse kirjutada käsuga <code>logger</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>logger<span class="w"> </span><span class="s2">"Varundus algas"</span><span class="w">                                   </span><span class="c1"># rajatis user, aste notice</span>
+logger<span class="w"> </span>-t<span class="w"> </span>varundus<span class="w"> </span>-p<span class="w"> </span>local0.info<span class="w"> </span><span class="s2">"Varundus valmis, 2,3 GB"</span>
+logger<span class="w"> </span>-t<span class="w"> </span>varundus<span class="w"> </span>-p<span class="w"> </span>local0.err<span class="w"> </span><span class="s2">"Varundus EBAÕNNESTUS: ketas täis"</span>
+journalctl<span class="w"> </span>-t<span class="w"> </span>varundus<span class="w">                                    </span><span class="c1"># otsi sildi järgi</span>
+journalctl<span class="w"> </span>-t<span class="w"> </span>varundus<span class="w"> </span>-p<span class="w"> </span>err<span class="w">                             </span><span class="c1"># ainult vead</span>
+</code></pre></div>
+<p><code>-t</code> (silt, <em>tag</em>) on programmi nimi, mille järgi teadet hiljem otsid. Ühe skripti teated tasub panna ühele <code>local</code>-rajatisele - siis saab rsyslog need eraldi faili suunata (punkt <a href="./#144-rsyslog">14.4</a>).</p>
+<h2 id="143-journald-süvitsi">14.3 journald süvitsi<a class="headerlink" href="#143-journald-süvitsi" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Journal salvestab iga kirje koos <strong>väljadega</strong> (<code>_SYSTEMD_UNIT</code>, <code>_PID</code>, <code>_UID</code>, <code>PRIORITY</code> …), mille järgi saab täpselt filtreerida. <code>-o verbose</code> ja <code>-o json-pretty</code> näitavad kõiki välju. Seadistus on failis <code>/etc/systemd/journald.conf.d/*.conf</code>: püsivus (<code>Storage=persistent</code>), maht (<code>SystemMaxUse</code>) ja säilitusaeg (<code>MaxRetentionSec</code>).</p>
+</div>
+<p>Moodulis <a href="../moodul-05-protsessid-teenused/">5</a> (punkt <a href="../moodul-05-protsessid-teenused/#57-logid-journalctl">5.7</a>) õppisid <code>journalctl</code> põhikasutust: <code>-u</code>, <code>-f</code>, <code>-p</code>, <code>-b</code>, <code>--since</code>. Siin vaatame, mis journal'i sees on ja kuidas seda hallata.</p>
+<h3 id="väljad-ja-filtrid">Väljad ja filtrid<a class="headerlink" href="#väljad-ja-filtrid" title="Permanent link">&para;</a></h3>
+<p>Journal ei ole lihtsalt tekstirida, vaid iga kirje on väljade kogum. Vaata ühe kirje kõiki välju:</p>
+<div class="language-bash highlight"><pre><span></span><code>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>-o<span class="w"> </span>verbose<span class="w">        </span><span class="c1"># kõik väljad loetavalt (Ubuntu teenus ssh; AlmaLinux sshd)</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>-o<span class="w"> </span>json-pretty<span class="w">    </span><span class="c1"># sama JSON-kujul (sobib programmidele)</span>
+</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code>    _HOSTNAME=ubuntusrv
+    _SYSTEMD_UNIT=ssh.service
+    _COMM=sshd
+    _PID=1532
+    _UID=0
+    PRIORITY=6
+    SYSLOG_FACILITY=4
+    SYSLOG_IDENTIFIER=sshd
+    MESSAGE=Accepted publickey for mari from 10.0.83.153 port 51220 ssh2: ED25519 SHA256:...
+</code></pre></div>
+<p>Välju saab kasutada otse filtrina. Alakriipsuga algavad väljad lisab journald ise - neid ei saa programm võltsida:</p>
+<div class="language-bash highlight"><pre><span></span><code>journalctl<span class="w"> </span><span class="nv">_SYSTEMD_UNIT</span><span class="o">=</span>ssh.service<span class="w">      </span><span class="c1"># sama mis -u ssh</span>
+journalctl<span class="w"> </span><span class="nv">_UID</span><span class="o">=</span><span class="m">1000</span><span class="w">                      </span><span class="c1"># kõik, mida tegi kasutaja UID-ga 1000</span>
+journalctl<span class="w"> </span><span class="nv">_PID</span><span class="o">=</span><span class="m">1532</span><span class="w">                      </span><span class="c1"># ühe protsessi kirjed</span>
+journalctl<span class="w"> </span>-t<span class="w"> </span>sudo<span class="w"> </span>-t<span class="w"> </span>su<span class="w">                  </span><span class="c1"># mitu silti korraga (VÕI)</span>
+journalctl<span class="w"> </span><span class="nv">_COMM</span><span class="o">=</span>sshd<span class="w"> </span>-p<span class="w"> </span>warning<span class="w">          </span><span class="c1"># eri väljad koos (JA)</span>
+journalctl<span class="w"> </span>-F<span class="w"> </span>_SYSTEMD_UNIT<span class="w">               </span><span class="c1"># millised väärtused väljal üldse esinevad</span>
+journalctl<span class="w"> </span>-g<span class="w"> </span><span class="s2">"Failed|Invalid"</span><span class="w"> </span>-u<span class="w"> </span>ssh<span class="w">     </span><span class="c1"># otsi teadetest regulaaravaldisega</span>
+</code></pre></div>
+<p>Väljundi kuju:</p>
+<table>
+<thead>
+<tr>
+<th>Valik</th>
+<th>Väljund</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o short</code> (vaikimisi)</td>
+<td>nagu syslog: aeg, masin, programm, teade</td>
+</tr>
+<tr>
+<td><code>-o short-iso</code></td>
+<td>aeg ISO-kujul koos ajavööndiga - sobib võrdlemiseks</td>
+</tr>
+<tr>
+<td><code>-o cat</code></td>
+<td>ainult teade</td>
+</tr>
+<tr>
+<td><code>-o verbose</code></td>
+<td>kõik väljad</td>
+</tr>
+<tr>
+<td><code>-o json</code>, <code>-o json-pretty</code></td>
+<td><abbr title="JavaScript Object Notation - Levinud tekstipõhine andmevorming (API-d, seadistusfailid)">JSON</abbr> programmidele</td>
+</tr>
+<tr>
+<td><code>--utc</code></td>
+<td>ajad <abbr title="Coordinated Universal Time - Koordineeritud maailmaaeg; serverid hoiavad kella sageli UTC-s">UTC</abbr>-s</td>
+</tr>
+<tr>
+<td><code>--no-pager</code></td>
+<td>ära ava lehitsejat (skriptides)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alglaadimised-ja-püsivus">Alglaadimised ja püsivus<a class="headerlink" href="#alglaadimised-ja-püsivus" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code>journalctl<span class="w"> </span>--list-boots<span class="w">                   </span><span class="c1"># kõik salvestatud alglaadimised</span>
+journalctl<span class="w"> </span>-b<span class="w"> </span>-1<span class="w"> </span>-p<span class="w"> </span>err<span class="w">                   </span><span class="c1"># eelmise alglaadimise vead</span>
+</code></pre></div>
+<p>Kui <code>--list-boots</code> näitab ainult üht rida, on journal <strong>ajutine</strong> (<code>/run/log/journal</code>) ja kaob taaskäivitusel. <strong>Püsiv</strong> journal on kataloogis <code>/var/log/journal</code>. Vaikimisi (<code>Storage=auto</code>) on journal püsiv siis, kui kataloog <code>/var/log/journal</code> on olemas.</p>
+<h3 id="journald-seadistus">journald seadistus<a class="headerlink" href="#journald-seadistus" title="Permanent link">&para;</a></h3>
+<p>journald seadistus on failis <code>/etc/systemd/journald.conf</code>. Muudatused kirjutatakse eraldi faili kataloogi <code>/etc/systemd/journald.conf.d/</code>:</p>
+<div class="language-ini highlight"><pre><span></span><code><span class="c1"># /etc/systemd/journald.conf.d/90-labor.conf</span>
+<span class="k">[Journal]</span>
+<span class="na">Storage</span><span class="o">=</span><span class="s">persistent</span>
+<span class="na">SystemMaxUse</span><span class="o">=</span><span class="s">500M</span>
+<span class="na">MaxRetentionSec</span><span class="o">=</span><span class="s">1month</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Seade</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Storage=persistent</code></td>
+<td>Salvesta kettale (<code>/var/log/journal</code>); <code>volatile</code> - ainult mällu</td>
+</tr>
+<tr>
+<td><code>SystemMaxUse=500M</code></td>
+<td>Journal'i suurim maht kettal</td>
+</tr>
+<tr>
+<td><code>SystemKeepFree=1G</code></td>
+<td>Jäta kettale vähemalt nii palju vaba ruumi</td>
+</tr>
+<tr>
+<td><code>MaxRetentionSec=1month</code></td>
+<td>Kustuta vanemad kirjed</td>
+</tr>
+<tr>
+<td><code>ForwardToSyslog=yes</code></td>
+<td>Anna kirjed edasi syslogile (rsyslog saab teated ka ise kätte)</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>systemd-journald
+journalctl<span class="w"> </span>--disk-usage
+sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-size<span class="o">=</span>200M<span class="w">      </span><span class="c1"># kustuta vanimad, kuni maht on alla 200 MB</span>
+sudo<span class="w"> </span>journalctl<span class="w"> </span>--vacuum-time<span class="o">=</span>14d<span class="w">       </span><span class="c1"># kustuta vanemad kui 14 päeva</span>
+sudo<span class="w"> </span>journalctl<span class="w"> </span>--verify<span class="w">                </span><span class="c1"># kontrolli journal'i failide terviklust</span>
+</code></pre></div>
+<details class="note">
+<summary>Loe lähemalt: kiiruse piiramine (rate limiting)</summary>
+<p>Kui programm kirjutab väga palju teateid, jätab journald osa neist vahele ja logib rea <code>Suppressed N messages from ...</code>. Vaikimisi on piir 10 000 teadet 30 sekundi jooksul ühe teenuse kohta (<code>RateLimitIntervalSec=30s</code>, <code>RateLimitBurst=10000</code>). Piiri saab muuta failis <code>journald.conf.d/*.conf</code> või ühe teenuse jaoks tema ühikufailis (<code>LogRateLimitIntervalSec=</code>, <code>LogRateLimitBurst=</code>). Kui näed logis seda rida, uuri esmalt, miks programm nii palju kirjutab - sageli on see vea sümptom.</p>
+</details>
+<h2 id="144-rsyslog">14.4 rsyslog<a class="headerlink" href="#144-rsyslog" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Rsyslog kirjutab logid tekstifailidesse ja saadab neid võrgu kaudu edasi. Reeglid on kujul <strong><code>rajatis.aste  sihtkoht</code></strong>, nt <code>local0.*  /var/log/labor.log</code>. Oma reeglid pane faili <code>/etc/rsyslog.d/NN-nimi.conf</code>, kontrolli süntaksit käsuga <code>rsyslogd -N1</code> ja taaskäivita teenus.</p>
+</div>
+<p><strong>rsyslog</strong> on kõige levinum syslogi server Linuxis. See saab teated journald-ilt ja kohalikelt programmidelt ning:</p>
+<ul>
+<li>kirjutab need reeglite järgi tekstifailidesse (<code>/var/log/syslog</code>, <code>/var/log/secure</code> …);</li>
+<li>saadab neid võrgu kaudu teisele serverile ja võtab neid vastu (punkt <a href="./#146-tsentraalne-logimine-rsyslogiga">14.6</a>).</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>rsyslog<span class="w">                </span><span class="c1"># Debian (Ubuntus ja AlmaLinuxis on vaikimisi olemas)</span>
+systemctl<span class="w"> </span>status<span class="w"> </span>rsyslog
+</code></pre></div>
+<p>Seadistus: põhifail <code>/etc/rsyslog.conf</code> ja lisafailid kataloogis <code>/etc/rsyslog.d/*.conf</code>, mida loetakse tähestiku järjekorras.</p>
+<h3 id="reeglid-valija-ja-tegevus">Reeglid: valija ja tegevus<a class="headerlink" href="#reeglid-valija-ja-tegevus" title="Permanent link">&para;</a></h3>
+<p>Lihtne reegel koosneb <strong>valijast</strong> (<em>selector</em>) ja <strong>tegevusest</strong>:</p>
+<div class="language-text highlight"><pre><span></span><code># rajatis.aste            sihtkoht
+auth,authpriv.*           /var/log/auth.log
+*.info;mail.none          /var/log/messages
+kern.warning              /var/log/kern-hoiatused.log
+local0.*                  /var/log/labor.log
+*.emerg                   :omusrmsg:*
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Kuju</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.*</code></td>
+<td>rajatise <code>auth</code> kõik astmed</td>
+</tr>
+<tr>
+<td><code>*.info</code></td>
+<td>kõik rajatised, aste <code>info</code> ja tõsisemad</td>
+</tr>
+<tr>
+<td><code>mail.none</code></td>
+<td>rajatise <code>mail</code> teated välja jätta</td>
+</tr>
+<tr>
+<td><code>kern.=warning</code></td>
+<td>ainult täpselt aste <code>warning</code></td>
+</tr>
+<tr>
+<td><code>/var/log/fail</code></td>
+<td>kirjuta faili</td>
+</tr>
+<tr>
+<td><code>:omusrmsg:*</code></td>
+<td>saada teade kõigi sisseloginud kasutajate terminali</td>
+</tr>
+</tbody>
+</table>
+<p>Uus logifail oma skripti jaoks:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/rsyslog.d/30-labor.conf<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">local0.*    /var/log/labor.log</span>
+<span class="s">&amp; stop</span>
+<span class="s">EOF</span>
+sudo<span class="w"> </span>rsyslogd<span class="w"> </span>-N1<span class="w">                       </span><span class="c1"># kontrolli seadistust (vigu ei tohi olla)</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>rsyslog
+logger<span class="w"> </span>-p<span class="w"> </span>local0.notice<span class="w"> </span>-t<span class="w"> </span>labor<span class="w"> </span><span class="s2">"Proovime"</span>
+cat<span class="w"> </span>/var/log/labor.log
+</code></pre></div>
+<p><code>&amp; stop</code> tähendab: eelmise reegliga sobinud teadet edasi ei töödelda, nii et see ei jõua lisaks ka faili <code>syslog</code> või <code>messages</code>.</p>
+<h3 id="rainerscript-programmi-järgi-filtreerimine">RainerScript: programmi järgi filtreerimine<a class="headerlink" href="#rainerscript-programmi-järgi-filtreerimine" title="Permanent link">&para;</a></h3>
+<p>Uuem süntaks (<em>RainerScript</em>) lubab filtreerida ka programmi nime, teate sisu ja muude omaduste järgi:</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/rsyslog.d/40-varundus.conf
+if $programname == 'varundus' then {
+    action(type="omfile" file="/var/log/varundus.log")
+    stop
+}
+</code></pre></div>
+<p>Sagedasemad omadused: <code>$programname</code> (silt), <code>$hostname</code>, <code>$syslogseverity-text</code>, <code>$syslogfacility-text</code>, <code>$msg</code> (teade). Mõlemat süntaksit võib samas failis kasutada; uued näited ja dokumentatsioon kasutavad enamasti RainerScripti.</p>
+<details class="note">
+<summary>Loe lähemalt: rsyslog või ainult journal?</summary>
+<p>Kas rsyslogi on üldse vaja, kui journal on olemas? Mõlemal on oma tugevused:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>journald</th>
+<th>rsyslog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vorming</td>
+<td>binaarne, väljadega, <code>journalctl</code></td>
+<td>tekst, iga tööriist (<code>grep</code>, <code>less</code>) loeb</td>
+</tr>
+<tr>
+<td>Otsing</td>
+<td>väga täpne väljade järgi</td>
+<td><code>grep</code>, <code>awk</code></td>
+</tr>
+<tr>
+<td>Logide saatmine võrku</td>
+<td><code>systemd-journal-upload</code> (vähem levinud)</td>
+<td>jah, TCP/<abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>/<abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>, puhverdamisega - väga levinud</td>
+</tr>
+<tr>
+<td>Tugi teistes süsteemides</td>
+<td>ainult systemd-ga Linux</td>
+<td>iga syslogi rääkiv seade (ruuterid, kommutaatorid, <abbr title="Network Attached Storage - Võrgu kaudu faile jagav salvestusseade või -süsteem (nt TrueNAS)">NAS</abbr>, FreeBSD, OPNsense)</td>
+</tr>
+</tbody>
+</table>
+<p>Tavaline lahendus: journal masinas kohapeal ja rsyslog logide saatmiseks logiserverisse. Nii teevad ka Ubuntu ja AlmaLinux vaikimisi.</p>
+</details>
+<h2 id="145-logide-rotatsioon-logrotate">14.5 Logide rotatsioon: logrotate<a class="headerlink" href="#145-logide-rotatsioon-logrotate" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Tekstilogid kasvavad lõputult. <strong>logrotate</strong> nimetab neid regulaarselt ümber (<code>syslog</code> → <code>syslog.1</code> → <code>syslog.2.gz</code>), pakib vanad ja kustutab kõige vanemad. Reeglid on kataloogis <code>/etc/logrotate.d/</code>, proovirežiim <code>logrotate -d</code>.</p>
+</div>
+<p>Seadistus: üldine <code>/etc/logrotate.conf</code> ja teenuste kaupa <code>/etc/logrotate.d/</code>:</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/logrotate.d/minurakendus
+/var/log/minurakendus/*.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+}
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Valik</th>
+<th>Tähendus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daily</code> / <code>weekly</code> / <code>monthly</code></td>
+<td>Kui tihti roteerida</td>
+</tr>
+<tr>
+<td><code>size 100M</code></td>
+<td>Roteeri, kui fail ületab suuruse</td>
+</tr>
+<tr>
+<td><code>maxsize 100M</code></td>
+<td>Roteeri ka enne tähtaega, kui fail ületab suuruse</td>
+</tr>
+<tr>
+<td><code>rotate 14</code></td>
+<td>Hoia alles 14 vana faili</td>
+</tr>
+<tr>
+<td><code>compress</code>, <code>delaycompress</code></td>
+<td>Paki vanad failid (viimast alles järgmisel korral)</td>
+</tr>
+<tr>
+<td><code>missingok</code>, <code>notifempty</code></td>
+<td>Ära anna viga puuduva faili korral, ära roteeri tühja faili</td>
+</tr>
+<tr>
+<td><code>create 0640 root adm</code></td>
+<td>Loo uus tühi fail nende õigustega</td>
+</tr>
+<tr>
+<td><code>copytruncate</code></td>
+<td>Kopeeri fail ja tühjenda originaal - programmile, mis ei oska logifaili uuesti avada</td>
+</tr>
+<tr>
+<td><code>postrotate … endscript</code></td>
+<td>Käsk pärast roteerimist (nt teenusele uue faili kasutamise märku andmine)</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>logrotate<span class="w"> </span>-d<span class="w"> </span>/etc/logrotate.d/minurakendus<span class="w">     </span><span class="c1"># proovirežiim</span>
+sudo<span class="w"> </span>logrotate<span class="w"> </span>-f<span class="w"> </span>/etc/logrotate.d/minurakendus<span class="w">     </span><span class="c1"># sunni roteerima</span>
+cat<span class="w"> </span>/var/lib/logrotate/status<span class="w">                       </span><span class="c1"># millal iga logi viimati roteeriti (AlmaLinuxis /var/lib/logrotate/logrotate.status)</span>
+</code></pre></div>
+<p>logrotate'i käivitab igapäevaselt systemd taimer (<code>logrotate.timer</code>) või cron.</p>
+<h3 id="kuidas-programm-uue-faili-kasutusele-võtab">Kuidas programm uue faili kasutusele võtab?<a class="headerlink" href="#kuidas-programm-uue-faili-kasutusele-võtab" title="Permanent link">&para;</a></h3>
+<p>Programm hoiab logifaili lahti. Kui logrotate faili ümber nimetab, kirjutab programm edasi <strong>vanasse</strong> faili (uue nimega). Seepärast antakse programmile pärast rotatsiooni märku:</p>
+<div class="language-text highlight"><pre><span></span><code>/var/log/kaug/*/*.log {
+    weekly
+    rotate 8
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        systemctl kill -s HUP rsyslog.service
+    endscript
+}
+</code></pre></div>
+<p>Signaal <code>HUP</code> paneb rsyslogi failid sulgema ja uuesti avama. <code>sharedscripts</code> käivitab <code>postrotate</code> käsu üks kord, mitte iga faili järel. Programmile, mis ei oska faile uuesti avada, sobib <code>copytruncate</code> (väike risk, et kopeerimise ajal kirjutatud read lähevad kaduma).</p>
+<h2 id="146-tsentraalne-logimine-rsyslogiga">14.6 Tsentraalne logimine rsyslogiga<a class="headerlink" href="#146-tsentraalne-logimine-rsyslogiga" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Logiserver võtab vastu teiste masinate logid (rsyslog, moodul <code>imtcp</code>, TCP port 514) ja kirjutab iga masina logid eraldi kataloogi. Kliendid saadavad kõik teated edasi reegliga <code>action(type="omfwd" target="logiserver" port="514" protocol="tcp")</code>. Puhver (<code>queue</code>) hoiab teated alles, kui logiserver on ajutiselt kättesaamatu.</p>
+</div>
+<p>Logid ühes kohas annavad kolm suurt eelist:</p>
+<ol>
+<li><strong>Ülevaade:</strong> ühe otsinguga näed kõigi masinate sündmusi ja nende järjekorda.</li>
+<li><strong>Turvalisus:</strong> ründaja, kes saab serveris juurkasutaja õigused, võib kohalikud logid kustutada, kuid logiserverisse juba saadetud teateid ta muuta ei saa.</li>
+<li><strong>Säilitus:</strong> logide säilitamist, varundamist ja ligipääsuõigusi hallatakse ühes kohas.</li>
+</ol>
+<pre class="mermaid" role="img" aria-describedby="joonis-2"><code>flowchart LR
+    D1["debian1&lt;br&gt;veeb, DNS"] -- "TCP 514" --&gt; L
+    U["ubuntusrv"] -- "TCP 514" --&gt; L
+    A["alma"] -- "TCP 514" --&gt; L
+    O["ruuter, NAS,&lt;br&gt;OPNsense"] -. "UDP 514" .-&gt; L
+    L[("debian2 = logiserver&lt;br&gt;/var/log/kaug/HOST/PROGRAMM.log")] --&gt; G["analüüs:&lt;br&gt;grep, awk, lnav"]
+    L --&gt; V["varundus"]</code></pre>
+<p class="joonise-kirjeldus" id="joonis-2"><em>Joonise kirjeldus:</em> Laborimasinad debian1, ubuntusrv ja alma saadavad oma logid TCP pordi 514 kaudu logiserverisse debian2, võrguseadmed sageli <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> kaudu. Logiserver kirjutab iga masina logid eraldi kataloogi, kus neid analüüsitakse ja varundatakse.</p>
+<h3 id="transport-udp-tcp-relp-tls">Transport: <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>, TCP, RELP, <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr><a class="headerlink" href="#transport-udp-tcp-relp-tls" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Viis</th>
+<th>Port</th>
+<th>Omadus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr></td>
+<td>514</td>
+<td>Vanim ja lihtsaim; teade võib kaduma minna, saatja ei saa sellest teada. Võrguseadmed toetavad alati.</td>
+</tr>
+<tr>
+<td><strong>TCP</strong></td>
+<td>514</td>
+<td>Kohaletoimetamine on kindlam; koos puhvriga ei lähe teated kaduma ka logiserveri lühikese katkestuse ajal. <strong>Kasutame laboris.</strong></td>
+</tr>
+<tr>
+<td>RELP</td>
+<td>2514</td>
+<td>rsyslogi oma protokoll, kinnitab iga teate kättesaamist.</td>
+</tr>
+<tr>
+<td><abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr></td>
+<td>6514</td>
+<td>TCP krüpteeritult - logides on paroolide asemel küll harva saladusi, kuid on kasutajanimesid, IP-aadresse ja teenuste sisemisi andmeid. Kasuta, kui logid liiguvad üle võrgu, mida sa ei kontrolli.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logiserver">Logiserver<a class="headerlink" href="#logiserver" title="Permanent link">&para;</a></h3>
+<p>Logiserveris (laboris <code>debian2</code>) loo fail, mis võtab TCP pordil 514 teated vastu ja kirjutab need hostide kaupa eraldi failidesse:</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/rsyslog.d/10-logiserver.conf
+module(load="imtcp")
+
+template(name="KaugFail" type="string"
+         string="/var/log/kaug/%HOSTNAME:::secpath-replace%/%PROGRAMNAME:::secpath-replace%.log")
+
+ruleset(name="kaug") {
+    action(type="omfile" dynaFile="KaugFail" template="RSYSLOG_FileFormat")
+}
+
+input(type="imtcp" port="514" ruleset="kaug")
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Osa</th>
+<th>Selgitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module(load="imtcp")</code></td>
+<td>Laadi TCP sisendmoodul (<code>imudp</code> oleks <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> jaoks)</td>
+</tr>
+<tr>
+<td><code>template(...)</code></td>
+<td>Failinime mall: iga masin oma kataloogi, iga programm oma faili. <code>secpath-replace</code> asendab nimes ohtlikud märgid (nt <code>/</code>), et keegi ei saaks valenimega kirjutada mujale</td>
+</tr>
+<tr>
+<td><code>ruleset(name="kaug")</code></td>
+<td>Eraldi reeglistik: kaugteated lähevad ainult kataloogi <code>/var/log/kaug</code>, mitte logiserveri enda faili <code>syslog</code></td>
+</tr>
+<tr>
+<td><code>dynaFile</code></td>
+<td>Failinimi arvutatakse iga teate jaoks mallist</td>
+</tr>
+<tr>
+<td><code>template="RSYSLOG_FileFormat"</code></td>
+<td>Iga rea alguses täpne aeg koos ajavööndiga (<code>2026-11-16T14:05:12.481+02:00</code>)</td>
+</tr>
+<tr>
+<td><code>input(...)</code></td>
+<td>Kuula porti 514 ja töötle teated reeglistikuga <code>kaug</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>rsyslogd<span class="w"> </span>-N1<span class="w">                       </span><span class="c1"># süntaksi kontroll</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>rsyslog
+sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">514</span><span class="w">                </span><span class="c1"># rsyslogd peab kuulama porti 514</span>
+</code></pre></div>
+<p>Kui logiserveris on tulemüür, luba port 514 ainult laborivõrgust, nt ufw puhul <code>sudo ufw allow from 10.0.83.0/24 to any port 514 proto tcp</code>. Kõigile avatud logiserverisse võiks igaüks valeteateid saata.</p>
+<h3 id="kliendid">Kliendid<a class="headerlink" href="#kliendid" title="Permanent link">&para;</a></h3>
+<p>Igas kliendis (laboris <code>debian1</code>, <code>ubuntusrv</code>, <code>alma</code>) piisab ühest failist:</p>
+<div class="language-text highlight"><pre><span></span><code># /etc/rsyslog.d/90-kaug.conf
+*.* action(type="omfwd" target="10.0.83.153" port="514" protocol="tcp"
+           action.resumeRetryCount="-1"
+           queue.type="LinkedList" queue.size="10000")
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Valik</th>
+<th>Selgitus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*.*</code></td>
+<td>Saada kõik teated (võib piirata, nt <code>*.info</code> või <code>auth,authpriv.*</code>)</td>
+</tr>
+<tr>
+<td><code>omfwd</code></td>
+<td>Edastusmoodul (<em>forward</em>)</td>
+</tr>
+<tr>
+<td><code>action.resumeRetryCount="-1"</code></td>
+<td>Kui server pole kättesaadav, proovi lõputult uuesti, ära loobu</td>
+</tr>
+<tr>
+<td><code>queue.type="LinkedList"</code></td>
+<td>Oma puhver mälus: kui server on maas, kogunevad teated siia ja saadetakse hiljem</td>
+</tr>
+</tbody>
+</table>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>rsyslogd<span class="w"> </span>-N1<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>rsyslog
+logger<span class="w"> </span>-t<span class="w"> </span>kaugtest<span class="w"> </span><span class="s2">"Tere logiserver, siin </span><span class="k">$(</span>hostname<span class="k">)</span><span class="s2">"</span>
+</code></pre></div>
+<p>Logiserveris:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>ls<span class="w"> </span>/var/log/kaug/
+sudo<span class="w"> </span>tail<span class="w"> </span>/var/log/kaug/*/kaugtest.log
+</code></pre></div>
+<p>Vanem lühisüntaks, mida näed paljudes juhendites, teeb sama ilma puhvrita: <code>*.* @@10.0.83.153:514</code> (<code>@@</code> - TCP, <code>@</code> - <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>).</p>
+<div class="admonition info">
+<p class="admonition-title">Oluline</p>
+<p><strong>Puhver mälus ei ela üle kliendi taaskäivitust.</strong> Kui ka kliendi taaskäivitamisel ei tohi teated kaduma minna, kasutatakse kettale salvestavat puhvrit: lisa <code>queue.filename="kaug"</code> ja <code>queue.saveOnShutdown="on"</code>. Selleks peab rsyslogil olema töökataloog (<code>$WorkDirectory</code> või <code>global(workDirectory=...)</code>: Debianis ja Ubuntus <code>/var/spool/rsyslog</code>, AlmaLinuxis <code>/var/lib/rsyslog</code>).</p>
+</div>
+<h3 id="tõrkeotsing">Tõrkeotsing<a class="headerlink" href="#tõrkeotsing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Sümptom</th>
+<th>Kontrolli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logiserverisse ei teki kataloogi</td>
+<td>serveris <code>sudo ss -tlnp</code> (kas rsyslogd kuulab porti 514); kliendist pordi kontroll (laboritöö <a href="labor/">14</a>, punkt <a href="labor/#s5-1">5.1</a>); tulemüür</td>
+</tr>
+<tr>
+<td>Klient ei saada</td>
+<td>kliendis <code>sudo rsyslogd -N1</code>, <code>journalctl -u rsyslog</code> (nt <code>action ... suspended</code>)</td>
+</tr>
+<tr>
+<td>Kataloogi nimi on IP-aadress, mitte hostinimi</td>
+<td>klient saatis teate ilma hostinimeta või hostinimi on seadistamata; kontrolli <code>hostnamectl</code></td>
+</tr>
+<tr>
+<td>AlmaLinuxi logiserver ei võta vastu mittestandardsel pordil</td>
+<td>SELinux: <code>sudo semanage port -a -t syslogd_port_t -p tcp 10514</code> (moodul <a href="../moodul-15-mac-audit/">15</a>)</td>
+</tr>
+<tr>
+<td>Ajad on eri masinates erinevad</td>
+<td>ajasünkroon (punkt <a href="./#149-aeg-säilitamine-ja-privaatsus">14.9</a>)</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Loe lähemalt: <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>-iga krüpteeritud logid</summary>
+<p><abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>-i jaoks on vaja paketti <code>rsyslog-gnutls</code> (või <code>rsyslog-openssl</code>), CA sertifikaati ning logiserveri sertifikaati ja võtit (oma CA tegemist näed moodulites 18 ja 34). Logiserveris:</p>
+<div class="language-text highlight"><pre><span></span><code>global(DefaultNetstreamDriver="gtls"
+       DefaultNetstreamDriverCAFile="/etc/rsyslog-tls/ca.pem"
+       DefaultNetstreamDriverCertFile="/etc/rsyslog-tls/logiserver.pem"
+       DefaultNetstreamDriverKeyFile="/etc/rsyslog-tls/logiserver.key")
+module(load="imtcp" StreamDriver.Name="gtls" StreamDriver.Mode="1" StreamDriver.AuthMode="anon")
+input(type="imtcp" port="6514" ruleset="kaug")
+</code></pre></div>
+<p>Kliendis (vajab ainult CA sertifikaati, <code>DefaultNetstreamDriverCAFile</code> samamoodi <code>global(...)</code> all):</p>
+<div class="language-text highlight"><pre><span></span><code>*.* action(type="omfwd" target="logiserver.lab.example" port="6514" protocol="tcp"
+           StreamDriver="gtls" StreamDriverMode="1"
+           StreamDriverAuthMode="x509/name" StreamDriverPermittedPeers="logiserver.lab.example")
+</code></pre></div>
+<p><code>x509/name</code> kontrollib, et serveri sertifikaat on välja antud nimele <code>logiserver.lab.example</code> - nii ei saa keegi teine logiserverina esineda.</p>
+</details>
+<details class="note">
+<summary>Loe lähemalt: journal'i saatmine ilma rsyslogita</summary>
+<p>systemd-l on oma vahendid: <code>systemd-journal-upload</code> saadab kliendi journal'i HTTP(S) kaudu logiserverisse, kus <code>systemd-journal-remote</code> võtab selle vastu (pordil 19532) ja salvestab journal'i failidena. Pakett on kõigis kolmes distros <code>systemd-journal-remote</code>. Eelis: kõik journal'i väljad jäävad alles ja logiserveris saab otsida <code>journalctl --directory=/var/log/journal/remote</code>-iga. Puudus: teised seadmed (ruuterid, FreeBSD, OPNsense) seda protokolli ei räägi, seepärast on rsyslog levinum.</p>
+</details>
+<h2 id="147-logide-analüüs">14.7 Logide analüüs<a class="headerlink" href="#147-logide-analüüs" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Logid on tekst, mida analüüsid mooduli <a href="../moodul-02-failid-tekst-torud/">2</a> tööriistadega: <code>grep</code> leiab, <code>awk</code> ja <code>cut</code> võtavad välja välja, <code>sort | uniq -c | sort -rn</code> loendab. Journal'is filtreeri väljade järgi ja kasuta <code>-o json</code> masinloetava väljundi jaoks. Mitme masina logide lehitsemiseks sobib <code>lnav</code>.</p>
+</div>
+<h3 id="küsimused-millele-logid-vastavad">Küsimused, millele logid vastavad<a class="headerlink" href="#küsimused-millele-logid-vastavad" title="Permanent link">&para;</a></h3>
+<p>Logiserveri kataloogis <code>/var/log/kaug</code> (punkt <a href="./#146-tsentraalne-logimine-rsyslogiga">14.6</a>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/var/log/kaug
+
+<span class="c1"># Mitu teadet iga masin viimati saatis?</span>
+sudo<span class="w"> </span>wc<span class="w"> </span>-l<span class="w"> </span>*/*.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-n<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail
+
+<span class="c1"># Kõigi masinate ebaõnnestunud SSH-sisselogimised IP-aadresside kaupa</span>
+sudo<span class="w"> </span>grep<span class="w"> </span>-hE<span class="w"> </span><span class="s2">"Failed password|Invalid user"</span><span class="w"> </span>*/sshd*.log<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-oE<span class="w"> </span><span class="s2">"from [0-9.]+"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
+
+<span class="c1"># Milline masin andis ajavahemikus 14.00-14.15 esimesena vigu?</span>
+sudo<span class="w"> </span>grep<span class="w"> </span>-h<span class="w"> </span><span class="s2">"T14:0[0-9]\|T14:1[0-5]"</span><span class="w"> </span>*/*.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+
+<span class="c1"># Kes kasutas sudo't (masin ja kasutaja) ja milliseid käske?</span>
+sudo<span class="w"> </span>grep<span class="w"> </span>-h<span class="w"> </span><span class="s2">"COMMAND="</span><span class="w"> </span>*/sudo.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $2, $4}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+sudo<span class="w"> </span>grep<span class="w"> </span>-ho<span class="w"> </span><span class="s2">"COMMAND=.*"</span><span class="w"> </span>*/sudo.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div>
+<p>Pane tähele, et logiserveri failides on aeg mallist <code>RSYSLOG_FileFormat</code> tulenevalt kujul <code>2026-11-16T14:05:12.481+02:00</code> (RFC 3339). Selline aeg sorditakse õigesti ka tavalise <code>sort</code>-iga.</p>
+<h3 id="journali-analüüs">Journal'i analüüs<a class="headerlink" href="#journali-analüüs" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span class="c1"># Kõik teenused, mis selle alglaadimise ajal vigu andsid</span>
+journalctl<span class="w"> </span>-b<span class="w"> </span>-p<span class="w"> </span>err<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'"_SYSTEMD_UNIT":"[^"]*"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn
+
+<span class="c1"># Ühe teenuse teated tunni kaupa</span>
+journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span>today<span class="w"> </span>-o<span class="w"> </span>short-iso<span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-c1-13<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+</code></pre></div>
+<h3 id="teenuste-oma-logid">Teenuste oma logid<a class="headerlink" href="#teenuste-oma-logid" title="Permanent link">&para;</a></h3>
+<p>Mõni teenus kirjutab oma logi ise, mitte syslogi kaudu. Näiteks veebiserveri juurdepääsulogi (moodul <a href="../moodul-18-veebiserverid/">18</a>) on samas vormingus nagu mooduli <a href="../moodul-02-failid-tekst-torud/">2</a> harjutusfail <code>juurdepaas.log</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code>awk<span class="w"> </span><span class="s1">'{print $9}'</span><span class="w"> </span>/var/log/nginx/access.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w">   </span><span class="c1"># vastuskoodid</span>
+awk<span class="w"> </span><span class="s1">'$9 == 404 {print $7}'</span><span class="w"> </span>/var/log/nginx/access.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div>
+<p>Selliseid faile saab logiserverisse saata rsyslogi failisisendiga (<code>imfile</code>) või jätta kohapeale ja koguda logiplatvormiga (punkt <a href="./#148-logiplatvormid">14.8</a>).</p>
+<details class="note">
+<summary>Loe lähemalt: lnav - logide lehitseja</summary>
+<p><strong>lnav</strong> (<em>Logfile Navigator</em>) avab mitu logifaili korraga, sorteerib read aja järgi ühte voogu, värvib vead ja hoiatused ning oskab tavalisi vorminguid (syslog, nginx, journal):</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>lnav<span class="w">                    </span><span class="c1"># Debian, Ubuntu (AlmaLinuxis EPEL)</span>
+sudo<span class="w"> </span>lnav<span class="w"> </span>/var/log/kaug/*/<span class="w">               </span><span class="c1"># kõigi masinate logid ühes ajajoones</span>
+journalctl<span class="w"> </span>-o<span class="w"> </span>json<span class="w"> </span><span class="p">|</span><span class="w"> </span>lnav<span class="w">                </span><span class="c1"># journal lnav-is</span>
+</code></pre></div>
+<p>lnav-is: <code>e</code>/<code>E</code> - järgmine/eelmine viga, <code>w</code>/<code>W</code> - hoiatus, <code>/</code> - otsing, <code>:filter-in sshd</code> - näita ainult sobivaid ridu, <code>q</code> - välju.</p>
+</details>
+<h2 id="148-logiplatvormid">14.8 Logiplatvormid<a class="headerlink" href="#148-logiplatvormid" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Kui masinaid ja logisid on palju, kasutatakse logiplatvormi, mis kogub, indekseerib ja näitab logisid veebiliideses: <strong>Grafana Loki</strong> (koos kogujaga <strong>Grafana Alloy</strong>), <strong>Graylog</strong>, <strong>OpenSearch/Elasticsearch</strong>. Turvasündmuste analüüsiks on <strong><abbr title="Security Information and Event Management - Turvasündmuste keskne kogumine ja analüüs (nt Wazuh)">SIEM</abbr></strong> (nt Wazuh, moodul <a href="../moodul-15-mac-audit/">15</a>).</p>
+</div>
+<p>rsyslogi logiserver on lihtne, töökindel ja sobib väikesele asutusele. Suuremas keskkonnas tekivad uued vajadused: kiire otsing miljonite ridade seast, graafikud, teavitused („rohkem kui 100 vigast sisselogimist minutis“), mitme meeskonna ligipääsuõigused.</p>
+<table>
+<thead>
+<tr>
+<th>Platvorm</th>
+<th>Põhimõte</th>
+<th>Sobib</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grafana Loki</strong></td>
+<td>Indekseerib ainult silte (masin, teenus), teksti otsib läbi; odav salvestus</td>
+<td>Kui Grafana on juba seireks kasutusel (moodul <a href="../moodul-24-seire/">24</a>)</td>
+</tr>
+<tr>
+<td><strong>Graylog</strong></td>
+<td>Logiserver veebiliidese, otsingu ja teavitustega; võtab vastu ka syslogi</td>
+<td>Keskmine asutus, ühes kohas kõik</td>
+</tr>
+<tr>
+<td><strong>OpenSearch / Elasticsearch</strong> (ELK)</td>
+<td>Täistekstiotsing, võimas analüüs; vajab palju mälu</td>
+<td>Suured logimahud, analüütika</td>
+</tr>
+<tr>
+<td><strong>Wazuh</strong> (<abbr title="Security Information and Event Management - Turvasündmuste keskne kogumine ja analüüs (nt Wazuh)">SIEM</abbr>)</td>
+<td>Logid + turvareeglid + reageerimine</td>
+<td>Turvasündmuste jälgimine (moodul <a href="../moodul-15-mac-audit/">15</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Koguja</strong> (<em>collector</em>, <em>agent</em>) loeb masinas logisid ja saadab need platvormile. Grafana Loki jaoks on selleks <strong>Grafana Alloy</strong> (varasem Promtail jõudis toe lõppu 2026. aasta märtsis); ka rsyslog ise oskab logisid platvormidele saata. Paljud platvormid toetavad <strong>OpenTelemetry</strong> standardit, mis ühendab logide, mõõdikute ja jälituste kogumise.</p>
+<p>Loki päringukeel LogQL meenutab <code>grep</code>-i koos siltidega:</p>
+<div class="language-text highlight"><pre><span></span><code>{host="debian1", unit="ssh.service"} |= "Failed password"
+sum by (host) (count_over_time({job="journal"} |= "error" [5m]))
+</code></pre></div>
+<p>Esimene leiab debian1 SSH-teenuse ebaõnnestunud sisselogimised, teine loeb iga masina vead viimase 5 minuti kaupa (graafiku jaoks). Loki ja Alloy paigaldamist Grafana kõrvale saad proovida mooduli <a href="../moodul-24-seire/">24</a> laboritöö lisaülesandes.</p>
+<h2 id="149-aeg-säilitamine-ja-privaatsus">14.9 Aeg, säilitamine ja privaatsus<a class="headerlink" href="#149-aeg-säilitamine-ja-privaatsus" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Lühidalt</p>
+<p>Logid on kasulikud ainult siis, kui <strong>kellad on sünkroonis</strong> (<code>timedatectl</code>, chrony). Säilitusaeg lepitakse kokku eesmärgi järgi ja logide ligipääs piiratakse (grupp <code>adm</code>). Logides on isikuandmeid (kasutajanimed, IP-aadressid), seepärast kehtib neile isikuandmete kaitse üldmäärus.</p>
+</div>
+<h3 id="ajasünkroon">Ajasünkroon<a class="headerlink" href="#ajasünkroon" title="Permanent link">&para;</a></h3>
+<p>Kui ühe masina kell on 3 minutit ees, on mitme masina logidest sündmuste järjekorra leidmine võimatu. Seepärast sünkroniseerivad kõik serverid kella <abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr> kaudu (moodul <a href="../moodul-07-vork-ssh/">7</a>, punkt <a href="../moodul-07-vork-ssh/#79-kellaaeg-ja-ajasünkroonimine-ntp">7.9</a>). Enne logide analüüsi kontrolli:</p>
+<div class="language-bash highlight"><pre><span></span><code>timedatectl<span class="w">                              </span><span class="c1"># "System clock synchronized: yes", ajavöönd</span>
+timedatectl<span class="w"> </span>timesync-status<span class="w">              </span><span class="c1"># systemd-timesyncd (Ubuntu 24.04 ja Debian vaikimisi)</span>
+chronyc<span class="w"> </span>tracking<span class="w">                         </span><span class="c1"># chrony (AlmaLinux vaikimisi): nihe ja allikas</span>
+chronyc<span class="w"> </span>sources<span class="w">                          </span><span class="c1"># millistest serveritest aega võetakse</span>
+</code></pre></div>
+<p>Logiserveri failides on aeg koos ajavööndiga (<code>+02:00</code>), seega saab eri ajavööndis masinate sündmusi võrrelda. Suurtes keskkondades seatakse serverid sageli <abbr title="Coordinated Universal Time - Koordineeritud maailmaaeg; serverid hoiavad kella sageli UTC-s">UTC</abbr> ajavööndisse.</p>
+<h3 id="säilitamine-ja-ligipääs">Säilitamine ja ligipääs<a class="headerlink" href="#säilitamine-ja-ligipääs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Küsimus</th>
+<th>Hea tava</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kui kaua hoida?</td>
+<td>Nii kaua, kui eesmärk nõuab: tõrkeotsinguks nädalad, turvaintsidentide uurimiseks sageli 6-12 kuud. Kirjuta kokkulepe üles.</td>
+</tr>
+<tr>
+<td>Kus hoida?</td>
+<td>Logiserveris, mis on eraldi rakendusserveritest; vanad logid pakituna varukoopias (moodul <a href="../moodul-09-varundus/">9</a>).</td>
+</tr>
+<tr>
+<td>Kes näeb?</td>
+<td>Ainult administraatorid: logifailid <code>0640 root adm</code>, journal'i lugemiseks grupp <code>adm</code> või <code>systemd-journal</code>.</td>
+</tr>
+<tr>
+<td>Kuidas kaitsta muutmise eest?</td>
+<td>Saada logid kohe teise serverisse; logiserverisse annavad sisselogimisõiguse vähesed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logid-ja-isikuandmed">Logid ja isikuandmed<a class="headerlink" href="#logid-ja-isikuandmed" title="Permanent link">&para;</a></h3>
+<p>Logides on <strong>isikuandmeid</strong>: kasutajanimed, IP-aadressid (Euroopa Liidu kohtu järgi on ka dünaamiline IP-aadress teatud juhtudel isikuandmed), e-posti aadressid, vahel veebiaadressides isegi isikukoodid. Seepärast:</p>
+<ul>
+<li>kogu ainult vajalikku - ära logi paroole, isikukoode ega terviseandmeid;</li>
+<li>määra säilitusaeg ja kustuta vanemad logid automaatselt (<code>MaxRetentionSec</code>, <code>logrotate</code>);</li>
+<li>piira ligipääsu ja jälgi, kes logisid vaatab;</li>
+<li>kirjuta asutuse andmekaitse kirjelduses, milliseid logisid kogutakse ja miks.</li>
+</ul>
+<hr />
+<h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Debian</strong></th>
+<th><strong>Ubuntu</strong></th>
+<th><strong>AlmaLinux</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rsyslog</td>
+<td>ei ole vaikimisi, <code>apt install rsyslog</code></td>
+<td>vaikimisi</td>
+<td>vaikimisi</td>
+</tr>
+<tr>
+<td>Üldine logi</td>
+<td>journal (rsyslogiga <code>/var/log/syslog</code>)</td>
+<td><code>/var/log/syslog</code></td>
+<td><code>/var/log/messages</code></td>
+</tr>
+<tr>
+<td>Autentimislogi</td>
+<td>journal (rsyslogiga <code>/var/log/auth.log</code>)</td>
+<td><code>/var/log/auth.log</code></td>
+<td><code>/var/log/secure</code></td>
+</tr>
+<tr>
+<td>SSH teenuse nimi journal'is</td>
+<td><code>ssh</code></td>
+<td><code>ssh</code></td>
+<td><code>sshd</code></td>
+</tr>
+<tr>
+<td>Püsiv journal</td>
+<td>kontrolli: <code>ls /var/log/journal</code>, <code>journalctl --list-boots</code></td>
+<td>sama</td>
+<td>sama</td>
+</tr>
+<tr>
+<td>Ajasünkroon</td>
+<td>systemd-timesyncd</td>
+<td>systemd-timesyncd</td>
+<td>chrony</td>
+</tr>
+<tr>
+<td>logrotate olek</td>
+<td><code>/var/lib/logrotate/status</code></td>
+<td>sama</td>
+<td><code>/var/lib/logrotate/logrotate.status</code></td>
+</tr>
+<tr>
+<td>rsyslogi töökataloog</td>
+<td><code>/var/spool/rsyslog</code></td>
+<td>sama</td>
+<td><code>/var/lib/rsyslog</code></td>
+</tr>
+<tr>
+<td>SELinux logiserveris</td>
+<td>-</td>
+<td>-</td>
+<td>port 514 lubatud; muu port: <code>semanage port -a -t syslogd_port_t</code></td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
+<p>FreeBSD-l ei ole journald-it. Logimine käib klassikalise <strong>syslogd</strong> kaudu, mille reeglid on failis <code>/etc/syslog.conf</code> - sama <code>rajatis.aste  sihtkoht</code> süntaks nagu punktis <a href="./#144-rsyslog">14.4</a>. Logide rotatsiooni teeb <code>newsyslog</code> (seadistus <code>/etc/newsyslog.conf</code>). Logiserverisse saatmiseks lisa faili <code>/etc/syslog.conf</code> rida <code>*.*  @logiserver.lab.example</code> (<abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr>); TCP ja <abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr>-i jaoks paigaldatakse FreeBSD-s samuti rsyslog või syslog-ng (<code>pkg install rsyslog</code>). OPNsense'i veebiliideses on <em>System → Settings → Logging</em> all vorm kaug-logiserveri lisamiseks.</p>
+</details>
+<hr />
+<h2 id="kokkuvõte">Kokkuvõte<a class="headerlink" href="#kokkuvõte" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Käsk või fail</th>
+<th>Tegevus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/var/log/</code>, <code>last</code>, <code>lastb</code></td>
+<td>Logifailid ja sisselogimised</td>
+</tr>
+<tr>
+<td><code>logger -t silt -p local0.info</code></td>
+<td>Oma teade logisse</td>
+</tr>
+<tr>
+<td><code>journalctl -o verbose</code>, <code>_SYSTEMD_UNIT=</code>, <code>-F</code>, <code>-g</code></td>
+<td>journal'i väljad ja filtrid</td>
+</tr>
+<tr>
+<td><code>journald.conf.d/</code>, <code>--vacuum-size</code>, <code>--list-boots</code></td>
+<td>journal'i püsivus ja maht</td>
+</tr>
+<tr>
+<td><code>/etc/rsyslog.d/*.conf</code>, <code>rsyslogd -N1</code></td>
+<td>rsyslogi reeglid ja kontroll</td>
+</tr>
+<tr>
+<td><code>/etc/logrotate.d/</code>, <code>logrotate -d</code>, <code>postrotate</code></td>
+<td>Logide rotatsioon</td>
+</tr>
+<tr>
+<td><code>imtcp</code>, <code>template</code>, <code>ruleset</code>, <code>dynaFile</code></td>
+<td>Logiserver</td>
+</tr>
+<tr>
+<td><code>action(type="omfwd" ... queue.type=...)</code></td>
+<td>Logide saatmine logiserverisse</td>
+</tr>
+<tr>
+<td><code>grep</code>, <code>awk</code>, <code>sort | uniq -c</code>, <code>lnav</code></td>
+<td>Logide analüüs</td>
+</tr>
+<tr>
+<td><code>timedatectl</code>, <code>chronyc tracking</code></td>
+<td>Ajasünkroon</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Järgmised sammud:</strong> kontrolli oma teadmisi <a href="enesekontroll/">enesekontrolli</a> abil (kiirtest näitab kohe, mida veel korrata) ja tee siis <a href="labor/">laboritöö</a>.</p>
+<h2 id="seosed-teiste-moodulitega">Seosed teiste moodulitega<a class="headerlink" href="#seosed-teiste-moodulitega" title="Permanent link">&para;</a></h2>
+<!-- seosed -->
+<p><strong>Toetub</strong> (vajadusel korda üle):</p>
+<ul>
+<li><a href="../moodul-02-failid-tekst-torud/#25-teksti-töötlemine">2.5 Teksti töötlemine</a> - logide analüüs <code>grep</code>-i, <code>awk</code>-i ja <code>sort | uniq -c</code>-ga</li>
+<li><a href="../moodul-05-protsessid-teenused/#57-logid-journalctl">5.7 Logid: journalctl</a> - <code>journalctl</code> põhikasutus</li>
+<li><a href="../moodul-06-bash/#613-skriptide-ajastamine">6.13 Skriptide ajastamine</a> - ajastatud skriptid, mille teated lähevad logisse</li>
+<li><a href="../moodul-13-turvalisus/#133-fail2ban">13.3 fail2ban</a> - fail2ban loeb samu autentimislogisid</li>
+</ul>
+<p><strong>Kasutatakse edasi:</strong></p>
+<ul>
+<li><a href="../moodul-15-mac-audit/#154-auditeerimine-auditd">15.4 Auditeerimine: auditd</a> - <code>auditd</code> - kerneli tasemel auditilogi</li>
+<li><a href="../moodul-15-mac-audit/#155-turvasündmuste-haldus-wazuh">15.5 Turvasündmuste haldus: Wazuh</a> - Wazuh kogub ja analüüsib logisid kesksel serveril</li>
+<li><a href="../moodul-18-veebiserverid/#182-veebiserver-nginx">18.2 Veebiserver nginx</a> - veebiserveri juurdepääsu- ja vealogid</li>
+<li><a href="../moodul-24-seire/#241-miks-seirata">24.1 Miks seirata?</a> - logid, mõõdikud ja teavitused seires</li>
+<li><a href="../moodul-33-freebsd/#336-teenused-rcd-ja-rcconf">33.6 Teenused: rc.d ja rc.conf</a> (valikmoodul) - FreeBSD syslogd ja newsyslog</li>
+</ul>
+<!-- /seosed -->
+
+<h2 id="lisamaterjal">Lisamaterjal<a class="headerlink" href="#lisamaterjal" title="Permanent link">&para;</a></h2>
+<ul>
+<li>rsyslogi dokumentatsioon (rsyslog.com/doc) - <em>Configuration</em>, <em>Templates</em>, <em>omfwd</em></li>
+<li><code>man journalctl</code>, <code>man journald.conf</code>, <code>man logrotate</code>, <code>man rsyslog.conf</code>, <code>man logger</code></li>
+<li>Red Hati dokumentatsioon - <em>Configuring a remote logging solution</em></li>
+<li>Grafana Loki ja Grafana Alloy dokumentatsioon (grafana.com/docs)</li>
+<li>Andmekaitse Inspektsioon (aki.ee) - isikuandmete töötlemine ja säilitamine</li>
+</ul>
+<div class="lehe-info">
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M14%20Teooria%3A%20Logid%20ja%20tsentraalne%20logimine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-14-logid/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Jalus" >
+        
+          
+          <a href="../moodul-13-turvalisus/labor/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Laboritöö">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Eelmine
+              </span>
+              <div class="md-ellipsis">
+                Laboritöö
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="enesekontroll/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Enesekontroll">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Järgmine
+              </span>
+              <div class="md-ellipsis">
+                Enesekontroll
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/sorditav.js"></script>
+      
+        <script src="../javascripts/vidinad.js"></script>
+      
+        <script src="../javascripts/kopeeri.js"></script>
+      
+        <script src="../javascripts/kiirtest.js"></script>
+      
+        <script src="../javascripts/prindi.js"></script>
+      
+    
+  </body>
+</html>

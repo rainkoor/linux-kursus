@@ -1,0 +1,2501 @@
+
+<!doctype html>
+<html lang="et" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Õpetajad tahavad ühist kausta, kuhu pääseb ligi nii Windowsi, Linuxi kui ka macOS-i arvutist, ning serveritel on vaja jagatud kataloogi. Samba ja NFS on selle jaoks kõige levinumad lahendused.">
+      
+      
+      
+        <link rel="canonical" href="https://rainkoor.github.io/linux-kursus/moodul-22-failiserverid/labor/">
+      
+      
+        <link rel="prev" href="../enesekontroll/">
+      
+      
+        <link rel="next" href="../../moodul-23-pxe-iscsi/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    <title>M22 Labor: Faili- ja prindiserverid - Linuxi ja BSD kursus</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/kursus.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Linuxi ja BSD kursus">
+  <meta property="og:title" content="M22 Labor: Faili- ja prindiserverid">
+  <meta property="og:description" content="Õpetajad tahavad ühist kausta, kuhu pääseb ligi nii Windowsi, Linuxi kui ka macOS-i arvutist, ning serveritel on vaja jagatud kataloogi. Samba ja NFS on selle jaoks kõige levinumad lahendused.">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:url" content="https://rainkoor.github.io/linux-kursus/moodul-22-failiserverid/labor/">
+  <meta property="og:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Linuxi ja BSD kursus">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M22 Labor: Faili- ja prindiserverid">
+  <meta name="twitter:description" content="Õpetajad tahavad ühist kausta, kuhu pääseb ligi nii Windowsi, Linuxi kui ka macOS-i arvutist, ning serveritel on vaja jagatud kataloogi. Samba ja NFS on selle jaoks kõige levinumad lahendused.">
+  <meta name="twitter:image" content="https://rainkoor.github.io/linux-kursus/pildid/og-kaart.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#laboritöö-22-kooli-väikeserver-iv-osa-faili--ja-prindiserver-varundus-ja-dokumentatsioon" class="md-skip">
+          Keri sisuni
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Päis">
+    <a href="../.." title="Linuxi ja BSD kursus" class="md-header__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Linuxi ja BSD kursus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Laboritöö
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Süsteemi järgi (vaheta heledaks)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Süsteemi järgi (vaheta heledaks)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Hele (vaheta tumedaks)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Hele (vaheta tumedaks)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Tume (vaheta süsteemi järgi)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Tume (vaheta süsteemi järgi)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Otsi" placeholder="Otsi" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Otsing">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Jaga" aria-label="Jaga" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Lähtesta" aria-label="Lähtesta" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Otsingu lähtestamine
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Vaheleht" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Avaleht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../kava/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kursuse kava
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../moodul-01-sissejuhatus/" class="md-tabs__link">
+          
+  
+  
+  Põhiosa (1. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../moodul-12-raid-zfs/" class="md-tabs__link">
+          
+  
+  
+  Süvendusosa (2. aasta)
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
+          
+  
+  
+  Valikmoodulid
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../lisad/paigaldus/" class="md-tabs__link">
+          
+  
+  
+  Lisad
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigatsioon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Linuxi ja BSD kursus" class="md-nav__button md-logo" aria-label="Linuxi ja BSD kursus" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Linuxi ja BSD kursus
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rainkoor/linux-kursus" title="Ava repositooriumis" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rainkoor/linux-kursus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Avaleht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kava/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kursuse kava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../moodul-01-sissejuhatus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Põhiosa (1. aasta)
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Süvendusosa (2. aasta)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Süvendusosa (2. aasta)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-12-raid-zfs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 12. Salvestuse süvendus: RAID ja ZFS
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-13-turvalisus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 13. Turvalisus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-14-logid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 14. Logid ja tsentraalne logimine
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-15-mac-audit/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 15. SELinux, AppArmor ja audit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-16-vorgu-suvendus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-17-konteinerid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 17. Konteinerid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-18-veebiserverid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 18. Veebiserverid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-19-andmebaasid/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 19. Andmebaasid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-20-dns/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 20. DNS ja nimelahendus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-21-dhcp/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 21. DHCP
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 22. Faili- ja prindiserverid
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Moodul 22. Faili- ja prindiserverid
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teooria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enesekontroll/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enesekontroll
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboritöö
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-osa-ettevalmistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. osa. Ettevalmistus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-osa-nfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. osa. NFS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osa-autofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. osa. autofs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osa-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. osa. Samba
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-osa-ühiskaust-õpetajatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. osa. Ühiskaust õpetajatele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-osa-prindiserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. osa. Prindiserver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-osa-kogu-serveri-varundus-ja-taastamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. osa. Kogu serveri varundus ja taastamine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-osa-objektisalvestus-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. osa. Objektisalvestus (S3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-osa-dokumentatsioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. osa. Dokumentatsioon
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisaülesanne-valikuline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisaülesanne (valikuline)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aruande-küsimused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aruande küsimused
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-23-pxe-iscsi/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../moodul-24-seire/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moodul 24. Seire ja jõudlus
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proovieksam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proovieksam: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lopuprojekt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lõpuprojekt: süvendusosa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Valikmoodulid
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../lisad/paigaldus/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lisad
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Sisukord">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Sisukord
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0-osa-ettevalmistus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. osa. Ettevalmistus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-osa-nfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. osa. NFS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-osa-autofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. osa. autofs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-osa-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. osa. Samba
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-osa-ühiskaust-õpetajatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. osa. Ühiskaust õpetajatele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-osa-prindiserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. osa. Prindiserver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-osa-kogu-serveri-varundus-ja-taastamine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. osa. Kogu serveri varundus ja taastamine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-osa-objektisalvestus-s3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. osa. Objektisalvestus (S3)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-osa-dokumentatsioon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. osa. Dokumentatsioon
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lisaülesanne-valikuline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lisaülesanne (valikuline)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aruande-küsimused" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aruande küsimused
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigatsioon" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Avaleht
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../moodul-12-raid-zfs/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Süvendusosa (2. aasta)
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Moodul 22. Faili- ja prindiserverid
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+    
+      
+    
+    <a href="https://github.com/rainkoor/linux-kursus/raw/main/docs/moodul-22-failiserverid/labor.md" title="Vaata lehe lähtekoodi" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="laboritöö-22-kooli-väikeserver-iv-osa-faili--ja-prindiserver-varundus-ja-dokumentatsioon">Laboritöö 22. Kooli väikeserver, IV osa: faili- ja prindiserver, varundus ja dokumentatsioon<a class="headerlink" href="#laboritöö-22-kooli-väikeserver-iv-osa-faili--ja-prindiserver-varundus-ja-dokumentatsioon" title="Permanent link">&para;</a></h1>
+<div class="moodulriba">
+<p><a href="../"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Teooria</a> <a href="../enesekontroll/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m23 12-2.4-2.8.3-3.7-3.6-.8-1.9-3.2L12 3 8.6 1.5 6.7 4.7l-3.6.8.3 3.7L1 12l2.4 2.8-.3 3.7 3.6.8 1.9 3.2L12 21l3.4 1.5 1.9-3.2 3.6-.8-.3-3.7zm-4.3 4.9-2.7.6-1.4 2.4-2.6-1.1-2.6 1.1L8 17.5l-2.7-.6.2-2.8L3.7 12l1.8-2.1-.2-2.8L8 6.5l1.4-2.4L12 5.2l2.6-1.1L16 6.5l2.7.6-.2 2.8 1.8 2.1-1.8 2.1zm-2.1-9.3L18 9l-8 8-4-4 1.4-1.4 2.6 2.6z"/></svg></span> Enesekontroll</a> <a class="aktiivne" href="./"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span> Laboritöö</a></p>
+</div>
+<div class="moodulinfo">
+<p><strong>Maht:</strong> 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · <strong>Laboritöö:</strong> Debian, Ubuntu, Windows · <strong>Eeldused:</strong> moodulid <a href="../../moodul-01-sissejuhatus/">1</a>–<a href="../../moodul-20-dns/">20</a> (eriti <a href="../../moodul-03-kasutajad-oigused/">3</a>, <a href="../../moodul-09-varundus/">9</a> ja <a href="../../moodul-12-raid-zfs/">12</a>)</p>
+</div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distro</strong></td>
+<td>Debian (laboritööde <a href="../../moodul-18-veebiserverid/labor/">18</a>-20 server <code>debian1</code>), klient Ubuntu, Windows</td>
+</tr>
+<tr>
+<td><strong>Kestus</strong></td>
+<td>4 × 90 minutit</td>
+</tr>
+<tr>
+<td><strong>Vajalik</strong></td>
+<td>Laboritööde <a href="../../moodul-18-veebiserverid/labor/">18</a>-20 server ja Ubuntu klient, oma arvuti Windowsi failihalduriga, varunduseks teine Debiani masin <code>debian2</code> (lisaülesanne)</td>
+</tr>
+<tr>
+<td><strong>Eesmärk</strong></td>
+<td>Lisada serverile failijagamine Linuxile ja Windowsile, seadistada ühiskaust ja varundus ning dokumenteerida valmis server</td>
+</tr>
+<tr>
+<td><strong>Aruande mall</strong></td>
+<td><a href="../../aruandemallid/labor-22.md" download>Markdown</a> · <a href="../../aruandemallid/labor-22.odt">ODT (LibreOffice, Word)</a> - küsimused on mallis juba sees</td>
+</tr>
+<tr>
+<td><strong>Kui jääd hätta</strong></td>
+<td><a href="../../lisad/torkeotsing/">Tõrkeotsingu töövoog</a> ja <a href="../../lisad/torkeotsing/#levinud-vead-ja-kiirkontroll">levinud vead</a>; sammude juures viidatud teooria punktid</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition kysimus">
+<p class="admonition-title">Aruanne</p>
+<p>Vasta küsimustele <strong>K1–K15</strong> ja esita 7. osas koostatud serveri dokumentatsioon. Kõik küsimused on koos ka lehe lõpus (<a href="#aruande-küsimused">Aruande küsimused</a>).</p>
+</div>
+<p>Tähised on samad mis laboritöös <a href="../../moodul-18-veebiserverid/labor/">18</a> (<code>SERVER_IP</code>, <code>KLIENT_IP</code>, <code>VORK</code>, <code>lab.example</code>).</p>
+<hr />
+<h2 id="0-osa-ettevalmistus">0. osa. Ettevalmistus<a class="headerlink" href="#0-osa-ettevalmistus" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 10 min</em></p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nfs-kernel-server<span class="w"> </span>samba<span class="w"> </span>restic<span class="w"> </span>acl
+</code></pre></div>
+<hr />
+<h2 id="1-osa-nfs">1. osa. <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr><a class="headerlink" href="#1-osa-nfs" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 45 min</em></p>
+<p><a class="samm" href="#s1-1" id="s1-1" title="Link sellele sammule"><strong>1.1</strong></a> Seadista serveris <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-jagamine <code>/srv/nfs/jagatud</code> ainult oma laborivõrgule (lugemis- ja kirjutusõigusega). Pane sinna testfail.</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/nfs/jagatud
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"NFS töötab"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/srv/nfs/jagatud/tere.txt
+sudo<span class="w"> </span>nano<span class="w"> </span>/etc/exports
+sudo<span class="w"> </span>exportfs<span class="w"> </span>-ra
+sudo<span class="w"> </span>exportfs<span class="w"> </span>-v
+</code></pre></div>
+<p><a class="samm" href="#s1-2" id="s1-2" title="Link sellele sammule"><strong>1.2</strong></a> Haagi jagamine Ubuntu kliendis:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nfs-common
+showmount<span class="w"> </span>-e<span class="w"> </span>debian1.lab.example
+sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/nfs
+sudo<span class="w"> </span>mount<span class="w"> </span>-t<span class="w"> </span>nfs<span class="w"> </span>debian1.lab.example:/srv/nfs/jagatud<span class="w"> </span>/mnt/nfs
+cat<span class="w"> </span>/mnt/nfs/tere.txt
+touch<span class="w"> </span>/mnt/nfs/klient.txt
+sudo<span class="w"> </span>touch<span class="w"> </span>/mnt/nfs/root.txt
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K1</p>
+<p>Kas tavakasutaja sai faili luua? Mis juhtus juurkasutajana (<code>sudo touch</code>)? Miks? <span class="vihje" title="Vihje"><code>root_squash</code>.</span></p>
+</div>
+<p><a class="samm" href="#s1-3" id="s1-3" title="Link sellele sammule"><strong>1.3</strong></a> Muuda serveris jagatud kataloogi õigusi nii, et kõik saavad sinna kirjutada (<code>sudo chmod 1777 /srv/nfs/jagatud</code>), ja korda kliendis faili loomist. Vaata serveris failide omanikke (<code>ls -ln /srv/nfs/jagatud</code>).</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K2</p>
+<p>Mis numbriline omanik (<abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr>) on kliendis loodud failidel serveris? Kas see vastab serveris samale kasutajale? Miks võib see olla probleem?</p>
+</div>
+<p><a class="samm" href="#s1-4" id="s1-4" title="Link sellele sammule"><strong>1.4</strong></a> Lisa haakimine kliendi faili <code>/etc/fstab</code> (vt teooria punkt <a href="../#222-nfs-failide-jagamine-linuxile">22.2</a>, „Kliendi ühendamine samm-sammult“) ja kontrolli enne taaskäivitust:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>findmnt<span class="w"> </span>--verify
+sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/nfs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>mount<span class="w"> </span>-a
+findmnt<span class="w"> </span>/mnt/nfs
+nfsstat<span class="w"> </span>-m
+</code></pre></div>
+<p><a class="samm" href="#s1-5" id="s1-5" title="Link sellele sammule"><strong>1.5</strong></a> Taaskäivita klient ja kontrolli, et jagamine haagiti automaatselt (<code>findmnt /mnt/nfs</code>).</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K3</p>
+<p>Milline <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-i versioon ja millised haakimisvalikud (<code>vers</code>, <code>hard</code>/<code>soft</code>, <code>proto</code>) on kasutusel? Mida tähendab <code>hard</code> ja mis juhtub <code>ls /mnt/nfs</code>-iga, kui server on maas? Milleks on fstab-reas <code>_netdev</code> ja <code>nofail</code>?</p>
+</div>
+<hr />
+<h2 id="2-osa-autofs">2. osa. autofs<a class="headerlink" href="#2-osa-autofs" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 20 min</em></p>
+<p><a class="samm" href="#s2-1" id="s2-1" title="Link sellele sammule"><strong>2.1</strong></a> Eemalda Ubuntu kliendis 1. osas lisatud <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-rida failist <code>/etc/fstab</code> (kommenteeri välja) ja haagi jagamine lahti (<code>sudo umount /mnt/nfs</code>).</p>
+<p><a class="samm" href="#s2-2" id="s2-2" title="Link sellele sammule"><strong>2.2</strong></a> Seadista autofs nii, et jagamine haagitakse kataloogi <code>/mnt/kool/jagatud</code> alles siis, kui seda kasutatakse, ja haagitakse lahti 60 sekundi tegevusetuse järel (teooria punkt <a href="../#223-autofs-haakimine-vajadusel">22.3</a>):</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>autofs
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"/mnt/kool  /etc/auto.kool  --timeout=60"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/auto.master.d/kool.autofs
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"jagatud  -rw,sync  debian1.lab.example:/srv/nfs/jagatud"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/auto.kool
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>autofs
+ls<span class="w"> </span>/mnt/kool
+ls<span class="w"> </span>/mnt/kool/jagatud
+findmnt<span class="w"> </span>/mnt/kool/jagatud
+sleep<span class="w"> </span><span class="m">70</span><span class="p">;</span><span class="w"> </span>findmnt<span class="w"> </span>/mnt/kool/jagatud
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K4</p>
+<p>Mida näitas <code>ls /mnt/kool</code> enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?</p>
+</div>
+<hr />
+<h2 id="3-osa-samba">3. osa. Samba<a class="headerlink" href="#3-osa-samba" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 40 min</em></p>
+<p><a class="samm" href="#s3-1" id="s3-1" title="Link sellele sammule"><strong>3.1</strong></a> Loo serveris Samba jagamine <code>jagatud</code> grupile <code>smbkasutajad</code> (vt teooria punkt <a href="../#224-samba-failide-jagamine-windowsile-ja-linuxile">22.4</a>). Lisa oma kasutaja gruppi ja määra Samba parool.</p>
+<div class="language-bash highlight"><pre><span></span><code>testparm<span class="w"> </span>-s<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-10
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>smbd
+</code></pre></div>
+<p><a class="samm" href="#s3-2" id="s3-2" title="Link sellele sammule"><strong>3.2</strong></a> Testi Ubuntu kliendist:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>smbclient
+smbclient<span class="w"> </span>-L<span class="w"> </span>//debian1.lab.example<span class="w"> </span>-U<span class="w"> </span>&lt;kasutaja&gt;
+smbclient<span class="w"> </span>//debian1.lab.example/jagatud<span class="w"> </span>-U<span class="w"> </span>&lt;kasutaja&gt;<span class="w"> </span>-c<span class="w"> </span><span class="s2">"put /etc/hostname klient-hostname.txt; ls"</span>
+</code></pre></div>
+<p><a class="samm" href="#s3-3" id="s3-3" title="Link sellele sammule"><strong>3.3</strong></a> Ühenda jagamine oma <strong>Windowsi arvutist</strong>: Exploreri aadressiribale <code>\\SERVER_IP\jagatud</code>. Loo seal fail ja vaata serveris: <code>ls -l /srv/samba/jagatud</code>.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K5</p>
+<p>Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised <code>smb.conf</code> valikud seda mõjutasid?</p>
+</div>
+<p><a class="samm" href="#s3-4" id="s3-4" title="Link sellele sammule"><strong>3.4</strong></a> Haagi Samba jagamine Ubuntu kliendis püsivalt (teooria punkt <a href="../#224-samba-failide-jagamine-windowsile-ja-linuxile">22.4</a>, „Ühendumine Linuxist“). Asenda <code>&lt;kasutaja&gt;</code> oma kasutajanimega:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cifs-utils
+sudo<span class="w"> </span>install<span class="w"> </span>-m<span class="w"> </span><span class="m">600</span><span class="w"> </span>/dev/null<span class="w"> </span>/etc/samba/&lt;kasutaja&gt;.cred
+sudoedit<span class="w"> </span>/etc/samba/&lt;kasutaja&gt;.cred<span class="w">         </span><span class="c1"># read username=, password=, domain=WORKGROUP</span>
+sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/smb
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"//debian1.lab.example/jagatud  /mnt/smb  cifs  credentials=/etc/samba/&lt;kasutaja&gt;.cred,uid=&lt;kasutaja&gt;,gid=&lt;kasutaja&gt;,_netdev,nofail,x-systemd.automount  0  0"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>-a<span class="w"> </span>/etc/fstab
+sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>mount<span class="w"> </span>-a
+ls<span class="w"> </span>-l<span class="w"> </span>/mnt/smb
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Linuxist SMB kaudu"</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/smb/linux-smb.txt
+</code></pre></div>
+<p>Vaata serveris faili omanikku: <code>ls -l /srv/samba/jagatud/linux-smb.txt</code>.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K6</p>
+<p>Kellele kuulub fail kliendis ja kellele serveris? Miks need võivad erineda (<code>uid=</code> valik, Samba kasutaja)? Miks hoitakse parooli eraldi failis õigustega <code>600</code>, mitte fstab-is? Mis eelis on Linuxi kliendil <abbr title="Server Message Block - Windowsi failijagamise protokoll; Linuxis Samba">SMB</abbr>-l <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-i ees ja mis puudus?</p>
+</div>
+<hr />
+<h2 id="4-osa-ühiskaust-õpetajatele">4. osa. Ühiskaust õpetajatele<a class="headerlink" href="#4-osa-ühiskaust-õpetajatele" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 15 min</em></p>
+<p><a class="samm" href="#s4-1" id="s4-1" title="Link sellele sammule"><strong>4.1</strong></a> Loo serveris grupid <code>opetajad</code> ja <code>juhtkond</code> ning kaks testkasutajat (nt <code>ain</code> ja <code>kati</code>) gruppi <code>opetajad</code>. Loo kataloog <code>/srv/jagatud/opetajad</code>, mille õigused on seadistatud teooria punkti <a href="../#225-ühiskausta-õigused-sgid-ja-acl">22.5</a> järgi: <abbr title="set group ID - Kataloogil: uued failid saavad kataloogi grupi">SGID</abbr>, grupil <code>opetajad</code> täisõigused (ka vaikimisi <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>-iga), grupil <code>juhtkond</code> ainult lugemisõigus.</p>
+<p><a class="samm" href="#s4-2" id="s4-2" title="Link sellele sammule"><strong>4.2</strong></a> Jaga kataloog Sambaga nimega <code>opetajad</code> (<code>valid users = @opetajad @juhtkond</code>, <code>inherit acls = yes</code>, prügikast <code>vfs objects = recycle</code>). Määra testkasutajatele Samba paroolid.</p>
+<p><a class="samm" href="#s4-3" id="s4-3" title="Link sellele sammule"><strong>4.3</strong></a> Testi: Ain loob faili (nt <code>smbclient //debian1.lab.example/opetajad -U ain -c "put /etc/hostname ain.txt"</code>), Kati muudab sama faili (laadi see alla, muuda ja laadi üles) ning kustutab selle. Vaata serveris:</p>
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/srv/jagatud/opetajad
+getfacl<span class="w"> </span>/srv/jagatud/opetajad/ain.txt
+ls<span class="w"> </span>-la<span class="w"> </span>/srv/jagatud/opetajad/.prugikast/
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K7</p>
+<p>Millised olid Aini loodud faili grupp ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>-ita, kui Aini <code>umask</code> on <code>022</code>?</p>
+</div>
+<hr />
+<h2 id="5-osa-prindiserver">5. osa. Prindiserver<a class="headerlink" href="#5-osa-prindiserver" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 50 min</em></p>
+<p>Päris printerit laboris ei ole, seepärast kasutame virtuaalset PDF-printerit. Kõik muu (jagamine, kliendid, järjekord) on sama mis päris printeriga (teooria punkt <a href="../#229-prindiserver-cups">22.9</a>).</p>
+<p><a class="samm" href="#s5-1" id="s5-1" title="Link sellele sammule"><strong>5.1</strong></a> Paigalda serverisse <abbr title="Common UNIX Printing System - Linuxi ja Unixi printimissüsteem">CUPS</abbr> ja PDF-printer, lisa oma kasutaja haldurite gruppi ning luba jagamine:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>cups<span class="w"> </span>printer-driver-cups-pdf
+sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>lpadmin<span class="w"> </span><span class="nv">$USER</span>
+sudo<span class="w"> </span>cupsctl<span class="w"> </span>--share-printers<span class="w"> </span>--remote-admin
+sudo<span class="w"> </span>lpadmin<span class="w"> </span>-p<span class="w"> </span>PDF<span class="w"> </span>-o<span class="w"> </span>printer-is-shared<span class="o">=</span><span class="nb">true</span>
+lpstat<span class="w"> </span>-p<span class="w"> </span>-d
+sudo<span class="w"> </span>ss<span class="w"> </span>-tlpn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">631</span>
+</code></pre></div>
+<p>Kui tulemüür on sees, luba port 631/tcp oma laborivõrgust.</p>
+<p><a class="samm" href="#s5-2" id="s5-2" title="Link sellele sammule"><strong>5.2</strong></a> Prindi serveris proovileht ja leia tulemus:</p>
+<div class="language-bash highlight"><pre><span></span><code>lp<span class="w"> </span>-d<span class="w"> </span>PDF<span class="w"> </span>/etc/hostname
+lpstat<span class="w"> </span>-o
+ls<span class="w"> </span>-l<span class="w"> </span>~/PDF/
+</code></pre></div>
+<p><a class="samm" href="#s5-3" id="s5-3" title="Link sellele sammule"><strong>5.3</strong></a> Lisa printer Ubuntu kliendis (<code>sudo apt install cups-client</code>, kui käske ei ole) ja prindi sealt:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>lpadmin<span class="w"> </span>-p<span class="w"> </span>kool-pdf<span class="w"> </span>-E<span class="w"> </span>-v<span class="w"> </span>ipp://debian1.lab.example:631/printers/PDF<span class="w"> </span>-m<span class="w"> </span>everywhere
+lpstat<span class="w"> </span>-p
+lp<span class="w"> </span>-d<span class="w"> </span>kool-pdf<span class="w"> </span>/etc/os-release
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K8</p>
+<p>Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail <code>/var/log/cups/page_log</code> (või <code>access_log</code>)? Miks on see haldurile kasulik?</p>
+</div>
+<p><a class="samm" href="#s5-4" id="s5-4" title="Link sellele sammule"><strong>5.4</strong></a> Peata serveris järjekord, prindi kliendist kaks faili, vaata järjekorda, tühista üks töö ja käivita järjekord uuesti:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>cupsdisable<span class="w"> </span>PDF
+lpstat<span class="w"> </span>-o<span class="w">                      </span><span class="c1"># pärast kliendist printimist</span>
+cancel<span class="w"> </span>&lt;töö-ID&gt;
+sudo<span class="w"> </span>cupsenable<span class="w"> </span>PDF
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K9</p>
+<p>Mida näitas <code>lpstat -o</code> peatatud järjekorra ajal? Mis sai tühistamata tööst pärast <code>cupsenable</code>-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.</p>
+</div>
+<p><a class="samm" href="#s5-5" id="s5-5" title="Link sellele sammule"><strong>5.5</strong></a> (Kui sul on Windowsi klient) lisa printer Windowsis aadressiga <code>http://debian1.lab.example:631/printers/PDF</code> ja prindi proovileht.</p>
+<hr />
+<h2 id="6-osa-kogu-serveri-varundus-ja-taastamine">6. osa. Kogu serveri varundus ja taastamine<a class="headerlink" href="#6-osa-kogu-serveri-varundus-ja-taastamine" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 70 min</em></p>
+<p>Kooli väikeserver on nüüd valmis: veebisait (laboritöö <a href="../../moodul-18-veebiserverid/labor/">18</a>), andmebaas (19), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (20) ja failijagamised. Varunda kõik moodulis <a href="../../moodul-09-varundus/">9</a> õpitud viisil.</p>
+<p><a class="samm" href="#s6-1" id="s6-1" title="Link sellele sammule"><strong>6.1</strong></a> Loo varundusskript <code>/usr/local/sbin/varunda-debian1</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># debian1 igaöine varundus: andmebaas + seadistus + andmed → restic</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">RESTIC_REPOSITORY</span><span class="o">=</span>/srv/varundus/restic
+<span class="nb">export</span><span class="w"> </span><span class="nv">RESTIC_PASSWORD_FILE</span><span class="o">=</span>/root/.restic-parool
+<span class="nv">DUMPID</span><span class="o">=</span>/var/backups/mariadb
+
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DUMPID</span><span class="s2">"</span>
+mariadb-dump<span class="w"> </span>--all-databases<span class="w"> </span>--single-transaction<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$DUMPID</span><span class="s2">/koik.sql"</span>
+
+restic<span class="w"> </span>backup<span class="w"> </span>--tag<span class="w"> </span>igaoine<span class="w"> </span>/etc<span class="w"> </span>/var/www<span class="w"> </span>/srv/nfs<span class="w"> </span>/srv/samba<span class="w"> </span>/srv/jagatud<span class="w"> </span>/var/lib/samba/private<span class="w"> </span><span class="s2">"</span><span class="nv">$DUMPID</span><span class="s2">"</span><span class="w"> </span>/root/ca
+restic<span class="w"> </span>forget<span class="w"> </span>--tag<span class="w"> </span>igaoine<span class="w"> </span>--keep-daily<span class="w"> </span><span class="m">7</span><span class="w"> </span>--keep-weekly<span class="w"> </span><span class="m">4</span><span class="w"> </span>--prune
+restic<span class="w"> </span>check
+</code></pre></div>
+<p><a class="samm" href="#s6-2" id="s6-2" title="Link sellele sammule"><strong>6.2</strong></a> Loo parool, hoidla ja tee esimene varundus:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">700</span><span class="w"> </span>/usr/local/sbin/varunda-debian1
+openssl<span class="w"> </span>rand<span class="w"> </span>-base64<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/root/.restic-parool<span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/root/.restic-parool
+sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/varundus
+sudo<span class="w"> </span>env<span class="w"> </span><span class="nv">RESTIC_REPOSITORY</span><span class="o">=</span>/srv/varundus/restic<span class="w"> </span><span class="nv">RESTIC_PASSWORD_FILE</span><span class="o">=</span>/root/.restic-parool<span class="w"> </span>restic<span class="w"> </span>init
+sudo<span class="w"> </span>/usr/local/sbin/varunda-debian1
+</code></pre></div>
+<p><a class="samm" href="#s6-3" id="s6-3" title="Link sellele sammule"><strong>6.3</strong></a> Ajasta varundus systemd taimeriga iga päev kell 02:00 (moodul <a href="../../moodul-09-varundus/">9</a>). Kontrolli <code>systemctl list-timers</code>.</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K10</p>
+<p>Miks varundatakse andmebaas <code>mariadb-dump</code>-iga, mitte kataloogi <code>/var/lib/mysql</code> kopeerides? Miks varundatakse ka <code>/root/ca</code>?</p>
+</div>
+<p><a class="samm" href="#s6-4" id="s6-4" title="Link sellele sammule"><strong>6.4</strong></a> <strong>Katastroof!</strong> Simuleeri õnnetust:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>mariadb<span class="w"> </span>-e<span class="w"> </span><span class="s2">"DROP TABLE kool.opilased;"</span>
+sudo<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/www/kool
+curl<span class="w"> </span>-k<span class="w"> </span>https://kool.lab.example/opilased.php
+</code></pre></div>
+<p><a class="samm" href="#s6-5" id="s6-5" title="Link sellele sammule"><strong>6.5</strong></a> Taasta:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">RESTIC_REPOSITORY</span><span class="o">=</span>/srv/varundus/restic<span class="w"> </span><span class="nv">RESTIC_PASSWORD_FILE</span><span class="o">=</span>/root/.restic-parool
+sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>snapshots
+sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>ls<span class="w"> </span>latest<span class="w"> </span>/var/www/kool
+sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>restore<span class="w"> </span>latest<span class="w"> </span>--target<span class="w"> </span>/tmp/taaste<span class="w"> </span>--include<span class="w"> </span>/var/www/kool<span class="w"> </span>--include<span class="w"> </span>/var/backups/mariadb
+ls<span class="w"> </span>-R<span class="w"> </span>/tmp/taaste<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
+sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/tmp/taaste/var/www/kool<span class="w"> </span>/var/www/
+sudo<span class="w"> </span>mariadb<span class="w"> </span>&lt;<span class="w"> </span>/tmp/taaste/var/backups/mariadb/koik.sql
+curl<span class="w"> </span>https://kool.lab.example/opilased.php
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K11</p>
+<p>Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K12</p>
+<p>Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? <span class="vihje" title="Vihje">restic toetab <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>-hoidlat - Ubuntu masin võiks olla varuserver.</span></p>
+</div>
+<hr />
+<h2 id="7-osa-objektisalvestus-s3">7. osa. Objektisalvestus (<abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>)<a class="headerlink" href="#7-osa-objektisalvestus-s3" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 75 min</em></p>
+<p>Teeme <code>debian1</code>-le oma <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-serveri (Garage konteineris, teooria punkt <a href="../#228-objektisalvestus-s3">22.8</a>), kasutame seda Ubuntust <code>rclone</code>-iga ja saadame 6. osa varunduse teise koopiana <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-sse.</p>
+<p><a class="samm" href="#s7-1" id="s7-1" title="Link sellele sammule"><strong>7.1</strong></a> Paigalda Podman (moodul <a href="../../moodul-17-konteinerid/">17</a>), loo Garage'i seadistus ja käivita konteiner. Seadistusfaili sisu ja käsud on teooria punktis <a href="../#228-objektisalvestus-s3">22.8</a> („Garage konteineris“).</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>podman
+<span class="c1"># loo /etc/garage/garage.toml teooria näite järgi, seejärel:</span>
+sudo<span class="w"> </span>podman<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>garage<span class="w"> </span>--restart<span class="o">=</span>always<span class="w"> </span>-p<span class="w"> </span><span class="m">3900</span>:3900<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/etc/garage/garage.toml:/etc/garage.toml:ro<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>garage-meta:/var/lib/garage/meta<span class="w"> </span>-v<span class="w"> </span>garage-data:/var/lib/garage/data<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>docker.io/dxflrs/garage:v2.6.0
+<span class="nb">alias</span><span class="w"> </span><span class="nv">garage</span><span class="o">=</span><span class="s1">'sudo podman exec garage /garage'</span>
+garage<span class="w"> </span>status
+</code></pre></div>
+<p><a class="samm" href="#s7-2" id="s7-2" title="Link sellele sammule"><strong>7.2</strong></a> Määra sõlmele 10 GiB mahtu, loo ämber <code>varud</code> ja kaks võtit: <code>debian1-varundus</code> (lugemine ja kirjutamine) ning <code>ubuntu-lugeja</code> (ainult lugemine). Salvesta võtmete ID-d ja saladused.</p>
+<div class="language-bash highlight"><pre><span></span><code>garage<span class="w"> </span>layout<span class="w"> </span>assign<span class="w"> </span>-z<span class="w"> </span>kool<span class="w"> </span>-c<span class="w"> </span>10G<span class="w"> </span>&lt;sõlme-ID&gt;
+garage<span class="w"> </span>layout<span class="w"> </span>apply<span class="w"> </span>--version<span class="w"> </span><span class="m">1</span>
+garage<span class="w"> </span>bucket<span class="w"> </span>create<span class="w"> </span>varud
+garage<span class="w"> </span>key<span class="w"> </span>create<span class="w"> </span>debian1-varundus
+garage<span class="w"> </span>key<span class="w"> </span>create<span class="w"> </span>ubuntu-lugeja
+garage<span class="w"> </span>bucket<span class="w"> </span>allow<span class="w"> </span>--read<span class="w"> </span>--write<span class="w"> </span>varud<span class="w"> </span>--key<span class="w"> </span>debian1-varundus
+garage<span class="w"> </span>bucket<span class="w"> </span>allow<span class="w"> </span>--read<span class="w"> </span>varud<span class="w"> </span>--key<span class="w"> </span>ubuntu-lugeja
+garage<span class="w"> </span>bucket<span class="w"> </span>info<span class="w"> </span>varud
+</code></pre></div>
+<p><a class="samm" href="#s7-3" id="s7-3" title="Link sellele sammule"><strong>7.3</strong></a> Ubuntus: paigalda <code>rclone</code>, seadista <code>kool-s3</code> võtmega <code>debian1-varundus</code> (<code>~/.config/rclone/rclone.conf</code>, teooria punkt <a href="../#228-objektisalvestus-s3">22.8</a>) ja proovi:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>rclone
+rclone<span class="w"> </span>lsd<span class="w"> </span>kool-s3:
+rclone<span class="w"> </span>copy<span class="w"> </span>/etc/os-release<span class="w"> </span>kool-s3:varud/proov/
+rclone<span class="w"> </span>ls<span class="w"> </span>kool-s3:varud
+</code></pre></div>
+<p>Seejärel lisa teine kirje <code>kool-s3-loe</code> võtmega <code>ubuntu-lugeja</code> ja proovi sellega nii lugeda (<code>rclone cat</code>) kui ka kustutada (<code>rclone delete kool-s3-loe:varud/proov</code>).</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K13</p>
+<p>Mis juhtus kustutamisel lugemisõigusega võtmega? Kuidas näitab Garage, millistel võtmetel on ämbrile millised õigused? Miks antakse igale masinale ja rakendusele oma võti?</p>
+</div>
+<p><a class="samm" href="#s7-4" id="s7-4" title="Link sellele sammule"><strong>7.4</strong></a> <code>debian1</code>-s: saada 6. osa varundus teise koopiana <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-sse. Võtmed pane faili, mitte skripti:</p>
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>tee<span class="w"> </span>/root/.s3-varundus<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">export AWS_ACCESS_KEY_ID=GK...</span>
+<span class="s">export AWS_SECRET_ACCESS_KEY=...</span>
+<span class="s">export AWS_DEFAULT_REGION=garage</span>
+<span class="s">EOF</span>
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/root/.s3-varundus
+sudo<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'. /root/.s3-varundus</span>
+<span class="s1">  export RESTIC_REPOSITORY=s3:http://debian1.lab.example:3900/varud/restic-debian1</span>
+<span class="s1">  export RESTIC_PASSWORD_FILE=/root/.restic-parool</span>
+<span class="s1">  restic init &amp;&amp; restic backup /etc /srv/jagatud &amp;&amp; restic snapshots'</span>
+</code></pre></div>
+<p>Vaata Ubuntust <code>rclone ls kool-s3:varud/restic-debian1 | head</code> - mida ämbris näed? Kas failide sisu on loetav?</p>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K14</p>
+<p>Kas see <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-koopia parandab sinu varunduse 3-2-1 reegli järgi (vrd K12)? Mis on veel puudu, kui Garage töötab samas masinas? Kas ründaja, kes saab <code>debian1</code> üle kontrolli, saab <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-s olevad varukoopiad kustutada? Mis aitaks?</p>
+</div>
+<hr />
+<h2 id="8-osa-dokumentatsioon">8. osa. Dokumentatsioon<a class="headerlink" href="#8-osa-dokumentatsioon" title="Permanent link">&para;</a></h2>
+<p><em>Ajakulu: umbes 10 min</em></p>
+<p><a class="samm" href="#s8-1" id="s8-1" title="Link sellele sammule"><strong>8.1</strong></a> Kirjuta serveri dokumentatsioon faili <code>/root/SERVER.md</code> Markdownis. Kasuta allolevat malli ja täida kõik osad.</p>
+<div class="language-markdown highlight"><pre><span></span><code><span class="gh"># debian1 - kooli väikeserver</span>
+
+<span class="gu">## Üldinfo</span>
+<span class="k">-</span><span class="w"> </span>Eesmärk:
+<span class="k">-</span><span class="w"> </span>Asukoht (Proxmoxi sõlm / VM ID):
+<span class="k">-</span><span class="w"> </span>IP-aadress, DNS-nimed:
+<span class="k">-</span><span class="w"> </span>OS ja versioon:
+<span class="k">-</span><span class="w"> </span>Vastutaja:
+
+<span class="gu">## Teenused</span>
+| Teenus | Pakett | Port | Seadistus | Märkused |
+|---|---|---|---|---|
+
+<span class="gu">## Veebisaidid</span>
+<span class="gu">## DNS-tsoon</span>
+<span class="gu">## Failijagamised (NFS, Samba, S3)</span>
+<span class="gu">## Printerid</span>
+<span class="gu">## Andmebaasid ja kasutajad</span>
+<span class="gu">## Sertifikaadid (kehtivus!)</span>
+<span class="gu">## Tulemüür</span>
+<span class="gu">## Varundus</span>
+<span class="k">-</span><span class="w"> </span>Mida, kuhu, millal:
+<span class="k">-</span><span class="w"> </span>Kuidas taastada (sammud):
+<span class="k">-</span><span class="w"> </span>Viimane taastamistest:
+
+<span class="gu">## Muudatuste logi</span>
+| Kuupäev | Muudatus | Tegija |
+|---|---|---|
+</code></pre></div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K15</p>
+<p>Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K16</p>
+<p>Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?</p>
+</div>
+<div class="admonition kysimus">
+<p class="admonition-title">Küsimus K17</p>
+<p>Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus valikmoodulisse <a href="../../moodul-26-automatiseerimine/">26</a>.)</p>
+</div>
+<hr />
+<h2 id="lisaülesanne-valikuline">Lisaülesanne (valikuline)<a class="headerlink" href="#lisaülesanne-valikuline" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Tulemüür:</strong> seadista serverisse <code>nftables</code> nii, et avatud on ainult SSH, HTTP/HTTPS, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>, <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> ja Samba ning <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> ja Samba ainult laborivõrgule.</li>
+<li><strong>Kaugvarundus:</strong> seadista restic varundama <code>debian2</code> masinasse <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr> kaudu (<code>sftp:varu@debian2:/srv/restic</code>) eraldi kasutajaga, kellel on ainult SSH-võtmega ligipääs (moodul <a href="../../moodul-09-varundus/">9</a>).</li>
+<li>
+<p><strong>TrueNAS:</strong> loo Proxmoxis VM (2 vCPU, 8 GiB RAM, süsteemiketas 16 GiB ja kolm 10 GiB andmeketast), paigalda TrueNAS Community Edition ja:</p>
+<ul>
+<li>loo andmeketastest RAIDZ1 pool ja selles dataset'id <code>kool</code> (<abbr title="Server Message Block - Windowsi failijagamise protokoll; Linuxis Samba">SMB</abbr>) ja <code>linux</code> (<abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>);</li>
+<li>loo kasutaja <code>mari</code>, jaga <code>kool</code> <abbr title="Server Message Block - Windowsi failijagamise protokoll; Linuxis Samba">SMB</abbr>-ga (luba hetktõmmiste näitamine) ja <code>linux</code> <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-iga ainult laborivõrgule;</li>
+<li>haagi jagamised Windowsis ja Ubuntus nagu 2. ja 3. osas;</li>
+<li>seadista igatunnine hetktõmmis, kustuta Windowsis fail ja taasta see <em>Previous Versions</em> kaudu;</li>
+<li>eemalda VM-ilt üks andmeketas, vaata pooli olekut (<em>Degraded</em>) ja lisa uus ketas asemele.</li>
+</ul>
+<p>Võrdle: mis oli TrueNASis lihtsam ja mis keerulisem kui käsitsi seadistatud Debianis? Mida näitab TrueNASi shellis <code>zpool status</code> ja <code>zfs list -t snapshot</code>?</p>
+</li>
+<li>
+<p><strong>Kodukataloogid autofs-iga:</strong> jaga serverist <code>/srv/kodu</code> ja seadista kliendis autofs metamärgiga (<code>* -rw,sync debian1:/srv/kodu/&amp;</code>), nii et iga kasutaja kodukataloog haagitakse failiserverist.</p>
+</li>
+<li><strong><abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> Windowsis:</strong> kui sinu Windows on Pro või Enterprise, lülita sisse <em>Client for <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr></em> ja haagi serveri eraldi eksport <code>all_squash</code>-iga (teooria punkt <a href="../#224-samba-failide-jagamine-windowsile-ja-linuxile">22.4</a>, „<abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr> Windowsi kliendis“). Millise omanikuga failid serveris tekkisid? Mida pidid tulemüüris lisaks lubama?</li>
+<li><strong>AlmaLinux ja SELinux:</strong> korda 3. osa Samba jagamine AlmaLinuxis. Mis veateate saad enne <code>samba_share_t</code> konteksti lisamist ja kust selle põhjuse leiad (<code>ausearch -m AVC -ts recent</code>)?</li>
+</ol>
+<hr />
+<!-- kysimused -->
+<h2 id="aruande-küsimused">Aruande küsimused<a class="headerlink" href="#aruande-küsimused" title="Permanent link">&para;</a></h2>
+<p>Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures küsimust küsitakse. Kopeeri loend oma aruande alguseks ja kirjuta vastus iga küsimuse alla. Kus küsitakse käsku, kirjuta üles kogu käsk.</p>
+<ul>
+<li><strong>K1.</strong> <em>(punkt <a href="./#s1-2">1.2</a>)</em> Kas tavakasutaja sai faili luua? Mis juhtus juurkasutajana (<code>sudo touch</code>)? Miks? <span class="vihje" title="Vihje"><code>root_squash</code>.</span></li>
+<li><strong>K2.</strong> <em>(punkt <a href="./#s1-3">1.3</a>)</em> Mis numbriline omanik (<abbr title="user ID - Kasutaja numbriline tunnus">UID</abbr>) on kliendis loodud failidel serveris? Kas see vastab serveris samale kasutajale? Miks võib see olla probleem?</li>
+<li><strong>K3.</strong> <em>(punkt <a href="./#s1-5">1.5</a>)</em> Milline <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-i versioon ja millised haakimisvalikud (<code>vers</code>, <code>hard</code>/<code>soft</code>, <code>proto</code>) on kasutusel? Mida tähendab <code>hard</code> ja mis juhtub <code>ls /mnt/nfs</code>-iga, kui server on maas? Milleks on fstab-reas <code>_netdev</code> ja <code>nofail</code>?</li>
+<li><strong>K4.</strong> <em>(punkt <a href="./#s2-2">2.2</a>)</em> Mida näitas <code>ls /mnt/kool</code> enne jagatud kataloogi avamist? Kas jagamine oli pärast 70 sekundit veel haagitud? Miks on autofs parem kui fstab-rida, kui failiserver võib alglaadimise ajal maas olla?</li>
+<li><strong>K5.</strong> <em>(punkt <a href="./#s3-3">3.3</a>)</em> Millised olid Windowsist loodud faili õigused ja grupp serveris? Millised <code>smb.conf</code> valikud seda mõjutasid?</li>
+<li><strong>K6.</strong> <em>(punkt <a href="./#s3-4">3.4</a>)</em> Kellele kuulub fail kliendis ja kellele serveris? Miks need võivad erineda (<code>uid=</code> valik, Samba kasutaja)? Miks hoitakse parooli eraldi failis õigustega <code>600</code>, mitte fstab-is? Mis eelis on Linuxi kliendil <abbr title="Server Message Block - Windowsi failijagamise protokoll; Linuxis Samba">SMB</abbr>-l <abbr title="Network File System - Linuxi/UNIX-i võrgufailisüsteem kataloogide jagamiseks">NFS</abbr>-i ees ja mis puudus?</li>
+<li><strong>K7.</strong> <em>(punkt <a href="./#s4-3">4.3</a>)</em> Millised olid Aini loodud faili grupp ja <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>? Kas Kati sai faili muuta? Kuhu sattus kustutatud fail? Mis juhtuks ilma vaikimisi <abbr title="Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile">ACL</abbr>-ita, kui Aini <code>umask</code> on <code>022</code>?</li>
+<li><strong>K8.</strong> <em>(punkt <a href="./#s5-3">5.3</a>)</em> Kuhu tekkis kliendist prinditud PDF-fail ja kelle nimel? Mida näitab serveris fail <code>/var/log/cups/page_log</code> (või <code>access_log</code>)? Miks on see haldurile kasulik?</li>
+<li><strong>K9.</strong> <em>(punkt <a href="./#s5-4">5.4</a>)</em> Mida näitas <code>lpstat -o</code> peatatud järjekorra ajal? Mis sai tühistamata tööst pärast <code>cupsenable</code>-t? Too kolm põhjust, miks kasutada prindiserverit, selle asemel et iga arvuti prindiks otse printerisse.</li>
+<li><strong>K10.</strong> <em>(punkt <a href="./#s6-3">6.3</a>)</em> Miks varundatakse andmebaas <code>mariadb-dump</code>-iga, mitte kataloogi <code>/var/lib/mysql</code> kopeerides? Miks varundatakse ka <code>/root/ca</code>?</li>
+<li><strong>K11.</strong> <em>(punkt <a href="./#s6-5">6.5</a>)</em> Kas kõik taastus? Kui kaua taastamine aega võttis? Mis oleks juhtunud, kui varundus oleks tehtud samale kettale ja ketas oleks riknenud?</li>
+<li><strong>K12.</strong> <em>(punkt <a href="./#s6-5">6.5</a>)</em> Kuidas vastab sinu varundus 3-2-1 reeglile? Mis on puudu ja kuidas seda parandada? <span class="vihje" title="Vihje">restic toetab <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>-hoidlat - Ubuntu masin võiks olla varuserver.</span></li>
+<li><strong>K13.</strong> <em>(punkt <a href="./#s7-3">7.3</a>)</em> Mis juhtus kustutamisel lugemisõigusega võtmega? Kuidas näitab Garage, millistel võtmetel on ämbrile millised õigused? Miks antakse igale masinale ja rakendusele oma võti?</li>
+<li><strong>K14.</strong> <em>(punkt <a href="./#s7-4">7.4</a>)</em> Kas see <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-koopia parandab sinu varunduse 3-2-1 reegli järgi (vrd K12)? Mis on veel puudu, kui Garage töötab samas masinas? Kas ründaja, kes saab <code>debian1</code> üle kontrolli, saab <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-s olevad varukoopiad kustutada? Mis aitaks?</li>
+<li><strong>K15.</strong> <em>(punkt <a href="./#s8-1">8.1</a>)</em> Millal aeguvad sinu serveri ja CA sertifikaadid? Kuidas tagaksid, et keegi märkab enne aegumist?</li>
+<li><strong>K16.</strong> <em>(punkt <a href="./#s8-1">8.1</a>)</em> Kirjuta loetelu kõigist portidest, mis sinu serveris on avatud, ja millise teenuse jaoks. Millised neist peaksid olema kättesaadavad kogu sisevõrgule ja millised ainult kindlatele masinatele?</li>
+<li><strong>K17.</strong> <em>(punkt <a href="./#s8-1">8.1</a>)</em> Kui server tuleks homme nullist uuesti üles ehitada, millised sammud oleksid kõige aeganõudvamad? Kuidas saaks seda kiirendada? (See on hea sissejuhatus valikmoodulisse <a href="../../moodul-26-automatiseerimine/">26</a>.)</li>
+</ul>
+<!-- /kysimused -->
+
+<hr />
+<div class="admonition note">
+<p class="admonition-title">Õpetajale</p>
+<p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
+</div>
+<div class="lehe-info">
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M22%20Labor%3A%20Faili-%20ja%20prindiserverid&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-22-failiserverid/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+</div>
+<!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Üles
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Jalus" >
+        
+          
+          <a href="../enesekontroll/" class="md-footer__link md-footer__link--prev" aria-label="Eelmine: Enesekontroll">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Eelmine
+              </span>
+              <div class="md-ellipsis">
+                Enesekontroll
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../moodul-23-pxe-iscsi/" class="md-footer__link md-footer__link--next" aria-label="Järgmine: Teooria">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Järgmine
+              </span>
+              <div class="md-ellipsis">
+                Teooria
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Rain Koor, Haapsalu Kutsehariduskeskus · CC BY-SA 4.0
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "content.action.view", "content.tooltips", "search.highlight", "search.suggest", "search.share"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopeeritud", "clipboard.copy": "Kopeeri l\u00f5ikelauale", "search.result.more.one": "1 veel sellel lehel", "search.result.more.other": "# veel sellel lehel", "search.result.none": "Otsingule ei leitud \u00fchtegi vastet", "search.result.one": "Leiti \u00fcks tulemus", "search.result.other": "Leiti # tulemust", "search.result.placeholder": "Otsimiseks kirjuta siia", "search.result.term.missing": "Puudub", "select.version": "Vali versioon"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/sorditav.js"></script>
+      
+        <script src="../../javascripts/vidinad.js"></script>
+      
+        <script src="../../javascripts/kopeeri.js"></script>
+      
+        <script src="../../javascripts/kiirtest.js"></script>
+      
+        <script src="../../javascripts/prindi.js"></script>
+      
+    
+  </body>
+</html>

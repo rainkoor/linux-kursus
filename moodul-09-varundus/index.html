@@ -370,7 +370,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -1599,7 +1599,7 @@
   
   
   
-    <a href="../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1992,7 +1992,7 @@
 <p><strong>Varukoopia, mida ei ole proovitud taastada, ei ole varukoopia.</strong></p>
 </div>
 <p>Iga süsteemihaldur kaotab kunagi andmeid: ketas rikneb, keegi kustutab vale kataloogi, uuendus rikub seadistuse või lunavara krüpteerib serveri. Vahe on selles, kas see on ebameeldiv pärastlõuna või asutuse katastroof. Selles moodulis paneme kokku varem õpitu - <code>tar</code> (moodul <a href="../moodul-02-failid-tekst-torud/">2</a>), <code>rsync</code> ja SSH (moodul <a href="../moodul-07-vork-ssh/">7</a>), skriptid (moodul <a href="../moodul-06-bash/">6</a>), taimerid (moodul <a href="../moodul-05-protsessid-teenused/">5</a>) ja kettad (moodul <a href="../moodul-08-kettad-lvm/">8</a>) - ning ehitame töökindla varunduse, mida oskame ka <strong>taastada</strong>.</p>
-<p>Teenuste (veebisait, andmebaas, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>, failiserver) eripärad on süvendusosa moodulites 17-21 - igaühes on oma alalõik varunduse kohta.</p>
+<p>Teenuste (veebisait, andmebaas, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>, failiserver) eripärad on süvendusosa moodulites 18-22 - igaühes on oma alalõik varunduse kohta.</p>
 <div class="admonition quote">
 <p class="admonition-title">Päriselust</p>
 <p>Õpetaja kustutas kogemata terve kursuse hindamistabeli kausta või lunavara krüpteeris failiserveri. Küsimus pole „kas“, vaid „millal“ - ja siis loeb ainult see, kas varukoopia on olemas ja kas taastamist on kunagi proovitud.</p>
@@ -2146,7 +2146,7 @@
 <tr>
 <td>Andmebaasid</td>
 <td><code>mariadb-dump</code>, <code>pg_dump</code></td>
-<td><strong>Mitte</strong> andmefailid otse töötava serveri alt (moodul <a href="../moodul-18-andmebaasid/">18</a>)</td>
+<td><strong>Mitte</strong> andmefailid otse töötava serveri alt (moodul <a href="../moodul-19-andmebaasid/">19</a>)</td>
 </tr>
 <tr>
 <td>Ajastatud tööd</td>
@@ -2165,7 +2165,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Mida mitte varundada:</strong> <code>/proc</code>, <code>/sys</code>, <code>/dev</code>, <code>/run</code>, <code>/tmp</code>, vahemälud (<code>/var/cache</code>), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas <strong>virtuaalmasinana tervikuna</strong> (Proxmox Backup Server, moodul <a href="../moodul-30-virtualiseerimine/">30</a>) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul <a href="../moodul-25-automatiseerimine/">25</a>).</p>
+<p><strong>Mida mitte varundada:</strong> <code>/proc</code>, <code>/sys</code>, <code>/dev</code>, <code>/run</code>, <code>/tmp</code>, vahemälud (<code>/var/cache</code>), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas <strong>virtuaalmasinana tervikuna</strong> (Proxmox Backup Server, moodul <a href="../moodul-31-virtualiseerimine/">31</a>) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul <a href="../moodul-26-automatiseerimine/">26</a>).</p>
 <h2 id="95-täis--juurdekasvu--ja-diferentsiaalvarundus">9.5 Täis-, juurdekasvu- ja diferentsiaalvarundus<a class="headerlink" href="#95-täis--juurdekasvu--ja-diferentsiaalvarundus" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
@@ -2316,7 +2316,7 @@ journalctl<span class="w"> </span>-t<span class="w"> </span>varundus<span class=
 <ul>
 <li><code>Persistent=true</code> - kui masin oli kell 02:30 väljas, tehakse varundus kohe pärast käivitust;</li>
 <li><code>Nice</code> ja <code>IOSchedulingClass=idle</code> - varundus ei aeglusta teenuseid;</li>
-<li><code>OnFailure=</code> käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis <a href="../moodul-23-seire/">23</a>).</li>
+<li><code>OnFailure=</code> käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis <a href="../moodul-24-seire/">24</a>).</li>
 </ul>
 <p><strong>Kontrolli varundust regulaarselt:</strong> taimer, mis on pool aastat vaikselt vigadega töötanud, on halvem kui varunduse puudumine, sest see annab vale kindlustunde.</p>
 <h2 id="99-restic-krüpteeritud-ja-deduplitseeriv-varundus">9.9 restic: krüpteeritud ja deduplitseeriv varundus<a class="headerlink" href="#99-restic-krüpteeritud-ja-deduplitseeriv-varundus" title="Permanent link">&para;</a></h2>
@@ -2340,6 +2340,14 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>check<span class="w">                                </span><span class="c1"># hoidla terviklikkuse kontroll</span>
 </code></pre></div>
 <p>Teise serverisse saab varundada <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr> kaudu: <code>RESTIC_REPOSITORY=sftp:varu@varuserver:/srv/restic</code>.</p>
+<p>Hoidla võib olla ka <strong><abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-objektisalvestuses</strong> - pilveteenuses (AWS, Backblaze B2, Hetzner jt) või oma <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-serveris (moodul <a href="../moodul-22-failiserverid/">22</a>, punkt <a href="../moodul-22-failiserverid/#228-objektisalvestus-s3">22.8</a>). Ligipääsuvõtme annab <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-teenus; hoia see failis õigustega <code>600</code> nagu restic'u parool:</p>
+<div class="language-bash highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ACCESS_KEY_ID</span><span class="o">=</span>...<span class="w">                  </span><span class="c1"># S3 ligipääsuvõti (Access Key ID)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AWS_SECRET_ACCESS_KEY</span><span class="o">=</span>...<span class="w">              </span><span class="c1"># ja selle saladus</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AWS_DEFAULT_REGION</span><span class="o">=</span>...<span class="w">                 </span><span class="c1"># teenuse regioon</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">RESTIC_REPOSITORY</span><span class="o">=</span>s3:https://s3.teenus.example/ambri-nimi/debian1
+sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </span>init
+</code></pre></div>
+<p><abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr> üksi ei kaitse lunavara eest: võti, millega varundad, saab ka kustutada. Vaata punkti <a href="./#911-teised-tööriistad-ja-lahendused">9.11</a> (objektilukk, <em>pull</em>-varundus).</p>
 <div class="admonition warning">
 <p class="admonition-title">Hoiatus</p>
 <p><strong>Kaota parool - kaota andmed.</strong> restic'u hoidla on krüpteeritud. Hoia parooli turvaliselt ka väljaspool serverit.</p>
@@ -2361,7 +2369,7 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 <ol>
 <li><strong>Mida</strong> taastada: üks fail, kataloog, terve server?</li>
 <li><strong>Kust</strong>: milline koopia (kuupäev) ja kus see asub?</li>
-<li><strong>Kuidas</strong>: sammud, mida saab järgida ka keegi teine (moodul <a href="../moodul-21-failiserverid/">21</a>, käsiraamat);</li>
+<li><strong>Kuidas</strong>: sammud, mida saab järgida ka keegi teine (moodul <a href="../moodul-22-failiserverid/">22</a>, käsiraamat);</li>
 <li><strong>Kui kaua</strong> see võtab - kas mahub <abbr title="Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma">RTO</abbr> sisse?</li>
 </ol>
 <p>Taastamise reeglid:</p>
@@ -2391,7 +2399,7 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 </tr>
 <tr>
 <td><strong>restic</strong></td>
-<td>Krüpteeritud, deduplitseeriv; sihtkohaks kataloog, <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>, S3, Backblaze jt</td>
+<td>Krüpteeritud, deduplitseeriv; sihtkohaks kataloog, <abbr title="SSH File Transfer Protocol - Failiedastus SSH kaudu">SFTP</abbr>, <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr> (pilves või oma server, moodul <a href="../moodul-22-failiserverid/">22</a>), Backblaze jt</td>
 </tr>
 <tr>
 <td><strong>borg</strong> (BorgBackup)</td>
@@ -2399,7 +2407,7 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 </tr>
 <tr>
 <td><strong>Proxmox Backup Server</strong></td>
-<td>Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul <a href="../moodul-30-virtualiseerimine/">30</a>)</td>
+<td>Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul <a href="../moodul-31-virtualiseerimine/">31</a>)</td>
 </tr>
 <tr>
 <td>LVM ja <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr> hetktõmmised</td>
@@ -2411,7 +2419,7 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 </tr>
 </tbody>
 </table>
-<p><strong>Lunavara vastu:</strong> varundusserver ei tohiks olla varundatavast masinast kirjutatav ega kustutatav. Võimalused: varundusserver tõmbab andmed ise (<em>pull</em>), <code>restic</code>-u <em>append-only</em> režiim (<code>rest-server --append-only</code>), muudetamatud hoidlad (S3 <em>Object Lock</em>), võrgust eraldatud kettad.</p>
+<p><strong>Lunavara vastu:</strong> varundusserver ei tohiks olla varundatavast masinast kirjutatav ega kustutatav. Võimalused: varundusserver tõmbab andmed ise (<em>pull</em>), <code>restic</code>-u <em>append-only</em> režiim (<code>rest-server --append-only</code>), muudetamatud hoidlad (<abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr> <em>Object Lock</em>), võrgust eraldatud kettad.</p>
 <hr />
 <h2 id="distrode-erinevused">Distrode erinevused<a class="headerlink" href="#distrode-erinevused" title="Permanent link">&para;</a></h2>
 <table>
@@ -2453,14 +2461,14 @@ sudo<span class="w"> </span>-E<span class="w"> </span>restic<span class="w"> </s
 <p>Varundustööriistad töötavad kõigis distrodes ühtemoodi; erinevus on peamiselt paketi nimes ja hoidlas.</p>
 <details class="note">
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
-<p>Varunduse põhimõtted (3-2-1, <abbr title="Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada">RPO</abbr>/<abbr title="Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma">RTO</abbr>, taastamise test) ei sõltu süsteemist. <code>tar</code> (FreeBSD-s bsdtar), <code>rsync</code> ja <code>restic</code> (<code>pkg install rsync restic</code>) töötavad samamoodi. FreeBSD-s on lisaks kaks <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i võimalust (vt moodul <a href="../moodul-32-freebsd/">32</a>, punkt <a href="../moodul-32-freebsd/#329-zfs-ja-alglaadimiskeskkonnad">32.9</a>):</p>
+<p>Varunduse põhimõtted (3-2-1, <abbr title="Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada">RPO</abbr>/<abbr title="Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma">RTO</abbr>, taastamise test) ei sõltu süsteemist. <code>tar</code> (FreeBSD-s bsdtar), <code>rsync</code> ja <code>restic</code> (<code>pkg install rsync restic</code>) töötavad samamoodi. FreeBSD-s on lisaks kaks <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i võimalust (vt moodul <a href="../moodul-33-freebsd/">33</a>, punkt <a href="../moodul-33-freebsd/#339-zfs-ja-alglaadimiskeskkonnad">33.9</a>):</p>
 <div class="language-sh highlight"><pre><span></span><code>zfs<span class="w"> </span>snapshot<span class="w"> </span>-r<span class="w"> </span>zroot/usr/home@2026-11-10<span class="w">        </span><span class="c1"># hetktõmmis kõigist kodukataloogidest</span>
 zfs<span class="w"> </span>send<span class="w"> </span>-R<span class="w"> </span>zroot/usr/home@2026-11-10<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span>varu<span class="w"> </span>zfs<span class="w"> </span>receive<span class="w"> </span>-u<span class="w"> </span>varu/fbsd-home<span class="w">   </span><span class="c1"># koopia teise masinasse</span>
 bectl<span class="w"> </span>create<span class="w"> </span>enne-uuendust<span class="w">                       </span><span class="c1"># alglaadimiskeskkond enne süsteemi uuendust</span>
 </code></pre></div>
 <ul>
 <li><strong><abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i hetktõmmis</strong> on kohe olemas ega võta alguses ruumi. Samas masinas on see ikkagi ainult tagasivõtu võimalus, mitte varukoopia (punkt <a href="./#91-miks-varundada-ja-mis-ei-ole-varukoopia">9.1</a>).</li>
-<li><strong><code>zfs send</code></strong> kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (<code>zfs send -i</code>). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid <a href="../moodul-12-raid-zfs/">12</a> ja <a href="../moodul-21-failiserverid/">21</a>).</li>
+<li><strong><code>zfs send</code></strong> kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (<code>zfs send -i</code>). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid <a href="../moodul-12-raid-zfs/">12</a> ja <a href="../moodul-22-failiserverid/">22</a>).</li>
 <li><strong>Alglaadimiskeskkond</strong> (<code>bectl</code>) on süsteemiketta kloon, kuhu saab ebaõnnestunud uuenduse järel tagasi minna. See ei asenda andmete varundust.</li>
 </ul>
 </details>
@@ -2523,11 +2531,12 @@ bectl<span class="w"> </span>create<span class="w"> </span>enne-uuendust<span cl
 <p><strong>Kasutatakse edasi:</strong></p>
 <ul>
 <li><a href="../moodul-12-raid-zfs/#122-zfs">12.2 <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr></a> - <abbr title="Failisüsteem ja köitehaldur ühes, kontrollsummade ja hetktõmmistega">ZFS</abbr>-i hetktõmmised ja replikatsioon</li>
-<li><a href="../moodul-17-veebiserverid/#179-veebiserveri-varundus">17.9 Veebiserveri varundus</a> - veebiserveri varundus</li>
-<li><a href="../moodul-18-andmebaasid/#187-andmebaaside-turvalisus-ja-varundus">18.7 Andmebaaside turvalisus ja varundus</a> - andmebaaside varundus (<code>mysqldump</code>, <code>pg_dump</code>)</li>
-<li><a href="../moodul-19-dns/#199-dns-i-seadistuse-varundus">19.9 <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i seadistuse varundus</a> - <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i seadistuse varundus</li>
-<li><a href="../moodul-21-failiserverid/#219-failiserveri-varundus">21.9 Failiserveri varundus</a> - failiserveri varundus restic'uga</li>
-<li><a href="../moodul-33-sertifikaadikeskus/#338-turvalisus-varundus-ja-rikked">33.8 Turvalisus, varundus ja rikked</a> (valikmoodul) - CA võtmete varundus</li>
+<li><a href="../moodul-18-veebiserverid/#189-veebiserveri-varundus">18.9 Veebiserveri varundus</a> - veebiserveri varundus</li>
+<li><a href="../moodul-19-andmebaasid/#197-andmebaaside-turvalisus-ja-varundus">19.7 Andmebaaside turvalisus ja varundus</a> - andmebaaside varundus (<code>mysqldump</code>, <code>pg_dump</code>)</li>
+<li><a href="../moodul-20-dns/#209-dns-i-seadistuse-varundus">20.9 <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i seadistuse varundus</a> - <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i seadistuse varundus</li>
+<li><a href="../moodul-22-failiserverid/#228-objektisalvestus-s3">22.8 Objektisalvestus: <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr></a> - restic <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-hoidlasse oma <abbr title="Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)">S3</abbr>-serveris</li>
+<li><a href="../moodul-22-failiserverid/#2210-failiserveri-varundus">22.10 Failiserveri varundus</a> - failiserveri varundus restic'uga</li>
+<li><a href="../moodul-34-sertifikaadikeskus/#348-turvalisus-varundus-ja-rikked">34.8 Turvalisus, varundus ja rikked</a> (valikmoodul) - CA võtmete varundus</li>
 </ul>
 <!-- /seosed -->
 
@@ -2539,7 +2548,7 @@ bectl<span class="w"> </span>create<span class="w"> </span>enne-uuendust<span cl
 <li><code>man tar</code>, <code>man rsync</code>, <code>man systemd.timer</code></li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M9%20Teooria%3A%20Varundus%20ja%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-09-varundus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M9%20Teooria%3A%20Varundus%20ja%20taastamine&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-09-varundus/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

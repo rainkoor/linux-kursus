@@ -366,7 +366,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../moodul-24-opnsense/" class="md-tabs__link">
+        <a href="../../moodul-25-opnsense/" class="md-tabs__link">
           
   
   
@@ -645,7 +645,7 @@
   
   
   
-    <a href="../../moodul-24-opnsense/" class="md-nav__link">
+    <a href="../../moodul-25-opnsense/" class="md-nav__link">
       
   
   
@@ -1309,7 +1309,7 @@
 
 
 <h1 id="tõrkeotsingu-töövoog">Tõrkeotsingu töövoog<a class="headerlink" href="#tõrkeotsingu-töövoog" title="Permanent link">&para;</a></h1>
-<p>Iga moodul õpetab oma teema tõrkeotsingut: võrk (moodul <a href="../../moodul-07-vork-ssh/">7</a>), teenused ja logid (moodul <a href="../../moodul-05-protsessid-teenused/">5</a>), alglaadimine (moodul <a href="../../moodul-10-alglaadimine/">10</a>), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (moodul <a href="../../moodul-19-dns/">19</a>), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (moodul <a href="../../moodul-20-dhcp/">20</a>). Selle lisa töövoog on nende kõigi ühine alus. Kogenud haldur ei arva ega proovi juhuslikult - ta liigub samm-sammult ja kirjutab üles, mida nägi.</p>
+<p>Iga moodul õpetab oma teema tõrkeotsingut: võrk (moodul <a href="../../moodul-07-vork-ssh/">7</a>), teenused ja logid (moodul <a href="../../moodul-05-protsessid-teenused/">5</a>), alglaadimine (moodul <a href="../../moodul-10-alglaadimine/">10</a>), <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> (moodul <a href="../../moodul-20-dns/">20</a>), <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> (moodul <a href="../../moodul-21-dhcp/">21</a>). Selle lisa töövoog on nende kõigi ühine alus. Kogenud haldur ei arva ega proovi juhuslikult - ta liigub samm-sammult ja kirjutab üles, mida nägi.</p>
 <div class="admonition abstract">
 <p class="admonition-title">Lühidalt</p>
 <p>1) kirjelda sümptom täpselt, 2) selgita ulatus, 3) vaata olekut ja logisid, 4) sõnasta oletus, 5) muuda üht asja korraga, 6) kontrolli tulemust, 7) dokumenteeri. Kui oletus ei pidanud paika, võta muudatus tagasi ja mine tagasi 3. sammu juurde.</p>
@@ -1357,7 +1357,7 @@
 </tr>
 <tr>
 <td>Kas töötab <strong>IP-aadressiga</strong>, aga mitte nimega?</td>
-<td><abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ist (moodul <a href="../../moodul-19-dns/">19</a>)</td>
+<td><abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-ist (moodul <a href="../../moodul-20-dns/">20</a>)</td>
 </tr>
 <tr>
 <td><strong>Millest alates?</strong> Mis vahepeal muutus?</td>
@@ -1385,7 +1385,7 @@
 <tr>
 <td>Mida teenus ütles?</td>
 <td><code>journalctl -u teenus -n 50</code>, <code>journalctl -p err -b</code></td>
-<td>5, 13</td>
+<td>5, 14</td>
 </tr>
 <tr>
 <td>Kas port on avatud?</td>
@@ -1405,7 +1405,7 @@
 <tr>
 <td>Kas mälu ja protsessorit jätkub?</td>
 <td><code>free -h</code>, <code>uptime</code>, <code>top</code></td>
-<td>5, 23</td>
+<td>5, 24</td>
 </tr>
 <tr>
 <td>Kas seadistus on korras?</td>
@@ -1415,7 +1415,7 @@
 <tr>
 <td>Kas õigused on korras?</td>
 <td><code>ls -l</code>, <code>namei -l /tee/failini</code>, <code>ausearch -m AVC</code> (SELinux)</td>
-<td>3, 14</td>
+<td>3, 15</td>
 </tr>
 </tbody>
 </table>
@@ -1476,7 +1476,7 @@ Ennetus:    vaata enne uuendust, mida apt paigaldab (apt -s upgrade)
 </tr>
 <tr>
 <td><code>No space left on device</code></td>
-<td><code>df -h</code> ja <code>df -i</code>; suurimad kataloogid <code>sudo du -xh / --max-depth=2 \| sort -h \| tail</code></td>
+<td><code>df -h</code> ja <code>df -i</code>; suurimad kataloogid <code>sudo du -xh / --max-depth=2 | sort -h | tail</code></td>
 </tr>
 <tr>
 <td>Teenus <code>failed</code> kohe pärast käivitamist</td>
@@ -1497,11 +1497,11 @@ Ennetus:    vaata enne uuendust, mida apt paigaldab (apt -s upgrade)
 <ul>
 <li>Moodul <a href="../../moodul-07-vork-ssh/">7</a>, punkt <a href="../../moodul-07-vork-ssh/#75-võrguprobleemide-diagnoosimine">7.5</a> - võrguprobleemide diagnoosimine</li>
 <li>Moodul <a href="../../moodul-10-alglaadimine/">10</a>, punkt <a href="../../moodul-10-alglaadimine/#106-süsteemi-taastamine">10.6</a> - süsteemi taastamine</li>
-<li>Moodul <a href="../../moodul-19-dns/">19</a>, punkt <a href="../../moodul-19-dns/#198-dns-i-tõrkeotsing">19.8</a> ja moodul <a href="../../moodul-20-dhcp/">20</a>, punkt <a href="../../moodul-20-dhcp/#206-tõrkeotsing-ja-turvalisus">20.6</a> - <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i ja <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> tõrkeotsing</li>
-<li>Moodul <a href="../../moodul-23-seire/">23</a>, punkt <a href="../../moodul-23-seire/#231-miks-seirata">23.1</a> - USE meetod jõudlusprobleemide otsimiseks</li>
+<li>Moodul <a href="../../moodul-20-dns/">20</a>, punkt <a href="../../moodul-20-dns/#208-dns-i-tõrkeotsing">20.8</a> ja moodul <a href="../../moodul-21-dhcp/">21</a>, punkt <a href="../../moodul-21-dhcp/#216-tõrkeotsing-ja-turvalisus">21.6</a> - <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-i ja <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> tõrkeotsing</li>
+<li>Moodul <a href="../../moodul-24-seire/">24</a>, punkt <a href="../../moodul-24-seire/#241-miks-seirata">24.1</a> - USE meetod jõudlusprobleemide otsimiseks</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20T%C3%B5rkeotsingu%20t%C3%B6%C3%B6voog&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/torkeotsing/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20T%C3%B5rkeotsingu%20t%C3%B6%C3%B6voog&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/torkeotsing/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 
