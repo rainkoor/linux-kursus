@@ -210,7 +210,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 ### Moodul 7. Võrk, SSH ja tulemüür
 
-**Teemad:** IP-aadressid, alamvõrgud ja marsruutimine (`ip`), masina nimi, DNS ja nimelahendus (`/etc/hosts`, systemd-resolved, `dig`), pordid ja ühendused (`ss`), võrgu seadistamine (Debiani `ifupdown`, Ubuntu Netplan, AlmaLinuxi NetworkManager ja `nmcli`), võrguprobleemide diagnoosimine, SSH hostivõtmed ja `known_hosts` (sõrmejälje kontroll, kloonitud masinate uued võtmed), SSH võtmepõhine autentimine, `ssh-agent`, `~/.ssh/config`, tunnelid, hüppeserver (`ProxyJump`), `scp`, `rsync`, SSH-serveri karastamine, tulemüür (`nftables`, `ufw`, `firewalld`), kellaaeg ja NTP (`timedatectl`, chrony, systemd-timesyncd), püsivad staatilised marsruudid.
+**Teemad:** võrgu põhimõisted (kihid, MAC- ja IP-aadress, alamvõrk ja prefiks, vaikelüüs, ARP, TCP ja UDP, NAT, DHCP), IP-aadressid, alamvõrgud ja marsruutimine (`ip`), masina nimi, DNS ja nimelahendus (`/etc/hosts`, systemd-resolved, `dig`), pordid ja ühendused (`ss`), võrgu seadistamine (Debiani `ifupdown`, Ubuntu Netplan, AlmaLinuxi NetworkManager ja `nmcli`), võrguprobleemide diagnoosimine, SSH hostivõtmed ja `known_hosts` (sõrmejälje kontroll, kloonitud masinate uued võtmed), SSH võtmepõhine autentimine, `ssh-agent`, `~/.ssh/config`, tunnelid, hüppeserver (`ProxyJump`), `scp`, `rsync`, SSH-serveri karastamine, tulemüür (`nftables`, `ufw`, `firewalld`), kellaaeg ja NTP (`timedatectl`, chrony, systemd-timesyncd), püsivad staatilised marsruudid.
 
 **Õpiväljundid:** õppija seadistab võrguühenduse, diagnoosib võrguprobleeme, kasutab SSH-võtmeid ja hüppeserverit ning seadistab tulemüüri ja ajasünkroonimise.
 

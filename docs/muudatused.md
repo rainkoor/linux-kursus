@@ -34,6 +34,7 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Sisu**
 
+- **Moodul 7 algab nüüd jaotisega „Võrgu põhimõisted“**: pakett, liides, MAC- ja IP-aadress, alamvõrk ja prefiks, vaikelüüs ja marsruutimine, kihid (TCP/IP ja OSI), TCP ja UDP, NAT, DHCP ja erilised aadressid. „Loe lähemalt“ plokid: alamvõrgu arvutamine bittides, ARP, liideste nimed, võrguhaldurite ajalugu, TCP-ühenduse loomine ja veateated, SSH-ühenduse etapid, tulemüüri ahelad ja olekupõhisus, NTP kihid. Ka SSH (OpenSSH programmid), tulemüüri ja NTP osad algavad nüüd selgitusega, mis see on.
 - Uus lisa [Linuxi serveri karastamine](lisad/karastamine.md): põhimõtted, kontrollnimekiri 12 valdkonna kaupa koos viidetega moodulitele, kontrollivahendid, CIS/STIG/OpenSCAP ja levinud vead. Lisale viitavad moodulid 7 ja 13 ning mõlema lõpuprojekti juhend.
 - Käskude loendis on 21 käsku, mis olid seni mainitud ainult teise käsu juures, nüüd eraldi real (nt `a2dismod`, `shutdown`, `poweroff`, `unzip`, `zgrep`, `watch`, `xfs_repair`, `vgremove`).
 - **Moodul 7 nimi on nüüd „Võrk, SSH ja tulemüür“.** Moodulis on uus osa **serveri hostivõtmetest**: miks SSH küsib esimesel ühendumisel serveri võtme kohta, kuidas sõrmejälge kontrollida, `known_hosts`, muutunud võtme hoiatus, `StrictHostKeyChecking=accept-new` ja kloonitud virtuaalmasinate uued hostivõtmed (`ssh-keygen -A`). Ka punkt 1.4 selgitab sõrmejälje kontrolli põhjalikumalt ja laboritöö 7 punktis 5.2 kontrollitakse sõrmejälge enne esimest ühendumist.

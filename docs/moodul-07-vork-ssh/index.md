@@ -4,7 +4,7 @@
 
 # Moodul 7. Võrk, SSH ja tulemüür
 
-**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[6](../moodul-06-bash/index.md), võrgu alused (IP-aadress, alamvõrk, vaikelüüs)
+**Maht:** 10 tundi (8 kontakttundi + 2 h iseseisvat tööd) · **Laboritöö:** Ubuntu · **Eeldused:** moodulid [1](../moodul-01-sissejuhatus/index.md)–[6](../moodul-06-bash/index.md); võrgu põhimõisted on selgitatud mooduli alguses
 
 > [!NOTE]
 > **Päriselust:** Uus server on paigaldatud, kuid „internet ei tööta“. Kas viga on kaablis, IP-aadressis, lüüsis või DNS-is? Lisaks tuleb serverisse turvaliselt kaugelt sisse saada, ilma et paroolid oleksid ründajatele avatud.
@@ -13,6 +13,7 @@
 
 Mooduli läbinud õppija:
 
+- selgitab võrgu põhimõisteid: kihid, IP-aadress ja alamvõrk, vaikelüüs ja marsruutimine, TCP, UDP ja pordid;
 - kuvab ja tõlgendab võrguliideste, aadresside ja marsruutide seadistust;
 - seadistab püsiva IP-aadressi Debianis, Ubuntus ja AlmaLinuxis;
 - selgitab nimelahenduse toimimist ja kasutab DNS-i diagnostikavahendeid;
@@ -34,10 +35,206 @@ Mooduli läbinud õppija:
 
 ---
 
+## Võrgu põhimõisted
+
+> [!TIP]
+> **Lühidalt:** Arvutivõrk on masinad, mis saadavad üksteisele andmeid väikeste tükkidena - **pakettidena**. Et pakett jõuaks õigesse kohta, on igal tasemel oma aadress: **MAC-aadress** kohtvõrgus, **IP-aadress** võrkude vahel ja **port** õige programmini masina sees. Sama alamvõrgu masinad suhtlevad otse, teistesse võrkudesse läheb pakett **vaikelüüsi** (ruuteri) kaudu. Nimed teisendab aadressideks **DNS**. Neid mõisteid on vaja kogu ülejäänud moodulis ja iga serveriteenuse juures.
+
+Server ilma võrguta on kasutu: kasutajad, teised serverid ja administraator jõuavad selleni ainult võrgu kaudu. Kui „midagi ei tööta“, on põhjus väga sageli võrgus - ja selle leidmiseks pead teadma, mis teekonna andmed läbivad. Enne käskude juurde minekut vaatame üle mõisted, millele kõik järgnev toetub.
+
+**Võrdlus postiga.** IP-aadress on nagu maja aadress, port nagu korteri number majas, ruuter nagu postkontor, mis saadab kirja teise linna, ja DNS nagu aadressiraamat, kust nime järgi aadressi otsid. Kohtvõrgus (samal tänaval) viib kirja kohale kommutaator ja selleks kasutatakse MAC-aadressi.
+
+| Mõiste | Mis see on | Näide laboris |
+|---|---|---|
+| **Pakett** | Väike andmetükk koos saatja ja saaja aadressiga; suured andmed jagatakse paljudeks pakettideks | |
+| **Kohtvõrk** (LAN) | Ühe kommutaatori (või virtuaalse silla) taga olevad masinad, mis näevad üksteist otse | Proxmoxi sild `vmbr0` |
+| **Liides** | Koht, kus masin võrguga ühendub: võrgukaart, Wi-Fi, ka virtuaalne | `ens18`, `lo` |
+| **MAC-aadress** | Võrgukaardi riistvara-aadress, kehtib ainult kohtvõrgus | `bc:24:11:2a:1b:3c` |
+| **IP-aadress** | Masina aadress võrkude vahel; koosneb võrguosast ja masinaosast | `10.0.83.154` |
+| **Alamvõrk ja prefiks** | Aadresside vahemik, mis on samas kohtvõrgus; prefiks ütleb, mitu bitti on võrguosa | `10.0.83.0/24` |
+| **Vaikelüüs** | Ruuter, kuhu saadetakse kõik paketid, mis ei ole oma alamvõrku | `10.0.83.1` |
+| **Ruuter** | Seade, mis edastab pakette võrkude vahel | OPNsense, kooli ruuter |
+| **Port** | Number, mis ütleb, milline programm masinas paketi saab | SSH `22`, HTTPS `443` |
+| **TCP / UDP** | Transpordiprotokollid: TCP loob kindla ühenduse, UDP saadab ilma ühenduseta | SSH - TCP, DNS - UDP |
+| **DNS** | Teenus, mis teisendab nimed IP-aadressideks | `www.hkhk.edu.ee` → aadress |
+| **DHCP** | Teenus, mis annab masinale aadressi automaatselt | klientarvutid; serverid on staatilise aadressiga |
+| **NAT** | Ruuter asendab sisevõrgu aadressi oma välise aadressiga | kogu klass on internetis ühe aadressi taga |
+
+```mermaid
+flowchart LR
+    subgraph LAN["Kohtvõrk 10.0.83.0/24"]
+        U["ubuntusrv<br>10.0.83.154"]
+        D["debian1<br>10.0.83.152"]
+        S(["kommutaator /<br>Proxmoxi sild"])
+        U --- S
+        D --- S
+    end
+    S --- R["ruuter = vaikelüüs<br>10.0.83.1<br>(NAT)"]
+    R --- I(("internet"))
+    I --- W["deb.debian.org<br>avalik aadress"]
+    DNS["DNS-server"] -. "nimi → aadress" .- U
+```
+
+*Joonise kirjeldus:* Laborimasinad `ubuntusrv` ja `debian1` on samas kohtvõrgus `10.0.83.0/24` ja suhtlevad kommutaatori (Proxmoxi silla) kaudu otse. Internetis oleva serveriga suhtlemiseks saadavad nad paketid vaikelüüsile `10.0.83.1`, mis edastab need NAT-iga internetti. Enne seda küsib masin DNS-serverilt, mis aadress on nimel `deb.debian.org`.
+
+### Kihid: kes mille eest vastutab
+
+Võrguside on jagatud **kihtideks**. Iga kiht lahendab ühe ülesande ja kasutab alumise kihi teenust. See jaotus on oluline tõrkeotsingus: kui alumine kiht ei tööta, ei saa ülemine töötada (punkt 7.5).
+
+| Kiht (TCP/IP) | Ülesanne | Aadress | Näited | Linuxi käsud |
+|---|---|---|---|---|
+| **Rakenduskiht** | Mida programmid omavahel räägivad | nimi, URL | SSH, HTTP(S), DNS, NTP | `ssh`, `curl`, `dig` |
+| **Transpordikiht** | Andmed õige programmini, vajadusel kindlalt ja õiges järjekorras | port | TCP, UDP | `ss`, `nc` |
+| **Võrgukiht** | Pakett õigesse võrku ja masinasse, ka üle mitme ruuteri | IP-aadress | IPv4, IPv6, ICMP (`ping`) | `ip addr`, `ip route`, `ping`, `tracepath` |
+| **Lingikiht** | Pakett kohtvõrgus ühelt kaardilt teisele | MAC-aadress | Ethernet, Wi-Fi, ARP | `ip link`, `ip neigh` |
+
+<details>
+<summary>Loe lähemalt: OSI mudel ja „L2“, „L3“, „L7“</summary>
+
+Dokumentatsioonis ja seadmete kirjeldustes kasutatakse sageli 7-kihilist **OSI mudelit**. TCP/IP-i neli kihti vastavad sellele nii:
+
+| OSI kiht | Nimi | TCP/IP |
+|---|---|---|
+| 7, 6, 5 | rakendus, esitlus, seanss | rakenduskiht |
+| 4 | transport | transpordikiht |
+| 3 | võrk | võrgukiht |
+| 2, 1 | kanal, füüsiline | lingikiht |
+
+Sellest tulevad väljendid nagu **L2-kommutaator** (töötab MAC-aadresside järgi), **L3-kommutaator** (oskab ka marsruutida IP järgi), **L4-koormusejaotur** (jaotab TCP-ühendusi) ja **L7-koormusejaotur** (vaatab HTTP päringu sisu, nt nginx - moodul 18). Kui keegi ütleb „probleem on L2-s“, mõtleb ta kohtvõrgu taset: kaabel, VLAN, kommutaator, MAC.
+
+</details>
+
+### IP-aadress ja alamvõrk
+
+IPv4-aadress on **32-bitine** arv, mis kirjutatakse nelja punktiga eraldatud arvuna 0-255 (`10.0.83.154`). Aadress koosneb kahest osast:
+
+- **võrguosa** - milline võrk (sama kõigil sama alamvõrgu masinatel);
+- **masinaosa** - milline masin selles võrgus.
+
+Kui pikk on võrguosa, ütleb **prefiks** (`/24`) või sama asi vanemal kujul **võrgumask** (`255.255.255.0`). `/24` tähendab, et esimesed 24 bitti ehk kolm esimest arvu on võrguosa:
+
+| | Laborimasin `10.0.83.154/24` |
+|---|---|
+| Võrguosa | `10.0.83` |
+| Masinaosa | `154` |
+| Võrgu aadress (ei anta masinale) | `10.0.83.0` |
+| Leviaadress (*broadcast*, kõigile võrgus) | `10.0.83.255` |
+| Masinatele antavad aadressid | `10.0.83.1` … `10.0.83.254` (254 tk) |
+
+**Sama alamvõrk = otse.** Kui saaja aadressi võrguosa on sama mis sinul, saadab masin paketi otse kohtvõrgus. Kui erineb, saadab ta paketi vaikelüüsile.
+
+| Prefiks | Mask | Aadresse masinatele | Tüüpiline kasutus |
+|---|---|---|---|
+| `/8` | `255.0.0.0` | ~16,7 miljonit | suur sisevõrk (`10.0.0.0/8`) |
+| `/16` | `255.255.0.0` | 65 534 | asutuse võrk |
+| `/24` | `255.255.255.0` | 254 | tavaline kohtvõrk, labor |
+| `/26` | `255.255.255.192` | 62 | väiksem alamvõrk |
+| `/30` | `255.255.255.252` | 2 | kahe ruuteri vaheline ühendus |
+| `/32` | `255.255.255.255` | 1 | üks kindel aadress (tulemüürireeglites) |
+
+**Erilised aadressid:**
+
+| Aadress | Tähendus |
+|---|---|
+| `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` | **Privaatsed** aadressid: kasutatakse sisevõrkudes, internetis neid ei marsruudita |
+| `127.0.0.0/8` (tavaliselt `127.0.0.1`) | **Tagasisidestus** (*loopback*): masin ise. Teenus, mis kuulab ainult siin, ei ole võrgust kättesaadav |
+| `169.254.0.0/16` | Lingikohalik aadress: masin pani selle endale ise, sest **DHCP-server ei vastanud** - tavaline veamärk |
+| `0.0.0.0` | Kuulavas teenuses: „kõik selle masina aadressid“; marsruudis: „kõik sihtkohad“ (vaikemarsruut) |
+
+IPv4-aadresse on ainult umbes 4,3 miljardit ja need on otsas. Seepärast kasutatakse sisevõrkudes privaatseid aadresse ja **NAT**-i: ruuter asendab väljaminevas paketis sisevõrgu aadressi oma avaliku aadressiga ja vastuse saabudes vastupidi. Tagajärg: internetist ei saa sisevõrgu masinaga ise ühendust võtta, kui ruuteris pole pordisuunamist (moodulid 16 ja 25). Pikemas plaanis lahendab aadresside puuduse **IPv6** (128-bitised aadressid, nt `fd83::154/64`), mida käsitleb süvendusosa moodul 16.
+
+<details>
+<summary>Loe lähemalt: alamvõrgu arvutamine bittides</summary>
+
+Arvuti näeb aadressi 32 bitina. Aadress `10.0.83.154` on kahendsüsteemis:
+
+```text
+10       .0        .83       .154
+00001010 .00000000 .01010011 .10011010
+```
+
+Prefiks `/26` tähendab, et võrguosa on 26 esimest bitti, masinaosa 6 viimast. Mask on seega 26 ühte ja 6 nulli:
+
+```text
+mask /26: 11111111.11111111.11111111.11000000 = 255.255.255.192
+```
+
+Võrgu aadressi saab, kui jätad masinaosa bitid nulliks, leviaadressi, kui paned need üheks:
+
+```text
+aadress   : 00001010.00000000.01010011.10 011010   (10.0.83.154)
+võrk      : 00001010.00000000.01010011.10 000000   (10.0.83.128)
+leviaadress: 00001010.00000000.01010011.10 111111   (10.0.83.191)
+```
+
+Seega on `10.0.83.154/26` võrgus `10.0.83.128/26`, masinatele jäävad aadressid `.129` … `.190` (62 tk). Kiirreegel: `/26` jagab viimase arvu neljaks 64-ga plokiks (0-63, 64-127, 128-191, 192-255).
+
+**Proovi:** kas `10.0.83.152/26` ja `10.0.83.100/26` on samas alamvõrgus? (Ei: `.152` on plokis 128-191, `.100` plokis 64-127, nii et nad suhtlevad ruuteri kaudu.)
+
+Kontrolli arvutust kursuse veebilehe alamvõrgu kalkulaatoriga (punkt 7.1) või käsuga `ipcalc 10.0.83.154/26` (pakett `ipcalc`).
+
+</details>
+
+### Vaikelüüs ja marsruutimine
+
+Iga paketi kohta otsustab kernel **marsruutimistabeli** järgi, kuhu see saata:
+
+1. Kas saaja on mõnes võrgus, mis on otse minu liidese taga? Siis saadan otse.
+2. Kas mõnele võrgule on eraldi marsruut („võrk X - ruuteri Y kaudu“)? Siis saadan sellele ruuterile.
+3. Kõik muu läheb **vaikelüüsile** (*default gateway*) - ruuterile, kes teab edasist teed.
+
+Kui sobib mitu marsruuti, valitakse **kõige täpsem** (pikima prefiksiga). Vaikelüüs peab olema masinaga samas alamvõrgus, sest sinna jõutakse otse. Kui vaikelüüs puudub või on vale, töötab ühendus oma kohtvõrgus, kuid mitte väljapoole - see on üks levinumaid vigu.
+
+<details>
+<summary>Loe lähemalt: ARP - kuidas IP-aadressist saab MAC-aadress</summary>
+
+Kohtvõrgus liigub pakett kommutaatori kaudu **MAC-aadressi** järgi. Kui masin tahab saata paketi aadressile `10.0.83.152`, peab ta teadma selle masina MAC-aadressi. Selleks küsib ta kogu kohtvõrgult **ARP**-päringuga: „kellel on 10.0.83.152?“ Õige masin vastab oma MAC-aadressiga ja vastus jäetakse meelde **naabertabelisse**:
+
+```bash
+ip neigh
+```
+
+```text
+10.0.83.1 dev ens18 lladdr bc:24:11:00:00:01 REACHABLE
+10.0.83.152 dev ens18 lladdr bc:24:11:2a:1b:3c STALE
+```
+
+Teises võrgus asuva masina MAC-aadressi ei ole vaja teada: pakett saadetakse vaikelüüsi MAC-aadressile ja ruuter saadab selle edasi. Seepärast on naabertabelis ainult oma kohtvõrgu masinad. IPv6 teeb sama tööd protokolliga NDP.
+
+Kui kahel masinal on sama IP-aadress, vastavad ARP-päringule mõlemad ja teised masinad saadavad pakette kord ühele, kord teisele - sellest tuleb aadressikonflikti juhuslik käitumine (punkt 7.1).
+
+</details>
+
+### TCP, UDP ja pordid
+
+IP-aadress viib paketi õige masinani. Masinas töötab aga palju programme - **port** (number 1-65535) ütleb, milline neist paketi saab. Teenus **kuulab** kindlal pordil (SSH 22, HTTPS 443), klient kasutab ajutist suurt pordinumbrit. Aadress koos pordiga (`10.0.83.154:22`) on ühenduse üks ots.
+
+| | **TCP** | **UDP** |
+|---|---|---|
+| Ühendus | luuakse enne andmete saatmist (kolmesammuline käepigistus) | puudub, iga pakett on eraldi |
+| Kohaletoimetamine | kontrollitakse, kadunud pakett saadetakse uuesti, järjekord säilib | ei kontrollita |
+| Kiirus ja koormus | veidi aeglasem, rohkem lisaandmeid | kiire ja lihtne |
+| Kasutus | SSH, HTTP(S), e-post, andmebaasid | DNS, NTP, DHCP, video, VPN (WireGuard) |
+
+Pordid ja kuulavad teenused on lähemalt punktis 7.4.
+
+### DHCP või staatiline aadress?
+
+Masin saab aadressi kahel viisil:
+
+- **DHCP** - masin küsib võrgust ja DHCP-server annab aadressi, maski, vaikelüüsi ja DNS-serveri automaatselt (moodul 21). Nii saavad aadressi tööjaamad, sülearvutid ja telefonid.
+- **Staatiline** - aadress kirjutatakse masina seadistusse käsitsi (punkt 7.2). Nii seadistatakse **serverid**: teised masinad, DNS-kirjed ja tulemüürireeglid peavad teadma, kust serverit leida, ja see aadress ei tohi muutuda.
+
+Kui masin peaks DHCP-ga aadressi saama, kuid näitab `169.254.x.x` aadressi või aadressi pole üldse, ei jõudnud DHCP vastus kohale.
+
+---
+
 ## 7.1 Võrguliidesed ja aadressid
 
 > [!TIP]
 > **Lühidalt:** Võrgus suhtlemiseks vajab masin **liidest**, **IP-aadressi** ja **vaikelüüsi** - kui üks neist puudub või on vale, ei jõua paketid kohale. Seepärast algab iga võrgutöö olukorra vaatamisest: `ip -br a` näitab liideseid ja aadresse, `ip r` marsruute ja vaikelüüsi. Samas võrgus ei tohi kahel masinal olla sama IP-aadress.
+
+**Võrguliides** on koht, kus masin võrguga ühendub. See võib olla füüsiline võrgukaart, Wi-Fi-kaart, virtuaalmasina võrgukaart (Proxmoxis VirtIO) või puhtalt tarkvaraline liides: tagasisidestus `lo`, sild, VLAN või VPN-tunnel (moodul 16). Igal liidesel on olek (üleval või maas), füüsilistel liidestel MAC-aadress ning sellele võib olla antud üks või mitu IP-aadressi.
 
 Enne kui midagi muudad või viga otsid, pead teadma, millised võrguliidesed masinal on, mis aadress neil on ja kuhu saadetakse paketid, mis ei ole kohalikus võrgus. Võrgu seadistust vaadatakse ja muudetakse käsuga **`ip`** (pakett `iproute2`). Vanemates juhendites kasutatav `ifconfig` on aegunud ega pruugi olla paigaldatud.
 
@@ -76,6 +273,8 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 
 ### Marsruudid
 
+Marsruutimistabel ütleb kernelile, kuhu iga pakett saata (vt [vaikelüüs ja marsruutimine](#vaikelüüs-ja-marsruutimine)). Tavalisel serveril on selles ainult kaks rida: oma kohtvõrk ja vaikelüüs.
+
 ```bash
 ip route
 ```
@@ -87,6 +286,30 @@ default via 10.0.83.1 dev ens18 proto dhcp src 10.0.83.154 metric 100
 
 - `default via 10.0.83.1` - **vaikelüüs**: kõik paketid, mis ei lähe kohalikku võrku, saadetakse sellele ruuterile;
 - `10.0.83.0/24 dev ens18` - kohalik võrk on otse liidese `ens18` taga.
+
+Kui tahad teada, millise tee kernel konkreetse aadressi jaoks valib, küsi seda otse:
+
+```bash
+ip route get 1.1.1.1         # "via 10.0.83.1 dev ens18" - läheb vaikelüüsi kaudu
+ip route get 10.0.83.152     # "dev ens18" - otse kohtvõrgus
+```
+
+<details>
+<summary>Loe lähemalt: liideste nimed ens18, enp0s3, eth0</summary>
+
+Vanemates süsteemides olid võrgukaartide nimed `eth0`, `eth1` … kaartide leidmise järjekorras. Kui järjekord muutus (uus kaart, uus kernel), vahetusid nimed ja võrguseadistus läks valele kaardile. Tänapäeval annab systemd/udev **püsivad nimed** riistvara asukoha järgi:
+
+| Nimi | Tähendus |
+|---|---|
+| `ens18` | **e**thernet, **s**lot 18 (PCI pesa; Proxmoxi VirtIO kaardid on sageli `ens18`, `ens19` …) |
+| `enp0s3` | **e**thernet, **p**ci siin 0, **s**lot 3 (VirtualBox) |
+| `eno1` | emaplaadile integreeritud kaart nr 1 (*onboard*) |
+| `wlp2s0` | **w**lan ehk Wi-Fi |
+| `eth0` | vana skeem; kasutatakse veel konteinerites ja mõnes pilvemasinas |
+
+Nimi ei muutu, kui kaardi asukoht riistvaras ei muutu. Kui kloonid virtuaalmasina või lisad kaardi, kontrolli nime alati `ip -br a`-ga enne seadistusfaili kirjutamist.
+
+</details>
 
 ### Ajutised muudatused
 
@@ -142,6 +365,8 @@ Uus nimi tuleks lisada ka faili `/etc/hosts`.
 > [!TIP]
 > **Lühidalt:** Serveril peab olema **püsiv aadress**, et kasutajad, teised serverid ja tulemüürireeglid leiaksid selle ka pärast taaskäivitust. `ip` käsuga tehtud muudatus kaob taaskäivitusel, seepärast kirjutatakse aadress seadistusfaili. Püsiv seadistus käib igas distros erinevalt: Ubuntus fail `/etc/netplan/*.yaml`, Debianis fail `/etc/network/interfaces`, AlmaLinuxis käsk `nmcli` või menüü `nmtui`. Töökäik on alati sama: vaata praegust seadistust → tee varukoopia → muuda → rakenda → kontrolli.
 
+Kernel ise võrgu seadistust ei mäleta. Seda teeb alglaadimisel **võrguhaldur** - teenus, mis loeb seadistusfailid ja annab liidestele aadressid, marsruudid ja DNS-serverid (ise või DHCP-ga). Distrod kasutavad eri võrguhaldureid, seepärast on seadistusfailid erinevad, kuid seadistatakse alati samu asju: **liides, aadress koos prefiksiga, vaikelüüs ja DNS-server**.
+
 | Distro | Võrguhaldur | Kus seadistus on | Kuidas rakendada |
 |---|---|---|---|
 | Ubuntu | Netplan | `/etc/netplan/*.yaml` | `sudo netplan try` |
@@ -159,6 +384,20 @@ Näidetes on igal masinal oma aadress (punkt 7.1): Ubuntu (`ubuntusrv`) `10.0.83
 | **AlmaLinux** (NetworkManager) | [nmcli](#almalinux-staatiline-ip-nmcli) või [nmtui](#almalinux-nmtui) | [nmcli](#almalinux-dhcp-nmcli) |
 
 Pärast igat muudatust: [Kontrolli tulemust](#kontrolli-tulemust).
+
+<details>
+<summary>Loe lähemalt: miks on igal distrol oma võrguhaldur?</summary>
+
+Linuxis on võrgu seadistamise viise ajalooliselt mitu:
+
+- **ifupdown** (`/etc/network/interfaces`) on Debiani vana ja lihtne süsteem: alglaadimisel loetakse fail ja seadistatakse liidesed. Sobib staatilisele serverile, kuid ei oska hästi muutuvaid võrke (Wi-Fi, VPN, sülearvuti).
+- **NetworkManager** tegi võrgu haldamise töölaudadel mugavaks (Wi-Fi, mobiilne internet, VPN) ja Red Hati perekond kasutab seda ka serverites. Seda juhitakse käsuga `nmcli`, menüüga `nmtui` või graafiliselt.
+- **systemd-networkd** on systemd osa, väike ja kiire, levinud serverites ja konteinerites.
+- **Netplan** (Ubuntu) ei ole ise võrguhaldur: see loeb YAML-faili ja **genereerib** sellest seadistuse systemd-networkd-le (serveris) või NetworkManagerile (töölaual). Nii on Ubuntus üks seadistusviis kõigi jaoks.
+
+Kui masinas töötab kaks võrguhaldurit sama liidese kallal, segavad nad teineteist. Seepärast vaata enne muutmist, milline neist on kasutusel (allpool, „Enne alustamist“).
+
+</details>
 
 ### Enne alustamist
 
@@ -489,6 +728,23 @@ Võrguteenus kuulab kindlat **porti**. IP-aadress ütleb, millise masinaga ühen
 | 5432 | TCP | PostgreSQL |
 | 8006 | TCP | Proxmox VE veebiliides |
 
+<details>
+<summary>Loe lähemalt: TCP-ühenduse loomine ja ühenduse olekud</summary>
+
+TCP-ühendus luuakse **kolmesammulise käepigistusega**: klient saadab paketi lipuga `SYN` („tahan ühenduda“), server vastab `SYN-ACK` („olgu“), klient kinnitab `ACK`. Alles siis liiguvad andmed. Ühendus suletakse lipuga `FIN` (viisakalt) või `RST` (järsult, nt kui pordil keegi ei kuula).
+
+Sellest tulevad tõrkeotsingu märgid:
+
+| Mida näed | Tähendus |
+|---|---|
+| `Connection refused` | Masin vastas `RST`-ga: masin on olemas, kuid sellel pordil keegi ei kuula (või tulemüür keeldub aktiivselt) |
+| `Connection timed out` | Vastust ei tulnud üldse: masin on maas, tee puudub või tulemüür viskab paketid vaikselt ära |
+| `No route to host` | Kernel või ruuter ei tea teed (vale vaikelüüs, masin kohtvõrgus ei vasta ARP-le) |
+
+`ss -tn` näitab ühenduste olekuid: `LISTEN` - teenus ootab ühendusi, `ESTAB` - ühendus on avatud, `SYN-SENT` - klient ootab vastust (tihti tulemüür), `TIME-WAIT` - ühendus suleti hiljuti. UDP-l ühendust ega olekuid ei ole: kui vastust ei tule, ei saa saatja teada, kas pakett jõudis kohale.
+
+</details>
+
 Pordid alla 1024 on **privilegeeritud** - neid saab avada ainult juurkasutaja õigustes käivitatud programm. Täielik loend on failis `/etc/services`.
 
 ### ss - kuulavad pordid ja ühendused
@@ -572,6 +828,35 @@ sudo tcpdump -i ens18 port 53    # vaata võrguliiklust (pakett tcpdump)
 
 > [!TIP]
 > **Lühidalt:** SSH on serverihalduri peamine tööriist: krüpteeritud käsurida ja failide kopeerimine üle võrgu. Ühenduse alguses tõestab **server** oma **hostivõtmega**, et ta on õige server (selle sõrmejälge küsitakse esimesel ühendumisel), ja **sina** tõestad oma **kasutajavõtmega** või parooliga, kes sa oled. Võti on paroolist turvalisem ja mugavam: `ssh-keygen -t ed25519`, siis `ssh-copy-id kasutaja@server`. Faile kopeerivad `scp` ja `rsync`.
+
+**SSH** (*Secure Shell*) on protokoll, millega saab üle võrgu turvaliselt teise masina käsureale, kopeerida faile ja suunata muid ühendusi krüpteeritud tunneli kaudu. See asendas 1990. aastatel vanad protokollid (`telnet`, `rsh`, `ftp`), mis saatsid ka paroolid avatekstina - igaüks samas võrgus võis need pealt kuulata.
+
+**OpenSSH** on SSH levinuim teostus. See pärineb OpenBSD projektist ja on vaikimisi kõigis Linuxi distrodes, BSD-des, macOS-is ja Windowsis. OpenSSH koosneb mitmest programmist:
+
+| Programm | Kus | Ülesanne |
+|---|---|---|
+| `ssh` | klient | ühendub serverisse (käsurida, käsud, tunnelid) |
+| `sshd` | server | kuulab TCP porti **22** ja võtab ühendusi vastu; teenus `ssh` (Debian, Ubuntu) või `sshd` (AlmaLinux) |
+| `scp`, `sftp` | klient | failide kopeerimine SSH kaudu |
+| `ssh-keygen` | klient ja server | võtmete loomine, sõrmejäljed, `known_hosts` haldus |
+| `ssh-agent`, `ssh-add` | klient | hoiab avatud privaatvõtit mälus |
+| `ssh-copy-id` | klient | kopeerib avaliku võtme serverisse |
+
+Kliendi seadistus on failides `~/.ssh/config` ja `/etc/ssh/ssh_config`, serveri oma failis `/etc/ssh/sshd_config` ja kataloogis `/etc/ssh/sshd_config.d/`.
+
+<details>
+<summary>Loe lähemalt: mis toimub SSH-ühenduse alguses</summary>
+
+1. **TCP-ühendus** serveri porti 22 (punkt 7.4).
+2. **Versioonid:** klient ja server teatavad, millist SSH versiooni ja tarkvara nad kasutavad (nt `SSH-2.0-OpenSSH_9.6`).
+3. **Võtmevahetus:** pooled lepivad kokku krüpteerimisalgoritmides ja loovad ühise salajase võtme (nt meetodiga `curve25519`), ilma et see võti kunagi üle võrgu liiguks. Edasi on kogu liiklus krüpteeritud.
+4. **Serveri tuvastamine:** server tõestab oma **hostivõtmega**, et ta on see, kelleks end nimetab; klient võrdleb võtit failiga `known_hosts` (vt allpool).
+5. **Kasutaja autentimine:** kasutaja tõestab, kes ta on - võtmega, parooliga või mõlemaga.
+6. **Kanalid:** ühe ühenduse sees avatakse kanalid - interaktiivne kest, üksik käsk, failiedastus (`sftp`) või tunnel (`ssh -L`).
+
+Kui ühendus ebaõnnestub, näitab `ssh -v kasutaja@server` iga sammu eraldi - nii näed, kas viga on võrgus (1), võtmevahetuses (3), hostivõtmes (4) või autentimises (5).
+
+</details>
 
 SSH-d oled kasutanud alates 1. moodulist: parooliga ja vastates esimesel ühendumisel serveri võtme küsimusele „yes“. Nüüd vaatame, mis selle taga on. SSH-ühenduses on kaks eraldi küsimust ja kummagi jaoks oma võtmepaar:
 
@@ -928,6 +1213,8 @@ SSH on ainult üks osa serveri kaitsest. Kõik karastamise võimalused valdkonda
 > [!TIP]
 > **Lühidalt:** Tulemüür otsustab, millised ühendused masinasse lastakse. Põhimõte on **keela kõik, luba ainult vajalik** - siis ei ole kogemata käivitatud või valesti seadistatud teenus väljast kättesaadav. Ubuntus kasutatakse `ufw`-d, AlmaLinuxis `firewalld`-d, Debianis `nftables`-it. Luba SSH **enne** tulemüüri sisselülitamist, muidu lõikad oma ühenduse läbi.
 
+**Tulemüür** (*firewall*) on pakettide filter: iga sissetuleva või väljamineva paketi kohta otsustab see reeglite järgi, kas pakett lastakse läbi või visatakse ära. Reeglid vaatavad tavaliselt saatja ja saaja aadressi, protokolli (TCP, UDP) ja porti. Tulemüür võib olla eraldi seade võrkude vahel (ruuter, OPNsense - moodul 25) või töötada serveris endas - siin seadistame serveri enda tulemüüri.
+
 Punktis 7.4 nägid, et iga kuulav port on võimalik sisenemistee. Mõni teenus peabki kuulama kõigil liidestel, kuid ei pea olema kättesaadav kõigile (nt andmebaas ainult veebiserverile, SSH ainult administraatorite võrgule). Tulemüür on kiht, mis seda piirab, sõltumata sellest, kuidas teenus ise on seadistatud. Linuxi kernelis on pakettide filtreerimise raamistik **netfilter**. Selle reegleid hallatakse tänapäeval tööriistaga **nftables** (`nft`), vanemates süsteemides **iptables**-iga. Enamik administraatoreid kasutab aga lihtsamaid kasutajaliideseid:
 
 | Distro | Vaikimisi tööriist | Vaikimisi olek |
@@ -937,6 +1224,25 @@ Punktis 7.4 nägid, et iga kuulav port on võimalik sisenemistee. Mõni teenus p
 | AlmaLinux | `firewalld` | Sisse lülitatud, lubatud on SSH (ja Cockpit) |
 
 **Põhimõte:** keela kõik sissetulev liiklus ja luba ainult vajalik (*default deny*).
+
+<details>
+<summary>Loe lähemalt: kuidas tulemüür paketti hindab</summary>
+
+Linuxi tulemüür (netfilter) vaatab paketti eri kohtades ehk **ahelates**:
+
+| Ahel | Millised paketid | Näide |
+|---|---|---|
+| `input` | masinale endale tulevad | SSH-ühendus serverisse |
+| `output` | masinast väljuvad | server laadib uuendusi |
+| `forward` | masinast **läbi** minevad (masin on ruuter) | sisevõrk → internet (moodul 16) |
+
+Iga ahela reegleid loetakse järjest. Esimene sobiv reegel otsustab: **lubada** (`accept`) või **keelata** (`drop` - vaikselt ära visata, `reject` - saata tagasi keeldumine). Kui ükski reegel ei sobi, kehtib ahela **vaikepoliitika** - serveri `input` ahelas `drop`.
+
+Tänapäevane tulemüür on **olekupõhine** (*stateful*): see jälgib ühendusi (`conntrack`). Kui server ise avas ühenduse (nt `apt update`), lastakse vastuse paketid automaatselt sisse - neid ei pea eraldi lubama. Seepärast on peaaegu igas tulemüüris reegel „luba juba avatud ühenduste paketid“ (`ct state established,related accept`). Lubama peab ainult **uued** sissetulevad ühendused: SSH, veeb jne.
+
+`ufw` ja `firewalld` ei ole eraldi tulemüürid, vaid mugavamad kasutajaliidesed: nad kirjutavad reeglid nftables'i (vanemates süsteemides iptables'i). Kasuta ühes masinas **ainult üht** neist, muidu kirjutavad nad teineteise reegleid üle.
+
+</details>
 
 **Kiirjuhend** - sama ülesanne kolme tööriistaga (üksikasjad allpool):
 
@@ -1047,7 +1353,7 @@ Soovi korral saab ka Debianis kasutada `ufw`-d (`sudo apt install ufw`). **Kasut
 ## 7.9 Kellaaeg ja ajasünkroonimine (NTP)
 
 > [!TIP]
-> **Lühidalt:** Serverite kell peab olema täpne (logid, sertifikaadid, Kerberos). `timedatectl` näitab ajavööndit ja sünkroonimist, kella hoiavad õigena `chrony` või `systemd-timesyncd`.
+> **Lühidalt:** Arvuti kell triivib ja virtuaalmasina kell võib pärast peatamist olla tunde vales, kuid logid, sertifikaadid ja Kerberos vajavad täpset aega. Seepärast sünkroniseerivad serverid kella võrgust protokolliga **NTP**. `timedatectl` näitab ajavööndit ja sünkroonimist, kella hoiavad õigena `chrony` või `systemd-timesyncd`.
 
 Õige kellaaeg ei ole ainult mugavus. Kui serverite kellad erinevad:
 
@@ -1079,6 +1385,15 @@ System clock synchronized: yes
 timedatectl list-timezones | grep Tallinn
 sudo timedatectl set-timezone Europe/Tallinn
 ```
+
+<details>
+<summary>Loe lähemalt: kuidas NTP töötab</summary>
+
+NTP-serverid on korraldatud **kihtideks** (*stratum*). Stratum 0 on täpne kell (aatomkell, GPS-vastuvõtja), stratum 1 server on sellega otse ühendatud, stratum 2 küsib aega stratum 1 serverilt jne. Laboris küsivad masinad aega sisevõrgu serverilt (nt ruuterilt), mis omakorda küsib internetist, näiteks **pool.ntp.org** projekti vabatahtlikelt serveritelt (Eesti serverid: `ee.pool.ntp.org`).
+
+Klient küsib aega mitmelt serverilt, mõõdab võrgu viivitust ja arvutab, kui palju tema kell erineb (*offset*). Väikest viga parandatakse sujuvalt, kella aeglustades või kiirendades (*slew*) - nii ei hüppa aeg tagasi ja programmid ei lähe segadusse. Suure vea korral (nt pärast virtuaalmasina taastamist) hüpatakse õigele ajale korraga (*step*), tavaliselt ainult käivitamisel. `chronyc tracking` näitab praegust erinevust ja `chronyc sources` serverite kihti ja täpsust.
+
+</details>
 
 > [!NOTE]
 > **Serverites** hoitakse riistvara kella UTC-s (`RTC in local TZ: no`) ja logides kasutatakse sageli UTC-d - siis ei teki suveaja vahetusel segadust. Ajavöönd mõjutab ainult seda, kuidas aega kuvatakse.
@@ -1187,7 +1502,8 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 
 | Käsk | Tegevus |
 |---|---|
-| `ip -br a`, `ip r` | Aadressid, marsruudid |
+| `ip -br a`, `ip r`, `ip route get` | Aadressid, marsruudid, kuhu pakett läheb |
+| `ip neigh` | Naabertabel (ARP: IP → MAC) |
 | `netplan try` / `nmcli` / `/etc/network/interfaces` | Püsiv võrguseadistus |
 | `resolvectl status`, `/etc/resolv.conf`, `/etc/hosts` | Nimelahendus |
 | `dig`, `getent hosts` | DNS-i diagnostika |
