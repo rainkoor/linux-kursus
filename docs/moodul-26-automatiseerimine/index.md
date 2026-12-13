@@ -248,7 +248,7 @@ ansible-playbook mänguraamat.yml --ask-vault-pass
 | **Provisioner** | mis tehakse masinas pärast loomist: shelli skript, Ansible jt |
 
 > [!NOTE]
-> **Litsents:** Vagrant on alates 2023. aastast BSL-litsentsiga (*Business Source License*) - õppimiseks ja oma töös kasutamiseks on see tasuta, kuid tegemist pole enam vaba tarkvaraga. Proxmoxis kasutatakse virtuaalmasinate koodina loomiseks pigem Terraformi/OpenTofut koos cloud-initiga; Vagrant sobib eelkõige **oma arvutisse** labori loomiseks.
+> **Litsents:** Vagrant on alates 2023. aastast BSL-litsentsiga (*Business Source License*, vt [Tarkvara litsentsid](../lisad/litsentsid.md#lähtekoodiga-kuid-mitte-avatud)) - õppimiseks ja oma töös kasutamiseks on see tasuta, kuid tegemist pole enam vaba tarkvaraga. Proxmoxis kasutatakse virtuaalmasinate koodina loomiseks pigem Terraformi/OpenTofut koos cloud-initiga; Vagrant sobib eelkõige **oma arvutisse** labori loomiseks.
 
 ### Näide: kolm masinat Ansible'i jaoks
 
@@ -451,7 +451,7 @@ Masinas saab kontrollida: `cloud-init status --long`, logi `/var/log/cloud-init-
 
 ### OpenTofu
 
-**Terraform** (HashiCorp, alates 2023 BSL-litsents) ja selle vaba haru **OpenTofu** (Linux Foundation) kirjeldavad infrastruktuuri **deklaratiivselt**: kirjutad, mis peab olemas olema, ja tööriist arvutab, mida luua, muuta või kustutada. Ühendus platvormiga käib **pakkuja** (*provider*) kaudu - Proxmoxi jaoks on levinud `bpg/proxmox`.
+**Terraform** (HashiCorp, alates 2023 [BSL-litsents](../lisad/litsentsid.md#lähtekoodiga-kuid-mitte-avatud)) ja selle vaba haru **OpenTofu** (Linux Foundation) kirjeldavad infrastruktuuri **deklaratiivselt**: kirjutad, mis peab olemas olema, ja tööriist arvutab, mida luua, muuta või kustutada. Ühendus platvormiga käib **pakkuja** (*provider*) kaudu - Proxmoxi jaoks on levinud `bpg/proxmox`.
 
 ```hcl
 # main.tf - kolm VM-i cloud-init mallist 9000

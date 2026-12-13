@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Linuxi distributsioonide ülevaade](distrod.md) · [Sisukord](../../README.md#sisukord) · [Sõnastik →](sonastik.md)
+[← Linuxi distributsioonide ülevaade](distrod.md) · [Sisukord](../../README.md#sisukord) · [Tarkvara litsentsid →](litsentsid.md)
 <!-- /navigatsioon -->
 
 # UNIX-i ja Linuxi ajalugu
@@ -88,7 +88,7 @@ MIT-i programmeerija **Richard Stallman** pidas tarkvara sulgemist ebaeetiliseks
 
 1985. aastal asutas Stallman **Vaba Tarkvara Sihtasutuse** (*Free Software Foundation*, FSF) ja sõnastas vaba tarkvara neli vabadust: tarkvara võib **kasutada** mis tahes eesmärgil, **uurida** ja muuta, **levitada** ning **levitada muudetud versioone**.
 
-Nende vabaduste kaitseks lõi ta litsentsi **GNU GPL** (*General Public License*): kes levitab GPL-i all oleva programmi muudetud versiooni, peab ka selle lähtekoodi avaldama samadel tingimustel. Seda põhimõtet nimetatakse **copyleft**'iks.
+Nende vabaduste kaitseks lõi ta litsentsi **GNU GPL** (*General Public License*): kes levitab GPL-i all oleva programmi muudetud versiooni, peab ka selle lähtekoodi avaldama samadel tingimustel. Seda põhimõtet nimetatakse **copyleft**'iks (vt lisa [Tarkvara litsentsid](litsentsid.md)).
 
 1990. aastaks oli GNU projekt valmis kirjutanud peaaegu kõik operatsioonisüsteemi osad: kompilaatori **GCC**, kesta **Bash**, redaktori **Emacs** ja põhitööriistad (`ls`, `grep`, `sed` jt). Puudu oli ainult üks, kuid kõige olulisem osa - **kernel**. GNU enda kernel **Hurd** ei saanud kunagi valmis.
 
@@ -261,5 +261,5 @@ flowchart TD
 <!-- navigatsioon -->
 ---
 
-[← Linuxi distributsioonide ülevaade](distrod.md) · [Sisukord](../../README.md#sisukord) · [Sõnastik →](sonastik.md)
+[← Linuxi distributsioonide ülevaade](distrod.md) · [Sisukord](../../README.md#sisukord) · [Tarkvara litsentsid →](litsentsid.md)
 <!-- /navigatsioon -->

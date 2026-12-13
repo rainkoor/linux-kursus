@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← UNIX-i ja Linuxi ajalugu](ajalugu.md) · [Sisukord](../../README.md#sisukord) · [Käskude loend →](kasud.md)
+[← Tarkvara litsentsid](litsentsid.md) · [Sisukord](../../README.md#sisukord) · [Käskude loend →](kasud.md)
 <!-- /navigatsioon -->
 
 # Sõnastik
@@ -11,6 +11,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | absoluutne tee | absolute path | Juurkataloogist `/` algav tee |
 | ACL | Access Control List | Täpsem õiguste loend lisaks omanikule ja grupile |
 | ACME | Automatic Certificate Management Environment | Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot) |
+| AGPL | GNU Affero General Public License | Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui programmi pakutakse teenusena üle võrgu |
 | AIDE | Advanced Intrusion Detection Environment | Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi |
 | ajastaja | scheduler | Programm, mis käivitab töid kindlal ajal (cron) |
 | ajavöönd | time zone | Piirkonna ajaarvestus, nt `Europe/Tallinn` |
@@ -51,6 +52,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | box (Vagranti kast) | box | Vagranti valmis põhitõmmis virtuaalmasina loomiseks |
 | BSD | Berkeley Software Distribution | UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l |
 | bsdinstall | bsdinstall | FreeBSD tekstipõhine paigaldusprogramm |
+| BSL | Business Source License | Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform) |
 | BusyBox | BusyBox | Üks väike programm, mis asendab sadu tavalisi käske; kasutatakse konteinerites, ruuterites ja päästesüsteemides |
 | Caddy | Caddy | Automaatse HTTPS-iga veebiserver |
 | cert-manager | cert-manager | Kubernetese lisa, mis hangib ja uuendab TLS-sertifikaate automaatselt (nt ACME kaudu) |
@@ -273,6 +275,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | LVM-thin | LVM thin provisioning | LVM-i õhukeselt eraldatud kogum, millest ruumi võetakse alles kirjutamisel (Proxmoxi `local-lvm`) |
 | lõhestunud aju | split brain | Olukord, kus kaks sõlme peavad end korraga põhisõlmeks ja andmed või aadressid lähevad lahku |
 | lähtekood | source code | Programmi inimloetav kood |
+| lähtekoodiga, kuid mitte avatud | source-available | Lähtekood on näha, kuid litsents piirab kasutust (BSL, SSPL); OSI järgi ei ole avatud lähtekood |
 | LXC | Linux Containers | Süsteemikonteinerid, mis käituvad nagu kerged virtuaalmasinad (Proxmox) |
 | Lynis | Lynis | Süsteemi turvalisuse auditeerimise tööriist, mis annab karastamise soovitusi |
 | magistraalport (trunk-port) | trunk port | Kommutaatori port, mis edastab mitme VLAN-i kaadreid märgistega |
@@ -417,6 +420,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | räsi | hash | Andmetest (nt paroolist või failist) arvutatud lühike pöördumatu väärtus; vt ka kontrollsumma |
 | rühmapoliitika | Group Policy, GPO | Active Directory vahend Windowsi arvutite ja kasutajate seadistuste tsentraalseks haldamiseks |
 | saaleala | swap | Kettaruum, mida kasutatakse mälu laiendusena |
+| SPDX | Software Package Data Exchange | Litsentside standardsed lühinimed, nt `GPL-2.0-only`, `MIT`, `Apache-2.0` |
 | S3 | Simple Storage Service | Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage) |
 | SAN | Subject Alternative Name | Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib |
 | scrub (tervikluse kontroll) | scrub | ZFS-i kõigi andmete läbilugemine ja kontrollsummade kontroll |
@@ -509,6 +513,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | TGT | Ticket Granting Ticket | Kerberose sisselogimispilet, millega küsitakse teenusepileteid |
 | TLS | Transport Layer Security | Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS) |
 | tmux | terminal multiplexer | Terminalijagur, mille seanss jääb SSH-ühenduse katkemisel alles |
+| topeltlitsents | dual licensing | Sama tarkvara on saadaval kahe litsentsiga, nt GPL ja tasuline kommertslitsents (MySQL) |
 | toru | pipe | Ühe käsu väljundi suunamine teise sisendiks (`\|`) |
 | TOTP | Time-based One-Time Password | Ajapõhine ühekordne kood (telefonirakendus), mida kasutatakse kaheastmelisel autentimisel |
 | TPM | Trusted Platform Module | Turvakiip (või virtuaalne vaste), mida nõuab nt Windows 11 |
@@ -605,5 +610,5 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 <!-- navigatsioon -->
 ---
 
-[← UNIX-i ja Linuxi ajalugu](ajalugu.md) · [Sisukord](../../README.md#sisukord) · [Käskude loend →](kasud.md)
+[← Tarkvara litsentsid](litsentsid.md) · [Sisukord](../../README.md#sisukord) · [Käskude loend →](kasud.md)
 <!-- /navigatsioon -->

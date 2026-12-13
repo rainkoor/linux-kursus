@@ -163,7 +163,7 @@ Ketta vahetus peeglis: `sudo zpool replace tank /dev/sdc /dev/sdf` ja jälgi `zp
 | ZFS-i tugi | `contrib` hoidlas, kernelimoodul kompileeritakse DKMS-iga | kernelis kaasas, `zfsutils-linux` | OpenZFS-i hoidlast (`zfs-release`), DKMS või kABI-moodul |
 | Juurfailisüsteem ZFS-il | võimalik käsitsi | paigaldajas oli eksperimentaalne | ei ole tavapärane |
 
-ZFS-i CDDL-litsents ei ühildu Linuxi kerneli GPL-iga, mistõttu ZFS ei ole kerneli osa. Seepärast eelistab Red Hat oma lahendusi (XFS, LVM, Stratis) ja Btrfs on Linuxi kernelis sisalduv sarnaste võimalustega alternatiiv (copy-on-write, hetktõmmised, kontrollsummad).
+ZFS-i CDDL-litsents ei ühildu Linuxi kerneli GPL-iga (vt [litsentside ühilduvus](../lisad/litsentsid.md#ühilduvus-mida-tohib-kokku-panna)), mistõttu ZFS ei ole kerneli osa. Seepärast eelistab Red Hat oma lahendusi (XFS, LVM, Stratis) ja Btrfs on Linuxi kernelis sisalduv sarnaste võimalustega alternatiiv (copy-on-write, hetktõmmised, kontrollsummad).
 
 </details>
 

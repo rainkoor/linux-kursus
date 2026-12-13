@@ -76,7 +76,7 @@ ls -l /dev/kvm                          # KVM on kasutatav
 |---|---|---|---|---|
 | Hüperviisor | KVM (+ LXC konteinerid) | Xen | ESXi | Hyper-V |
 | Alus | Debian | CentOS-põhine dom0 | oma | Windows Server |
-| Litsents | vaba (AGPL), tasuline tugi | vaba (GPL), tasuline tugi | kommerts | Windows Serveri litsents |
+| [Litsents](../lisad/litsentsid.md) | vaba (AGPL), tasuline tugi | vaba (GPL), tasuline tugi | kommerts | Windows Serveri litsents |
 | Haldus | sisseehitatud veebiliides, CLI, API | Xen Orchestra, XO Lite, `xe` | vCenter | Windows Admin Center, PowerShell |
 | Salvestus | ZFS, LVM-thin, Ceph, NFS, iSCSI jt | LVM, ext, NFS, iSCSI, ZFS (eksperimentaalne) | VMFS, vSAN, NFS | NTFS/ReFS, S2D |
 

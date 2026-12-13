@@ -172,7 +172,7 @@ flowchart LR
 |---|---|---|
 | Mis see on | Kernel. Distro paneb kerneli ja tarkvara kokku eri allikatest | Terviklik OS: kernel ja põhitööriistad arendatakse koos ühes repos |
 | Arendus | Kernel Linus Torvaldsi juhtimisel, distrod eraldi | Iga BSD-d arendab oma meeskond tervikuna |
-| Litsents | GPL: muudetud koodi levitamisel tuleb ka lähtekood avaldada | BSD-litsents: lubav, koodi võib kasutada ka kinnises tarkvaras |
+| [Litsents](litsentsid.md) | GPL: muudetud koodi levitamisel tuleb ka lähtekood avaldada | BSD-litsents: lubav, koodi võib kasutada ka kinnises tarkvaras |
 | Põhitööriistad | GNU tööriistad (`ls`, `grep`, `sed` jt GNU versioonid) | BSD omad versioonid. Mõned võtmed erinevad |
 | Tarkvara | Distro pakihaldur (`apt`, `dnf` jne) | Pordid (*ports*, kompileerimine lähtekoodist) ja binaarpaketid (FreeBSD-s `pkg`) |
 | Riistvara tugi | Väga lai | Kitsam, eriti uuema töölauariistvara puhul |
@@ -181,7 +181,7 @@ flowchart LR
 | Konteinerid | Docker, Podman, LXC | *Jails* (FreeBSD) |
 | Levik | Domineerib serverites, pilves, sardseadmetes | Väiksem, kuid tugev võrgu-, turva- ja salvestuslahendustes |
 
-**Litsentsi erinevus on olulisim põhjus, miks BSD-d on palju kommertstoodetes.** BSD-litsents lubab ettevõttel koodi võtta, muuta ja oma tootes kasutada, ilma et peaks muudatusi avaldama. Linuxi GPL-litsents nõuab muudatuste avaldamist.
+**Litsentsi erinevus on olulisim põhjus, miks BSD-d on palju kommertstoodetes.** BSD-litsents lubab ettevõttel koodi võtta, muuta ja oma tootes kasutada, ilma et peaks muudatusi avaldama. Linuxi GPL-litsents nõuab muudatuste avaldamist. Teiste litsentsitüüpide ülevaade on lisas [Tarkvara litsentsid](litsentsid.md).
 
 ### Olulisemad BSD-d
 

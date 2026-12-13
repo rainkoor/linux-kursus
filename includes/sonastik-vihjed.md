@@ -1,6 +1,7 @@
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 *[ACL]: Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile
 *[ACME]: Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)
+*[AGPL]: GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui programmi pakutakse teenusena üle võrgu
 *[AIDE]: Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi
 *[ALSA]: AlmaLinux Security Advisory - AlmaLinuxi turvateade parandatud haavatavuse kohta
 *[API]: Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)
@@ -9,6 +10,7 @@
 *[BIND]: Berkeley Internet Name Domain - Levinuim DNS-serveri tarkvara (named, pakett bind9)
 *[BIOS]: Basic Input/Output System - Vana arvuti püsivara liides; asendunud UEFI-ga
 *[BSD]: Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l
+*[BSL]: Business Source License - Lähtekoodiga, kuid mitte avatud litsents: konkureeriv teenus keelatud, versioon muutub mõne aasta pärast avatuks (Terraform)
 *[CHAP]: Challenge-Handshake Authentication Protocol - iSCSI ühenduse autentimine ühise saladusega
 *[CIFS]: Common Internet File System - SMB vanem nimetus; Linuxis haakimise tüüp cifs
 *[CIS]: Center for Internet Security - Organisatsioon, mis avaldab süsteemide karastamise juhiseid (CIS Benchmarks)
@@ -80,6 +82,7 @@
 *[RPO]: Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada
 *[RSAT]: Remote Server Administration Tools - Windowsi tööriistad AD ja serverite kaughalduseks
 *[RTO]: Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma
+*[SPDX]: Software Package Data Exchange - Litsentside standardsed lühinimed, nt GPL-2.0-only, MIT, Apache-2.0
 *[S3]: Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)
 *[SAN]: Subject Alternative Name - Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib
 *[SDN]: Software-Defined Networking - Tarkvaraliselt hallatav võrk (Proxmoxis tsoonid ja VNet-id kogu klastris)

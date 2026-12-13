@@ -489,7 +489,7 @@ Materjal kasutab peaaegu ainult tavalist Markdowni. Erandid on kaks GitHubi toet
 
 © 2026 Rain Koor, Haapsalu Kutsehariduskeskus.
 
-Materjal on avaldatud litsentsi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.et) all: võid seda vabalt kasutada, muuta ja jagada, kui viitad autorile ja jagad muudetud versiooni sama litsentsi all. Vt faili LICENSE.
+Materjal on avaldatud litsentsi [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.et) all: võid seda vabalt kasutada, muuta ja jagada, kui viitad autorile ja jagad muudetud versiooni sama litsentsi all. Vt faili LICENSE. Mida Creative Commonsi ja tarkvara litsentsid tähendavad, selgitab lisa [Tarkvara litsentsid](lisad/litsentsid.md).
 
 ### Logod ja maskotid
 

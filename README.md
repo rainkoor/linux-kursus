@@ -77,6 +77,7 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 - [Python haldajale](docs/lisad/python.md)
 - [Distrode ülevaade](docs/lisad/distrod.md)
 - [UNIX-i ja Linuxi ajalugu](docs/lisad/ajalugu.md)
+- [Tarkvara litsentsid](docs/lisad/litsentsid.md)
 - [Sõnastik](docs/lisad/sonastik.md)
 - [Käskude loend](docs/lisad/kasud.md)
 - [Spikker (kokkuvõtted)](docs/lisad/spikker.md)

@@ -626,7 +626,7 @@ Mida see haldurile tähendab:
 - **Kõik serveris ei ole vaba tarkvara.** Osa püsivara ja draivereid (nt Nvidia) on omanduslikud. Debianis on need eraldi hoidla osas `non-free-firmware`, AlmaLinuxis kolmandate osapoolte hoidlates.
 - **Kommertstarkvara Linuxis** (andmebaasid, varundus- ja seiretarkvara) vajab oma litsentsi - loe tingimusi enne paigaldamist ja pea litsentside üle arvet.
 
-GPL-i ja BSD-litsentsi erinevusest ning selle mõjust loe lisast [Linuxi distributsioonide ülevaade](../lisad/distrod.md).
+Kõigi levinud litsentsitüüpide (MIT, Apache, GPL, AGPL, BSL, Creative Commons jt) kiire ülevaade ja kursusel kasutatud tarkvara litsentsid on lisas [Tarkvara litsentsid](../lisad/litsentsid.md). GPL-i ja BSD-litsentsi erinevusest ning selle mõjust loe lisast [Linuxi distributsioonide ülevaade](../lisad/distrod.md).
 
 ---
 

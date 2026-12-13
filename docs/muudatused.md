@@ -34,6 +34,7 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Sisu**
 
+- Uus lisa [Tarkvara litsentsid](lisad/litsentsid.md): litsentsitüüpide kiirülevaade, ühilduvus, kursusel kasutatud tarkvara litsentsid ja kuidas litsentsi teada saada.
 - Uued lisad: [Tõrkeotsingu väljakutsed](lisad/valjakutsed.md) (katkised masinad, mille põhjuse leiad ise), [Süsteemiadministraatori töö](lisad/haldaja-too.md) (piletid, muudatused, tööjuhendid, järelanalüüs) ja [Python haldajale](lisad/python.md).
 - Laboritöödes 6 ja 7 lisaülesanne: kontrolli tehisintellekti pakutud lahendust ja leia sellest vead.
 - Laboritöö 8 punktis 5.7 jääb köitegruppi vaba ruumi, et järgmises punktis saaks hetktõmmise luua (varem kasutati kogu vaba ruum ära ja hetktõmmise loomine ebaõnnestus).

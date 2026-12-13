@@ -315,7 +315,7 @@ Millal SQLite sobib ja millal mitte:
 > [!TIP]
 > **Lühidalt:** Valkey (Redise vaba haru) hoiab andmeid mälus ja vastab mikrosekunditega. Seda kasutatakse vahemälu ja seansside jaoks. `valkey-cli ping` kontrollib, kas teenus töötab.
 
-**Redis** on mälupõhine võti-väärtus andmebaas, mis vastab mikrosekunditega. 2024. aastal muutis Redis oma litsentsi ja kogukond jätkas vaba haruna **Valkey** (Linux Foundation); käsud ja protokoll on samad. AlmaLinux 10 ja uuemad distrod pakuvad Valkeyt.
+**Redis** on mälupõhine võti-väärtus andmebaas, mis vastab mikrosekunditega. 2024. aastal muutis Redis oma litsentsi ja kogukond jätkas vaba haruna **Valkey** (Linux Foundation; vt [lähtekoodiga, kuid mitte avatud litsentsid](../lisad/litsentsid.md#lähtekoodiga-kuid-mitte-avatud)); käsud ja protokoll on samad. AlmaLinux 10 ja uuemad distrod pakuvad Valkeyt.
 
 Tüüpiline kasutus:
 

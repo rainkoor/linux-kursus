@@ -58,7 +58,7 @@ Põhimõisted:
 
 | | Windows Server AD | Samba AD DC |
 |---|---|---|
-| Litsents | tasuline (server + CAL) | vaba (GPL) |
+| [Litsents](../lisad/litsentsid.md) | tasuline (server + CAL) | vaba (GPL) |
 | Haldus | graafilised tööriistad, PowerShell | `samba-tool` + Windowsi RSAT |
 | GPO | täielik | täielik (Windowsi klientidele) |
 | SYSVOL replikatsioon DC-de vahel | DFS-R | puudub - tuleb lahendada ise (nt `rsync`) |

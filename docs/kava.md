@@ -138,7 +138,7 @@ HKHK IT-süsteemide nooremspetsialisti õppekavas vastab sellele kursusele moodu
 | 1.1 hindab riistvarakomponentide piisavust ja sobivust | moodul 1 (punkt 1.11, laboritöö 1 osa 8), [paigalduslisa](lisad/paigaldus.md), valikmoodul 30 |
 | 1.2 paigaldab süsteeme ja süsteemi komponente | [paigalduslisa](lisad/paigaldus.md) (Debian, Ubuntu, AlmaLinux), moodul 4, valikmoodulid 30 (töölaud) ja 33 (FreeBSD) |
 | 1.3 tunneb peamisi klaviatuuri otseteid ja käsurea käske | moodulid 1–3, lisa [Käskude register](lisad/kasud.md) |
-| Teemad: distrod, arhitektuur, hierarhia, ajalugu, litsentsid, paigaldusmeetodid, kujutisfailid | moodul 1, lisad [distrod](lisad/distrod.md) ja [ajalugu](lisad/ajalugu.md) |
+| Teemad: distrod, arhitektuur, hierarhia, ajalugu, litsentsid, paigaldusmeetodid, kujutisfailid | moodul 1, lisad [distrod](lisad/distrod.md), [ajalugu](lisad/ajalugu.md) ja [tarkvara litsentsid](lisad/litsentsid.md) |
 | Teemad: rakendustarkvara, uuendused ja versioonituvastus, kasutajad ja õigused, varukoopiad | moodulid 3, 4 ja 9 |
 | **ÕV 2. Paigaldab ja seadistab Linux/BSD servereid ja teenuseid** | |
 | 2.1 paigaldab uuendusi ja tuvastab versiooni muudatusi, kasutades automatiseerimis- või keskhaldusvahendeid | moodul 4 (laboritöö 4 osad 5–6), moodul 13 (automaatsed uuendused), valikmoodul 26 (Ansible) |

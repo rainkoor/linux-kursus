@@ -45,7 +45,7 @@ Seni oleme kõike teinud Linuxis. Selles moodulis kasutame **BSD**-põhist süst
 | Alus | FreeBSD | FreeBSD |
 | Väljalasked | Kaks suurt versiooni aastas (jaanuaris ja juulis), versiooninumber = aasta.kuu (nt 26.1) | Harvemad väljalasked |
 | Veebiliides | Uuem, MVC-põhine | Klassikaline |
-| Litsents | BSD 2-Clause | Apache 2.0 (CE) |
+| [Litsents](../lisad/litsentsid.md) | BSD 2-Clause | Apache 2.0 (CE) |
 
 Mõlemad oskavad: tulemüür (pf), NAT, DHCP, DNS (Unbound), VPN (WireGuard, OpenVPN, IPsec), liikluse piiramine, VLAN-id, pistikprogrammid (nt IDS/IPS).
 

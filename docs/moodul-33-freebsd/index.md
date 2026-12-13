@@ -57,7 +57,7 @@ FreeBSD-d kasutavad näiteks Netflix (videoedastuse serverid), Juniper (ruuterit
 | Kernel ja käsud | eri projektidest, distro paneb kokku | üks projekt, üks väljalase |
 | Baassüsteemi tarkvara | `/usr/bin`, seadistus `/etc` | `/bin`, `/usr/bin`, seadistus `/etc` |
 | Lisatarkvara | samuti `/usr/bin`, `/etc` | **`/usr/local/bin`**, seadistus **`/usr/local/etc`** |
-| Litsents | GPL (kernel) | BSD litsents (lubab kasutada ka suletud toodetes) |
+| [Litsents](../lisad/litsentsid.md) | GPL (kernel) | BSD litsents (lubab kasutada ka suletud toodetes) |
 | Init | systemd | rc.d (lihtsad shelliskriptid) |
 | Vaikimisi kest | bash | `sh` (juurkasutaja ja uued kasutajad) |
 | Dokumentatsioon | man-lehed + veeb | väga põhjalikud man-lehed ja **FreeBSD Handbook** |
