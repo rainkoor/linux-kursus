@@ -366,7 +366,7 @@ sudo mount /dev/sda2 /mnt/boot                       # /boot on LVM-ist väljas
 **AlmaLinux** kasutab käske `grub2-install` ja `grub2-mkconfig -o /boot/grub2/grub.cfg`. UEFI-süsteemis ei käivitata RHEL-i perekonnas `grub2-install`-i, vaid paigaldatakse alglaadija paketid uuesti: `dnf reinstall grub2-efi-x64 shim-x64`.
 
 > [!NOTE]
-> **Märkus:** püsivara saab süsteemi käivitada ka **võrgust** (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt moodul 22.
+> **Märkus:** püsivara saab süsteemi käivitada ka **võrgust** (PXE). Nii töötavad võrgupaigaldus, kettatõmmiste levitamine (FOG) ja ka võrgust käivitatavad taastetööriistad - vt moodul 23.
 
 <!-- PILT: ../pildid/m10-debiani-taastamisreziim.png | Debiani paigaldusmeedia *Rescue mode*: juurfailisüsteemi valik -->
 
@@ -422,8 +422,8 @@ sudo grubby --info=DEFAULT
 - [11.4 Kernelite haldus ja kompileerimine](../moodul-11-kernel-systemd/index.md#114-kernelite-haldus-ja-kompileerimine) - kernelite haldus ja vaikimisi kerneli valik GRUB-is
 - [11.5 systemd süvitsi](../moodul-11-kernel-systemd/index.md#115-systemd-süvitsi) - systemd süvitsi: sõltuvused ja järjekord
 - [12.1 RAID ja mdadm](../moodul-12-raid-zfs/index.md#121-raid-ja-mdadm) - RAID-ilt alglaadimine ja initramfs
-- [22.1 PXE - alglaadimine üle võrgu](../moodul-22-pxe-iscsi/index.md#221-pxe---alglaadimine-üle-võrgu) - PXE: alglaadimine üle võrgu
-- [32.9 ZFS ja alglaadimiskeskkonnad](../moodul-32-freebsd/index.md#329-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD alglaadimiskeskkonnad (ZFS)
+- [23.1 PXE - alglaadimine üle võrgu](../moodul-23-pxe-iscsi/index.md#231-pxe---alglaadimine-üle-võrgu) - PXE: alglaadimine üle võrgu
+- [33.9 ZFS ja alglaadimiskeskkonnad](../moodul-33-freebsd/index.md#339-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD alglaadimiskeskkonnad (ZFS)
 <!-- /seosed -->
 
 ## Lisamaterjal

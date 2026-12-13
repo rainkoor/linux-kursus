@@ -43,7 +43,7 @@ Mooduli läbinud õppija:
 **Skript** on tekstifail, mis sisaldab kesta käske, mida täidetakse järjest. Kõik, mida saad kirjutada käsureale, saad panna ka skripti. Skriptid on süsteemiadministraatori põhitööriist korduvate tööde automatiseerimiseks: varundus, kasutajate loomine, logide analüüs, seire.
 
 > [!TIP]
-> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 25).
+> **Millal skript, millal midagi muud?** Bash sobib hästi käskude ühendamiseks ja failidega töötamiseks. Kui skript kasvab üle paarisaja rea või vajab keerulisi andmestruktuure, on parem kasutada Pythonit. Mitme serveri seadistamiseks sobib Ansible (moodul 26).
 
 ### Kest: kes skripti käivitab
 
@@ -1028,11 +1028,11 @@ Distro järgi hargnev skript saab FreeBSD ära tunda käsuga `uname -s` (väljun
 **Kasutatakse edasi:**
 
 - [9.8 Varundusskript ja ajastamine](../moodul-09-varundus/index.md#98-varundusskript-ja-ajastamine) - varundusskript koos lukustuse ja logimisega
-- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - skripti teated süsteemi logisse käsuga `logger`
-- [16.4 Mitu konteinerit: Compose](../moodul-16-konteinerid/index.md#164-mitu-konteinerit-compose) - Compose-failid ja seadistused Gitis
-- [21.9 Failiserveri varundus](../moodul-21-failiserverid/index.md#219-failiserveri-varundus) - failiserveri varundusskript
-- [23.3 Tõrkeotsing: strace ja lsof](../moodul-23-seire/index.md#233-tõrkeotsing-strace-ja-lsof) - `strace` näitab, mida skript tegelikult teeb
-- [25.1 Miks automatiseerida?](../moodul-25-automatiseerimine/index.md#251-miks-automatiseerida) - skriptist edasi: Ansible ja infrastruktuur koodina (valikmoodul)
+- [14.2 Tõsidusastmed ja rajatised](../moodul-14-logid/index.md#142-tõsidusastmed-ja-rajatised) - skripti teated süsteemi logisse käsuga `logger`
+- [17.4 Mitu konteinerit: Compose](../moodul-17-konteinerid/index.md#174-mitu-konteinerit-compose) - Compose-failid ja seadistused Gitis
+- [22.10 Failiserveri varundus](../moodul-22-failiserverid/index.md#2210-failiserveri-varundus) - failiserveri varundusskript
+- [24.3 Tõrkeotsing: strace ja lsof](../moodul-24-seire/index.md#243-tõrkeotsing-strace-ja-lsof) - `strace` näitab, mida skript tegelikult teeb
+- [26.1 Miks automatiseerida?](../moodul-26-automatiseerimine/index.md#261-miks-automatiseerida) - skriptist edasi: Ansible ja infrastruktuur koodina (valikmoodul)
 <!-- /seosed -->
 
 ## Lisamaterjal

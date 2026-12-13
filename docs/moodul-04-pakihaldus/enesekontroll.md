@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="`apt update` uuendab ainult loendit; pakette uuendab `apt upgrade`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`apt update` uuendab ainult loendit; pakette uuendab `apt upgrade`." markdown>
 
 **1.** Mida teeb Debianis `sudo apt update`?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Debianis ja Ubuntus on hoidlad kataloogis `/etc/apt/sources.list.d/`, AlmaLinuxis `/etc/yum.repos.d/`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Debianis ja Ubuntus on hoidlad kataloogis `/etc/apt/sources.list.d/`, AlmaLinuxis `/etc/yum.repos.d/`." markdown>
 
 **2.** Kus asuvad AlmaLinuxis hoidlate seadistusfailid?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Pakettide paigaldusskriptid töötavad juurkasutajana - hoidla omanik saab sisuliselt sinu serveri üle kontrolli." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Pakettide paigaldusskriptid töötavad juurkasutajana - hoidla omanik saab sisuliselt sinu serveri üle kontrolli." markdown>
 
 **3.** Miks lisada kolmanda osapoole hoidlaid ainult usaldusväärsetest allikatest?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Hoidla saab sinu serverisse paigaldada tarkvara juurkasutaja õigustega
 - Need töötavad ainult töölaual
 - Need tühistavad distro turvauuendused
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Pakihaldur paigaldab sõltuvused automaatselt." markdown>
+
+**4.** Mis on paketi **sõltuvus**?
+
+- Teine pakett, mida see pakett töötamiseks vajab
+- Paketi versiooninumber
+- Paketi allkiri
+- Hoidla aadress
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sama suhe on `rpm`-il ja `dnf`-il." markdown>
+
+**5.** Mis vahe on käskudel `dpkg` ja `apt`?
+
+- Vahet ei ole
+- `dpkg` paigaldab ühe kohaliku `.deb` faili ega lahenda sõltuvusi; `apt` toob paketid hoidlast koos sõltuvustega
+- `apt` on vanem
+- `dpkg` töötab ainult AlmaLinuxis
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kasutamata jäänud sõltuvused eemaldab `apt autoremove`." markdown>
+
+**6.** Mis vahe on `apt remove` ja `apt purge`?
+
+- Vahet ei ole
+- `purge` eemaldab lisaks seadistusfailid
+- `remove` eemaldab ka sõltuvused
+- `purge` eemaldab ainult seadistuse
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="AlmaLinuxis `rpm -qf /usr/bin/ssh`." markdown>
+
+**7.** Kuidas leida Debianis, millisesse paketti kuulub fail `/usr/bin/ssh`?
+
+- `dpkg -S /usr/bin/ssh`
+- `apt show ssh`
+- `which ssh`
+- `ls -l /usr/bin/ssh`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Näiteks `htop` ja `fail2ban` tulevad AlmaLinuxis EPEL-ist." markdown>
+
+**8.** Mis on **EPEL**?
+
+- AlmaLinuxi tuum
+- Fedora projekti lisahoidla RHEL-i perekonnale - palju pakette, mida põhihoidlates pole
+- Debiani turvahoidla
+- Snapi pood
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Vaikimisi paigaldub programm kataloogi `/usr/local`; pakihaldur seda ei uuenda." markdown>
+
+**9.** Millised on kolm klassikalist sammu programmi kompileerimisel lähtekoodist?
+
+- `apt update`, `apt upgrade`, `apt install`
+- `./configure`, `make`, `sudo make install`
+- `git clone`, `git pull`, `git push`
+- `tar -x`, `cd`, `ls`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ja kontrollida kolmanda osapoole hoidlaid ning vaba kettaruumi." markdown>
+
+**10.** Mida teha **enne** distro väljalaske uuendust (nt Debian 12 → 13)?
+
+- Mitte midagi
+- Varukoopia või hetktõmmis, praeguste pakettide uuendamine ja väljalaskemärkmete lugemine
+- Kustutada kõik kolmanda osapoole paketid kohe pärast
+- Muuta ainult `/etc/hostname`
 
 </div>
 <!-- /kiirtest -->
@@ -92,16 +169,7 @@ Näiteks: paketid on allkirjastatud ja kontrollitud; sõltuvused lahendatakse au
 
 </details>
 
-**6.** Mida teeb `apt autoremove`?
-
-<details>
-<summary>Vastus</summary>
-
-Eemaldab paketid, mis paigaldati sõltuvustena, kuid mida ükski paigaldatud pakett enam ei vaja.
-
-</details>
-
-**7.** Kuidas leida, millisesse paketti kuulub fail `/usr/bin/ssh`? Kirjuta käsk mõlema perekonna jaoks.
+**6.** Kuidas leida, millisesse paketti kuulub fail `/usr/bin/ssh`? Kirjuta käsk mõlema perekonna jaoks.
 
 <details>
 <summary>Vastus</summary>
@@ -110,7 +178,7 @@ Debian/Ubuntu: `dpkg -S /usr/bin/ssh`. AlmaLinux: `rpm -qf /usr/bin/ssh` (või `
 
 </details>
 
-**8.** Mis on EPEL ja miks seda AlmaLinuxis sageli vaja on?
+**7.** Mis on EPEL ja miks seda AlmaLinuxis sageli vaja on?
 
 <details>
 <summary>Vastus</summary>
@@ -119,7 +187,7 @@ EPEL (*Extra Packages for Enterprise Linux*) on Fedora kogukonna lisapakettide h
 
 </details>
 
-**9.** Millised riskid kaasnevad kolmanda osapoole hoidla lisamisega?
+**8.** Millised riskid kaasnevad kolmanda osapoole hoidla lisamisega?
 
 <details>
 <summary>Vastus</summary>
@@ -128,7 +196,7 @@ Hoidla paigaldusskriptid töötavad juurkasutaja õigustes, seega pahatahtlik v�
 
 </details>
 
-**10.** Kus asuvad hoidlate seadistused Debianis/Ubuntus ja AlmaLinuxis?
+**9.** Kus asuvad hoidlate seadistused Debianis/Ubuntus ja AlmaLinuxis?
 
 <details>
 <summary>Vastus</summary>
@@ -137,16 +205,7 @@ Debian/Ubuntu: `/etc/apt/sources.list.d/` (uuemates `.sources` failid) või `/et
 
 </details>
 
-**11.** Mis on Ubuntu hoidla osade `main` ja `universe` erinevus?
-
-<details>
-<summary>Vastus</summary>
-
-`main` on Canonicali ametlikult toetatud vaba tarkvara. `universe` on kogukonna hooldatud vaba tarkvara, mille turvauuendusi Canonical ei taga samal määral.
-
-</details>
-
-**12.** Millised on kolm klassikalist sammu programmi kompileerimisel lähtekoodist? Kuhu programm vaikimisi paigaldatakse?
+**10.** Millised on kolm klassikalist sammu programmi kompileerimisel lähtekoodist? Kuhu programm vaikimisi paigaldatakse?
 
 <details>
 <summary>Vastus</summary>
@@ -155,16 +214,7 @@ Debian/Ubuntu: `/etc/apt/sources.list.d/` (uuemates `.sources` failid) või `/et
 
 </details>
 
-**13.** Miks ei uuendata lähtekoodist kompileeritud programmi koos süsteemiga?
-
-<details>
-<summary>Vastus</summary>
-
-Pakihaldur ei tea sellest programmist midagi, seega ei saa see programmi uuendada ega eemaldada. Uuendused tuleb ise jälgida ja programm uuesti kompileerida.
-
-</details>
-
-**14.** Mis on Snap ja Flatpak? Nimeta üks eelis ja üks puudus.
+**11.** Mis on Snap ja Flatpak? Nimeta üks eelis ja üks puudus.
 
 <details>
 <summary>Vastus</summary>
@@ -173,39 +223,12 @@ Distrost sõltumatud paketivormingud, kus programm on koos oma sõltuvustega ja 
 
 </details>
 
-**15.** Kuidas AlmaLinuxis viimast pakihalduri toimingut tagasi võtta?
-
-<details>
-<summary>Vastus</summary>
-
-`dnf history` näitab toimingute numbreid, `sudo dnf history undo <nr>` võtab valitud toimingu tagasi.
-
-</details>
-
-**16.** Mida tuleb teha enne väljalaske uuendust (nt Debian 12 → 13)? Nimeta vähemalt neli sammu.
+**12.** Mida tuleb teha enne väljalaske uuendust (nt Debian 12 → 13)? Nimeta vähemalt neli sammu.
 
 <details>
 <summary>Vastus</summary>
 
 Loe väljalaskemärkmeid, tee hetktõmmis või varukoopia, uuenda praegune väljalase lõpuni ja taaskäivita, kontrolli vaba kettaruumi, keela kolmandate osapoolte hoidlad, tee uuendust konsoolis või `tmux`-is.
-
-</details>
-
-**17.** Milliste tööriistadega uuendatakse väljalaset Ubuntus ja AlmaLinuxis?
-
-<details>
-<summary>Vastus</summary>
-
-Ubuntu: `do-release-upgrade`. AlmaLinux: ELevate projekti `leapp` (`leapp preupgrade`, `leapp upgrade`); RHEL-i perekonnas eelistatakse siiski uut paigaldust.
-
-</details>
-
-**18.** Mis on jagatud teek? Programm annab vea `error while loading shared libraries: libxyz.so.1`. Kuidas leiad põhjuse ja parandad selle, kui teek on kataloogis `/usr/local/lib`?
-
-<details>
-<summary>Vastus</summary>
-
-Jagatud teek (`*.so`) on kood, mida kasutavad korraga paljud programmid ja mis laaditakse programmi käivitamisel. `ldd /tee/programm` näitab, milline teek on puudu (`not found`). Lisa kataloog `/usr/local/lib` faili `/etc/ld.so.conf.d/kohalik.conf` ja käivita `sudo ldconfig`; kontrolli `ldconfig -p | grep libxyz`.
 
 </details>
 
@@ -267,17 +290,6 @@ dnf provides semanage                             # B (pakett policycoreutils-py
 ```bash
 sudo apt install htop && sudo apt remove htop     # A
 sudo dnf install epel-release && sudo dnf install htop && sudo dnf remove htop   # B
-```
-
-</details>
-
-**6.** (A) Leia failist `/var/log/apt/history.log` kõik read, kus midagi paigaldati (`Install:`).
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-grep '^Install:' /var/log/apt/history.log         # A
 ```
 
 </details>

@@ -1,111 +1,52 @@
 <!-- navigatsioon -->
-[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
+[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Logid ja tsentraalne logimine →](../moodul-14-logid/index.md)
 <!-- /navigatsioon -->
 
-# Laboritöö 13. Turvalisus ja logid
+# Laboritöö 13. Serveri turvamine ja intsidendi uurimine
 
 | | |
 |---|---|
-| **Distrod** | Ubuntu Server (LTS); AlmaLinux (3. osa) |
+| **Distrod** | Ubuntu Server (LTS); AlmaLinux (3. osa); Debian ründaja ja skannerina |
 | **Kestus** | 2 × 90 minutit |
-| **Vajalik** | Laboritöö 7 Ubuntu masin (SSH karastatud, ufw sees), teise masinana Debiani virtuaalmasin ja AlmaLinuxi virtuaalmasin |
-| **Eesmärk** | Hallata logisid, seadistada automaatsed turvauuendused, kaitsta SSH-d fail2ban-iga ja auditeerida serveri turvalisust |
+| **Vajalik** | Laboritöö 7 Ubuntu masin (SSH karastatud, ufw sees), teise masinana Debiani virtuaalmasin ja AlmaLinuxi virtuaalmasin; enne 7. osa tee Ubuntu masinast hetktõmmis |
+| **Eesmärk** | Hinnata serveri ründepinda, seadistada automaatsed turvauuendused, kaitsta SSH-d fail2ban-iga, auditeerida serverit, salvestada süsteemi algseis ja uurida simuleeritud sissetungi |
 | **Aruande mall** | [Markdown](../aruandemallid/labor-13.md) · [ODT (LibreOffice, Word)](../aruandemallid/labor-13.odt) - küsimused on mallis juba sees |
 | **Kui jääd hätta** | [Tõrkeotsingu töövoog](../lisad/torkeotsing.md) ja [levinud vead](../lisad/torkeotsing.md#levinud-vead-ja-kiirkontroll); sammude juures viidatud teooria punktid |
 
-> **Aruanne:** vasta küsimustele **K1–K11**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
+> **Aruanne:** vasta küsimustele **K1–K14**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
 ---
 
-## 1. osa. Logid
+## 1. osa. Ründepind ja ohumudel
 
-*Ajakulu: umbes 75 min*
+*Ajakulu: umbes 15 min*
 
-**1.1** Uuri logikataloogi ja autentimislogi:
-
-```bash
-ls -lh /var/log/
-sudo tail -20 /var/log/auth.log
-last -n 10
-sudo lastb -n 10
-```
-
-> **K1.** Millised on kataloogi `/var/log` suurimad failid? Kes ja millal viimati sisse logis? Kas on ebaõnnestunud sisselogimisi?
-
-**1.2** Otsi journal'ist `sudo` kasutamine ja SSH sündmused:
+**1.1** Vaata Ubuntu serverit seestpoolt (teooria punkt 13.4):
 
 ```bash
-journalctl _COMM=sudo --since today | tail -10
-journalctl -u ssh --since today | tail -10
+sudo ss -tulpn
+systemctl list-unit-files --state=enabled --type=service
 ```
 
-**1.3** Kirjuta logisse oma teade ja leia see:
+**1.2** Vaata sama serverit väljastpoolt - **Debiani masinast** (ainult oma laborimasina vastu!):
 
 ```bash
-logger -t labor10 -p user.warning "Testteade laboritööst"
-journalctl -t labor10
-grep labor10 /var/log/syslog
+sudo apt install nmap
+nmap UBUNTU_IP
+sudo nmap -sV UBUNTU_IP
 ```
 
-> **K2.** Kas teade jõudis nii journal'isse kui ka faili `/var/log/syslog`? Miks?
+> **K1.** Millised pordid kuulavad Ubuntus kõigil liidestel ja millised ainult `127.0.0.1` peal? Mida näeb `nmap` väljastpoolt? Kas erinevust seletab tulemüür? Kas mõni teenus käivitub alglaadimisel, kuigi seda pole vaja?
 
-**1.4** Piira journal'i mahtu:
+**1.3** Koosta oma Ubuntu serveri kohta lühike ohumudel (teooria punkt 13.1): kolm tõenäolisemat ohtu ja iga ohu kohta, millist omadust (konfidentsiaalsus, terviklus, käideldavus) see ohustab ja millised meetmed juba olemas on.
 
-```bash
-journalctl --disk-usage
-sudo mkdir -p /etc/systemd/journald.conf.d
-sudo tee /etc/systemd/journald.conf.d/90-labor.conf <<'EOF'
-[Journal]
-Storage=persistent
-SystemMaxUse=300M
-MaxRetentionSec=1month
-EOF
-sudo systemctl restart systemd-journald
-journalctl --disk-usage
-```
-
-### logrotate
-
-**1.5** Loo väljamõeldud rakenduse logi ja selle rotatsioonireegel:
-
-```bash
-sudo mkdir -p /var/log/minurakendus
-for i in $(seq 1 5000); do echo "$(date '+%F %T') rida $i"; done | sudo tee /var/log/minurakendus/rakendus.log > /dev/null
-ls -lh /var/log/minurakendus/
-```
-
-```bash
-sudo tee /etc/logrotate.d/minurakendus <<'EOF'
-/var/log/minurakendus/*.log {
-    daily
-    rotate 3
-    compress
-    delaycompress
-    missingok
-    notifempty
-    create 0640 root adm
-}
-EOF
-```
-
-**1.6** Testi ja sunni rotatsiooni mitu korda:
-
-```bash
-sudo logrotate -d /etc/logrotate.d/minurakendus
-for i in 1 2 3 4 5; do
-    echo "uus rida $i" | sudo tee -a /var/log/minurakendus/rakendus.log > /dev/null
-    sudo logrotate -f /etc/logrotate.d/minurakendus
-    ls /var/log/minurakendus/
-done
-```
-
-> **K3.** Mitu faili jäi lõpuks alles ja millised neist on pakitud? Mida tegid valikud `rotate 3` ja `delaycompress`?
+> **K2.** Esita oma ohumudel tabelina (oht, ohustatud omadus, olemasolev meede, mis veel puudu).
 
 ---
 
 ## 2. osa. Automaatsed uuendused (Ubuntu)
 
-*Ajakulu: umbes 10 min*
+*Ajakulu: umbes 15 min*
 
 **2.1** Kontrolli `unattended-upgrades` seadistust:
 
@@ -117,7 +58,14 @@ sudo unattended-upgrade --dry-run --debug 2>&1 | tail -15
 ls /var/log/unattended-upgrades/
 ```
 
-> **K4.** Kas automaatsed uuendused on sisse lülitatud? Milliseid hoidlaid (`Allowed-Origins`) need hõlmavad? Kas masin taaskäivitatakse automaatselt (`Automatic-Reboot`)?
+**2.2** Kontrolli, kas mõni uuendus ootab taaskäivitust:
+
+```bash
+cat /var/run/reboot-required 2>/dev/null || echo "taaskäivitust pole vaja"
+sudo needrestart -r l
+```
+
+> **K3.** Kas automaatsed uuendused on sisse lülitatud? Milliseid hoidlaid (`Allowed-Origins`) need hõlmavad? Kas masin taaskäivitatakse automaatselt (`Automatic-Reboot`)? Kas praegu ootab mõni teenus või kogu masin taaskäivitust?
 
 ---
 
@@ -139,9 +87,10 @@ sudo dnf install dnf-automatic
 sudo nano /etc/dnf/automatic.conf          # upgrade_type = security, apply_updates = yes
 sudo systemctl enable --now dnf-automatic.timer
 systemctl list-timers dnf-automatic.timer
+sudo dnf needs-restarting -r
 ```
 
-> **K5.** Millal käivitub `dnf-automatic` järgmisena? Leia ühe turvauuenduse kohta CVE number (`dnf updateinfo info <ID>`). Kui uuendusi pole, leia mõni CVE AlmaLinuxi turvateadete lehelt (errata.almalinux.org).
+> **K4.** Millal käivitub `dnf-automatic` järgmisena? Leia ühe turvauuenduse kohta CVE number (`dnf updateinfo info <ID>`). Kui uuendusi pole, leia mõni CVE AlmaLinuxi turvateadete lehelt (errata.almalinux.org).
 
 ---
 
@@ -149,7 +98,7 @@ systemctl list-timers dnf-automatic.timer
 
 *Ajakulu: umbes 40 min*
 
-**4.1** Paigalda ja seadista fail2ban:
+**4.1** Paigalda ja seadista fail2ban Ubuntu masinas:
 
 ```bash
 sudo apt install fail2ban
@@ -184,7 +133,7 @@ sudo grep "Invalid user" /var/log/auth.log | tail -5
 sudo nft list ruleset | grep -A3 f2b
 ```
 
-> **K6.** Kas Debiani IP-aadress blokeeriti? Mitu katset kulus? Kuidas oli blokeering tulemüüris näha?
+> **K5.** Kas Debiani IP-aadress blokeeriti? Mitu katset kulus? Kuidas oli blokeering tulemüüris näha?
 
 **4.4** Proovi Debiani masinast ühenduda (ka õige kasutajaga): `ssh kasutaja@UBUNTU_IP`. Seejärel vabasta aadress:
 
@@ -192,7 +141,7 @@ sudo nft list ruleset | grep -A3 f2b
 sudo fail2ban-client set sshd unbanip DEBIAN_IP
 ```
 
-> **K7.** Mis juhtus ühenduskatsega blokeeringu ajal? Miks on oluline seada `ignoreip` oma administraatorivõrgule?
+> **K6.** Mis juhtus ühenduskatsega blokeeringu ajal? Miks on oluline seada `ignoreip` oma administraatorivõrgule?
 
 ---
 
@@ -207,29 +156,111 @@ sudo apt install lynis
 sudo lynis audit system 2>&1 | tee ~/lynis.txt | tail -40
 ```
 
-> **K8.** Mis on karastamise indeks (*hardening index*)? Nimeta kolm hoiatust (*warnings*) või soovitust (*suggestions*), mis tunduvad sinu serveri jaoks olulised.
+> **K7.** Mis on karastamise indeks (*hardening index*)? Nimeta kolm hoiatust (*warnings*) või soovitust (*suggestions*), mis tunduvad sinu serveri jaoks olulised.
 
-**5.2** Vali kolm Lynise soovitust, rakenda need ja käivita audit uuesti.
+**5.2** Vali kolm Lynise soovitust, rakenda need ja käivita audit uuesti. (Soovituse selgituse näed käsuga `sudo lynis show details TESTI-ID`.)
 
-> **K9.** Milliseid soovitusi rakendasid ja kuidas? Kas indeks muutus?
+> **K8.** Milliseid soovitusi rakendasid ja kuidas? Kas indeks muutus? Millise soovituse jätsid teadlikult rakendamata ja miks?
 
-**5.3** Vaata oma serverit „ründaja pilgu läbi“ - **Debiani masinast** (ainult oma laborimasina vastu!):
+**5.3** Leia riskantsed õigused ja salvesta SUID-failide algseis:
 
 ```bash
-sudo apt install nmap
-nmap UBUNTU_IP
-sudo nmap -sV UBUNTU_IP
+sudo find / -xdev -type f -perm -4000 2>/dev/null | sort | tee ~/suid-algseis.txt
+sudo find / -xdev -type f -perm -0002 -ls 2>/dev/null
+for f in $(cat ~/suid-algseis.txt); do dpkg -S "$f" > /dev/null 2>&1 || echo "paketita: $f"; done
 ```
 
-> **K10.** Millised pordid ja teenused on väljast nähtavad? Kas `nmap` tuvastas tarkvara versioonid? Kas midagi on avatud, mis ei peaks olema?
+> **K9.** Mitu SUID-faili süsteemis on? Nimeta kolm ja selgita, miks need vajavad SUID-õigust. Kas leidsid kõigile kirjutatavaid faile või paketita SUID-faile?
 
 ---
 
-## 6. osa. Kokkuvõte
+## 6. osa. Süsteemi terviklus
+
+*Ajakulu: umbes 20 min*
+
+**6.1** Kontrolli paigaldatud pakettide faile paketihalduri andmebaasi vastu:
+
+```bash
+sudo dpkg --verify
+```
+
+> **K10.** Milliseid faile `dpkg --verify` näitas? Kas need on seadistusfailid (`c`) või programmid? Kas mõni muudatus on selline, mida sa ise ei teinud?
+
+**6.2** Paigalda AIDE ja salvesta süsteemi algseis. Andmebaasi loomine võtab mõni minut - vahepeal loe teooria punkti 13.7.
+
+```bash
+sudo apt install aide
+sudo aideinit
+sudo cp -p /var/lib/aide/aide.db.new /var/lib/aide/aide.db
+sudo aide -c /etc/aide/aide.conf --check | head -20
+```
+
+**6.3** Tee üks teadlik muudatus ja kontrolli uuesti:
+
+```bash
+echo "# test" | sudo tee -a /etc/hosts
+sudo aide -c /etc/aide/aide.conf --check | grep -A5 "Changed entries"
+```
+
+> **K11.** Mida AIDE muudatuse kohta näitas? Miks peab AIDE algseis olema tehtud puhtast süsteemist ja miks hoitakse andmebaasi koopiat ka teises masinas?
+
+---
+
+## 7. osa. Intsidendi uurimine
+
+*Ajakulu: umbes 35 min*
+
+Selles osas simuleerid sissetungi oma Ubuntu laborimasinas ja uurid seda nagu administraator, kes ei tea, mis juhtus.
+
+> [!WARNING]
+> Käivita skript **ainult oma laborimasinas** ja tee enne hetktõmmis. Päris süsteemis ära kunagi käivita koodi, mille sisu sa ei tea - just nii paigaldavad ründajad oma tagauksi.
+
+**7.1** Tee Ubuntu virtuaalmasinast Proxmoxis hetktõmmis (nimi `enne-intsidenti`).
+
+**7.2** Palu kaasõppijal käivitada sinu masinas allolev skript nii, et sa ei näe, mida see teeb (või käivita see ise ja ära vaata skripti sisse enne, kui oled uurimise lõpetanud). Salvesta skript faili `~/simulatsioon.sh` ja käivita `sudo bash ~/simulatsioon.sh`, seejärel kustuta fail.
+
+<details>
+<summary>Simulatsiooniskript (ära ava enne uurimist, kui saad seda vältida)</summary>
+
+```bash
+#!/bin/bash
+# Simuleerib ründaja jälgi laborimasinas. Ainult laboris!
+useradd -m -s /bin/bash -c "Hooldus" tugi
+echo 'tugi:Labor2026!' | chpasswd
+usermod -aG sudo tugi
+cp /bin/bash /usr/local/bin/.abi
+chmod 4755 /usr/local/bin/.abi
+echo '*/15 * * * * root /usr/local/bin/.abi -p -c "id > /tmp/.olek" 2>/dev/null' > /etc/cron.d/uuendus
+logger -p auth.info -t sshd "Accepted password for tugi from 198.51.100.23 port 40022 ssh2"
+```
+
+</details>
+
+**7.3** Uuri masinat oma tööriistadega. Pane iga leiu juurde kirja kellaaeg ja käsk, millega selle leidsid:
+
+```bash
+sudo aide -c /etc/aide/aide.conf --check | sed -n '/Added entries/,/Detailed/p'
+sudo find / -xdev -type f -perm -4000 2>/dev/null | sort | diff ~/suid-algseis.txt -
+tail -5 /etc/passwd
+getent group sudo
+ls -la /etc/cron.d/
+last -n 10
+sudo journalctl --since "1 hour ago" | grep -Ei "useradd|usermod|passwd|accepted"
+```
+
+> **K12.** Kirjuta lühike intsidendiaruanne: ajajoon (mis ja millal juhtus), leitud jäljed (vähemalt neli), millise tööriistaga iga jälje leidsid ja kas mõnda jälge ei oleks ilma AIDE või SUID-algseisuta märganud.
+
+**7.4** Piira kahju ja taasta: taasta Proxmoxis hetktõmmis `enne-intsidenti`. (Päris olukorras paigaldataks süsteem uuesti ja andmed taastataks varukoopiast - teooria punkt 13.7.)
+
+> **K13.** Miks on päris intsidendi korral parem süsteem uuesti paigaldada kui leitud jäljed ükshaaval eemaldada? Kellele peaks kooli serveri sissetungist teatama ja millal on vaja teavitada Andmekaitse Inspektsiooni?
+
+---
+
+## 8. osa. Kokkuvõte
 
 *Ajakulu: umbes 10 min*
 
-> **K11.** Loetle kõik turvameetmed, mis on sinu Ubuntu serveris laboritööde 3, 7 ja 13 järel rakendatud, ja seosta need teooria punktis 13.1 toodud põhimõtetega.
+> **K14.** Loetle kõik turvameetmed, mis on sinu Ubuntu serveris laboritööde 3, 7 ja 13 järel rakendatud, ja seosta need teooria punktis 13.1 toodud põhimõtetega. Mis jääb veel puudu (vihje: moodulid 14 ja 15)?
 
 ---
 
@@ -245,17 +276,20 @@ sudo nmap -sV UBUNTU_IP
 
 Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures küsimust küsitakse. Kopeeri loend oma aruande alguseks ja kirjuta vastus iga küsimuse alla. Kus küsitakse käsku, kirjuta üles kogu käsk.
 
-- **K1.** *(punkt 1.1)* Millised on kataloogi `/var/log` suurimad failid? Kes ja millal viimati sisse logis? Kas on ebaõnnestunud sisselogimisi?
-- **K2.** *(punkt 1.3)* Kas teade jõudis nii journal'isse kui ka faili `/var/log/syslog`? Miks?
-- **K3.** *(punkt 1.6)* Mitu faili jäi lõpuks alles ja millised neist on pakitud? Mida tegid valikud `rotate 3` ja `delaycompress`?
-- **K4.** *(punkt 2.1)* Kas automaatsed uuendused on sisse lülitatud? Milliseid hoidlaid (`Allowed-Origins`) need hõlmavad? Kas masin taaskäivitatakse automaatselt (`Automatic-Reboot`)?
-- **K5.** *(punkt 3.2)* Millal käivitub `dnf-automatic` järgmisena? Leia ühe turvauuenduse kohta CVE number (`dnf updateinfo info <ID>`). Kui uuendusi pole, leia mõni CVE AlmaLinuxi turvateadete lehelt (errata.almalinux.org).
-- **K6.** *(punkt 4.3)* Kas Debiani IP-aadress blokeeriti? Mitu katset kulus? Kuidas oli blokeering tulemüüris näha?
-- **K7.** *(punkt 4.4)* Mis juhtus ühenduskatsega blokeeringu ajal? Miks on oluline seada `ignoreip` oma administraatorivõrgule?
-- **K8.** *(punkt 5.1)* Mis on karastamise indeks (*hardening index*)? Nimeta kolm hoiatust (*warnings*) või soovitust (*suggestions*), mis tunduvad sinu serveri jaoks olulised.
-- **K9.** *(punkt 5.2)* Milliseid soovitusi rakendasid ja kuidas? Kas indeks muutus?
-- **K10.** *(punkt 5.3)* Millised pordid ja teenused on väljast nähtavad? Kas `nmap` tuvastas tarkvara versioonid? Kas midagi on avatud, mis ei peaks olema?
-- **K11.** *(6. osa)* Loetle kõik turvameetmed, mis on sinu Ubuntu serveris laboritööde 3, 7 ja 13 järel rakendatud, ja seosta need teooria punktis 13.1 toodud põhimõtetega.
+- **K1.** *(punkt 1.2)* Millised pordid kuulavad Ubuntus kõigil liidestel ja millised ainult `127.0.0.1` peal? Mida näeb `nmap` väljastpoolt? Kas erinevust seletab tulemüür? Kas mõni teenus käivitub alglaadimisel, kuigi seda pole vaja?
+- **K2.** *(punkt 1.3)* Esita oma ohumudel tabelina (oht, ohustatud omadus, olemasolev meede, mis veel puudu).
+- **K3.** *(punkt 2.2)* Kas automaatsed uuendused on sisse lülitatud? Milliseid hoidlaid (`Allowed-Origins`) need hõlmavad? Kas masin taaskäivitatakse automaatselt (`Automatic-Reboot`)? Kas praegu ootab mõni teenus või kogu masin taaskäivitust?
+- **K4.** *(punkt 3.2)* Millal käivitub `dnf-automatic` järgmisena? Leia ühe turvauuenduse kohta CVE number (`dnf updateinfo info <ID>`). Kui uuendusi pole, leia mõni CVE AlmaLinuxi turvateadete lehelt (errata.almalinux.org).
+- **K5.** *(punkt 4.3)* Kas Debiani IP-aadress blokeeriti? Mitu katset kulus? Kuidas oli blokeering tulemüüris näha?
+- **K6.** *(punkt 4.4)* Mis juhtus ühenduskatsega blokeeringu ajal? Miks on oluline seada `ignoreip` oma administraatorivõrgule?
+- **K7.** *(punkt 5.1)* Mis on karastamise indeks (*hardening index*)? Nimeta kolm hoiatust (*warnings*) või soovitust (*suggestions*), mis tunduvad sinu serveri jaoks olulised.
+- **K8.** *(punkt 5.2)* Milliseid soovitusi rakendasid ja kuidas? Kas indeks muutus? Millise soovituse jätsid teadlikult rakendamata ja miks?
+- **K9.** *(punkt 5.3)* Mitu SUID-faili süsteemis on? Nimeta kolm ja selgita, miks need vajavad SUID-õigust. Kas leidsid kõigile kirjutatavaid faile või paketita SUID-faile?
+- **K10.** *(punkt 6.1)* Milliseid faile `dpkg --verify` näitas? Kas need on seadistusfailid (`c`) või programmid? Kas mõni muudatus on selline, mida sa ise ei teinud?
+- **K11.** *(punkt 6.3)* Mida AIDE muudatuse kohta näitas? Miks peab AIDE algseis olema tehtud puhtast süsteemist ja miks hoitakse andmebaasi koopiat ka teises masinas?
+- **K12.** *(punkt 7.3)* Kirjuta lühike intsidendiaruanne: ajajoon (mis ja millal juhtus), leitud jäljed (vähemalt neli), millise tööriistaga iga jälje leidsid ja kas mõnda jälge ei oleks ilma AIDE või SUID-algseisuta märganud.
+- **K13.** *(punkt 7.4)* Miks on päris intsidendi korral parem süsteem uuesti paigaldada kui leitud jäljed ükshaaval eemaldada? Kellele peaks kooli serveri sissetungist teatama ja millal on vaja teavitada Andmekaitse Inspektsiooni?
+- **K14.** *(8. osa)* Loetle kõik turvameetmed, mis on sinu Ubuntu serveris laboritööde 3, 7 ja 13 järel rakendatud, ja seosta need teooria punktis 13.1 toodud põhimõtetega. Mis jääb veel puudu (vihje: moodulid 14 ja 15)?
 <!-- /kysimused -->
 
 ---
@@ -266,5 +300,5 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 <!-- navigatsioon -->
 ---
 
-[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. SELinux, AppArmor ja audit →](../moodul-14-mac-audit/index.md)
+[← Moodul 13. Enesekontroll](enesekontroll.md) · [Sisukord](../../README.md#sisukord) · [Moodul 14. Logid ja tsentraalne logimine →](../moodul-14-logid/index.md)
 <!-- /navigatsioon -->

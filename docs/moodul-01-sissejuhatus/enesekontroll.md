@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="Linux on kernel; distro (nt Debian, Ubuntu, AlmaLinux) lisab sellele tööriistad, programmid ja pakihalduri." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Linux on kernel; distro (nt Debian, Ubuntu, AlmaLinux) lisab sellele tööriistad, programmid ja pakihalduri." markdown>
 
 **1.** Mis on **distro**?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="1" data-selgitus="`..` on ülemkataloog: esimene `..` viib kataloogi `/home/mari`, teine kataloogi `/home`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`..` on ülemkataloog: esimene `..` viib kataloogi `/home/mari`, teine kataloogi `/home`." markdown>
 
 **2.** Oled kataloogis `/home/mari/projekt`. Kuhu viib käsk `cd ../..`?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="3" data-selgitus="`/etc` on seadistuse koht, `/var/log` logide, `/usr/bin` programmide ja `/home` kasutajate failide koht." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`/etc` on seadistuse koht, `/var/log` logide, `/usr/bin` programmide ja `/home` kasutajate failide koht." markdown>
 
 **3.** Kus asuvad süsteemi seadistusfailid?
 
@@ -44,7 +44,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="`uname -r` näitab kerneli versiooni, mitte distrot. Distro nime ja versiooni on failis `/etc/os-release`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`uname -r` näitab kerneli versiooni, mitte distrot. Distro nime ja versiooni on failis `/etc/os-release`." markdown>
 
 **4.** Milline käsk näitab kõige kindlamalt, mis distro ja versioon masinas on?
 
@@ -52,6 +52,72 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - `cat /etc/os-release`
 - `lscpu`
 - `hostname`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Terminal näitab teksti ja võtab klahvivajutusi; käsud käivitab kest." markdown>
+
+**5.** Mis vahe on **terminalil** ja **kestal**?
+
+- Terminal on aken, kuhu kirjutad; kest (nt `bash`) tõlgendab ja käivitab käsud
+- Need on sama asja kaks nime
+- Kest on graafiline, terminal tekstipõhine
+- Terminal töötab ainult serveris
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Tavakasutaja viip lõpeb tavaliselt `$`-ga, juurkasutaja oma `#`-ga - siis tasub iga käsku kaks korda mõelda." markdown>
+
+**6.** Mida tähendab viiba lõpus olev märk `#` (nt `root@server:/etc#`)?
+
+- Oled tavakasutaja
+- Oled juurkasutaja
+- Käsk ootab jätku
+- Oled kommentaarirežiimis
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`man` ja `--help` eeldavad, et tead käsu nime; `apropos` otsib kasutusjuhendite kirjeldustest." markdown>
+
+**7.** Kuidas leida käsu kohta abi, kui **ei tea** käsu nime?
+
+- `man käsk`
+- `apropos märksõna` või `man -k märksõna`
+- `käsk --help`
+- `whoami`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Absoluutne tee (nt `/etc/ssh`) kehtib igast kohast; suhteline (nt `../ssh`) sõltub praegusest kataloogist." markdown>
+
+**8.** Mis on **absoluutne** tee?
+
+- Tee, mis algab juurkataloogist `/`
+- Tee praegusest kataloogist
+- Tee, mis algab `~`-ga
+- Tee ainult failini, mitte kataloogini
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Punktiga algavaid faile (nt `.bashrc`) näitab `ls -a`." markdown>
+
+**9.** Kuidas tunned Linuxis ära peidetud faili?
+
+- Selle nimi algab punktiga
+- Sellel on õigus `h`
+- Selle laiend on `.hidden`
+- See on kataloogis `/hidden`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Enne kontrolli `pwd`-ga, kus oled, ja `ls`-ga, mida `*` hõlmab." markdown>
+
+**10.** Miks on `rm -r *` ohtlik?
+
+- See kustutab ainult peidetud failid
+- Prügikasti pole: kõik praeguse kataloogi failid ja alamkataloogid kustuvad jäädavalt
+- See kustutab ka juurkataloogi
+- See töötab ainult juurkasutajal
 
 </div>
 <!-- /kiirtest -->
@@ -94,16 +160,7 @@ Kasutaja on `root` (juurkasutaja), masina nimi on `server`, praegune kataloog on
 
 </details>
 
-**5.** Kas `ls -la` ja `ls -l -a` annavad sama tulemuse? Miks?
-
-<details>
-<summary>Vastus</summary>
-
-Jah. Lühikesi võtmeid võib kirjutada kokku, nii et `-la` on sama mis `-l -a`.
-
-</details>
-
-**6.** Kuidas leida käsu kohta abi, kui sa tead käsu nime? Aga kui sa ei tea?
+**5.** Kuidas leida käsu kohta abi, kui sa tead käsu nime? Aga kui sa ei tea?
 
 <details>
 <summary>Vastus</summary>
@@ -112,7 +169,7 @@ Kui nimi on teada: `man käsk` või `käsk --help`. Kui nimi pole teada: `man -k
 
 </details>
 
-**7.** Millises kataloogis asuvad tavaliselt süsteemi konfiguratsioonifailid? Aga logifailid?
+**6.** Millises kataloogis asuvad tavaliselt süsteemi konfiguratsioonifailid? Aga logifailid?
 
 <details>
 <summary>Vastus</summary>
@@ -121,7 +178,7 @@ Konfiguratsioonifailid asuvad kataloogis `/etc`, logifailid kataloogis `/var/log
 
 </details>
 
-**8.** Mis vahe on absoluutsel ja suhtelisel teel? Too kummagi kohta näide.
+**7.** Mis vahe on absoluutsel ja suhtelisel teel? Too kummagi kohta näide.
 
 <details>
 <summary>Vastus</summary>
@@ -130,7 +187,7 @@ Konfiguratsioonifailid asuvad kataloogis `/etc`, logifailid kataloogis `/var/log
 
 </details>
 
-**9.** Oled kataloogis `/home/mari/dokumendid`. Millisesse kataloogi viib käsk `cd ../../jaan`?
+**8.** Oled kataloogis `/home/mari/dokumendid`. Millisesse kataloogi viib käsk `cd ../../jaan`?
 
 <details>
 <summary>Vastus</summary>
@@ -139,16 +196,7 @@ Kataloogi `/home/jaan`.
 
 </details>
 
-**10.** Mida teeb käsk `cd -`?
-
-<details>
-<summary>Vastus</summary>
-
-Viib tagasi eelmisesse kataloogi, kus viimati olid.
-
-</details>
-
-**11.** Kuidas tunned ära peidetud faili? Kuidas seda näha?
+**9.** Kuidas tunned ära peidetud faili? Kuidas seda näha?
 
 <details>
 <summary>Vastus</summary>
@@ -157,7 +205,7 @@ Peidetud faili nimi algab punktiga (nt `.bashrc`). Neid näeb käsuga `ls -a`.
 
 </details>
 
-**12.** Miks on käsk `rm -r *` ohtlik? Mida peaks enne selle käivitamist kontrollima?
+**10.** Miks on käsk `rm -r *` ohtlik? Mida peaks enne selle käivitamist kontrollima?
 
 <details>
 <summary>Vastus</summary>
@@ -166,7 +214,7 @@ See kustutab jäädavalt kõik praeguse kataloogi failid ja alamkataloogid koos 
 
 </details>
 
-**13.** Mida tähendavad metamärgid `*`, `?` ja `[ ]`?
+**11.** Mida tähendavad metamärgid `*`, `?` ja `[ ]`?
 
 <details>
 <summary>Vastus</summary>
@@ -175,57 +223,12 @@ See kustutab jäädavalt kõik praeguse kataloogi failid ja alamkataloogid koos 
 
 </details>
 
-**14.** Miks ei saa Linuxis faili tüüpi alati laiendi järgi otsustada? Millise käsuga tüüpi kontrollida?
-
-<details>
-<summary>Vastus</summary>
-
-Linuxis on laiend lihtsalt osa failinimest ega määra faili tüüpi. Tüüpi saab kontrollida käsuga `file`, mis uurib faili sisu.
-
-</details>
-
-**15.** Kuidas teada saada, milline distro ja versioon on masinal?
+**12.** Kuidas teada saada, milline distro ja versioon on masinal?
 
 <details>
 <summary>Vastus</summary>
 
 `cat /etc/os-release` või `hostnamectl`.
-
-</details>
-
-**16.** Milliste käskudega näed töötavas masinas protsessorit, mälu ja kettaid?
-
-<details>
-<summary>Vastus</summary>
-
-`lscpu` (protsessor), `free -h` (mälu), `lsblk` ja `df -h` (kettad ja vaba ruum).
-
-</details>
-
-**17.** Mille poolest erinevad vastastikune (GPL) ja lubav (MIT, BSD, Apache) litsents?
-
-<details>
-<summary>Vastus</summary>
-
-GPL nõuab, et muudetud versiooni levitamisel avaldatakse ka lähtekood sama litsentsiga. Lubav litsents lubab koodi kasutada ka kinnises tootes, kui autoriõiguse märge säilib.
-
-</details>
-
-**18.** Mis vahe on failidel `.iso`, `.img` ja `.qcow2`? Miks kontrollitakse allalaaditud kujutise kontrollsummat?
-
-<details>
-<summary>Vastus</summary>
-
-`.iso` on CD/DVD kujutis (paigaldusmeedia), `.img` ketta või mälupulga toorkujutis, `.qcow2` virtuaalmasina ketas (KVM/Proxmox). Kontrollsumma (`sha256sum`) näitab, et fail ei ole allalaadimisel rikutud ega muudetud.
-
-</details>
-
-**19.** Mis vahe on `man`-lehel ja `tldr`-lehel? Millal kasutad kumba?
-
-<details>
-<summary>Vastus</summary>
-
-`man`-leht kirjeldab käsu kõiki võtmeid ja käitumist täpselt (ja vastab paigaldatud versioonile). `tldr` näitab ainult mõnda levinumat kasutusnäidet. `tldr` sobib meeldetuletuseks („kuidas tar-arhiivi lahti pakkida?“), `man` siis, kui tahad täpselt aru saada või vajad harvemat võtit.
 
 </details>
 
@@ -277,18 +280,7 @@ Võti `-d` käsus `ls -d` näitab kataloogi ennast, mitte selle sisu.
 
 </details>
 
-**5.** Kuva faili `/etc/passwd` viimased 5 rida.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-tail -n 5 /etc/passwd
-```
-
-</details>
-
-**6.** Kustuta kataloog `~/test` koos kogu sisuga.
+**5.** Kustuta kataloog `~/test` koos kogu sisuga.
 
 <details>
 <summary>Lahendus</summary>

@@ -102,7 +102,7 @@ Hollandi professor **Andrew Tanenbaum** kirjutas 1987. aastal õppeotstarbelise 
 
 1991. aastal oli **Linus Torvalds** 21-aastane informaatikatudeng Helsingi Ülikoolis. Ta oli ostnud uue Intel 386 protsessoriga arvuti ja kasutas MINIX-it, kuid tahtis paremini ära kasutada oma arvuti võimalusi.
 
-**25. augustil 1991** kirjutas ta MINIX-i uudistegruppi `comp.os.minix` sõnumi, kus teatas, et teeb (vaba) operatsioonisüsteemi, mis on „lihtsalt hobi, ei tule suur ja professionaalne nagu GNU“. Septembris 1991 avaldas ta versiooni 0.01.
+**26. augustil 1991** kirjutas ta MINIX-i uudistegruppi `comp.os.minix` sõnumi, kus teatas, et teeb (vaba) operatsioonisüsteemi, mis on „lihtsalt hobi, ei tule suur ja professionaalne nagu GNU“. Septembris 1991 avaldas ta versiooni 0.01.
 
 Torvalds ise tahtis süsteemi nimeks panna **Freax** (*free + freak + x*), kuid Helsingi Tehnikaülikooli FTP-serveri haldaja **Ari Lemmke** nimetas faile sisaldava kataloogi omal algatusel `linux`. Nimi jäi püsima.
 
@@ -151,7 +151,7 @@ Samal ajal arenes edasi BSD. AT&T ja Berkeley vaheline kohtuvaidlus (1992–1994
 | 2010 | **Lennart Poettering** ja **Kay Sievers** alustavad **systemd** arendust (vt punkt 6.3 ja moodul 5) |
 | 2011 | Esimesed **Chromebookid** - Google'i ChromeOS põhineb Linuxil |
 | 2012 | **Raspberry Pi** - odav pisiarvuti, millest sai Linuxi õppimise ja sardsüsteemide lemmik |
-| 2013 | **Docker** teeb konteinerid populaarseks (vt moodul 16). Valve kuulutab välja **SteamOS**-i (vt moodul 29) |
+| 2013 | **Docker** teeb konteinerid populaarseks (vt moodul 17). Valve kuulutab välja **SteamOS**-i (vt moodul 30) |
 | 2014 | Google avaldab konteinerite orkestreerimissüsteemi **Kubernetes** |
 | 2016 | Microsoft lisab Windowsi **WSL**-i (*Windows Subsystem for Linux*), 2019 tuleb WSL 2 päris Linuxi kerneliga |
 | 2017 | Kõik TOP500 nimekirja superarvutid töötavad Linuxil |

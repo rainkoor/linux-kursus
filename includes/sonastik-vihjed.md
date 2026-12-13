@@ -1,6 +1,7 @@
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 *[ACL]: Access Control List - Täpsem õiguste loend lisaks omanikule ja grupile
 *[ACME]: Automatic Certificate Management Environment - Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot)
+*[AIDE]: Advanced Intrusion Detection Environment - Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi
 *[ALSA]: AlmaLinux Security Advisory - AlmaLinuxi turvateade parandatud haavatavuse kohta
 *[API]: Application Programming Interface - Programmiliides, mille kaudu teine programm saab teenust kasutada (nt Proxmoxi REST API)
 *[ARC]: Adaptive Replacement Cache - ZFS-i lugemisvahemälu RAM-is
@@ -79,6 +80,7 @@
 *[RPO]: Recovery Point Objective - Kui palju andmeid (ajas mõõdetuna) tohib rikke korral kaotada
 *[RSAT]: Remote Server Administration Tools - Windowsi tööriistad AD ja serverite kaughalduseks
 *[RTO]: Recovery Time Objective - Kui kiiresti peab teenus pärast riket taastuma
+*[S3]: Simple Storage Service - Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage)
 *[SAN]: Subject Alternative Name - Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib
 *[SDN]: Software-Defined Networking - Tarkvaraliselt hallatav võrk (Proxmoxis tsoonid ja VNet-id kogu klastris)
 *[SFTP]: SSH File Transfer Protocol - Failiedastus SSH kaudu

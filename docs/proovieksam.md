@@ -1,10 +1,10 @@
 <!-- navigatsioon -->
-[← Laboritöö 23. Seire ja jõudlus](moodul-23-seire/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
+[← Laboritöö 24. Seire ja jõudlus](moodul-24-seire/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
 <!-- /navigatsioon -->
 
 # Proovieksam: süvendusosa
 
-**Maht:** 4 tundi (eksam 2,5 h + arutelu) · **Distro:** AlmaLinux 10 · **Eeldused:** moodulid 1–21 (eksam ei nõua moodulite 22–23 teemasid)
+**Maht:** 4 tundi (eksam 2,5 h + arutelu) · **Distro:** AlmaLinux 10 · **Eeldused:** moodulid 1–22 (eksam ei nõua moodulite 23–24 teemasid)
 
 Proovieksam on RHCSA eksami stiilis praktiline töö: tühjas virtuaalmasinas tuleb piiratud aja jooksul täita hulk haldusülesandeid. Hinnatakse **tulemust** (kas süsteem on õiges olekus, ka pärast taaskäivitust), mitte käskude kirjutamise viisi. Pärast eksamit kontrollib tulemust automaatne skript.
 
@@ -111,5 +111,5 @@ Skript näitab iga kontrolli kohta `OK` või `VIGA`, punktisumma ja tulemuse. Ku
 <!-- navigatsioon -->
 ---
 
-[← Laboritöö 23. Seire ja jõudlus](moodul-23-seire/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
+[← Laboritöö 24. Seire ja jõudlus](moodul-24-seire/labor.md) · [Sisukord](../README.md#sisukord) · [Lõpuprojekt: süvendusosa (2. aasta) →](lopuprojekt.md)
 <!-- /navigatsioon -->

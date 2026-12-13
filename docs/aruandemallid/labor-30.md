@@ -1,4 +1,4 @@
-# Laboritöö 30. KVM, Proxmox VE ja XCP-ng - aruanne
+# Laboritöö 30. Linux töölaual, Kali ja WSL - aruanne
 
 | | |
 |---|---|
@@ -14,125 +14,139 @@ käsu väljund siia
 
 ## K1 (punkt 1.1)
 
-*Kas virtualiseerimise tugi oli VM-is olemas? Mis juhtuks, kui Proxmoxis oleks VM-i protsessori tüüp `x86-64-v2-AES` (mitte `host`)?*
+*Kas seanss on Wayland või X11? Milline programm on sisselogimishaldur? Kas töötab ka XWayland ja miks? Kui palju mälu töölaud kasutab?*
 
 **Vastus:**
 
 
 ## K2 (punkt 1.2)
 
-*Mis on `test1` IP-aadress ja millises võrgus see asub (`virbr0`)? Kuidas paistab virtuaalmasin hostis (`ps`)?*
+*Mida võimaldab `spice-vdagent`? Mida näed nüüd Proxmoxi VM-i *Summary* lehel (IP-aadressid)?*
 
 **Vastus:**
 
 
-## K3 (punkt 1.3)
+## K3 (punkt 2.2)
 
-*Mida näitas `qemu-img info` ketta tegeliku suuruse ja tagatõmmise (*backing file*) kohta? Miks oli uue masina loomine nii kiire?*
-
-**Vastus:**
-
-
-## K4 (punkt 2.2)
-
-*Mis viga andis `apt update` enne hoidlate muutmist ja miks? Millal oleks õige kasutada enterprise-hoidlat?*
+*Võrdle versioone ja ruumikasutust. Milliseid õigusi Flatpaki GIMP saab? Kumb paigaldusviis on sinu arvates parem koolis kasutamiseks ja miks?*
 
 **Vastus:**
 
 
-## K5 (punkt 2.3)
+## K4 (punkt 3.1)
 
-*Millised on Proxmoxi põhiteenused? Mis on kataloog `/etc/pve` ja miks on see eriline? Milline sild (`vmbr0`) ühendab VM-e füüsilise võrguga?*
-
-**Vastus:**
-
-
-## K6 (punkt 3.3)
-
-*Võrdle VM-i ja LXC konteineri käivitusaega, mälukasutust ja kernelit (`uname -r`). Millal kasutaksid kumba?*
+*Kas Xfce töötab Waylandis või X11-s? Võrdle mälukasutust GNOME-iga. Millal eelistaksid kergemat töölauda?*
 
 **Vastus:**
 
 
-## K7 (punkt 3.3)
+## K5 (punkt 4.1)
 
-*Mida tähendab `--unprivileged 1`? Mis on konteineri `root`-i UID hostis (vihje: `ps -o user,pid,cmd -C bash` hostis, kui konteineris töötab kest)?*
-
-**Vastus:**
-
-
-## K8 (punkt 4.1)
-
-*Kas masinate 100 ja 110 MAC-aadressid erinesid? Mis juhtuks samas võrgus kahe sama MAC-aadressiga masinaga?*
+*Kas ühendus õnnestus? Mis on RDP eelis Proxmoxi konsooli ees ja mis on riskid, kui RDP port on internetist kättesaadav?*
 
 **Vastus:**
 
 
-## K9 (punkt 4.2)
+## K6 (punkt 4.4)
 
-*Mis vahe oli kloonide loomise kiirusel ja ruumikasutusel? Miks ei tohi lingitud klooni malli kustutada?*
-
-**Vastus:**
-
-
-## K10 (punkt 4.5)
-
-*Kui kaua võttis esimene ja teine varukoopia ning kui palju andmeid kumbki kord saadeti (vt `vzdump` väljundit)? Mis on deduplitseerimistegur? Miks oli teine varukoopia kiirem?*
+*Mida Timeshift vaikimisi varundab ja mida mitte (vaata seadeid *Users*)? Mis vahe on Timeshiftil ja Proxmoxi hetktõmmisel?*
 
 **Vastus:**
 
 
-## K11 (punkt 4.6)
+## K7 (punkt 4.5)
 
-*Mis on PBS-i õiguse `DatastoreBackup` eelis võrreldes `root`-iga, kui ründaja saab Proxmoxi enda üle kontrolli? Miks ei ole hea mõte paigaldada PBS samasse Proxmoxi, mida see varundab? Kui kaua võttis kogu masina taastamine?*
-
-**Vastus:**
-
-
-## K12 (punkt 5.2)
-
-*Kas konteiner pääses internetti? Mida teeb reegel `MASQUERADE` ja miks oli vaja `ip_forward`-i? Võrdle seda OPNsense'iga (moodul 24).*
+*Kas kaart tuvastati? Milliseid pakette ja teenuseid paigaldusjuhend lisas?*
 
 **Vastus:**
 
 
-## K13 (punkt 6.2)
+## K8 (punkt 5.1)
 
-*Mitu häält (*votes*) klastris on ja kas pärast `pve2` väljalülitamist on kvoorum? Miks on HA jaoks vaja vähemalt kolme sõlme?*
-
-**Vastus:**
-
-
-## K14 (punkt 7.1)
-
-*Mis on dom0 ja mille poolest erineb Xeni ülesehitus KVM-ist?*
+*Millisel Debiani harul Kali põhineb? Mitu paketti on paigaldatud? Milliseid tööriistade rühmi (`kali-tools-*`) leidsid?*
 
 **Vastus:**
 
 
-## K15 (punkt 7.4)
+## K9 (punkt 5.2)
 
-*Mida näitas XO enne ja pärast külalistööriistade paigaldust? Milline on Proxmoxis samaväärne komponent?*
-
-**Vastus:**
-
-
-## K16 (8. osa)
-
-*Täida tabel Proxmox VE ja XCP-ng kohta: paigaldus, haldusliides, käsurida, konteinerid, varundus, mis meeldis, mis oli keeruline.*
+*Milliseid masinaid ja teenuseid leidsid? Kuidas tuvastas `nmap` operatsioonisüsteemi ja teenuste versioonid?*
 
 **Vastus:**
 
 
-## K17 (8. osa)
+## K10 (punkt 5.3)
 
-*Kool kaalub laborikeskkonna kolimist VMware'ilt avatud hüperviisorile. Too kolm küsimust, millele peaks enne otsustamist vastama.*
+*Kas skaneerimist oli serveri poolelt näha? Miks peab testimiseks alati olema luba?*
 
 **Vastus:**
 
 
-## K18 (8. osa)
+## K11 (punkt 6.1)
 
-*Selgita, kuidas selle kursuse teemad seostuvad hüperviisoriga: too vähemalt neli näidet (nt Debian ja `apt`, ZFS, Linuxi sillad, LXC, `vzdump`, systemd, iSCSI).*
+*Mis kernel töötab (`uname -r`)? Kas PID 1 on `systemd` või `init`? Mis on WSL-i masina IP-aadress ja kuidas see erineb Windowsi omast?*
+
+**Vastus:**
+
+
+## K12 (punkt 6.4)
+
+*Kui suur oli erinevus? Kuhu peaksid seega hoidma oma Giti projekte, kui töötad WSL-is?*
+
+**Vastus:**
+
+
+## K13 (punkt 6.6)
+
+*Mis on `wsl --export` faili suurus? Millise kasutajana DebianTest käivitus ja miks (vihje: `[user]` jaotis `wsl.conf`-is)? Mida teeb `--unregister` ja miks peab sellega ettevaatlik olema?*
+
+**Vastus:**
+
+
+## K14 (punkt 6.7)
+
+*Milliseid kursuse mooduleid saaks WSL-is täielikult läbi teha ja milliseid mitte? Too kummastki vähemalt kaks näidet ja põhjenda.*
+
+**Vastus:**
+
+
+## K15 (7. osa)
+
+*Joonista Ubuntu töölaua kihid riistvarast rakendusteni ja märgi, millised programmid sinu masinas igal kihil töötavad.*
+
+**Vastus:**
+
+
+## K16 (7. osa)
+
+*Kirjelda, kuidas Proton võimaldab Windowsi mänge Linuxis mängida. Mis on SteamOS-i kui muutumatu distro eelised tavakasutajale?*
+
+**Vastus:**
+
+
+## K17 (7. osa)
+
+*Kool kaalub ühe arvutiklassi viimist Windowsilt Linuxile. Too kolm argumenti poolt ja kolm vastu (nt tarkvara, koolitus, haldus, kulud, sõltumatus, eksamid ja ID-kaart).*
+
+**Vastus:**
+
+
+## K18 (7. osa)
+
+*Milliseid kooli tunnis kasutatavaid programme saab Linuxis kasutada otse, milliseid alternatiiviga ja milliseid ainult brauseris või virtuaalmasinas?*
+
+**Vastus:**
+
+
+## K19 (7. osa)
+
+*Millal kasutaksid Linuxit WSL-is, millal virtuaalmasinas ja millal otse riistvaral? Too igaühe kohta näide.*
+
+**Vastus:**
+
+
+## K20 (7. osa)
+
+*Miks ei soovitata Kalit igapäevaseks töölauaks?*
 
 **Vastus:**

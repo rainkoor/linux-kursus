@@ -480,7 +480,7 @@ Lõpuks eemalda pakid, mida enam ei vajata: `sudo apt autoremove --purge`.
 </details>
 
 <details>
-<summary>Loe lähemalt: Ubuntu 22.04 → 24.04</summary>
+<summary>Loe lähemalt: Ubuntu 23.04 → 25.04</summary>
 
 Ubuntul on selleks eraldi tööriist, mis kontrollib eeldusi, muudab hoidlad ja teeb uuenduse:
 
@@ -529,7 +529,7 @@ sudo reboot
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-FreeBSD-s on tarkvara jagatud kaheks (vt moodul 32, punkt 32.5):
+FreeBSD-s on tarkvara jagatud kaheks (vt moodul 33, punkt 33.5):
 
 - **Baassüsteem** (kernel, põhikäsud, `/etc`) arendatakse ühes projektis ja seda uuendab `freebsd-update`.
 - **Lisatarkvara** (nginx, bash, Python) paigaldab pakihaldur `pkg` ja see läheb kataloogi `/usr/local`, seadistus `/usr/local/etc`.
@@ -582,8 +582,8 @@ FreeBSD 15-s saab ka baassüsteemi paigaldada pakettidena (**pkgbase**); siis uu
 - [11.4 Kernelite haldus ja kompileerimine](../moodul-11-kernel-systemd/index.md#114-kernelite-haldus-ja-kompileerimine) - kernelipaketid ja vanade kernelite eemaldamine
 - [13.2 Automaatsed turvauuendused](../moodul-13-turvalisus/index.md#132-automaatsed-turvauuendused) - turvauuendused automaatselt: `unattended-upgrades`, `dnf-automatic`
 - [13.6 Kontrollsummad ja GnuPG](../moodul-13-turvalisus/index.md#136-kontrollsummad-ja-gnupg) - pakettide ja hoidlate allkirjade kontroll GnuPG-ga
-- [29.4 Tarkvara paigaldamine töölaual](../moodul-29-toolaud-wsl/index.md#294-tarkvara-paigaldamine-töölaual) (valikmoodul) - töölaual: Flatpak, Snap ja tarkvarakeskused
-- [32.5 Tarkvara ja uuendused](../moodul-32-freebsd/index.md#325-tarkvara-ja-uuendused) (valikmoodul) - FreeBSD `pkg` ja portid võrdluseks
+- [30.4 Tarkvara paigaldamine töölaual](../moodul-30-toolaud-wsl/index.md#304-tarkvara-paigaldamine-töölaual) (valikmoodul) - töölaual: Flatpak, Snap ja tarkvarakeskused
+- [33.5 Tarkvara ja uuendused](../moodul-33-freebsd/index.md#335-tarkvara-ja-uuendused) (valikmoodul) - FreeBSD `pkg` ja portid võrdluseks
 <!-- /seosed -->
 
 ## Lisamaterjal

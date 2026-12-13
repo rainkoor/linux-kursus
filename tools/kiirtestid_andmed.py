@@ -231,20 +231,40 @@ KIIRTESTID = {
           "Paigaldab turvauuendused",
           "Kontrollib failide kontrollsummasid"],
          2, "Turvauuendused paigaldab `unattended-upgrades` / `dnf-automatic`; seadistus käib faili `jail.local`."),
-        ("Mis on `logrotate`-i ülesanne?",
-         ["Logide saatmine teise serverisse",
-          "Tekstilogide pööramine: vana logi pakitakse ja kustutatakse hiljem, et ketas ei täituks",
-          "Journal'i lugemine",
-          "Logide krüpteerimine"],
-         2, "Journal'i mahtu piirab `journald.conf`, tekstilogisid kataloogis `/var/log` pöörab `logrotate`."),
         ("Mida tõendab GnuPG allkiri lisaks kontrollsummale?",
          ["Et fail on väiksem",
           "Kes faili avaldas",
           "Et failis pole viirust",
           "Et fail on krüpteeritud"],
          2, "Kontrollsumma näitab, et fail pole muutunud; allkiri tõendab ka avaldaja."),
+        ("Lunavara krüpteeris kooli failiserveri kettad. Millist turvaomadust see eelkõige rikub?",
+         ["Konfidentsiaalsust",
+          "Käideldavust",
+          "Autentimist",
+          "Ühtegi, kui andmeid ei varastatud"],
+         2, "Andmed pole enam kättesaadavad; kui ründaja need ka kopeeris, rikutakse lisaks konfidentsiaalsust."),
     ],
     14: [
+        ("Mis on `logrotate`-i ülesanne?",
+         ["Logide saatmine teise serverisse",
+          "Tekstilogide pööramine: vana logi pakitakse ja kustutatakse hiljem, et ketas ei täituks",
+          "Journal'i lugemine",
+          "Logide krüpteerimine"],
+         2, "Journal'i mahtu piirab `journald.conf`, tekstilogisid kataloogis `/var/log` pöörab `logrotate`."),
+        ("Milliseid tõsidusastmeid näitab `journalctl -p warning`?",
+         ["Ainult `warning`",
+          "`warning` ja kõik tõsisemad (`err`, `crit`, `alert`, `emerg`)",
+          "`warning` ja kõik vähem tõsised (`notice`, `info`, `debug`)",
+          "Kõik astmed"],
+         2, "Filter töötab põhimõttel „antud aste ja tõsisemad“: astmed 0-4."),
+        ("Miks puudub Debianis vaikimisi fail `/var/log/syslog`?",
+         ["Debian ei logi üldse",
+          "Debian ei paigalda vaikimisi rsyslogi; logid on journal'is",
+          "Fail on peidetud",
+          "Debian kirjutab logid faili `/var/log/messages`"],
+         2, "Kui tekstilogisid on vaja, paigalda `rsyslog`."),
+    ],
+    15: [
         ("Teenus ei pääse AlmaLinuxis failile ligi, kuigi `rwx` õigused on korras. Kust alustad?",
          ["`setenforce 0` ja unustad asja",
           "`ausearch -m AVC` - vaata SELinuxi keeldu ja paranda faili kontekst",
@@ -264,7 +284,7 @@ KIIRTESTID = {
           "`getfacl /etc/passwd`"],
          2, "auditd logib kerneli tasemel - ka juurkasutaja tegevused."),
     ],
-    15: [
+    16: [
         ("Milleks on **sild** (*bridge*)?",
          ["Mitme võrgukaardi koondamiseks kiiremaks ühenduseks",
           "Tarkvaraliseks kommutaatoriks - nt virtuaalmasinad samasse võrku",
@@ -281,7 +301,7 @@ KIIRTESTID = {
          ["`sudo tcpdump -i ens18 -n port 53`", "`ss -tulpn`", "`wg show`", "`ip r`"],
          1, "`tcpdump` näitab pakette; `-w` salvestab püüdmise faili Wiresharki jaoks."),
     ],
-    16: [
+    17: [
         ("Mille poolest erineb konteiner virtuaalmasinast?",
          ["Konteiner jagab hosti kernelit, virtuaalmasinal on oma kernel",
           "Konteiner on alati turvalisem",
@@ -298,7 +318,7 @@ KIIRTESTID = {
           "Konteineri port 8080 suunatakse hosti pordile 80"],
          1, "Kõigepealt hosti port, siis konteineri port."),
     ],
-    17: [
+    18: [
         ("Miks käivitada `nginx -t` enne `systemctl reload nginx`?",
          ["See teeb nginx-i kiiremaks",
           "See kontrollib seadistuse süntaksit, et vigane seadistus ei jõuaks tööle",
@@ -318,7 +338,7 @@ KIIRTESTID = {
           "`/tmp`"],
          2, "Pakett paigaldatakse uuesti; kadunud CA võtme korral tuleb kõik sertifikaadid ja usaldus uuesti teha."),
     ],
-    18: [
+    19: [
         ("Kuidas varundada töötavat MariaDB andmebaasi?",
          ["Kopeerida kataloog `/var/lib/mysql`",
           "Teha dump (`mariadb-dump`)",
@@ -338,7 +358,7 @@ KIIRTESTID = {
           "PostgreSQL-i klient"],
          2, "Võti-väärtus hoidla mälus on Valkey/Redis."),
     ],
-    19: [
+    20: [
         ("Mida pead tegema pärast BIND9 tsoonifaili muutmist?",
          ["Ainult taaskäivitama serveri",
           "Suurendama seerianumbrit, kontrollima `named-checkzone`-ga ja tegema `reload`",
@@ -355,7 +375,7 @@ KIIRTESTID = {
           "`getent` töötab ainult IPv6-ga"],
          2, "Järjekorra määrab `/etc/nsswitch.conf`."),
     ],
-    20: [
+    21: [
         ("Mis on DHCP nelja sõnumi õige järjekord?",
          ["Request, Offer, Discover, Ack",
           "Discover, Offer, Request, Ack",
@@ -369,7 +389,7 @@ KIIRTESTID = {
          ["53", "67", "123", "443"],
          2, "DHCP server kuulab UDP porti 67. Port 53 on DNS, 123 NTP."),
     ],
-    21: [
+    22: [
         ("Mida jagab iSCSI erinevalt NFS-ist ja Sambast?",
          ["Faile ja katalooge", "Plokkseadet (ketast)", "Printereid", "Kasutajakontosid"],
          2, "NFS ja Samba jagavad faile; iSCSI ketast, mida kasutab üks klient korraga."),
@@ -386,7 +406,7 @@ KIIRTESTID = {
           "Kontrollib NFS-i õigusi"],
          2, "Nii ei takista kättesaamatu server alglaadimist."),
     ],
-    22: [
+    23: [
         ("Mida ütleb DHCP-server PXE-kliendile?",
          ["Ainult IP-aadressi",
           "TFTP-serveri ja alglaadimisfaili nime",
@@ -406,7 +426,7 @@ KIIRTESTID = {
           "TFTP-serveri asendamiseks"],
          1, "Koos PXE-ga saab paigaldada kümneid masinaid korraga."),
     ],
-    23: [
+    24: [
         ("Mida näitab `strace`?",
          ["Võrguliiklust", "Programmi süsteemikutseid - nt millist faili ta otsib", "Kettakasutust", "Kasutajate sisselogimisi"],
          2, "Kes mida avatuna hoiab, näitab `lsof`."),
@@ -423,7 +443,7 @@ KIIRTESTID = {
           "Andmebaasi päringuid"],
          1, "Uptime Kuma vaatab teenust kasutaja vaatenurgast."),
     ],
-    24: [
+    25: [
         ("Kuidas töödeldakse OPNsense'i tulemüürireegleid?",
          ["Kehtib viimane sobiv reegel",
           "Reeglid on liidese kaupa, ülevalt alla - kehtib esimene sobiv",
@@ -440,7 +460,7 @@ KIIRTESTID = {
           "See kustutab litsentsi"],
          2, "Kesta kasuta diagnostikaks."),
     ],
-    25: [
+    26: [
         ("Mida tähendab Ansible'is **idempotentsus**?",
          ["Mänguraamat töötab ainult üks kord",
           "Korduval käivitusel ei muudeta midagi, kui olek on juba õige",
@@ -460,7 +480,7 @@ KIIRTESTID = {
           "Asendab Ansible'it"],
          2, "Virtuaalmasinad loob koodi järgi OpenTofu."),
     ],
-    26: [
+    27: [
         ("Milleks on DNS-is **MX**-kirje?",
          ["Kirjade allkirjastamiseks",
           "Et saatev server leiaks domeeni postiserveri",
@@ -474,7 +494,7 @@ KIIRTESTID = {
          ["`journalctl -u postfix` või meililogist", "`/etc/hosts`", "`df -h`", "`ip r`"],
          1, "Logis on iga kirja teekond ja veateade."),
     ],
-    27: [
+    28: [
         ("Mis on LDAP-is **DN**?",
          ["Kirje täisnimi puus, nt `uid=mari,ou=People,dc=lab,dc=example`",
           "Domeeni nimeserver",
@@ -486,7 +506,7 @@ KIIRTESTID = {
           "Lihtne bind saadab parooli avatekstina",
           "Ilma TLS-ita ei saa kirjeid lisada",
           "SSSD ei tööta ilma TLS-ita kunagi"],
-         2, "Sertifikaat tuleb oma CA-lt (moodul 17 või 33)."),
+         2, "Sertifikaat tuleb oma CA-lt (moodul 18 või 34)."),
         ("Mida teeb SSSD Linuxi kliendis?",
          ["Loob LDAP-serveri",
           "Toob kasutajad ja grupid kataloogist ning kontrollib parooli; vahemälu lubab sisse logida ka serveri lühikese katkestuse ajal",
@@ -494,7 +514,7 @@ KIIRTESTID = {
           "Haldab Samba jagamisi"],
          2, "Varundus on `slapcat`."),
     ],
-    28: [
+    29: [
         ("Miks peavad domeenis kellad olema sünkroonis?",
          ["Logide ilu pärast",
           "Kerberos lükkab tagasi piletid, kui kellad erinevad liiga palju",
@@ -508,7 +528,7 @@ KIIRTESTID = {
          ["Avalikku DNS-i (nt 1.1.1.1)", "Domeenikontrollerit", "Ruuterit", "DNS-i pole vaja"],
          2, "Klient leiab domeenikontrolleri DNS-i SRV-kirjetest."),
     ],
-    29: [
+    30: [
         ("Milleks on WSL 2 hea ja milleks mitte?",
          ["Sobib käsurea ja skriptide õppimiseks, mitte serverihalduseks, mis vajab päris masinat (võrk, kettad, alglaadimine)",
           "Sobib kõigeks, mis kursusel on",
@@ -528,7 +548,7 @@ KIIRTESTID = {
           "Ainult Windowsi masinate vastu"],
          2, "Loata testimine on seadusevastane."),
     ],
-    30: [
+    31: [
         ("Mis vahe on tüüp 1 ja tüüp 2 hüperviisoril?",
          ["Tüüp 1 töötab otse riistvaral (Proxmox, XCP-ng), tüüp 2 tavalise OS-i peal (VirtualBox)",
           "Tüüp 1 on tasuline, tüüp 2 tasuta",
@@ -545,7 +565,7 @@ KIIRTESTID = {
          ["Proxmoxi liidesega", "Xen Orchestraga", "Cockpitiga", "virt-manageriga"],
          2, "Käsureal on `xe`."),
     ],
-    31: [
+    32: [
         ("Millal piisab Kubernetese asemel Compose'ist või Quadletist?",
          ["Kui teenuseid on vähe ja need töötavad ühes serveris",
           "Mitte kunagi",
@@ -559,7 +579,7 @@ KIIRTESTID = {
          ["Kustutab Deploymenti", "Võtab viimase uuenduse tagasi", "Suurendab podide arvu", "Tühjendab sõlme"],
          2, "Podide arvu muudab `kubectl scale`, sõlme tühjendab `kubectl drain`."),
     ],
-    32: [
+    33: [
         ("Kuidas lubatakse FreeBSD-s teenus alglaadimisel käivituma?",
          ["`systemctl enable nginx`", "`sysrc nginx_enable=YES`", "`service nginx enable`", "`pkg enable nginx`"],
          2, "FreeBSD-s pole systemd-d; teenused lubatakse failis `/etc/rc.conf`."),
@@ -573,7 +593,7 @@ KIIRTESTID = {
          ["Esimene sobiv", "Viimane sobiv (kui pole võtmesõna `quick`)", "Kõige rangem", "Juhuslik"],
          2, "OPNsense'i veebiliides kasutab `quick`-reegleid, seal kehtib esimene sobiv."),
     ],
-    33: [
+    34: [
         ("Mis on oma CA kasutamise eeldus?",
          ["Avalik domeeninimi",
           "Kõik kliendid usaldavad CA juursertifikaati",

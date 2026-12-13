@@ -615,7 +615,7 @@ Süsteemiketta krüpteerimine valitakse tavaliselt **paigaldamisel** (Debian ja 
 > [!TIP]
 > **Lühidalt:** Ketta kiirust mõõdetakse **läbilaskevõime** (MB/s) ja **IOPS**-i järgi. `dd` annab kiire hinnangu, `fio` täpse mõõtmise, `iostat -xz` näitab koormust töö ajal.
 
-Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik SSD, Proxmoxi Ceph, iSCSI - moodul 22) või kui kahtlustatakse riistvara riket. Olulised näitajad:
+Ketta jõudlust on vaja hinnata, kui server on aeglane, kui võrreldakse salvestuslahendusi (kohalik SSD, Proxmoxi Ceph, iSCSI - moodul 23) või kui kahtlustatakse riistvara riket. Olulised näitajad:
 
 | Näitaja | Tähendus | Kus oluline |
 |---|---|---|
@@ -701,7 +701,7 @@ sudo smartctl -a /dev/nvme0               # NVMe kettad
 
 Olulised atribuudid (HDD/SATA SSD): `Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable` - kui need kasvavad, tuleb ketas vahetada. NVMe puhul vaata `Percentage Used` ja `Media and Data Integrity Errors`.
 
-Teenus `smartd` jälgib kettaid pidevalt ja saadab probleemist teate (`/etc/smartd.conf`, e-post - moodul 23). Proxmox ja TrueNAS näitavad SMART-i olekut veebiliideses.
+Teenus `smartd` jälgib kettaid pidevalt ja saadab probleemist teate (`/etc/smartd.conf`, e-post - moodul 24). Proxmox ja TrueNAS näitavad SMART-i olekut veebiliideses.
 
 > [!NOTE]
 > **Virtuaalmasinas** ei ole SMART-i infot - virtuaalne ketas ei ole füüsiline seade. Ketaste tervist jälgitakse hüperviisori (Proxmoxi sõlme) tasemel.
@@ -764,7 +764,7 @@ Mitme ketta ühendamine töökindluseks (RAID, `mdadm`) ja failisüsteem ZFS koo
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc/fstab`, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht **GEOM** ja eelkõige **ZFS**, mida paigaldaja pakub vaikimisi (vt moodul 32, punkt 32.9).
+FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc/fstab`, saaleala), kuid tööriistad on teised. LVM-i FreeBSD-s pole: selle asemel on modulaarne kettakiht **GEOM** ja eelkõige **ZFS**, mida paigaldaja pakub vaikimisi (vt moodul 33, punkt 33.9).
 
 | | Linux | FreeBSD |
 |---|---|---|
@@ -816,9 +816,9 @@ FreeBSD-s on samad mõisted (ketas, partitsioon, failisüsteem, haakimine, `/etc
 - [9.1 Miks varundada ja mis ei ole varukoopia?](../moodul-09-varundus/index.md#91-miks-varundada-ja-mis-ei-ole-varukoopia) - mida varundada ja kuhu: eraldi ketas, LVM-i hetktõmmis
 - [10.6 Süsteemi taastamine](../moodul-10-alglaadimine/index.md#106-süsteemi-taastamine) - vigane `/etc/fstab` ja hädaolukorra režiim
 - [12.1 RAID ja mdadm](../moodul-12-raid-zfs/index.md#121-raid-ja-mdadm) - RAID ja ZFS: salvestuse süvendus
-- [21.2 NFS: failide jagamine Linuxile](../moodul-21-failiserverid/index.md#212-nfs-failide-jagamine-linuxile) - võrgukettad NFS ja Samba haakimine `fstab`-is
-- [22.2 iSCSI](../moodul-22-pxe-iscsi/index.md#222-iscsi) - iSCSI: plokkseade üle võrgu
-- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - virtuaalmasinate kettad Proxmoxis
+- [22.2 NFS: failide jagamine Linuxile](../moodul-22-failiserverid/index.md#222-nfs-failide-jagamine-linuxile) - võrgukettad NFS ja Samba haakimine `fstab`-is
+- [23.2 iSCSI](../moodul-23-pxe-iscsi/index.md#232-iscsi) - iSCSI: plokkseade üle võrgu
+- [31.3 Proxmox VE](../moodul-31-virtualiseerimine/index.md#313-proxmox-ve) (valikmoodul) - virtuaalmasinate kettad Proxmoxis
 <!-- /seosed -->
 
 ## Lisamaterjal

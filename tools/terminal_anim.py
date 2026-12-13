@@ -159,7 +159,7 @@ STSEENID = {
             ("$", "sudo fail2ban-client set sshd unbanip 203.0.113.7"), ("ok", "1"),
         ],
     },
-    "m15-nat-ruuter": {
+    "m16-nat-ruuter": {
         "pealkiri": "Linux ruuterina: edastamine sisse, NAT tööle, kontroll",
         "viip": "mari@debian1:~$",
         "sammud": [
@@ -174,7 +174,7 @@ STSEENID = {
             ("ok", "icmp 1 29 src=10.50.0.2 dst=1.1.1.1 type=8 code=0 id=7 src=1.1.1.1 dst=10.0.83.152 ..."),
         ],
     },
-    "m17-nginx-vhost": {
+    "m18-nginx-vhost": {
         "pealkiri": "Uus sait: alati nginx -t enne reload'i",
         "viip": "mari@debian1:~$",
         "sammud": [
@@ -189,7 +189,7 @@ STSEENID = {
             ("$", "curl -s -H 'Host: kool.lab.example' http://localhost"), ("ok", "<h1>Kooli sait</h1>"),
         ],
     },
-    "m25-ansible": {
+    "m26-ansible": {
         "pealkiri": "Ansible: kas kõik vastavad, siis mänguraamat kaks korda",
         "viip": "mari@alma:~/ansible$",
         "sammud": [

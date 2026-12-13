@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="Ketaste avastamise järjekord võib muutuda. Enne taaskäivitust kontrolli `sudo mount -a` ja `findmnt --verify`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ketaste avastamise järjekord võib muutuda. Enne taaskäivitust kontrolli `sudo mount -a` ja `findmnt --verify`." markdown>
 
 **1.** Miks haakida failisüsteemid failis `/etc/fstab` eelistatult **UUID** järgi?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Krüpteerimine on LUKS. LVM paneb kettad köiterühma, millest luuakse paindlikud köited." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Krüpteerimine on LUKS. LVM paneb kettad köiterühma, millest luuakse paindlikud köited." markdown>
 
 **2.** Mis on LVM-i suurim eelis?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="`du` näitab kataloogide suurust. `lsblk` näitab seadmeid, `free -h` mälu." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`du` näitab kataloogide suurust. `lsblk` näitab seadmeid, `free -h` mälu." markdown>
 
 **3.** `df -h` näitab, et failisüsteem on 100% täis. Milline käsk aitab leida, mis ruumi võtab?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - `du -sh *`
 - `mount -a`
 - `free -h`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`/dev/sdb2` on teise SATA/SCSI ketta teine partitsioon, `/dev/vda1` virtuaalketta esimene." markdown>
+
+**4.** Mida tähendab seadmenimi `/dev/nvme0n1p3`?
+
+- Esimese NVMe ketta kolmas partitsioon
+- Kolmas NVMe ketas
+- Võrguketas
+- Virtuaalne ketas
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="UEFI kasutab GPT-d." markdown>
+
+**5.** Millised on GPT eelised MBR-i ees?
+
+- GPT on kiirem
+- Üle 2 TiB kettad ja palju partitsioone; tabelist on varukoopia ketta lõpus
+- GPT ei vaja partitsioone
+- GPT töötab ainult Windowsis
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sageli on see põhjus, miks „ketas on täis“, kuigi failisüsteem tundub tühi." markdown>
+
+**6.** Mis juhtub failidega, mis olid kataloogis enne, kui sinna haagiti failisüsteem?
+
+- Need kustutatakse
+- Need on peidus, kuni failisüsteem lahti haagitakse
+- Need kopeeritakse uuele failisüsteemile
+- Need liigutatakse `/tmp`-i
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`lsof +D /kataloog` või `fuser -vm /kataloog` näitab, kes seda kasutab." markdown>
+
+**7.** Mida tähendab veateade `target is busy` lahtihaakimisel?
+
+- Ketas on rikkis
+- Mõni protsess kasutab failisüsteemi (nt kellegi kest on selles kataloogis)
+- Failisüsteem on täis
+- Õigusi pole
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Vigane `fstab` võib panna masina alglaadimisel hädaolukorra režiimi." markdown>
+
+**8.** Mida tuleb teha pärast `/etc/fstab` muutmist **enne** taaskäivitust?
+
+- Mitte midagi
+- Kontrollida `sudo findmnt --verify` ja `sudo mount -a`
+- Käivitada `update-grub`
+- Vormindada ketas
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Avatud LUKS-ketas on töötavas süsteemis loetav nagu tavaline ketas." markdown>
+
+**9.** Mille eest LUKS **ei** kaitse?
+
+- Varastatud ketta lugemise eest
+- Andmete eest töötavas masinas, kuhu ründaja on sisse saanud
+- Kasutatud ketta müümise eest
+- Varastatud sülearvuti eest
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`lsof +L1` näitab kustutatud, kuid avatud faile; teenuse taaskäivitus vabastab ruumi." markdown>
+
+**10.** `df -h` näitab, et ketas on täis, kuid `du` ei leia suuri faile. Mis võib olla põhjus?
+
+- Ketas on rikkis
+- Kustutatud faili hoiab mõni protsess veel avatuna
+- `du` ei näe faile üle 1 GB
+- Saaleala on täis
 
 </div>
 <!-- /kiirtest -->
@@ -74,16 +151,7 @@ Partitsioon on ketta osa (ruum). Failisüsteem on selle ruumi korraldus, mis võ
 
 </details>
 
-**4.** Millist failisüsteemi kasutab AlmaLinux vaikimisi? Millist piirangut tuleb sellega arvestada?
-
-<details>
-<summary>Vastus</summary>
-
-XFS. XFS-i saab ainult suurendada, mitte vähendada.
-
-</details>
-
-**5.** Mis juhtub failidega, mis olid haakepunkti kataloogis enne haakimist?
+**4.** Mis juhtub failidega, mis olid haakepunkti kataloogis enne haakimist?
 
 <details>
 <summary>Vastus</summary>
@@ -92,7 +160,7 @@ Need ei ole haakimise ajal nähtavad, kuid ei kao - need tulevad lahtihaakimisel
 
 </details>
 
-**6.** Mida tähendab veateade `target is busy` ja kuidas leida põhjus?
+**5.** Mida tähendab veateade `target is busy` ja kuidas leida põhjus?
 
 <details>
 <summary>Vastus</summary>
@@ -101,7 +169,7 @@ Mõni protsess kasutab failisüsteemi (nt avatud fail või kest selles kataloogi
 
 </details>
 
-**7.** Selgita `/etc/fstab` rea `UUID=1234-abcd /srv/andmed ext4 defaults,nofail 0 2` kõiki välju.
+**6.** Selgita `/etc/fstab` rea `UUID=1234-abcd /srv/andmed ext4 defaults,nofail 0 2` kõiki välju.
 
 <details>
 <summary>Vastus</summary>
@@ -110,7 +178,7 @@ Mõni protsess kasutab failisüsteemi (nt avatud fail või kest selles kataloogi
 
 </details>
 
-**8.** Miks kasutada fstab-is UUID-d, mitte seadme nime?
+**7.** Miks kasutada fstab-is UUID-d, mitte seadme nime?
 
 <details>
 <summary>Vastus</summary>
@@ -119,7 +187,7 @@ Seadmenimed võivad ketaste lisamisel või eemaldamisel muutuda, UUID on failis�
 
 </details>
 
-**9.** Mida tuleks teha pärast fstab-i muutmist enne taaskäivitust?
+**8.** Mida tuleks teha pärast fstab-i muutmist enne taaskäivitust?
 
 <details>
 <summary>Vastus</summary>
@@ -128,16 +196,7 @@ Seadmenimed võivad ketaste lisamisel või eemaldamisel muutuda, UUID on failis�
 
 </details>
 
-**10.** Mis on saaleala ja millal seda kasutatakse?
-
-<details>
-<summary>Vastus</summary>
-
-Kettaruum, kuhu kernel tõstab vähe kasutatud mälu, kui RAM saab otsa. See hoiab ära mälupuudusest tingitud kokkujooksmise, kuid on RAM-ist palju aeglasem.
-
-</details>
-
-**11.** Selgita LVM-i kolme kihti: PV, VG ja LV.
+**9.** Selgita LVM-i kolme kihti: PV, VG ja LV.
 
 <details>
 <summary>Vastus</summary>
@@ -146,7 +205,7 @@ Kettaruum, kuhu kernel tõstab vähe kasutatud mälu, kui RAM saab otsa. See hoi
 
 </details>
 
-**12.** Nimeta kolm LVM-i eelist tavaliste partitsioonide ees.
+**10.** Nimeta kolm LVM-i eelist tavaliste partitsioonide ees.
 
 <details>
 <summary>Vastus</summary>
@@ -155,16 +214,7 @@ Näiteks: köiteid saab suurendada töö ajal; köitegruppi saab lisada uusi ket
 
 </details>
 
-**13.** Mida teeb võti `-r` käsus `lvextend`?
-
-<details>
-<summary>Vastus</summary>
-
-Suurendab koos köitega ka failisüsteemi.
-
-</details>
-
-**14.** Mis kaitseb LUKS ja mille eest see ei kaitse?
+**11.** Mis kaitseb LUKS ja mille eest see ei kaitse?
 
 <details>
 <summary>Vastus</summary>
@@ -173,84 +223,12 @@ LUKS kaitseb seisvaid andmeid: varastatud või äravisatud kettalt ei saa andmei
 
 </details>
 
-**15.** Ketas on `df -h` järgi täis, kuid `du` ei leia suuri faile. Mis võib olla põhjus?
+**12.** Ketas on `df -h` järgi täis, kuid `du` ei leia suuri faile. Mis võib olla põhjus?
 
 <details>
 <summary>Vastus</summary>
 
 Näiteks kustutatud fail, mida mõni protsess veel avatuna hoiab (`lsof +L1`); i-sõlmed on otsas (`df -i`); andmed on peidus haakepunkti all; `du` ei näe faile, millele kasutajal pole lugemisõigust.
-
-</details>
-
-**16.** Millised failid on vaja muuta, et LUKS-iga krüpteeritud ketas avataks ja haagitaks alglaadimisel?
-
-<details>
-<summary>Vastus</summary>
-
-`/etc/crypttab` (LUKS-seadme avamine: nimi, UUID, võti või `none`) ja `/etc/fstab` (avatud seadme `/dev/mapper/nimi` haakimine).
-
-</details>
-
-**17.** Kuidas muudad olemasoleva ext4-failisüsteemi silti ja juurkasutajale reserveeritud ruumi ilma vormindamata? Kuidas teed XFS-i puhul sildi muutmise?
-
-<details>
-<summary>Vastus</summary>
-
-`sudo tune2fs -L uussilt /dev/sdb1` ja `sudo tune2fs -m 1 /dev/sdb1` (vaikimisi 5%). Andmeid näeb käsuga `sudo dumpe2fs -h /dev/sdb1`. XFS: `sudo xfs_admin -L uussilt /dev/sdb2` (failisüsteem peab olema haakimata).
-
-</details>
-
-**18.** Mis vahe on läbilaskevõimel, IOPS-il ja latentsusel?
-
-<details>
-<summary>Vastus</summary>
-
-Läbilaskevõime - MB/s; IOPS - operatsioone sekundis; latentsus - ühe operatsiooni ooteaeg.
-
-</details>
-
-**19.** Millise `fio` testiga mõõdad andmebaasiserveri ketast? Mida teeb valik `--direct=1`?
-
-<details>
-<summary>Vastus</summary>
-
-Juhuslik 4 KiB lugemine-kirjutamine (`--rw=randrw --bs=4k --iodepth=32 --numjobs=4 --direct=1`). `--direct=1` möödub lehevahemälust, et mõõdetaks ketast, mitte RAM-i.
-
-</details>
-
-**20.** Miks võib `dd if=/dev/zero` anda ebarealistlikult häid tulemusi?
-
-<details>
-<summary>Vastus</summary>
-
-Nullid on hästi pakitavad (ZFS, mõned SSD-d) ja ilma `oflag=dsync`/`conv=fdatasync`-ita mõõdetakse vahemälu.
-
-</details>
-
-**21.** Millised SMART-i atribuudid viitavad ketta peatsele rikkele?
-
-<details>
-<summary>Vastus</summary>
-
-`Reallocated_Sector_Ct`, `Current_Pending_Sector`, `Offline_Uncorrectable`; NVMe-l `Media and Data Integrity Errors` ja `Percentage Used`.
-
-</details>
-
-**22.** Kogemata kustutati kettalt partitsioonitabel. Mida teed ja mida kindlasti ei tee?
-
-<details>
-<summary>Vastus</summary>
-
-Ei kirjuta kettale midagi (ei loo uut partitsiooni ega failisüsteemi); võimalusel teen kettast koopia; taastan partitsioonitabeli TestDiskiga (*Analyse* → *Quick Search* → kontroll **P** → *Write*); faile taastades salvestan need teisele kettale.
-
-</details>
-
-**23.** Mis vahe on TestDiskil ja PhotoRecil?
-
-<details>
-<summary>Vastus</summary>
-
-TestDisk taastab partitsioonitabeli ja failisüsteemide asukohad; PhotoRec taastab üksikuid faile nende sisu järgi ka rikutud failisüsteemist.
 
 </details>
 
@@ -316,41 +294,6 @@ sudo mkfs.xfs /dev/vg_andmed/lv_logid
 # (failisüsteem peab olema haagitud, et XFS-i saaks suurendada)
 sudo mkdir -p /srv/logid && sudo mount /dev/vg_andmed/lv_logid /srv/logid
 sudo lvextend -r -l +100%FREE /dev/vg_andmed/lv_logid
-```
-
-</details>
-
-**6.** Kontrolli, mitu i-sõlme on juurfailisüsteemis kasutusel.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-df -i /
-```
-
-</details>
-
-**7.** Kirjuta `fio` käsk, mis mõõdab 60 sekundit 4 KiB juhuslikku lugemist failiga `/srv/test.fio` (1 GiB).
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-fio --name=lugemine --filename=/srv/test.fio --size=1G --rw=randread --bs=4k \
-    --iodepth=32 --ioengine=libaio --direct=1 --runtime=60 --time_based
-```
-
-</details>
-
-**8.** Kontrolli ketta `/dev/sda` SMART-i üldist tervist ja käivita lühike enesetest.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-sudo smartctl -H /dev/sda
-sudo smartctl -t short /dev/sda
 ```
 
 </details>

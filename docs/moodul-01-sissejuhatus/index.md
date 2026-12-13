@@ -119,7 +119,7 @@ HKHK õppijal on laborimasinad Proxmoxis olemas. Iseõppija saab kasutada oma ar
 
 - **HKHK Proxmoxi labor** - õppija saab oma virtuaalmasinad (Debian, Ubuntu, AlmaLinux) ja need on kursuse laboritööde põhikeskkond. Masinate loomine, paigaldus ja võrguplaan on kirjeldatud lisas [Laborikeskkond ja paigaldus](../lisad/paigaldus.md).
 - **Oma arvuti virtuaalmasin** - VirtualBox, VMware Workstation, Hyper-V või macOS-is UTM. Sobib iseõppijale ja koduseks tööks.
-- **WSL** (*Windows Subsystem for Linux*) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): `wsl --install -d Debian` (või `Ubuntu`, `AlmaLinux-10`; valikud näitab `wsl --list --online`). WSL sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–4 ja 6, osaliselt 16 ja 22), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.
+- **WSL** (*Windows Subsystem for Linux*) - Linux otse Windowsi sees, ilma eraldi virtuaalmasinata. Paigaldus PowerShellis (administraatorina): `wsl --install -d Debian` (või `Ubuntu`, `AlmaLinux-10`; valikud näitab `wsl --list --online`). WSL sobib hästi käsurea, Bashi ja Giti harjutamiseks (moodulid 1–4 ja 6, osaliselt 17 ja 26), kuid mitte kõigi laboritööde jaoks: alglaadimine, kettad, võrguseadistus ja tulemüür töötavad seal teisiti kui päris serveris.
 - **Pilveserver** - väike virtuaalserver mõne teenusepakkuja juures. Arvesta, et see on kohe internetis ja vajab algusest peale turvalist seadistust (moodulid 7 ja 13).
 
 </details>
@@ -590,8 +590,8 @@ Kontrolli ka, et riistvara on Linuxis toetatud - probleeme teevad kõige sagedam
 | **ISO-fail** USB-pulgal või virtuaalses CD-seadmes | käivita paigaldaja ja vasta küsimustele | üksik arvuti või VM; vt [paigalduslisa](../lisad/paigaldus.md) |
 | **Võrgupaigaldus** (*netinst*) | väike ISO, paketid laaditakse internetist | Debiani tavaline viis |
 | **Mall ja kloon** | valmis paigaldatud VM-ist tehakse koopiad | laborid ja virtualiseerimisplatvormid (HKHK Proxmox) |
-| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 25) |
-| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (moodul 22) |
+| **Pilvepilt** (*cloud image*) + cloud-init | valmis kettakujutis, seadistus esimesel käivitusel | pilv ja automatiseerimine (moodul 26) |
+| **Võrgust alglaadimine** (PXE) + vastustefail | paigaldus ilma käsitsi vastamata | klassiruum, kümned arvutid (moodul 23) |
 
 **Kujutisfail** on terve ketta või andmekandja sisu ühes failis:
 
@@ -686,7 +686,7 @@ Halduriõigusi ja `sudo` käsku käsitleme lähemalt moodulis 3.
 - [4.1 Kuidas Linuxis tarkvara paigaldatakse?](../moodul-04-pakihaldus/index.md#41-kuidas-linuxis-tarkvara-paigaldatakse) - distrode perekonnad (punkt 1.2) määravad paketihalduri: `apt` või `dnf`
 - [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-ühendus (punkt 1.4) saab võtmepõhiseks ja turvaliseks
 - [10.2 Püsivara: BIOS ja UEFI](../moodul-10-alglaadimine/index.md#102-püsivara-bios-ja-uefi) - riistvara ja püsivara (punkt 1.11) on alglaadimise alus
-- [32.1 BSD ja FreeBSD](../moodul-32-freebsd/index.md#321-bsd-ja-freebsd) (valikmoodul) - BSD ja Linuxi erinevused (punkt 1.2) saavad praktiliseks FreeBSD moodulis
+- [33.1 BSD ja FreeBSD](../moodul-33-freebsd/index.md#331-bsd-ja-freebsd) (valikmoodul) - BSD ja Linuxi erinevused (punkt 1.2) saavad praktiliseks FreeBSD moodulis
 <!-- /seosed -->
 
 ## Lisamaterjal

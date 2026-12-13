@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="RAID 5 talub ühe ketta riket, RAID 6 kahe. RAID 0 ei talu ühtegi." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="RAID 5 talub ühe ketta riket, RAID 6 kahe. RAID 0 ei talu ühtegi." markdown>
 
 **1.** Mitu ketast võib RAID 5 massiivis rikki minna ilma andmeid kaotamata?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Kogemata kustutatud fail kustub kohe kõigilt peegelketastelt." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kogemata kustutatud fail kustub kohe kõigilt peegelketastelt." markdown>
 
 **2.** Miks ei asenda RAID varukoopiat?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="`cat /proc/mdstat` näitab massiive; `[UU]` - kõik kettad töötavad, `[U_]` - üks puudub." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`cat /proc/mdstat` näitab massiive; `[UU]` - kõik kettad töötavad, `[U_]` - üks puudub." markdown>
 
 **3.** Kus näed Linuxis tarkvaralise RAID-i olekut ja taastamise edenemist?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - `/proc/mdstat`
 - `/var/log/raid.log`
 - `lsblk -f`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kahe kettaga peeglis talub massiiv ühe ketta riket." markdown>
+
+**4.** Mitu ketast talub RAID 1 (peegel)?
+
+- Mitte ühtegi
+- Kõik peale ühe peegli ketta
+- Täpselt kaks
+- Pooled, kui kettaid on paarisarv
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="RAID 0 jagab andmed ketaste vahel kiiruse nimel, kuid ei paku töökindlust." markdown>
+
+**5.** Mis on RAID 0 puudus?
+
+- See on aeglane
+- Ühe ketta rike hävitab kõik andmed
+- See vajab kolme ketast
+- See ei tööta Linuxis
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Suurte ketaste puhul eelistatakse RAID 6 / raidz2 või peegleid." markdown>
+
+**6.** Miks on suurte ketastega RAID 5 (raidz1) riskantne?
+
+- See on aeglane lugemisel
+- Taastamine kestab kaua ja selle ajal võib teine ketas rikki minna
+- See ei toeta suuri kettaid
+- See vajab riistvaralist kontrollerit
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Seepärast on hetktõmmised kiired ja failisüsteem ei jää katkestuse korral poolikusse olekusse." markdown>
+
+**7.** Mida tähendab ZFS-is **copy-on-write**?
+
+- Andmed kopeeritakse alati teisele kettale
+- Muudetud plokk kirjutatakse uude kohta, vana jääb puutumata
+- Iga fail kirjutatakse kaks korda
+- Kirjutamine on keelatud
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Seda käivitatakse regulaarselt, nt kord kuus." markdown>
+
+**8.** Mida teeb `zpool scrub`?
+
+- Kustutab vanad hetktõmmised
+- Loeb kõik andmed läbi, kontrollib kontrollsummasid ja parandab vead koopiast
+- Defragmendib kogumi
+- Lisab kettaid
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Seepärast ühendatakse kettad ZFS-ile otse, ilma kontrolleri RAID-ita." markdown>
+
+**9.** Miks peab ZFS nägema päris kettaid, mitte riistvaralise RAID-kontrolleri loogilist ketast?
+
+- Muidu on ZFS aeglasem
+- ZFS haldab ise töökindlust ja kontrollsummasid; kontrolleri taga ei näe ta üksikute ketaste vigu
+- Kontrolleriga ei saa hetktõmmiseid teha
+- Nii nõuab litsents
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kogum (pool) koosneb vdev-idest; dataset&#x27;id luuakse kogumi ruumist." markdown>
+
+**10.** Mis on ZFS-is **dataset**?
+
+- Füüsiline ketas
+- Failisüsteem kogumi sees oma seadete ja hetktõmmistega
+- Varukoopia fail
+- RAID-tase
 
 </div>
 <!-- /kiirtest -->
@@ -128,6 +205,33 @@ ZFS teeb ise RAID-i ja jälgib ketaste tervist; kontrolleri taga ei näe ta üks
 
 </details>
 
+**10.** Kuidas näed, et RAID-massiiv end pärast ketta vahetust taastab? Miks on taastamise ajal risk suurem kui tavaliselt?
+
+<details>
+<summary>Vastus</summary>
+
+`cat /proc/mdstat` näitab rida `recovery = 37.5%` ja hinnangulist lõpuaega; `mdadm --detail /dev/md0` näitab olekut. Taastamise ajal loetakse kõiki allesolevaid kettaid täies mahus. Kui veel üks ketas (RAID 1 või RAID 5 korral) taastamise ajal rikki läheb, on andmed kadunud - seetõttu peab varukoopia olema olemas ka RAID-i korral.
+
+</details>
+
+**11.** Kuidas taastad ZFS-i hetktõmmisest ühe kogemata kustutatud faili? Mis vahe on sellel ja käsul `zfs rollback`?
+
+<details>
+<summary>Vastus</summary>
+
+Iga dataset'i juures on peidetud kataloog `.zfs/snapshot/`, kust saab faili lihtsalt tagasi kopeerida: `cp /tank/kodu/.zfs/snapshot/enne-uuendust/fail.txt /tank/kodu/`. `zfs rollback tank/kodu@enne-uuendust` viib **kogu** dataset'i hetktõmmise olekusse ja hilisemad muudatused kaovad.
+
+</details>
+
+**12.** Miks lisatakse pärast massiivi loomist selle kirjeldus faili `mdadm.conf` ja uuendatakse initramfs-i?
+
+<details>
+<summary>Vastus</summary>
+
+Et massiiv pandaks alglaadimisel kokku alati sama nimega (`/dev/md0`, mitte `/dev/md127`) ja et see oleks olemas ka siis, kui sellelt haagitakse juba alglaadimise alguses vajalik failisüsteem. Debianis ja Ubuntus `/etc/mdadm/mdadm.conf` + `update-initramfs -u`, AlmaLinuxis `/etc/mdadm.conf` + `dracut -f`.
+
+</details>
+
 ## Praktilised miniülesanded
 
 **1.** Loo kahest kettast (`/dev/sdb`, `/dev/sdc`) RAID 1 massiiv `/dev/md1` ja näita selle olekut.
@@ -162,6 +266,31 @@ sudo zfs create -o compression=zstd -o quota=50G andmed/kodu
 ```bash
 sudo zfs snapshot andmed/kodu@eile
 sudo zfs send andmed/kodu@eile | ssh varu sudo zfs receive varu/kodu
+```
+
+</details>
+
+**4.** Märgi RAID 1 massiivis `/dev/md1` ketas `/dev/sdc` rikkiseks, eemalda see ja lisa asemele `/dev/sdd`. Jälgi taastamist.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo mdadm /dev/md1 --fail /dev/sdc --remove /dev/sdc
+sudo mdadm /dev/md1 --add /dev/sdd
+watch cat /proc/mdstat
+```
+
+</details>
+
+**5.** Käivita ZFS-i pooli `andmed` kontroll ja vaata selle tulemust.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo zpool scrub andmed
+zpool status andmed      # rida scan: näitab edenemist ja leitud vigu
 ```
 
 </details>

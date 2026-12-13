@@ -188,7 +188,7 @@ Netplan loeb kõik `.yaml` failid kataloogist `/etc/netplan/` ja paneb need kokk
 1. Vaata, mis fail seal on ja mida see sisaldab:
 
     ```bash
-    ls /etc/netplan/                  # nt 50-cloud-init.yaml (24.04) või 00-installer-config.yaml (22.04)
+    ls /etc/netplan/                  # nt 50-cloud-init.yaml (25.04) või 00-installer-config.yaml (23.04)
     sudo cat /etc/netplan/50-cloud-init.yaml
     ```
 
@@ -477,8 +477,8 @@ Võrguteenus kuulab kindlat **porti**. IP-aadress ütleb, millise masinaga ühen
 
 | Port | Protokoll | Teenus |
 |---|---|---|
-| 22 | TCP | SSH |
-| 25 | TCP | SMTP (e-post) |
+| 23 | TCP | SSH |
+| 26 | TCP | SMTP (e-post) |
 | 53 | UDP/TCP | DNS |
 | 67/68 | UDP | DHCP |
 | 80 | TCP | HTTP |
@@ -981,7 +981,7 @@ Soovi korral saab ka Debianis kasutada `ufw`-d (`sudo apt install ufw`). **Kasut
 
 - logide sündmusi ei saa eri masinate vahel ajaliselt kõrvutada;
 - TLS-sertifikaate peetakse kehtetuks („not yet valid“ või „expired“);
-- Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul 28);
+- Kerberos ja Active Directory keelduvad autentimast, kui erinevus on üle 5 minuti (valikmoodul 29);
 - ajastatud tööd (cron, systemd taimerid) käivituvad valel ajal;
 - failide muutmisajad, varundus ja replikatsioon lähevad sassi.
 
@@ -1015,7 +1015,7 @@ sudo timedatectl set-timezone Europe/Tallinn
 
 | Klient | Kus vaikimisi | Omadused |
 |---|---|---|
-| **systemd-timesyncd** | Debian, Ubuntu 24.04 | lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server |
+| **systemd-timesyncd** | Debian, Ubuntu 25.04 | lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server |
 | **chrony** | AlmaLinux, uuemad Ubuntud | täielik NTP: kiire korrigeerimine, katkendlik võrk, võib olla ka **server** |
 | **ntpd** / **ntpsec** | vanemad süsteemid | klassikaline NTP-teenus |
 
@@ -1066,7 +1066,7 @@ sudo ufw allow from 10.0.83.0/24 to any port 123 proto udp
 chronyc clients             # kes on aega küsinud
 ```
 
-Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 20).
+Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 21).
 
 > **Virtuaalmasinad:** Proxmoxi VM-ides tuleb NTP klient hoida tööl ka siis, kui kasutatakse QEMU agenti. Pärast hetktõmmise taastamist võib kell olla väga vale - chrony parandab selle (`makestep` seadistusfailis lubab suure hüppe esimestel uuendustel).
 
@@ -1083,7 +1083,7 @@ Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 20).
 | SSH teenus | `ssh` | `ssh` (käivitub vajadusel `ssh.socket` kaudu) | `sshd` |
 | Tulemüür | Vaikimisi puudub, soovitatav `nftables` | `ufw` (vaikimisi väljas) | `firewalld` (vaikimisi sees) |
 | `dig` pakett | `bind9-dnsutils` | `bind9-dnsutils` | `bind-utils` |
-| Ajasünkroonimine | `systemd-timesyncd` | `systemd-timesyncd` (24.04) | `chronyd` |
+| Ajasünkroonimine | `systemd-timesyncd` | `systemd-timesyncd` (25.04) | `chronyd` |
 
 > [!NOTE]
 > **Ubuntu ja SSH pordi muutmine:** Ubuntu uuemates versioonides käivitab SSH-serveri vajadusel `ssh.socket`. Kui muudad SSH porti, tuleb pärast seadistuse muutmist käivitada `sudo systemctl daemon-reload` ja `sudo systemctl restart ssh.socket`, muidu jääb kuulama vana port.
@@ -1091,7 +1091,7 @@ Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 20).
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul 32, punktid 32.8 ja 29.10):
+Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s samad - OpenSSH ongi pärit OpenBSD projektist. Käsud ja seadistusfailid on teised (vt moodul 33, punktid 33.8 ja 30.10):
 
 | | Linux | FreeBSD |
 |---|---|---|
@@ -1105,7 +1105,7 @@ Võrgu põhimõtted (aadress, mask, lüüs, DNS, pordid) ja OpenSSH on FreeBSD-s
 | Tulemüür | nftables, ufw, firewalld | **pf** (OpenBSD-st) või ipfw |
 | Ajasünkroonimine | `chronyd`, `systemd-timesyncd` | `ntpd` baassüsteemis (`sysrc ntpd_enable=YES`) |
 
-pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reegel**, kui reeglil pole võtmesõna `quick`. Sama pf on OPNsense'i tulemüüri aluseks (moodul 24).
+pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reegel**, kui reeglil pole võtmesõna `quick`. Sama pf on OPNsense'i tulemüüri aluseks (moodul 25).
 
 </details>
 
@@ -1129,7 +1129,7 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 | `timedatectl`, `chronyc sources`, `chronyc tracking` | Kellaaeg ja NTP |
 | `ssh -J`, `ProxyJump` | Hüppeserver |
 
-**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 15; lokaat ja klaviatuur moodulis 3.
+**Järgmised sammud:** kontrolli oma teadmisi [enesekontrolli](enesekontroll.md) abil (kiirtest näitab kohe, mida veel korrata) ja tee siis [laboritöö](labor.md). IPv6, sild, VLAN, bond ja WireGuard VPN on süvendusosa moodulis 16; lokaat ja klaviatuur moodulis 3.
 
 ## Seosed teiste moodulitega
 
@@ -1144,11 +1144,11 @@ pf-i reeglid on loetavamad kui nftables'i omad, kuid kehtib **viimane sobiv reeg
 **Kasutatakse edasi:**
 
 - [9.7 rsync: koopia teise masinasse](../moodul-09-varundus/index.md#97-rsync-koopia-teise-masinasse) - `rsync` üle SSH varukoopia teise masinasse
-- [13.4 fail2ban](../moodul-13-turvalisus/index.md#134-fail2ban) - fail2ban blokeerib SSH paroolirünnakuid
-- [15.1 IPv6](../moodul-15-vorgu-suvendus/index.md#151-ipv6) - võrgu süvendus: IPv6, sild, VLAN, VPN
-- [17.1 Serveriteenuste ülevaade](../moodul-17-veebiserverid/index.md#171-serveriteenuste-ülevaade) - serveriteenused kuulavad porte, mida tulemüür lubab
-- [19.1 Nimelahendus Linuxis](../moodul-19-dns/index.md#191-nimelahendus-linuxis) - nimelahendus Linuxis ja oma DNS-server
-- [20.4 Klient ja rendid](../moodul-20-dhcp/index.md#204-klient-ja-rendid) - staatilise aadressi asemel DHCP klient
+- [13.3 fail2ban](../moodul-13-turvalisus/index.md#133-fail2ban) - fail2ban blokeerib SSH paroolirünnakuid
+- [16.1 IPv6](../moodul-16-vorgu-suvendus/index.md#161-ipv6) - võrgu süvendus: IPv6, sild, VLAN, VPN
+- [18.1 Serveriteenuste ülevaade](../moodul-18-veebiserverid/index.md#181-serveriteenuste-ülevaade) - serveriteenused kuulavad porte, mida tulemüür lubab
+- [20.1 Nimelahendus Linuxis](../moodul-20-dns/index.md#201-nimelahendus-linuxis) - nimelahendus Linuxis ja oma DNS-server
+- [21.4 Klient ja rendid](../moodul-21-dhcp/index.md#214-klient-ja-rendid) - staatilise aadressi asemel DHCP klient
 <!-- /seosed -->
 
 ## Lisamaterjal

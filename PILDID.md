@@ -37,7 +37,7 @@ Need pildid on tehtud päris programmidega (`nano`, `vim`, `tmux`, `top`) termin
 | Fail | Mida pildistada | Kus materjalis |
 |---|---|---|
 | `lisa-debian-tarkvara-valik.png` | Debiani paigaldaja tarkvara valik: ainult *SSH server* ja *standard system utilities* | `docs/lisad/paigaldus.md`, 4. Debian 13 paigaldus |
-| `lisa-ubuntu-openssh.png` | Ubuntu paigaldaja *SSH configuration* (Install OpenSSH server märgitud) | `docs/lisad/paigaldus.md`, 5. Ubuntu Server 24.04 LTS paigaldus |
+| `lisa-ubuntu-openssh.png` | Ubuntu paigaldaja *SSH configuration* (Install OpenSSH server märgitud) | `docs/lisad/paigaldus.md`, 5. Ubuntu Server 25.04 LTS paigaldus |
 | `lisa-alma-paigalduse-kokkuvote.png` | AlmaLinuxi paigaldaja *Installation Summary* (Minimal Install, ketas, kasutaja) | `docs/lisad/paigaldus.md`, 6. AlmaLinux 10 paigaldus |
 | `m01-esimene-ssh-uhendus.png` | Windows Terminal: esimene `ssh` ühendus koos sõrmejälje küsimusega | `docs/moodul-01-sissejuhatus/index.md`, 1.4 Ühendumine serveriga SSH kaudu |
 | `m01-man-leht.png` | `man ls` terminalis: jaotised NAME, SYNOPSIS, DESCRIPTION ja allservas olekurida | `docs/moodul-01-sissejuhatus/index.md`, `man` - kasutusjuhend |
@@ -49,11 +49,11 @@ Need pildid on tehtud päris programmidega (`nano`, `vim`, `tmux`, `top`) termin
 | `m10-grub-muutmine.png` | GRUB-i kirje muutmine klahviga **e**: rida `linux …`, millele on lisatud parameeter | `docs/moodul-10-alglaadimine/index.md`, Ühekordne muudatus GRUB-i menüüs |
 | `m10-hadaolukorra-reziim.png` | Konsool hädaolukorra režiimis: teade „You are in emergency mode“ ja juurkasutaja parooli küsimus | `docs/moodul-10-alglaadimine/index.md`, Kui süsteem satub hädaolukorra režiimi |
 | `m10-debiani-taastamisreziim.png` | Debiani paigaldusmeedia *Rescue mode*: juurfailisüsteemi valik | `docs/moodul-10-alglaadimine/index.md`, GRUB-i parandamine taastemeedialt |
-| `m22-pxe-alglaadimine.png` | Proxmoxi konsool: võrgust käivituv klient saab DHCP-st aadressi ja laadib TFTP-st alglaadimisfaili | `docs/moodul-22-pxe-iscsi/index.md`, Kuidas PXE töötab |
-| `m22-netbootxyz-menuu.png` | netboot.xyz menüü võrgust alglaadimisel | `docs/moodul-22-pxe-iscsi/index.md`, Automaatne paigaldus: kickstart, preseed ja autoinstall |
-| `m24-konsoolimenuu.png` | OPNsense'i konsoolimenüü (liidesed ja aadressid, valikud 0-13) | `docs/moodul-24-opnsense/index.md`, Konsoolimenüü |
-| `m32-bsdinstall-zfs.png` | bsdinstall *ZFS Configuration* aken | `docs/moodul-32-freebsd/index.md`, 32.2 Paigaldus |
-| `m32-alglaadija-be.png` | FreeBSD alglaadija menüü, *Boot Environments* valik | `docs/moodul-32-freebsd/index.md`, 32.9 ZFS ja alglaadimiskeskkonnad |
+| `m23-pxe-alglaadimine.png` | Proxmoxi konsool: võrgust käivituv klient saab DHCP-st aadressi ja laadib TFTP-st alglaadimisfaili | `docs/moodul-23-pxe-iscsi/index.md`, Kuidas PXE töötab |
+| `m23-netbootxyz-menuu.png` | netboot.xyz menüü võrgust alglaadimisel | `docs/moodul-23-pxe-iscsi/index.md`, Automaatne paigaldus: kickstart, preseed ja autoinstall |
+| `m25-konsoolimenuu.png` | OPNsense'i konsoolimenüü (liidesed ja aadressid, valikud 0-13) | `docs/moodul-25-opnsense/index.md`, Konsoolimenüü |
+| `m33-bsdinstall-zfs.png` | bsdinstall *ZFS Configuration* aken | `docs/moodul-33-freebsd/index.md`, 33.2 Paigaldus |
+| `m33-alglaadija-be.png` | FreeBSD alglaadija menüü, *Boot Environments* valik | `docs/moodul-33-freebsd/index.md`, 33.9 ZFS ja alglaadimiskeskkonnad |
 
 #### Proxmoxi ja Xen Orchestra veebiliides (11)
 
@@ -64,62 +64,62 @@ Need pildid on tehtud päris programmidega (`nano`, `vim`, `tmux`, `top`) termin
 | `lisa-proxmox-konsool.png` | Proxmoxi konsool (*Console*, noVNC) uue masina sisselogimisviibaga | `docs/lisad/paigaldus.md`, Oma võrgu leidmine |
 | `lisa-proxmox-hetktommis.png` | Proxmoxi vahekaart *Snapshots* ja aken *Take Snapshot* | `docs/lisad/paigaldus.md`, 7.5 Hetktõmmis |
 | `m08-proxmox-lisa-ketas.png` | Proxmoxi *Hardware* → *Add* → *Hard Disk* aken (siin SCSI, suurus 5 GiB) | `docs/moodul-08-kettad-lvm/index.md`, Uus ketas kasutusele samm-sammult |
-| `m30-proxmox-ulevaade.png` | Proxmoxi veebiliides: sõlm, VM-id ja konteinerid, *Summary* | `docs/moodul-30-virtualiseerimine/index.md`, Virtuaalmasinad |
-| `m30-proxmox-vorgud.png` | Proxmoxi sõlme *System* → *Network*: sild `vmbr0` ja VLAN-teadlik seadistus | `docs/moodul-30-virtualiseerimine/index.md`, Võrk: sillad, VLAN-id ja NAT |
-| `m30-proxmox-varunduse-too.png` | *Datacenter → Backup* ajastatud varunduse töö | `docs/moodul-30-virtualiseerimine/index.md`, Varundus, mallid ja kloonid |
-| `m30-cloud-init.png` | VM-i vahekaart *Cloud-Init* (kasutaja, SSH-võti, IP) | `docs/moodul-30-virtualiseerimine/index.md`, Cloud-init mall |
-| `m30-pbs-andmehoidla.png` | PBS-i andmehoidla *Summary* koos deduplitseerimisteguriga | `docs/moodul-30-virtualiseerimine/index.md`, Proxmox Backup Server |
-| `m30-xen-orchestra.png` | Xen Orchestra VM-ide loend | `docs/moodul-30-virtualiseerimine/index.md`, Xen Orchestra |
+| `m31-proxmox-ulevaade.png` | Proxmoxi veebiliides: sõlm, VM-id ja konteinerid, *Summary* | `docs/moodul-31-virtualiseerimine/index.md`, Virtuaalmasinad |
+| `m31-proxmox-vorgud.png` | Proxmoxi sõlme *System* → *Network*: sild `vmbr0` ja VLAN-teadlik seadistus | `docs/moodul-31-virtualiseerimine/index.md`, Võrk: sillad, VLAN-id ja NAT |
+| `m31-proxmox-varunduse-too.png` | *Datacenter → Backup* ajastatud varunduse töö | `docs/moodul-31-virtualiseerimine/index.md`, Varundus, mallid ja kloonid |
+| `m31-cloud-init.png` | VM-i vahekaart *Cloud-Init* (kasutaja, SSH-võti, IP) | `docs/moodul-31-virtualiseerimine/index.md`, Cloud-init mall |
+| `m31-pbs-andmehoidla.png` | PBS-i andmehoidla *Summary* koos deduplitseerimisteguriga | `docs/moodul-31-virtualiseerimine/index.md`, Proxmox Backup Server |
+| `m31-xen-orchestra.png` | Xen Orchestra VM-ide loend | `docs/moodul-31-virtualiseerimine/index.md`, Xen Orchestra |
 
 #### Teenuste veebiliidesed (laboris paigaldatud) (12)
 
 | Fail | Mida pildistada | Kus materjalis |
 |---|---|---|
 | `m10-alglaadimise-ajajoon.png` | `systemd-analyze plot` väljund brauseris: teenuste käivitumise ajajoon | `docs/moodul-10-alglaadimine/index.md`, Alglaadimise analüüs |
-| `m14-wazuh-armatuurlaud.png` | Wazuhi veebiliidese ülevaade (agentide olek, turvasündmused) | `docs/moodul-14-mac-audit/index.md`, 14.5 Turvasündmuste haldus: Wazuh |
-| `m21-cups-veebiliides.png` | CUPS-i veebiliides (`https://server:631`), vahekaart *Printers* koos jagatud printeriga | `docs/moodul-21-failiserverid/index.md`, 21.8 Prindiserver: CUPS |
-| `m21-truenas-andmekogumid.png` | TrueNASi *Datasets* vaade koos SMB- ja NFS-jagamistega | `docs/moodul-21-failiserverid/index.md`, 21.7 Valmis NAS-lahendused: TrueNAS |
-| `m23-grafana-node-exporter.png` | Grafana töölaud *Node Exporter Full* (CPU, mälu, ketas) | `docs/moodul-23-seire/index.md`, Grafana |
-| `m23-uptime-kuma.png` | Uptime Kuma jälgitavate teenuste nimekiri | `docs/moodul-23-seire/index.md`, 23.6 Kättesaadavus: Uptime Kuma |
-| `m24-armatuurlaud.png` | OPNsense'i veebiliidese armatuurlaud (*Lobby → Dashboard*) | `docs/moodul-24-opnsense/index.md`, Veebiliides |
-| `m24-dhcp-rendid.png` | OPNsense'i DHCP renditud aadresside loend (*Leases*) | `docs/moodul-24-opnsense/index.md`, 24.4 DHCP ja DNS |
-| `m24-tulemuurireeglid.png` | *Firewall → Rules → LAN* reeglite loend | `docs/moodul-24-opnsense/index.md`, Reegli osad |
-| `m24-pordisuunamine.png` | *Firewall → NAT → Port Forward* reegli vorm | `docs/moodul-24-opnsense/index.md`, NAT ja pordisuunamine |
-| `m27-lam-kasutajad.png` | LAM-i kasutajate loend (`ou=kasutajad`) | `docs/moodul-27-openldap/index.md`, 27.4 LDIF ja kirjete haldus |
+| `m15-wazuh-armatuurlaud.png` | Wazuhi veebiliidese ülevaade (agentide olek, turvasündmused) | `docs/moodul-15-mac-audit/index.md`, 15.5 Turvasündmuste haldus: Wazuh |
+| `m22-cups-veebiliides.png` | CUPS-i veebiliides (`https://server:631`), vahekaart *Printers* koos jagatud printeriga | `docs/moodul-22-failiserverid/index.md`, 22.9 Prindiserver: CUPS |
+| `m22-truenas-andmekogumid.png` | TrueNASi *Datasets* vaade koos SMB- ja NFS-jagamistega | `docs/moodul-22-failiserverid/index.md`, 22.7 Valmis NAS-lahendused: TrueNAS |
+| `m24-grafana-node-exporter.png` | Grafana töölaud *Node Exporter Full* (CPU, mälu, ketas) | `docs/moodul-24-seire/index.md`, Grafana |
+| `m24-uptime-kuma.png` | Uptime Kuma jälgitavate teenuste nimekiri | `docs/moodul-24-seire/index.md`, 24.6 Kättesaadavus: Uptime Kuma |
+| `m25-armatuurlaud.png` | OPNsense'i veebiliidese armatuurlaud (*Lobby → Dashboard*) | `docs/moodul-25-opnsense/index.md`, Veebiliides |
+| `m25-dhcp-rendid.png` | OPNsense'i DHCP renditud aadresside loend (*Leases*) | `docs/moodul-25-opnsense/index.md`, 25.4 DHCP ja DNS |
+| `m25-tulemuurireeglid.png` | *Firewall → Rules → LAN* reeglite loend | `docs/moodul-25-opnsense/index.md`, Reegli osad |
+| `m25-pordisuunamine.png` | *Firewall → NAT → Port Forward* reegli vorm | `docs/moodul-25-opnsense/index.md`, NAT ja pordisuunamine |
+| `m28-lam-kasutajad.png` | LAM-i kasutajate loend (`ou=kasutajad`) | `docs/moodul-28-openldap/index.md`, 28.4 LDIF ja kirjete haldus |
 | `m06-github-hoidla.png` | GitHubi hoidla leht pärast esimest `git push`-i: failid, sissekannete arv ja README | `docs/moodul-06-bash/index.md`, Kaughoidla (GitHub) |
 
 #### Brauseri sertifikaadivaated (3)
 
 | Fail | Mida pildistada | Kus materjalis |
 |---|---|---|
-| `m17-brauseri-hoiatus.png` | Brauseri hoiatus isesigneeritud sertifikaadi korral | `docs/moodul-17-veebiserverid/index.md`, Labor ja päris maailm |
-| `m17-sertifikaadi-ahel.png` | Brauseri sertifikaadivaade: labori CA → serveri sertifikaat (pärast CA usaldamist) | `docs/moodul-17-veebiserverid/index.md`, Oma CA (sisevõrk ja labor) |
-| `m33-brauseri-sertifikaat.png` | Brauseri sertifikaadivaade: `kool.lab.example` → Labori CA Intermediate → Labori CA Root | `docs/moodul-33-sertifikaadikeskus/index.md`, 33.4 ACME: sertifikaat automaatselt |
+| `m18-brauseri-hoiatus.png` | Brauseri hoiatus isesigneeritud sertifikaadi korral | `docs/moodul-18-veebiserverid/index.md`, Labor ja päris maailm |
+| `m18-sertifikaadi-ahel.png` | Brauseri sertifikaadivaade: labori CA → serveri sertifikaat (pärast CA usaldamist) | `docs/moodul-18-veebiserverid/index.md`, Oma CA (sisevõrk ja labor) |
+| `m34-brauseri-sertifikaat.png` | Brauseri sertifikaadivaade: `kool.lab.example` → Labori CA Intermediate → Labori CA Root | `docs/moodul-34-sertifikaadikeskus/index.md`, 34.4 ACME: sertifikaat automaatselt |
 
 #### Windows (10)
 
 | Fail | Mida pildistada | Kus materjalis |
 |---|---|---|
-| `m21-windows-vorguketas.png` | Windowsi aken *Ühenda võrgudraiv* (*Map network drive*) aadressiga `\\debian1.lab.example\jagatud` | `docs/moodul-21-failiserverid/index.md`, Ühendumine Windowsist |
-| `m21-windows-nfs-klient.png` | Windowsi funktsioonide aken (*Turn Windows features on or off*): *Services for NFS* → *Client for NFS* märgitud | `docs/moodul-21-failiserverid/index.md`, NFS Windowsi kliendis |
-| `m22-windows-iscsi-initsiaator.png` | Windowsi *iSCSI Initiator* vahekaart *Targets* ühendatud sihtmärgiga | `docs/moodul-22-pxe-iscsi/index.md`, Initsiaator: Windows |
-| `m26-thunderbird-konto.png` | Thunderbirdi konto käsitsi seadistus: IMAP 993 SSL/TLS ja SMTP 587 STARTTLS | `docs/moodul-26-e-post/index.md`, 26.5 Kirjade saatmine: submission |
-| `m28-domeeniga-liitumine.png` | Windowsi domeeniga liitumise aken ja teade „Welcome to the ad.lab.example domain“ | `docs/moodul-28-samba-ad/index.md`, 28.6 Windowsi klient |
-| `m28-aduc.png` | *Active Directory Users and Computers* Samba domeeniga | `docs/moodul-28-samba-ad/index.md`, RSAT - haldus Windowsist |
-| `m28-gpo-haldus.png` | *Group Policy Management* - lingitud rühmapoliitika | `docs/moodul-28-samba-ad/index.md`, Rühmapoliitika näide |
-| `m29-wsl-terminal.png` | Windows Terminal: PowerShell `wsl -l -v` ja Ubuntu vahekaart | `docs/moodul-29-toolaud-wsl/index.md`, Paigaldus ja põhikäsud (PowerShell) |
-| `m33-certlm-juur-ca.png` | `certlm.msc`: *Trusted Root Certification Authorities* koos Labori CA-ga | `docs/moodul-33-sertifikaadikeskus/index.md`, 33.7 CA usaldamine Windowsis |
-| `m33-gpo-juur-ca.png` | Group Policy Management Editor: *Public Key Policies* → *Trusted Root Certification Authorities* imporditud CA-ga | `docs/moodul-33-sertifikaadikeskus/index.md`, 33.7 CA usaldamine Windowsis |
+| `m22-windows-vorguketas.png` | Windowsi aken *Ühenda võrgudraiv* (*Map network drive*) aadressiga `\\debian1.lab.example\jagatud` | `docs/moodul-22-failiserverid/index.md`, Ühendumine Windowsist |
+| `m22-windows-nfs-klient.png` | Windowsi funktsioonide aken (*Turn Windows features on or off*): *Services for NFS* → *Client for NFS* märgitud | `docs/moodul-22-failiserverid/index.md`, NFS Windowsi kliendis |
+| `m23-windows-iscsi-initsiaator.png` | Windowsi *iSCSI Initiator* vahekaart *Targets* ühendatud sihtmärgiga | `docs/moodul-23-pxe-iscsi/index.md`, Initsiaator: Windows |
+| `m27-thunderbird-konto.png` | Thunderbirdi konto käsitsi seadistus: IMAP 993 SSL/TLS ja SMTP 587 STARTTLS | `docs/moodul-27-e-post/index.md`, 27.5 Kirjade saatmine: submission |
+| `m29-domeeniga-liitumine.png` | Windowsi domeeniga liitumise aken ja teade „Welcome to the ad.lab.example domain“ | `docs/moodul-29-samba-ad/index.md`, 29.6 Windowsi klient |
+| `m29-aduc.png` | *Active Directory Users and Computers* Samba domeeniga | `docs/moodul-29-samba-ad/index.md`, RSAT - haldus Windowsist |
+| `m29-gpo-haldus.png` | *Group Policy Management* - lingitud rühmapoliitika | `docs/moodul-29-samba-ad/index.md`, Rühmapoliitika näide |
+| `m30-wsl-terminal.png` | Windows Terminal: PowerShell `wsl -l -v` ja Ubuntu vahekaart | `docs/moodul-30-toolaud-wsl/index.md`, Paigaldus ja põhikäsud (PowerShell) |
+| `m34-certlm-juur-ca.png` | `certlm.msc`: *Trusted Root Certification Authorities* koos Labori CA-ga | `docs/moodul-34-sertifikaadikeskus/index.md`, 34.7 CA usaldamine Windowsis |
+| `m34-gpo-juur-ca.png` | Group Policy Management Editor: *Public Key Policies* → *Trusted Root Certification Authorities* imporditud CA-ga | `docs/moodul-34-sertifikaadikeskus/index.md`, 34.7 CA usaldamine Windowsis |
 
 #### Linuxi töölaud (3)
 
 | Fail | Mida pildistada | Kus materjalis |
 |---|---|---|
-| `m21-gnome-files-smb.png` | GNOME Files: *Other Locations* → `smb://debian1.lab.example/jagatud`, ühendatud jagamine külgribal | `docs/moodul-21-failiserverid/index.md`, Ühendumine Linuxist |
-| `m29-gnome-toolaud.png` | Ubuntu GNOME töölaud (*Activities* vaade) | `docs/moodul-29-toolaud-wsl/index.md`, 29.3 Graafiline süsteem |
-| `m29-tarkvarakeskus.png` | Ubuntu tarkvarakeskus (*App Center*) või GNOME Software koos Flathubi rakendusega | `docs/moodul-29-toolaud-wsl/index.md`, 29.4 Tarkvara paigaldamine töölaual |
+| `m22-gnome-files-smb.png` | GNOME Files: *Other Locations* → `smb://debian1.lab.example/jagatud`, ühendatud jagamine külgribal | `docs/moodul-22-failiserverid/index.md`, Ühendumine Linuxist |
+| `m30-gnome-toolaud.png` | Ubuntu GNOME töölaud (*Activities* vaade) | `docs/moodul-30-toolaud-wsl/index.md`, 30.3 Graafiline süsteem |
+| `m30-tarkvarakeskus.png` | Ubuntu tarkvarakeskus (*App Center*) või GNOME Software koos Flathubi rakendusega | `docs/moodul-30-toolaud-wsl/index.md`, 30.4 Tarkvara paigaldamine töölaual |
 
-Kokku 60 pilti: 3 valmis, 57 teha. Kõige suurem mõju on Proxmoxi ja konsooli piltidel (1. aasta algus ja moodul 10), seejärel OPNsense'i (moodul 24), Proxmoxi ja PBS-i (moodul 30) ning Windowsi piltidel (moodulid 21, 28 ja 33).
+Kokku 60 pilti: 3 valmis, 57 teha. Kõige suurem mõju on Proxmoxi ja konsooli piltidel (1. aasta algus ja moodul 10), seejärel OPNsense'i (moodul 25), Proxmoxi ja PBS-i (moodul 31) ning Windowsi piltidel (moodulid 22, 29 ja 34).
 
 ## Logod ja maskotid (README ja avaleht)
 

@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="1" data-selgitus="6 = 4+2 = rw, 4 = r, 0 = mitte midagi. Järjekord on omanik, grupp, teised." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="6 = 4+2 = rw, 4 = r, 0 = mitte midagi. Järjekord on omanik, grupp, teised." markdown>
 
 **1.** Mida tähendab `chmod 640 fail`?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="`-G` ilma `-a`-ta asendab kõik lisagrupid. Lisamiseks kasuta alati `usermod -aG`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`-G` ilma `-a`-ta asendab kõik lisagrupid. Lisamiseks kasuta alati `usermod -aG`." markdown>
 
 **2.** Mis juhtub, kui käivitad `usermod -G tarkvara mari` **ilma** võtmeta `-a`?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="3" data-selgitus="SGID kataloogil pärandab grupi. Ainult enda failide kustutamine on sticky bit; omaniku õigustega käivitamine on SUID." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="SGID kataloogil pärandab grupi. Ainult enda failide kustutamine on sticky bit; omaniku õigustega käivitamine on SUID." markdown>
 
 **3.** Mida teeb SGID-bitt **kataloogil** (nt `chmod 2770 /srv/yhine`)?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Igaüks võib kustutada ainult enda faile
 - Uued failid saavad kataloogi grupi, mitte looja põhigrupi
 - Kataloogis olevad programmid käivituvad omaniku õigustega
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Programmid vajavad kasutajate infot `/etc/passwd`-st, kuid räsid ei tohi olla kõigile loetavad." markdown>
+
+**4.** Miks on paroolide räsid failis `/etc/shadow`, mitte `/etc/passwd`?
+
+- `/etc/passwd` on liiga väike
+- `/etc/passwd` peab olema kõigile loetav, `/etc/shadow` ainult juurkasutajale
+- `/etc/shadow` on krüpteeritud ketas
+- Nii on kiirem sisse logida
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`sudo` logib iga käsu ja õigusi saab anda täpselt; seepärast eelistatakse seda." markdown>
+
+**5.** Mis vahe on käskudel `sudo` ja `su`?
+
+- Vahet ei ole
+- `sudo` küsib sinu enda parooli ja käivitab ühe käsu; `su` küsib sihtkasutaja parooli
+- `su` töötab ainult Debianis
+- `sudo` vahetab kasutajat püsivalt
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sisu loetlemiseks on `r`, failide loomiseks ja kustutamiseks `w` (koos `x`-iga)." markdown>
+
+**6.** Mida annab õigus `x` **kataloogile**?
+
+- Kataloogi failid saab käivitada
+- Kataloogi saab siseneda (`cd`) ja selle faile kasutada
+- Kataloogi saab kustutada
+- Kataloogi sisu saab loetleda
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kustutamine muudab kataloogi sisu, mitte faili ennast." markdown>
+
+**7.** Mis on vaja, et kasutaja saaks faili **kustutada**?
+
+- Faili kirjutamisõigust
+- Kirjutamis- ja sisenemisõigust kataloogile, kus fail on
+- Faili omandit
+- Käivitamisõigust failile
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="rw- = 6, r-- = 4, r-- = 4." markdown>
+
+**8.** Mis on numbriline vaste õigustele `rw-r--r--`?
+
+- `755`
+- `644`
+- `640`
+- `600`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Õige lahendus on õige omanik, grupp ja vähim vajalik õigus." markdown>
+
+**9.** Miks on `chmod 777` halb lahendus?
+
+- See on liiga aeglane
+- Igaüks võib faili muuta ja käivitada - probleem ei ole lahendatud, vaid peidetud
+- See kustutab omaniku
+- See töötab ainult kataloogidel
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Failide vaikeõigus on 666, umask 027 eemaldab grupilt kirjutamise ja teistelt kõik: 640. Kataloog saab 750." markdown>
+
+**10.** Kui umask on `0027`, millised õigused saab uus **fail**?
+
+- `666`
+- `640`
+- `750`
+- `600`
 
 </div>
 <!-- /kiirtest -->
@@ -92,16 +169,7 @@ Põhigrupp on määratud failis `/etc/passwd` ja sellele kuuluvad kasutaja loodu
 
 </details>
 
-**6.** Miks ei tohi faili `/etc/sudoers` muuta tavalise redaktoriga?
-
-<details>
-<summary>Vastus</summary>
-
-Süntaksiviga sudoers-failis võib takistada `sudo` kasutamist ja võtta kõigilt halduriõigused. `visudo` kontrollib süntaksit enne salvestamist.
-
-</details>
-
-**7.** Mis juhtub, kui käivitad `sudo usermod -G tarkvara mari` ilma võtmeta `-a`?
+**6.** Mis juhtub, kui käivitad `sudo usermod -G tarkvara mari` ilma võtmeta `-a`?
 
 <details>
 <summary>Vastus</summary>
@@ -110,7 +178,7 @@ Kasutaja kõik senised lisagrupid asendatakse grupiga `tarkvara`. Kui ta kuulus 
 
 </details>
 
-**8.** Mida tähendavad õigused `r`, `w` ja `x` kataloogi puhul?
+**7.** Mida tähendavad õigused `r`, `w` ja `x` kataloogi puhul?
 
 <details>
 <summary>Vastus</summary>
@@ -119,7 +187,7 @@ Kasutaja kõik senised lisagrupid asendatakse grupiga `tarkvara`. Kui ta kuulus 
 
 </details>
 
-**9.** Mis on vaja, et kasutaja saaks faili kustutada?
+**8.** Mis on vaja, et kasutaja saaks faili kustutada?
 
 <details>
 <summary>Vastus</summary>
@@ -128,7 +196,7 @@ Kirjutus- ja sisenemisõigust (`w` ja `x`) **kataloogile**, kus fail asub. Õigu
 
 </details>
 
-**10.** Teisenda numbriliseks: `rwxr-x---`, `rw-r--r--`, `rw-------`.
+**9.** Teisenda numbriliseks: `rwxr-x---`, `rw-r--r--`, `rw-------`.
 
 <details>
 <summary>Vastus</summary>
@@ -137,16 +205,7 @@ Kirjutus- ja sisenemisõigust (`w` ja `x`) **kataloogile**, kus fail asub. Õigu
 
 </details>
 
-**11.** Teisenda sümboliliseks: `755`, `640`, `2770`.
-
-<details>
-<summary>Vastus</summary>
-
-`755` = `rwxr-xr-x`, `640` = `rw-r-----`, `2770` = `rwxrws---`.
-
-</details>
-
-**12.** Kui umask on `0027`, millised õigused saavad uus fail ja uus kataloog?
+**10.** Kui umask on `0027`, millised õigused saavad uus fail ja uus kataloog?
 
 <details>
 <summary>Vastus</summary>
@@ -155,7 +214,7 @@ Fail: `666 − 027` → `640` (`rw-r-----`). Kataloog: `777 − 027` → `750` (
 
 </details>
 
-**13.** Mida teeb SGID-õigus kataloogil? Miks on see kasulik jagatud kataloogi puhul?
+**11.** Mida teeb SGID-õigus kataloogil? Miks on see kasulik jagatud kataloogi puhul?
 
 <details>
 <summary>Vastus</summary>
@@ -164,57 +223,12 @@ Uued failid ja alamkataloogid saavad kataloogi grupi, mitte looja põhigrupi. Ni
 
 </details>
 
-**14.** Miks on kataloogil `/tmp` sticky bit?
-
-<details>
-<summary>Vastus</summary>
-
-Kõik kasutajad saavad kataloogi `/tmp` kirjutada, kuid sticky bit tagab, et igaüks saab kustutada ainult oma faile, mitte teiste omi.
-
-</details>
-
-**15.** Miks on `chmod 777` halb lahendus?
+**12.** Miks on `chmod 777` halb lahendus?
 
 <details>
 <summary>Vastus</summary>
 
 See annab kõigile süsteemi kasutajatele (ka teenustele ja võimalikele ründajatele) õiguse faili muuta või kustutada. Õige lahendus on määrata sobiv omanik või grupp.
-
-</details>
-
-**16.** Milleks on kataloog `/etc/skel` ja fail `/etc/login.defs`?
-
-<details>
-<summary>Vastus</summary>
-
-`/etc/skel` sisu kopeeritakse uue kasutaja kodukataloogi; `login.defs` määrab uute kasutajate UID vahemikud, parooli aegumise vaikeväärtused ja `UMASK`-i.
-
-</details>
-
-**17.** Mis on PAM ja millised on selle nelja moodulitüübi ülesanded?
-
-<details>
-<summary>Vastus</summary>
-
-Autentimise raamistik, mille kaudu programmid kasutajaid kontrollivad. `auth` - kes sa oled; `account` - kas tohid sisse logida; `password` - parooli muutmine ja nõuded; `session` - sisselogimisel tehtavad toimingud.
-
-</details>
-
-**18.** Kuidas nõuda vähemalt 12-märgilisi paroole ja lukustada konto 5 vale katse järel?
-
-<details>
-<summary>Vastus</summary>
-
-`/etc/security/pwquality.conf`: `minlen = 12` (`pam_pwquality`); `/etc/security/faillock.conf`: `deny = 5` ja `pam_faillock` sisse (AlmaLinuxis `authselect enable-feature with-faillock`).
-
-</details>
-
-**19.** Mis on lokaat ja milleks kasutatakse skriptides `LC_ALL=C`?
-
-<details>
-<summary>Vastus</summary>
-
-Lokaat määrab keele, kuupäevade ja arvude vormingu ning järjestuse (nt `et_EE.UTF-8`). `LC_ALL=C` annab ühtse, lokaadist sõltumatu käitumise (järjestus, vead inglise keeles), mistõttu skripti tulemus on igas masinas sama.
 
 </details>
 
@@ -276,17 +290,6 @@ find /etc ! -user root 2>/dev/null
 
 ```bash
 sudo -l
-```
-
-</details>
-
-**6.** Kustuta kasutaja `ain` koos kodukataloogiga ja grupp `opetajad`.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-sudo userdel -r ain && sudo groupdel opetajad
 ```
 
 </details>

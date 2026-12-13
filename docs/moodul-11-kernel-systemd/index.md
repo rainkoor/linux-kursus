@@ -432,11 +432,11 @@ systemctl list-units 'tervitaja@*'
 journalctl -u 'tervitaja@*' -f
 ```
 
-Malle kasutab süsteem ise palju: `getty@tty1.service` (sisselogimine konsoolis), `wg-quick@wg0.service` (WireGuard, moodul 15), `systemd-fsck@…`, `container-…`.
+Malle kasutab süsteem ise palju: `getty@tty1.service` (sisselogimine konsoolis), `wg-quick@wg0.service` (WireGuard, moodul 16), `systemd-fsck@…`, `container-…`.
 
 ### Pesa aktiveerimine (.socket)
 
-**Pesaüksus** (*socket unit*) laseb systemd-l kuulata porti **teenuse eest**. Teenus käivitatakse alles siis, kui tuleb esimene ühendus. Nii käivitub süsteem kiiremini, harva kasutatud teenus ei kuluta mälu ja teenust saab taaskäivitada ilma ühendusi kaotamata. Näiteks Ubuntu 24.04 kasutab SSH jaoks `ssh.socket`-it.
+**Pesaüksus** (*socket unit*) laseb systemd-l kuulata porti **teenuse eest**. Teenus käivitatakse alles siis, kui tuleb esimene ühendus. Nii käivitub süsteem kiiremini, harva kasutatud teenus ei kuluta mälu ja teenust saab taaskäivitada ilma ühendusi kaotamata. Näiteks Ubuntu 25.04 kasutab SSH jaoks `ssh.socket`-it.
 
 Lihtne „kellaserver“, mis saadab igale ühendusele kellaaja:
 
@@ -502,7 +502,7 @@ Teenus peab kataloogi tühjendama, muidu käivitatakse see kohe uuesti.
 
 ### Haakimine (.mount ja .automount)
 
-systemd teeb faili `/etc/fstab` ridadest automaatselt `.mount` üksused (nt `/srv/andmed` → `srv-andmed.mount`). Seepärast saab haakimist kasutada sõltuvusena (`RequiresMountsFor=/srv/andmed`) ja pärast fstab-i muutmist on vaja `systemctl daemon-reload`. fstab-i valik `x-systemd.automount` haagib failisüsteemi alles esimesel kasutamisel - sobib võrgukettale (vrd autofs, moodul 21).
+systemd teeb faili `/etc/fstab` ridadest automaatselt `.mount` üksused (nt `/srv/andmed` → `srv-andmed.mount`). Seepärast saab haakimist kasutada sõltuvusena (`RequiresMountsFor=/srv/andmed`) ja pärast fstab-i muutmist on vaja `systemctl daemon-reload`. fstab-i valik `x-systemd.automount` haagib failisüsteemi alles esimesel kasutamisel - sobib võrgukettale (vrd autofs, moodul 22).
 
 ```bash
 systemctl list-units --type=mount
@@ -520,7 +520,7 @@ journalctl --user -u minu.service
 sudo loginctl enable-linger kasutaja    # teenused töötavad ka siis, kui kasutaja pole sisse logitud
 ```
 
-Nii töötavad ka juurkasutajata Podmani konteinerid (moodul 16).
+Nii töötavad ka juurkasutajata Podmani konteinerid (moodul 17).
 
 ### Teenuse karastamine
 
@@ -619,11 +619,11 @@ sudo systemctl reset-failed teenus       # tühjenda `failed` olek ja käivitust
 
 **Kasutatakse edasi:**
 
-- [14.1 Kohustuslik juurdepääsukontroll](../moodul-14-mac-audit/index.md#141-kohustuslik-juurdepääsukontroll) - kerneli turvamoodulid SELinux ja AppArmor
-- [15.5 Linux ruuterina: edastamine ja NAT](../moodul-15-vorgu-suvendus/index.md#155-linux-ruuterina-edastamine-ja-nat) - `sysctl` edastamine ruuteris
-- [16.1 Konteinerid](../moodul-16-konteinerid/index.md#161-konteinerid) - konteinerid põhinevad kerneli nimeruumidel ja cgroup'idel
-- [23.2 Jõudluse tööriistad](../moodul-23-seire/index.md#232-jõudluse-tööriistad) - jõudlus: `/proc`, `/sys` ja tööriistad
-- [33.5 Lühiajalised sertifikaadid ja automaatne uuendamine](../moodul-33-sertifikaadikeskus/index.md#335-lühiajalised-sertifikaadid-ja-automaatne-uuendamine) (valikmoodul) - oma systemd teenused ja taimerid (`cert-renewer@`)
+- [15.1 Kohustuslik juurdepääsukontroll](../moodul-15-mac-audit/index.md#151-kohustuslik-juurdepääsukontroll) - kerneli turvamoodulid SELinux ja AppArmor
+- [16.5 Linux ruuterina: edastamine ja NAT](../moodul-16-vorgu-suvendus/index.md#165-linux-ruuterina-edastamine-ja-nat) - `sysctl` edastamine ruuteris
+- [17.1 Konteinerid](../moodul-17-konteinerid/index.md#171-konteinerid) - konteinerid põhinevad kerneli nimeruumidel ja cgroup'idel
+- [24.2 Jõudluse tööriistad](../moodul-24-seire/index.md#242-jõudluse-tööriistad) - jõudlus: `/proc`, `/sys` ja tööriistad
+- [34.5 Lühiajalised sertifikaadid ja automaatne uuendamine](../moodul-34-sertifikaadikeskus/index.md#345-lühiajalised-sertifikaadid-ja-automaatne-uuendamine) (valikmoodul) - oma systemd teenused ja taimerid (`cert-renewer@`)
 <!-- /seosed -->
 
 ## Lisamaterjal

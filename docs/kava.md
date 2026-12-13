@@ -54,12 +54,12 @@ Kursus koosneb kolmest osast ja on jaotatud kaheks õppeaastaks. Kummagi õppeaa
 | Osa | Moodulid | Kontakt | Iseseisev | Kokku |
 |---|---|---|---|---|
 | **Põhiosa - 1. aasta** | 1–11, proovieksam, lõpuprojekt | 80 h | 24 h | **104 h** |
-| **Süvendusosa - 2. aasta** | 12–23, proovieksam, lõpuprojekt | 80 h | 24 h | **104 h** |
-| **Valikmoodulid** | 24–33 | - | - | 94 h |
+| **Süvendusosa - 2. aasta** | 12–24, proovieksam, lõpuprojekt | 80 h | 24 h | **104 h** |
+| **Valikmoodulid** | 25–34 | - | - | 94 h |
 
-**HKHK õppes** vastab see Linuxi ja BSD halduse aine mahule: 1. aastal läbitakse põhiosa ja tehakse [põhiosa lõpuprojekt](lopuprojekt-pohiosa.md), 2. aastal süvendusosa ja [süvendusosa lõpuprojekt](lopuprojekt.md). Laboritööd on mahukad - kõiki osi ei pea tegema: õpetaja valib, millised osad tehakse tunnis, millised iseseisvalt ja millised jäävad valikuliseks. Moodulit 23 (seire) ja valikmoodulit 25 (automatiseerimine) käsitletakse HKHK-s põhjalikumalt eraldi ainetes „IT-süsteemide monitooring“ ja „IT-süsteemide automatiseerimine“. Valikmoodulite teemad kaetakse HKHK-s teistes ainetes (nt veebi- ja e-posti serverid, küberturvalisus, majutuskeskkonna riistvara) või eriprojektides, mis seovad õpitud ained tervikuks.
+**HKHK õppes** vastab see Linuxi ja BSD halduse aine mahule: 1. aastal läbitakse põhiosa ja tehakse [põhiosa lõpuprojekt](lopuprojekt-pohiosa.md), 2. aastal süvendusosa ja [süvendusosa lõpuprojekt](lopuprojekt.md). Laboritööd on mahukad - kõiki osi ei pea tegema: õpetaja valib, millised osad tehakse tunnis, millised iseseisvalt ja millised jäävad valikuliseks. Moodulit 24 (seire) ja valikmoodulit 26 (automatiseerimine) käsitletakse HKHK-s põhjalikumalt eraldi ainetes „IT-süsteemide monitooring“ ja „IT-süsteemide automatiseerimine“. Valikmoodulite teemad kaetakse HKHK-s teistes ainetes (nt veebi- ja e-posti serverid, küberturvalisus, majutuskeskkonna riistvara) või eriprojektides, mis seovad õpitud ained tervikuks.
 
-Põhiosa lõpuprojekt on 12 h ja süvendusosa lõpuprojekt 16 h. Süvendusosa meistritase (24–32 h) on lisatöö neile, kes soovivad suuremat väljakutset. Valikmooduleid saab kasutada eraldi kursustena, süvendusena või lõpuprojekti ettevalmistuseks. Mahtu saab kohandada õppekava järgi.
+Põhiosa lõpuprojekt on 12 h ja süvendusosa lõpuprojekt 14 h. Süvendusosa meistritase (24–32 h) on lisatöö neile, kes soovivad suuremat väljakutset. Valikmooduleid saab kasutada eraldi kursustena, süvendusena või lõpuprojekti ettevalmistuseks. Mahtu saab kohandada õppekava järgi.
 
 ### Põhiosa (1. aasta): Linuxi kasutamine ja haldus
 
@@ -87,24 +87,25 @@ Põhiosa lõpuprojekt on 12 h ja süvendusosa lõpuprojekt 16 h. Süvendusosa me
 | Nr | Moodul | Kontakt (h) | Iseseisev (h) | Kokku (h) | Laboritöö distro |
 |---|---|---|---|---|---|
 | 12 | [Salvestuse süvendus: RAID ja ZFS](moodul-12-raid-zfs/index.md) | 4 | - | 4 | AlmaLinux, Ubuntu |
-| 13 | [Turvalisus ja logid](moodul-13-turvalisus/index.md) | 6 | - | 6 | Ubuntu, AlmaLinux |
-| 14 | [SELinux, AppArmor ja audit](moodul-14-mac-audit/index.md) | 6 | 2 | 8 | AlmaLinux, Ubuntu |
-| 15 | [Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](moodul-15-vorgu-suvendus/index.md) | 7 | - | 7 | Ubuntu, AlmaLinux, Debian |
-| 16 | [Konteinerid](moodul-16-konteinerid/index.md) | 7 | - | 7 | AlmaLinux |
-| 17 | [Veebiserverid](moodul-17-veebiserverid/index.md) | 9 | 2 | 11 | Debian, AlmaLinux, Ubuntu |
-| 18 | [Andmebaasid](moodul-18-andmebaasid/index.md) | 6 | - | 6 | Debian, AlmaLinux |
-| 19 | [DNS ja nimelahendus](moodul-19-dns/index.md) | 7 | - | 7 | Debian (17B: Ubuntu) |
-| 20 | [DHCP](moodul-20-dhcp/index.md) | 5 | - | 5 | Debian, Ubuntu, AlmaLinux |
-| 21 | [Faili- ja prindiserverid](moodul-21-failiserverid/index.md) | 8 | 2 | 10 | Debian, Ubuntu, Windows |
-| 22 | [Võrgu infrastruktuur: PXE ja iSCSI](moodul-22-pxe-iscsi/index.md) | 6 | 2 | 8 | Debian, AlmaLinux |
-| 23 | [Seire ja jõudlus](moodul-23-seire/index.md) | 5 | - | 5 ¹ | Debian, Ubuntu |
+| 13 | [Turvalisus](moodul-13-turvalisus/index.md) | 5 | 1 | 6 | Ubuntu, AlmaLinux, Debian |
+| 14 | [Logid ja tsentraalne logimine](moodul-14-logid/index.md) | 5 | 1 | 6 | Debian, Ubuntu, AlmaLinux |
+| 15 | [SELinux, AppArmor ja audit](moodul-15-mac-audit/index.md) | 6 | 2 | 8 | AlmaLinux, Ubuntu |
+| 16 | [Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN](moodul-16-vorgu-suvendus/index.md) | 6 | - | 6 | Ubuntu, AlmaLinux, Debian |
+| 17 | [Konteinerid](moodul-17-konteinerid/index.md) | 6 | - | 6 | AlmaLinux |
+| 18 | [Veebiserverid](moodul-18-veebiserverid/index.md) | 8 | 2 | 10 | Debian, AlmaLinux, Ubuntu |
+| 19 | [Andmebaasid](moodul-19-andmebaasid/index.md) | 6 | - | 6 | Debian, AlmaLinux |
+| 20 | [DNS ja nimelahendus](moodul-20-dns/index.md) | 6 | - | 6 | Debian (20B: Ubuntu) |
+| 21 | [DHCP](moodul-21-dhcp/index.md) | 5 | - | 5 | Debian, Ubuntu, AlmaLinux |
+| 22 | [Faili- ja prindiserverid](moodul-22-failiserverid/index.md) | 8 | 2 | 10 | Debian, Ubuntu, Windows |
+| 23 | [Võrgu infrastruktuur: PXE ja iSCSI](moodul-23-pxe-iscsi/index.md) | 6 | 2 | 8 | Debian, AlmaLinux |
+| 24 | [Seire ja jõudlus](moodul-24-seire/index.md) | 5 | - | 5 ¹ | Debian, Ubuntu |
 | - | [Proovieksam: süvendusosa](proovieksam.md) | 4 | - | 4 | AlmaLinux |
-| - | [Lõpuprojekt: süvendusosa](lopuprojekt.md) (kaks taset) | - | 16 | 16 | Õppija valik |
+| - | [Lõpuprojekt: süvendusosa](lopuprojekt.md) (kaks taset) | - | 14 | 14 | Õppija valik |
 | | **Kokku** | **80** | **24** | **104** | |
 
 ¹ HKHK-s käsitletakse seiret põhjalikumalt eraldi aines „IT-süsteemide monitooring“.
 
-Moodulid 12–14 süvendavad 1. aasta salvestuse ja turvalisuse teemasid. Moodul 16 annab konteinerite alused, mida serverimoodulites kasutatakse alternatiivse paigaldusviisina. Moodul 15 süvendab mooduli 7 võrguteadmisi (IPv6, sild, VLAN, bond, NAT, VPN). Moodulites 17–21 ehitatakse samm-sammult üks „kooli väikeserver“ (veeb → andmebaasid → DNS → DHCP → failiserver, varundus ja dokumentatsioon), mida moodulis 22 täiendatakse võrgust paigalduse ja plokksalvestusega ning moodulis 23 seiratakse. Moodul 23 on **sissejuhatav ja ülevaatlik**: HKHK-s käsitletakse seiret põhjalikult eraldi aines, mis läbitakse pärast Linuxi ja BSD halduse ainet.
+Moodulid 12–15 süvendavad 1. aasta salvestuse, turvalisuse ja logide teemasid; moodulis 14 ehitatakse tsentraalne logiserver, kuhu laborimasinad saadavad oma logid. Moodul 17 annab konteinerite alused, mida serverimoodulites kasutatakse alternatiivse paigaldusviisina. Moodul 16 süvendab mooduli 7 võrguteadmisi (IPv6, sild, VLAN, bond, NAT, VPN). Moodulites 18–22 ehitatakse samm-sammult üks „kooli väikeserver“ (veeb → andmebaasid → DNS → DHCP → failiserver, varundus ja dokumentatsioon), mida moodulis 23 täiendatakse võrgust paigalduse ja plokksalvestusega ning moodulis 24 seiratakse. Moodul 24 on **sissejuhatav ja ülevaatlik**: HKHK-s käsitletakse seiret põhjalikult eraldi aines, mis läbitakse pärast Linuxi ja BSD halduse ainet.
 
 ### Valikmoodulid
 
@@ -112,18 +113,18 @@ HKHK-s kaetakse valikmoodulite teemad teistes ainetes või eriprojektides. Iseõ
 
 | Nr | Moodul | Maht (h) | Laboritöö distro |
 |---|---|---|---|
-| 24 | [BSD praktikas: OPNsense tulemüür](moodul-24-opnsense/index.md) | 8 | OPNsense (FreeBSD), Debian, Ubuntu |
-| 25 | [Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](moodul-25-automatiseerimine/index.md) | 10 | AlmaLinux, Debian, Ubuntu |
-| 26 | [E-posti server](moodul-26-e-post/index.md) | 10 | Ubuntu, Debian |
-| 27 | [Kataloogiteenused: OpenLDAP](moodul-27-openldap/index.md) | 8 | Debian (server), Ubuntu ja AlmaLinux (kliendid) |
-| 28 | [Active Directory Linuxis: Samba AD DC](moodul-28-samba-ad/index.md) | 10 | Debian (DC), Ubuntu, AlmaLinux, Windows |
-| 29 | [Linux töölaual ja WSL](moodul-29-toolaud-wsl/index.md) | 8 | Ubuntu Desktop, Kali, Windows (WSL) |
-| 30 | [Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](moodul-30-virtualiseerimine/index.md) | 12 | Debian, Proxmox VE, XCP-ng |
-| 31 | [Kubernetes: k3s](moodul-31-kubernetes/index.md) | 10 | Debian |
-| 32 | [FreeBSD server](moodul-32-freebsd/index.md) | 10 | FreeBSD |
-| 33 | [Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](moodul-33-sertifikaadikeskus/index.md) | 8 | Debian, Ubuntu, AlmaLinux, Windows |
+| 25 | [BSD praktikas: OPNsense tulemüür](moodul-25-opnsense/index.md) | 8 | OPNsense (FreeBSD), Debian, Ubuntu |
+| 26 | [Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina](moodul-26-automatiseerimine/index.md) | 10 | AlmaLinux, Debian, Ubuntu |
+| 27 | [E-posti server](moodul-27-e-post/index.md) | 10 | Ubuntu, Debian |
+| 28 | [Kataloogiteenused: OpenLDAP](moodul-28-openldap/index.md) | 8 | Debian (server), Ubuntu ja AlmaLinux (kliendid) |
+| 29 | [Active Directory Linuxis: Samba AD DC](moodul-29-samba-ad/index.md) | 10 | Debian (DC), Ubuntu, AlmaLinux, Windows |
+| 30 | [Linux töölaual ja WSL](moodul-30-toolaud-wsl/index.md) | 8 | Ubuntu Desktop, Kali, Windows (WSL) |
+| 31 | [Virtualiseerimine: KVM, Proxmox VE ja XCP-ng](moodul-31-virtualiseerimine/index.md) | 12 | Debian, Proxmox VE, XCP-ng |
+| 32 | [Kubernetes: k3s](moodul-32-kubernetes/index.md) | 10 | Debian |
+| 33 | [FreeBSD server](moodul-33-freebsd/index.md) | 10 | FreeBSD |
+| 34 | [Oma sertifikaadikeskus: step-ca, ACME ja usaldamine](moodul-34-sertifikaadikeskus/index.md) | 8 | Debian, Ubuntu, AlmaLinux, Windows |
 
-Valikmoodulid 24, 27 ja 28 ehitavad üksteise peale (OPNsense'i laborivõrk → LDAP → AD). Automatiseerimine (25) eeldab süvendusosa serverimooduleid ja sobib ettevalmistuseks aineks „IT-süsteemide automatiseerimine“, e-posti server (26) eeldab DNS-i moodulit 19. Moodulid 29–33 on iseseisvad (moodul 31 eeldab konteinereid ja veebiservereid, moodulid 16–17; moodul 32 eeldab põhiosa ja sobib hästi pärast moodulit 24; moodul 33 eeldab veebiservereid ja DNS-i, moodulid 17 ja 19, ning Windowsi rühmapoliitika osas moodulit 28).
+Valikmoodulid 25, 28 ja 29 ehitavad üksteise peale (OPNsense'i laborivõrk → LDAP → AD). Automatiseerimine (26) eeldab süvendusosa serverimooduleid ja sobib ettevalmistuseks aineks „IT-süsteemide automatiseerimine“, e-posti server (27) eeldab DNS-i moodulit 20. Moodulid 30–34 on iseseisvad (moodul 32 eeldab konteinereid ja veebiservereid, moodulid 17–18; moodul 33 eeldab põhiosa ja sobib hästi pärast moodulit 25; moodul 34 eeldab veebiservereid ja DNS-i, moodulid 18 ja 20, ning Windowsi rühmapoliitika osas moodulit 29).
 
 Laborikeskkonna ettevalmistus (HKHK Proxmoxi ligipääs, võrguplaan, virtuaalmasinad ja paigaldus) on kirjeldatud lisas [Laborikeskkond ja paigaldus](lisad/paigaldus.md). Kõik laboritööd kasutavad sama IP-plaani, nii et õppija ehitab ühe keskkonna, mis kasvab moodulist moodulisse.
 
@@ -134,26 +135,26 @@ HKHK IT-süsteemide nooremspetsialisti õppekavas vastab sellele kursusele moodu
 | Rakenduskava | Kursuse moodulid ja laboritööd |
 |---|---|
 | **ÕV 1. Paigaldab ja seadistab tööjaamadele erinevaid Linux/BSD distributsioone** | |
-| 1.1 hindab riistvarakomponentide piisavust ja sobivust | moodul 1 (punkt 1.11, laboritöö 1 osa 8), [paigalduslisa](lisad/paigaldus.md), valikmoodul 29 |
-| 1.2 paigaldab süsteeme ja süsteemi komponente | [paigalduslisa](lisad/paigaldus.md) (Debian, Ubuntu, AlmaLinux), moodul 4, valikmoodulid 29 (töölaud) ja 32 (FreeBSD) |
+| 1.1 hindab riistvarakomponentide piisavust ja sobivust | moodul 1 (punkt 1.11, laboritöö 1 osa 8), [paigalduslisa](lisad/paigaldus.md), valikmoodul 30 |
+| 1.2 paigaldab süsteeme ja süsteemi komponente | [paigalduslisa](lisad/paigaldus.md) (Debian, Ubuntu, AlmaLinux), moodul 4, valikmoodulid 30 (töölaud) ja 33 (FreeBSD) |
 | 1.3 tunneb peamisi klaviatuuri otseteid ja käsurea käske | moodulid 1–3, lisa [Käskude register](lisad/kasud.md) |
 | Teemad: distrod, arhitektuur, hierarhia, ajalugu, litsentsid, paigaldusmeetodid, kujutisfailid | moodul 1, lisad [distrod](lisad/distrod.md) ja [ajalugu](lisad/ajalugu.md) |
 | Teemad: rakendustarkvara, uuendused ja versioonituvastus, kasutajad ja õigused, varukoopiad | moodulid 3, 4 ja 9 |
 | **ÕV 2. Paigaldab ja seadistab Linux/BSD servereid ja teenuseid** | |
-| 2.1 paigaldab uuendusi ja tuvastab versiooni muudatusi, kasutades automatiseerimis- või keskhaldusvahendeid | moodul 4 (laboritöö 4 osad 5–6), moodul 13 (automaatsed uuendused), valikmoodul 25 (Ansible) |
-| 2.2 loob kasutajad ja grupid ning annab juurdepääsuõigusi | moodul 3, moodul 21 (ühiskaustad), valikmoodulid 27–28 (kesksed kasutajad) |
-| 2.3 teostab rutiinseid hooldustegevusi | moodulid 4, 5, 8, 10 ja 13 |
+| 2.1 paigaldab uuendusi ja tuvastab versiooni muudatusi, kasutades automatiseerimis- või keskhaldusvahendeid | moodul 4 (laboritöö 4 osad 5–6), moodul 13 (automaatsed uuendused), valikmoodul 26 (Ansible) |
+| 2.2 loob kasutajad ja grupid ning annab juurdepääsuõigusi | moodul 3, moodul 22 (ühiskaustad), valikmoodulid 28–29 (kesksed kasutajad) |
+| 2.3 teostab rutiinseid hooldustegevusi | moodulid 4, 5, 8, 10, 13 ja 14 |
 | 2.4 uuendab tarkvarapakette ja sooritab distributsiooniuuendusi | moodul 4 (punktid 4.9–4.10, laboritöö 4 osa 6) |
-| 2.5 tagab talitluspidevuse: varundab ja seirab | moodulid 8 (ketta tervis), 9, 12 ja 23 (KPI ja kättesaadavus: punkt 23.1, laboritöö 23 osa 7) |
-| Teemad: deemonid, hoidlad, pakihaldurid, andmekandjad, logid | moodulid 4, 5, 8, 12 ja 13 |
-| Teemad: taristuteenused (marsruutimine, DHCP, DNS) | moodulid 15, 19 ja 20 |
-| Teemad: virtualiseerimine (KVM, hüperviisorid) | valikmoodul 30; HKHK-s ka aine „Majutuskeskkonna riistvara“ |
-| Teemad: serveriteenused (failiserver, kataloogiteenus, veebirakenduste majutamine, privaatpilv) | moodulid 17, 18 ja 21, valikmoodulid 27–28, lõpuprojekti teemad |
+| 2.5 tagab talitluspidevuse: varundab ja seirab | moodulid 8 (ketta tervis), 9, 12 ja 24 (KPI ja kättesaadavus: punkt 24.1, laboritöö 24 osa 7) |
+| Teemad: deemonid, hoidlad, pakihaldurid, andmekandjad, logid | moodulid 4, 5, 8, 12 ja 14 (logid ja tsentraalne logimine) |
+| Teemad: taristuteenused (marsruutimine, DHCP, DNS) | moodulid 16, 20 ja 21 |
+| Teemad: virtualiseerimine (KVM, hüperviisorid) | valikmoodul 31; HKHK-s ka aine „Majutuskeskkonna riistvara“ |
+| Teemad: serveriteenused (failiserver, kataloogiteenus, veebirakenduste majutamine, privaatpilv) | moodulid 18, 19 ja 22, valikmoodulid 28–29, lõpuprojekti teemad |
 | **ÕV 3. Paigaldab ja seadistab ettevõtte tööd toetavaid taristuteenuseid (projekt)** | |
 | 3.1 annab sisendi majutuskeskkonna planeerimiseks ja valikuks | [süvendusosa lõpuprojekti](lopuprojekt.md) projektiplaan (masinad, rollid ja ressursid); riistvara valikut käsitleb HKHK-s aine „Majutuskeskkonna riistvara“ |
-| 3.2 paigaldab vajalikud taristuteenused väike- ja keskmise suurusega ettevõtte näitel | moodulid 17–21 („kooli väikeserver“), [lõpuprojekt](lopuprojekt.md) |
-| 3.3 seadistab VPN-, DNS-, DHCP-, LDAP-, print-, faili- ja veebiservereid | VPN: moodul 15 · DNS: moodul 19 · DHCP: moodul 20 · LDAP: valikmoodul 27 (või 28) · print- ja failiserver: moodul 21 · veebiserver: moodul 17 |
-| 3.4 dokumenteerib lahenduse, koostab juhendid ja teadmusbaasi artiklid | moodul 21 (punkt 21.10), [lõpuprojekti](lopuprojekt.md) dokumentatsiooninõuded |
+| 3.2 paigaldab vajalikud taristuteenused väike- ja keskmise suurusega ettevõtte näitel | moodulid 18–22 („kooli väikeserver“), [lõpuprojekt](lopuprojekt.md) |
+| 3.3 seadistab VPN-, DNS-, DHCP-, LDAP-, print-, faili- ja veebiservereid | VPN: moodul 16 · DNS: moodul 20 · DHCP: moodul 21 · LDAP: valikmoodul 28 (või 29) · print- ja failiserver: moodul 22 · veebiserver: moodul 18 |
+| 3.4 dokumenteerib lahenduse, koostab juhendid ja teadmusbaasi artiklid | moodul 22 (punkt 22.11), [lõpuprojekti](lopuprojekt.md) dokumentatsiooninõuded |
 
 Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus, tööjaama paigaldus, BSD, virtualiseerimine), käsitletakse HKHK-s teistes ainetes (nt „Majutuskeskkonna riistvara“) või eriprojektides. Iseõppijale ja teistele koolidele on need moodulid valikulised.
 
@@ -255,15 +256,23 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** OpenZFS dokumentatsioon; Arch Wiki - RAID, ZFS.
 
-### Moodul 13. Turvalisus ja logid
+### Moodul 13. Turvalisus
 
-**Teemad:** turvalisuse põhimõtted, SSH karastamine, automaatsed turvauuendused, `fail2ban` ja selle alternatiivid (OpenSSH `PerSourcePenalties`, CrowdSec), logide asukohad ja `journald`, `rsyslog` ja tsentraalne logimine, logide rotatsioon (`logrotate`), turvaaudit (Lynis, `nmap`), kontrollsummad (`sha256sum`) ja GnuPG (allkirjad, krüpteerimine).
+**Teemad:** turvalisuse põhimõtted (konfidentsiaalsus, terviklus, käideldavus, kihiline kaitse, ohumudel), serveri karastamise kontrollnimekiri, automaatsed turvauuendused ja taaskäivituse vajadus, `fail2ban` ja selle alternatiivid (OpenSSH `PerSourcePenalties`, CrowdSec), turvaaudit (Lynis, `nmap`, SUID-failid ja riskantsed õigused), pakettide ja failide terviklus (`dpkg --verify`, `rpm -Va`, AIDE), kontrollsummad (`sha256sum`) ja GnuPG (allkirjad, krüpteerimine), turvaintsidendi käsitlemine (kahju piiramine, tõendid, teavitamine: CERT-EE, Andmekaitse Inspektsioon).
 
-**Õpiväljundid:** õppija karastab serveri, seadistab automaatsed turvauuendused, jälgib ja haldab logisid ning auditeerib serveri turvalisust.
+**Õpiväljundid:** õppija karastab serveri, seadistab automaatsed turvauuendused, auditeerib serveri turvalisust, salvestab süsteemi algseisu terviklusekontrolliks ja uurib simuleeritud sissetungi plaanipäraselt.
 
-**Iseõppeks:** CIS Benchmarks; Lynise dokumentatsioon.
+**Iseõppeks:** CIS Benchmarks; Lynise dokumentatsioon; RIA ja CERT-EE juhised.
 
-### Moodul 14. SELinux, AppArmor ja audit
+### Moodul 14. Logid ja tsentraalne logimine
+
+**Teemad:** logide eesmärgid ja ülesehitus, logide asukohad kolmes distros, syslogi tõsidusastmed ja rajatised, `logger`, journald süvitsi (väljad, filtrid, väljundvormingud, püsivus, maht), rsyslog (reeglid, RainerScript), logide rotatsioon (`logrotate`, `postrotate`), **tsentraalne logiserver rsyslogiga** (TCP, mallid, reeglistikud, kliendid, puhver, TLS), logide analüüs käsureal ja `lnav`, logiplatvormid (Grafana Loki ja Alloy, Graylog, OpenSearch, SIEM), ajasünkroon, säilitamine ja isikuandmete kaitse.
+
+**Õpiväljundid:** õppija leiab ja filtreerib logisid, seadistab journald-i ja logide rotatsiooni, ehitab tsentraalse logiserveri, saadab sinna kolme distro logid ja analüüsib mitme masina logisid koos.
+
+**Iseõppeks:** rsyslogi dokumentatsioon; `man journalctl`; Red Hati *Configuring a remote logging solution*.
+
+### Moodul 15. SELinux, AppArmor ja audit
 
 **Teemad:** kohustuslik juurdepääsukontroll, SELinux (režiimid, kontekstid, pordid, tõeväärtused, `audit2why`), AppArmor (profiilid, complain- ja enforce-režiim), auditeerimine (`auditd`, `auditctl`, `ausearch`), SIEM-i (Wazuh) tutvustus ja automaatne reageerimine.
 
@@ -271,7 +280,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Red Hati SELinuxi dokumentatsioon; Ubuntu AppArmori dokumentatsioon.
 
-### Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
+### Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN
 
 **Teemad:** IPv6 aadressid, liigid ja SLAAC, staatiline IPv6 kolmes distros ja tulemüür, sild (bridge) ning kuidas VM-id ja konteinerid seda kasutavad, VLAN (802.1Q), liidese koondamine (*bond*, LACP), Linux ruuterina (edastamine, NAT, pordi edasisuunamine), WireGuard VPN, liikluse analüüs (`tcpdump`).
 
@@ -279,7 +288,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Netplani ja Red Hati võrgudokumentatsioon; WireGuardi *Quick Start*.
 
-### Moodul 16. Konteinerid
+### Moodul 17. Konteinerid
 
 **Teemad:** konteinerite põhimõte (nimeruumid, cgroups) ja erinevus virtuaalmasinatest, Podman ja Docker, pildid ja registrid, köited, juurkasutajata (*rootless*) konteinerid, oma pilt (Containerfile), Compose, Quadlet, automaatsed pildiuuendused.
 
@@ -287,7 +296,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Podmani dokumentatsioon; „Podman in Action“.
 
-### Moodul 17. Veebiserverid
+### Moodul 18. Veebiserverid
 
 **Teemad:** serveriteenuse paigaldamise töövoog, nginx (virtuaalhostid, pöördpuhver), TLS ja oma CA, Let's Encrypt, Apache (`a2ensite`, `.htaccess`, AlmaLinuxi `httpd` ja SELinux), Caddy (automaatne HTTPS), lighttpd ja teised veebiserverid, koormuse jaotus (nginx `upstream`, HAProxy, Traefik), jaoturi rikkekindlus (keepalived, VRRP), koormustest (`ab`, `wrk`), veebiserveri valik.
 
@@ -295,7 +304,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** nginx-i, Apache'i, Caddy ja HAProxy dokumentatsioon; Mozilla SSL Configuration Generator.
 
-### Moodul 18. Andmebaasid
+### Moodul 19. Andmebaasid
 
 **Teemad:** andmebaaside liigid (relatsiooniline, manustatud, võti-väärtus, NoSQL), MariaDB (kasutajad ja õigused, kaugühendus, varundus, parooli taastamine, replikatsioon ja ülevõtt), PostgreSQL (`psql`, rollid, `pg_hba.conf`, `pg_dump`), SQLite, Valkey/Redis, nginx + PHP + MariaDB, andmebaaside turvalisus.
 
@@ -303,7 +312,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** MariaDB Knowledge Base, PostgreSQL-i dokumentatsioon, SQLBolt.
 
-### Moodul 19. DNS ja nimelahendus
+### Moodul 20. DNS ja nimelahendus
 
 **Teemad:** nimelahendus Linuxis (`nsswitch.conf`, `/etc/hosts`, systemd-resolved, vahemälu), DNS-i hierarhia ja rekursiivne päring (`dig +trace`), TTL, kirjete tüübid (A, AAAA, CNAME, MX, TXT, PTR, SRV, CAA), BIND9 edasi- ja pöördtsoon, rekursiooni piirangud, sekundaarserver ja tsooniülekanne, teised DNS-serverid (Unbound, dnsmasq, CoreDNS, Pi-hole), DNS-i turvalisus (avatud resolver, DNSSEC, DoT/DoH), tõrkeotsing, tsoonid Gitis.
 
@@ -311,7 +320,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** BIND 9 administraatori juhend; Julia Evans „Mess With DNS“.
 
-### Moodul 20. DHCP
+### Moodul 21. DHCP
 
 **Teemad:** DHCP tööpõhimõte (DORA, rent, valikud, relee), DHCP-serverid Linuxis (Kea, ISC DHCP, dnsmasq), Kea seadistus (alamvõrk, vahemik, valikud, reserveeringud), kliendi pool ja rendid, tõrkeotsing (`tcpdump`, logid, kaks DHCP-serverit), DHCP ja DNS koos, varundus ja võrguplaan.
 
@@ -319,15 +328,15 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Kea Administrator Reference Manual.
 
-### Moodul 21. Faili- ja prindiserverid
+### Moodul 22. Faili- ja prindiserverid
 
-**Teemad:** failide jagamise viisid (NFS, SMB, SFTP, iSCSI), NFS ja ekspordi valikud, autofs, Samba (jagamised, kasutajad, prügikast, SELinux), ühiskausta õigused (SGID ja vaikimisi ACL), TrueNAS, prindiserver (CUPS), failiserveri ja kogu serveri varundus, serveri dokumenteerimine, käsiraamat ja otsuste logi.
+**Teemad:** failide jagamise viisid (NFS, SMB, SFTP, iSCSI), NFS ja ekspordi valikud, autofs, Samba (jagamised, kasutajad, prügikast, SELinux), ühiskausta õigused (SGID ja vaikimisi ACL), TrueNAS, objektisalvestus (S3: Garage, rclone, restic S3-hoidlasse), prindiserver (CUPS), failiserveri ja kogu serveri varundus, serveri dokumenteerimine, käsiraamat ja otsuste logi.
 
-**Õpiväljundid:** õppija jagab faile Linuxi ja Windowsi klientidele, seadistab ühiskaustade õigused, varundab ja taastab kogu serveri ning dokumenteerib selle koos käsiraamatuga.
+**Õpiväljundid:** õppija jagab faile Linuxi ja Windowsi klientidele, seadistab ühiskaustade õigused ja objektisalvestuse (S3), varundab ja taastab kogu serveri ning dokumenteerib selle koos käsiraamatuga.
 
 **Iseõppeks:** Samba Wiki; `man 5 exports`.
 
-### Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI
+### Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI
 
 **Teemad:** PXE alglaadimine (DHCP valikud, TFTP, iPXE, BIOS ja UEFI, netboot.xyz, FOG), automaatne paigaldus (kickstart, preseed, autoinstall), iSCSI (sihtmärk `targetcli`-ga, initsiaator Linuxis ja Windowsis, CHAP, `_netdev`).
 
@@ -335,7 +344,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** netboot.xyz dokumentatsioon; Red Hati dokumentatsioon „Managing storage devices“.
 
-### Moodul 23. Seire ja jõudlus
+### Moodul 24. Seire ja jõudlus
 
 **Teemad:** mõõdikud, logid ja häired, KPI ja teenusetase (SLA, kättesaadavus), USE meetod, `uptime`, `top`, `vmstat`, `iostat`, `pidstat`, `sar`, `strace`, `lsof`, jõudlusprofiilid (`tuned`), Prometheus, node_exporter ja Grafana, PromQL, häired, Uptime Kuma, Zabbixi tutvustus, e-posti teavitused (Postfix relee).
 
@@ -343,7 +352,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** B. Gregg „Systems Performance“; Prometheuse ja Grafana dokumentatsioon.
 
-### Valikmoodul 24. BSD praktikas: OPNsense tulemüür
+### Valikmoodul 25. BSD praktikas: OPNsense tulemüür
 
 **Teemad:** isoleeritud laborivõrgu kavandamine (WAN/LAN, Proxmoxi sild või SDN), OPNsense'i paigaldus ja konsoolimenüü, veebiliides, DHCP (Dnsmasq, Kea) ja Unbound DNS, tulemüürireeglid ja aliased, NAT ja pordisuunamine, logid, varundus, FreeBSD ja Linuxi käsud.
 
@@ -351,7 +360,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** OPNsense'i dokumentatsioon (docs.opnsense.org).
 
-### Valikmoodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
+### Valikmoodul 26. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina
 
 **Teemad:** automatiseerimise astmed (Bashi skriptid, cron ja systemd taimerid, Git, konteinerid, Ansible), infrastruktuur koodina, idempotentsus, Ansible (inventuur, ad-hoc käsud, mänguraamatud, mallid, käsitlejad, Vault, eri distrod, rollid ja muutujafailid), Ansible'i koodi testimine (`ansible-lint`, idempotentsuse test, Molecule), Vagrant laborikeskkonna loomiseks, virtuaalmasinad koodina (cloud-init, OpenTofu), Puppet ja teised seadistushaldurid (push vs pull).
 
@@ -359,7 +368,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Ansible'i dokumentatsioon; J. Geerling „Ansible for DevOps“.
 
-### Valikmoodul 26. E-posti server
+### Valikmoodul 27. E-posti server
 
 **Teemad:** e-kirja teekond (MUA, MSA, MTA, MDA), SMTP ja IMAP, e-posti DNS-kirjed (MX, PTR, SPF, DKIM, DMARC), Postfix (vastuvõtt, aliased, releekaitse, järjekord), Dovecot (IMAP, TLS, autentimine), autenditud saatmine (*submission*), OpenDKIM, rämpsposti tõrje ja fail2ban, testimine (`swaks`) ja tõrkeotsing, varundus, oma server või pilvepost.
 
@@ -367,7 +376,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Postfixi ja Dovecoti dokumentatsioon.
 
-### Valikmoodul 27. Kataloogiteenused: OpenLDAP
+### Valikmoodul 28. Kataloogiteenused: OpenLDAP
 
 **Teemad:** tsentraalne autentimine, LDAP-i andmemudel (DIT, DN, objektiklassid, skeemid), OpenLDAP-i paigaldus ja `cn=config`, LDIF, otsingud ja muudatused, ligipääsureeglid, TLS, LDAP Account Manager, SSSD kliendid, varundus.
 
@@ -375,7 +384,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** OpenLDAP Administrator's Guide; `man sssd-ldap`.
 
-### Valikmoodul 28. Active Directory Linuxis: Samba AD DC
+### Valikmoodul 29. Active Directory Linuxis: Samba AD DC
 
 **Teemad:** Active Directory põhimõisted, Kerberos ja DNS, Samba AD domeenikontrolleri paigaldus, `samba-tool`, Windowsi kliendi liitmine ja RSAT, rühmapoliitika, Linuxi klientide liitmine (realmd, SSSD), paroolipoliitika, DNS-kirjed, teine domeenikontroller ja varundus, ligipääsu ja `sudo` piiramine gruppidega, Windows Server AD-ga liitumine, veaotsing.
 
@@ -383,7 +392,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Samba Wiki; Red Hati dokumentatsioon „Integrating RHEL systems directly with Windows Active Directory“.
 
-### Valikmoodul 29. Linux töölaual ja WSL
+### Valikmoodul 30. Linux töölaual ja WSL
 
 **Teemad:** töölaua Linuxi suundumused (mängud ja SteamOS, digitaalne suveräänsus, Windows 10 toe lõpp), töölaua distrod ja muutumatud distrod, graafiline süsteem (Wayland, X11, sisselogimishaldur, töölauakeskkonnad), Flatpak ja Snap, Windowsi programmide alternatiivid, Proton, haldus (uuendused, printerid, Timeshift, ID-kaart, kaugtöölaud), Kali Linux, WSL, ligipääsetavus.
 
@@ -391,7 +400,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Flathubi ja ProtonDB veebilehed; Microsoft Learn - WSL; Kali dokumentatsioon.
 
-### Valikmoodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
+### Valikmoodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng
 
 **Teemad:** hüperviisorite tüübid, riistvaraline tugi ja pesastatud virtualiseerimine, KVM, QEMU ja libvirt, Proxmox VE (paigaldus, hoidlad, uuendused, VM-id ja LXC, salvestus, sillad, VLAN-id, NAT, varundus (`vzdump` ja Proxmox Backup Server: deduplitseerimine, säilitusreeglid, kontroll, üksikfailide taastamine), mallid ja cloud-init mall, kasutajad ja õigused, REST API ja `pvesh`, klaster), XCP-ng (`xe`, külalistööriistad) ja Xen Orchestra. HKHK-s käsitletakse hüperviisoreid põhjalikumalt aines „Majutuskeskkonna riistvara“.
 
@@ -399,7 +408,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** Proxmox VE dokumentatsioon ja wiki; XCP-ng dokumentatsioon.
 
-### Valikmoodul 31. Kubernetes: k3s
+### Valikmoodul 32. Kubernetes: k3s
 
 **Teemad:** konteinerite orkestreerimine ja millal seda vaja ei ole, Kubernetese ülesehitus (juhtkiht, kubelet, containerd, CNI) ja deklaratiivne haldus, distributsioonide võrdlus (kubeadm, k3s, RKE2, k0s, MicroK8s, minikube, kind, Talos), k3s mitmesõlmelise klastri paigaldus, `kubectl`, Pod, Deployment, Service, Ingress (Traefik) ja TLS, skaleerimine, järkjärguline uuendus ja tagasivõtt, ConfigMap ja Secret, püsikettad (PVC, `local-path`), Helm, sõlme hooldus, uuendamine ja varundus, kõrge kättesaadavus etcd-ga, GitOps (Argo CD, Flux).
 
@@ -407,7 +416,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** k3s ja Kubernetese dokumentatsioon; minikube või kind oma arvutis; „Kubernetes the Hard Way“.
 
-### Valikmoodul 32. FreeBSD server
+### Valikmoodul 33. FreeBSD server
 
 **Teemad:** BSD perekond ja FreeBSD, baassüsteem ja `/usr/local`, paigaldus ZFS juurfailisüsteemiga, GNU ja BSD tööriistade erinevused, `pkg`, pordid ja pkgbase, baassüsteemi uuendamine (`freebsd-update`), teenused rc.d süsteemiga (`rc.conf`, `sysrc`, `service`), logid, `newsyslog` ja `periodic`, kasutajad (`pw`, `vipw`, grupp `wheel`, `doas`), võrk (`ifconfig`, `rc.conf`), ZFS-i hetktõmmised ja alglaadimiskeskkonnad (`bectl`), tulemüür pf (tabelid, ühenduste piiramine), jailid, FreeBSD ja Linuxi halduse võrdlus.
 
@@ -415,7 +424,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 **Iseõppeks:** FreeBSD Handbook; „Absolute FreeBSD“ (M. W. Lucas); BastilleBSD.
 
-### Valikmoodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
+### Valikmoodul 34. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine
 
 **Teemad:** avaliku võtme taristu (juur-CA, vahe-CA, ahel, usaldusloend), sisevõrgu CA valikud, step-ca paigaldus ja teenusena käitamine, väljastajad (JWK, ACME, OIDC), sertifikaatide väljastamine, uuendamine ja tühistamine, kehtivusajad, ACME (certbot, Caddy, Proxmox), lühiajalised sertifikaadid ja automaatne uuendamine (`cert-renewer@` taimer), CA usaldamine Linuxis ja brauserites, CA usaldamine Windowsis (PowerShell, skript sõrmejälje kontrolliga, domeeni rühmapoliitika), CA turvalisus, nimepiirangud, varundus ja rikked.
 
@@ -437,7 +446,7 @@ Rakenduskava õpiväljundid, mida katavad ainult valikmoodulid (kataloogiteenus,
 
 | Tase | Eeldused | Maht | Näited |
 |---|---|---|---|
-| **Edasijõudnud** | süvendusosa (moodulid 12–23) | 16 h | veebirakenduse platvorm, Ansible'iga hallatav serveripark (eeldab valikmoodulit 25), labori infrastruktuuriteenused, konteinerplatvorm |
+| **Edasijõudnud** | süvendusosa (moodulid 12–24) | 14 h | veebirakenduse platvorm, Ansible'iga hallatav serveripark (eeldab valikmoodulit 26), labori infrastruktuuriteenused, konteinerplatvorm |
 | **Meister** | süvendusosa + valikmoodulid | 24–32 h | kõrge kättesaadavusega teenus, virtualiseerimisplatvorm koodina, kooli võrk ja kasutajahaldus, turvaseire, Kubernetese platvorm |
 
 Projektide juurde kuuluvad kirjalik dokumentatsioon (Git-hoidlas) ja esitlus.

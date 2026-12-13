@@ -380,7 +380,7 @@ git config --global init.defaultBranch main
 git config --global core.editor nano
 ```
 
-**7.2** Loo hoidla, kuhu kogud kõik selle kursuse skriptid ja seadistused (seda hoidlat kasutad edasi moodulites 16 ja 25):
+**7.2** Loo hoidla, kuhu kogud kõik selle kursuse skriptid ja seadistused (seda hoidlat kasutad edasi moodulites 17 ja 26):
 
 ```bash
 mkdir ~/infra && cd ~/infra

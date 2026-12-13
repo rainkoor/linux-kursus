@@ -19,14 +19,25 @@ JUUR = Path(__file__).resolve().parent.parent
 DOCS = JUUR / "docs"
 
 from kiirtestid_andmed import KIIRTESTID  # noqa: E402
+from kiirtestid_lisa1 import LISA as L1  # noqa: E402
+from kiirtestid_lisa2 import LISA as L2  # noqa: E402
+from kiirtestid_lisa3 import LISA as L3  # noqa: E402
+
+PANK = 10      # küsimusi pangas
+NAITA = 5      # veebilehel korraga (kiirtest.js valib juhuslikult)
+for lisa in (L1, L2, L3):
+    for nr, kys in lisa.items():
+        KIIRTESTID[nr] = KIIRTESTID[nr] + kys
 
 
 def plokk(kys):
-    osad = ["Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. "
-            "(GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)", ""]
+    assert len(kys) == PANK, len(kys)
+    osad = [f"Veebilehel näed iga kord {NAITA} juhuslikku küsimust {PANK}-st ja vastusevariandid on segatud - "
+            "nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. "
+            f"(GitHubis on näha kõik {PANK} küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)", ""]
     for i, (kysimus, valikud, oige, selgitus) in enumerate(kys, 1):
         assert 1 <= oige <= len(valikud), kysimus
-        osad.append(f'<div class="kiirtest" data-oige="{oige}" data-selgitus="{escape(selgitus, quote=True)}" markdown>')
+        osad.append(f'<div class="kiirtest" data-naita="{NAITA}" data-oige="{oige}" data-selgitus="{escape(selgitus, quote=True)}" markdown>')
         osad.append("")
         osad.append(f"**{i}.** {kysimus}")
         osad.append("")

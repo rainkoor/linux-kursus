@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="Nii ei hävita üks rike, õnnetus ega lunavara kõiki koopiaid korraga." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nii ei hävita üks rike, õnnetus ega lunavara kõiki koopiaid korraga." markdown>
 
 **1.** Mida tähendab varunduse 3-2-1 reegel?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Peegel kordab algse olukorra - ka vead. Varukoopia peab võimaldama minna tagasi varasemasse olekusse." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Peegel kordab algse olukorra - ka vead. Varukoopia peab võimaldama minna tagasi varasemasse olekusse." markdown>
 
 **2.** Miks ei ole `rsync --delete` peegel varukoopia?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="3" data-selgitus="Ainult taastamine näitab, kas koopias on õiged andmed ja kas oskad neid kiiresti tagasi saada." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="Ainult taastamine näitab, kas koopias on õiged andmed ja kas oskad neid kiiresti tagasi saada." markdown>
 
 **3.** Mis näitab tegelikult, et varundus töötab?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Varukoopia faili suurus
 - Taastamistest
 - Teade logis „backup complete“
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Taastamise aeg on RTO." markdown>
+
+**4.** Mis on **RPO**?
+
+- Kui kaua taastamine aega võtab
+- Kui palju andmeid võib halvimal juhul kaduda (aeg viimasest varukoopiast)
+- Varukoopiate arv
+- Varundusserveri nimi
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Juurdekasvust taastamiseks on vaja täisvarundust ja kõiki järgnevaid juurdekasve." markdown>
+
+**5.** Mis vahe on **juurdekasvu-** ja **diferentsiaalvarundusel**?
+
+- Vahet ei ole
+- Juurdekasv sisaldab muutusi eelmisest varundusest, diferentsiaal muutusi viimasest täisvarundusest
+- Diferentsiaal on alati väiksem
+- Juurdekasv sisaldab kõiki faile
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nii võtavad paljud päevased koopiad vähe ruumi (restic, Borg, PBS)." markdown>
+
+**6.** Mida tähendab varunduses **deduplitseerimine**?
+
+- Varukoopiate kustutamine
+- Sama sisu salvestatakse ainult üks kord
+- Varukoopia krüpteerimine
+- Varukoopia kahekordistamine
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Siis võrdle (`diff`) ja kopeeri ainult vajalik." markdown>
+
+**7.** Miks taastatakse varukoopia kõigepealt ajutisse kataloogi?
+
+- Nii on kiirem
+- Et mitte kirjutada üle praegusi faile, enne kui oled kindel, et taastad õiget versiooni
+- Ajutist kataloogi ei varundata
+- Nii nõuab `tar`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Teenuse seade `OnFailure=` saab ebaõnnestumisel käivitada teavituse." markdown>
+
+**8.** Mida teeb systemd taimeris `Persistent=true`?
+
+- Hoiab varukoopiat igavesti
+- Käivitab töö hiljem, kui masin oli määratud ajal välja lülitatud
+- Keelab töö peatamise
+- Teeb töö kaks korda
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Näiteks varundusserver tõmbab andmed ise või hoidla on *append-only*." markdown>
+
+**9.** Kuidas kaitsta varukoopiaid lunavara eest?
+
+- Hoida neid samal kettal
+- Hoida vähemalt üks koopia muudetamatu või võrgust eraldatuna, nii et varundatav masin seda kustutada ei saa
+- Kasutada ainult `rsync --delete`
+- Kasutada RAID-i
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Hoidla terviklust kontrollib `restic check`." markdown>
+
+**10.** Mida teeb restic'u `forget --prune`?
+
+- Kustutab kogu hoidla
+- Kustutab säilitusreeglitest välja jäävad hetktõmmised ja vabastab nende ruumi
+- Kontrollib hoidla terviklust
+- Taastab failid
 
 </div>
 <!-- /kiirtest -->
@@ -209,6 +286,19 @@ find /varu -name '*.tar.gz' -mtime +30 -delete
 # 3
 sudo -E restic snapshots
 sudo -E restic restore <eelviimase ID> --target /tmp/taaste --include /etc/nginx
+```
+
+</details>
+
+**5.** Taasta varukoopiast `/varu/etc-2026-11-03.tar.gz` ainult fail `etc/ssh/sshd_config` ajutisse kataloogi ja võrdle seda praegusega.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+mkdir -p /tmp/taaste
+sudo tar -xzpf /varu/etc-2026-11-03.tar.gz -C /tmp/taaste etc/ssh/sshd_config
+diff -u /etc/ssh/sshd_config /tmp/taaste/etc/ssh/sshd_config
 ```
 
 </details>

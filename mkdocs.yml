@@ -153,93 +153,97 @@ nav:
           - Teooria: moodul-12-raid-zfs/index.md
           - Enesekontroll: moodul-12-raid-zfs/enesekontroll.md
           - Laboritöö: moodul-12-raid-zfs/labor.md
-      - "Moodul 13. Turvalisus ja logid":
+      - "Moodul 13. Turvalisus":
           - Teooria: moodul-13-turvalisus/index.md
           - Enesekontroll: moodul-13-turvalisus/enesekontroll.md
           - Laboritöö: moodul-13-turvalisus/labor.md
-      - "Moodul 14. SELinux, AppArmor ja audit":
-          - Teooria: moodul-14-mac-audit/index.md
-          - Enesekontroll: moodul-14-mac-audit/enesekontroll.md
-          - Laboritöö: moodul-14-mac-audit/labor.md
-      - "Moodul 15. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN":
-          - Teooria: moodul-15-vorgu-suvendus/index.md
-          - Enesekontroll: moodul-15-vorgu-suvendus/enesekontroll.md
-          - Laboritöö: moodul-15-vorgu-suvendus/labor.md
-      - "Moodul 16. Konteinerid":
-          - Teooria: moodul-16-konteinerid/index.md
-          - Enesekontroll: moodul-16-konteinerid/enesekontroll.md
-          - Laboritöö: moodul-16-konteinerid/labor.md
-      - "Moodul 17. Veebiserverid":
-          - Teooria: moodul-17-veebiserverid/index.md
-          - Enesekontroll: moodul-17-veebiserverid/enesekontroll.md
-          - Laboritöö: moodul-17-veebiserverid/labor.md
-      - "Moodul 18. Andmebaasid":
-          - Teooria: moodul-18-andmebaasid/index.md
-          - Enesekontroll: moodul-18-andmebaasid/enesekontroll.md
-          - Laboritöö: moodul-18-andmebaasid/labor.md
-      - "Moodul 19. DNS ja nimelahendus":
-          - Teooria: moodul-19-dns/index.md
-          - Enesekontroll: moodul-19-dns/enesekontroll.md
-          - Laboritööd: moodul-19-dns/labor.md
-      - "Moodul 20. DHCP":
-          - Teooria: moodul-20-dhcp/index.md
-          - Enesekontroll: moodul-20-dhcp/enesekontroll.md
-          - Laboritöö: moodul-20-dhcp/labor.md
-      - "Moodul 21. Faili- ja prindiserverid":
-          - Teooria: moodul-21-failiserverid/index.md
-          - Enesekontroll: moodul-21-failiserverid/enesekontroll.md
-          - Laboritöö: moodul-21-failiserverid/labor.md
-      - "Moodul 22. Võrgu infrastruktuur: PXE ja iSCSI":
-          - Teooria: moodul-22-pxe-iscsi/index.md
-          - Enesekontroll: moodul-22-pxe-iscsi/enesekontroll.md
-          - Laboritöö: moodul-22-pxe-iscsi/labor.md
-      - "Moodul 23. Seire ja jõudlus":
-          - Teooria: moodul-23-seire/index.md
-          - Enesekontroll: moodul-23-seire/enesekontroll.md
-          - Laboritöö: moodul-23-seire/labor.md
+      - "Moodul 14. Logid ja tsentraalne logimine":
+          - Teooria: moodul-14-logid/index.md
+          - Enesekontroll: moodul-14-logid/enesekontroll.md
+          - Laboritöö: moodul-14-logid/labor.md
+      - "Moodul 15. SELinux, AppArmor ja audit":
+          - Teooria: moodul-15-mac-audit/index.md
+          - Enesekontroll: moodul-15-mac-audit/enesekontroll.md
+          - Laboritöö: moodul-15-mac-audit/labor.md
+      - "Moodul 16. Võrgu süvendus: IPv6, sild, VLAN, bond ja VPN":
+          - Teooria: moodul-16-vorgu-suvendus/index.md
+          - Enesekontroll: moodul-16-vorgu-suvendus/enesekontroll.md
+          - Laboritöö: moodul-16-vorgu-suvendus/labor.md
+      - "Moodul 17. Konteinerid":
+          - Teooria: moodul-17-konteinerid/index.md
+          - Enesekontroll: moodul-17-konteinerid/enesekontroll.md
+          - Laboritöö: moodul-17-konteinerid/labor.md
+      - "Moodul 18. Veebiserverid":
+          - Teooria: moodul-18-veebiserverid/index.md
+          - Enesekontroll: moodul-18-veebiserverid/enesekontroll.md
+          - Laboritöö: moodul-18-veebiserverid/labor.md
+      - "Moodul 19. Andmebaasid":
+          - Teooria: moodul-19-andmebaasid/index.md
+          - Enesekontroll: moodul-19-andmebaasid/enesekontroll.md
+          - Laboritöö: moodul-19-andmebaasid/labor.md
+      - "Moodul 20. DNS ja nimelahendus":
+          - Teooria: moodul-20-dns/index.md
+          - Enesekontroll: moodul-20-dns/enesekontroll.md
+          - Laboritööd: moodul-20-dns/labor.md
+      - "Moodul 21. DHCP":
+          - Teooria: moodul-21-dhcp/index.md
+          - Enesekontroll: moodul-21-dhcp/enesekontroll.md
+          - Laboritöö: moodul-21-dhcp/labor.md
+      - "Moodul 22. Faili- ja prindiserverid":
+          - Teooria: moodul-22-failiserverid/index.md
+          - Enesekontroll: moodul-22-failiserverid/enesekontroll.md
+          - Laboritöö: moodul-22-failiserverid/labor.md
+      - "Moodul 23. Võrgu infrastruktuur: PXE ja iSCSI":
+          - Teooria: moodul-23-pxe-iscsi/index.md
+          - Enesekontroll: moodul-23-pxe-iscsi/enesekontroll.md
+          - Laboritöö: moodul-23-pxe-iscsi/labor.md
+      - "Moodul 24. Seire ja jõudlus":
+          - Teooria: moodul-24-seire/index.md
+          - Enesekontroll: moodul-24-seire/enesekontroll.md
+          - Laboritöö: moodul-24-seire/labor.md
       - "Proovieksam: süvendusosa": proovieksam.md
       - "Lõpuprojekt: süvendusosa": lopuprojekt.md
   - Valikmoodulid:
-      - "Moodul 24. BSD praktikas: OPNsense tulemüür":
-          - Teooria: moodul-24-opnsense/index.md
-          - Enesekontroll: moodul-24-opnsense/enesekontroll.md
-          - Laboritöö: moodul-24-opnsense/labor.md
-      - "Moodul 25. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina":
-          - Teooria: moodul-25-automatiseerimine/index.md
-          - Enesekontroll: moodul-25-automatiseerimine/enesekontroll.md
-          - Laboritöö: moodul-25-automatiseerimine/labor.md
-      - "Moodul 26. E-posti server":
-          - Teooria: moodul-26-e-post/index.md
-          - Enesekontroll: moodul-26-e-post/enesekontroll.md
-          - Laboritöö: moodul-26-e-post/labor.md
-      - "Moodul 27. Kataloogiteenused: OpenLDAP":
-          - Teooria: moodul-27-openldap/index.md
-          - Enesekontroll: moodul-27-openldap/enesekontroll.md
-          - Laboritöö: moodul-27-openldap/labor.md
-      - "Moodul 28. Active Directory Linuxis: Samba AD DC":
-          - Teooria: moodul-28-samba-ad/index.md
-          - Enesekontroll: moodul-28-samba-ad/enesekontroll.md
-          - Laboritööd: moodul-28-samba-ad/labor.md
-      - "Moodul 29. Linux töölaual ja WSL":
-          - Teooria: moodul-29-toolaud-wsl/index.md
-          - Enesekontroll: moodul-29-toolaud-wsl/enesekontroll.md
-          - Laboritöö: moodul-29-toolaud-wsl/labor.md
-      - "Moodul 30. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng":
-          - Teooria: moodul-30-virtualiseerimine/index.md
-          - Enesekontroll: moodul-30-virtualiseerimine/enesekontroll.md
-          - Laboritöö: moodul-30-virtualiseerimine/labor.md
-      - "Moodul 31. Kubernetes: k3s":
-          - Teooria: moodul-31-kubernetes/index.md
-          - Enesekontroll: moodul-31-kubernetes/enesekontroll.md
-          - Laboritöö: moodul-31-kubernetes/labor.md
-      - "Moodul 32. FreeBSD server":
-          - Teooria: moodul-32-freebsd/index.md
-          - Enesekontroll: moodul-32-freebsd/enesekontroll.md
-          - Laboritöö: moodul-32-freebsd/labor.md
-      - "Moodul 33. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine":
-          - Teooria: moodul-33-sertifikaadikeskus/index.md
-          - Enesekontroll: moodul-33-sertifikaadikeskus/enesekontroll.md
-          - Laboritöö: moodul-33-sertifikaadikeskus/labor.md
+      - "Moodul 25. BSD praktikas: OPNsense tulemüür":
+          - Teooria: moodul-25-opnsense/index.md
+          - Enesekontroll: moodul-25-opnsense/enesekontroll.md
+          - Laboritöö: moodul-25-opnsense/labor.md
+      - "Moodul 26. Automatiseerimine: Ansible, Vagrant ja infrastruktuur koodina":
+          - Teooria: moodul-26-automatiseerimine/index.md
+          - Enesekontroll: moodul-26-automatiseerimine/enesekontroll.md
+          - Laboritöö: moodul-26-automatiseerimine/labor.md
+      - "Moodul 27. E-posti server":
+          - Teooria: moodul-27-e-post/index.md
+          - Enesekontroll: moodul-27-e-post/enesekontroll.md
+          - Laboritöö: moodul-27-e-post/labor.md
+      - "Moodul 28. Kataloogiteenused: OpenLDAP":
+          - Teooria: moodul-28-openldap/index.md
+          - Enesekontroll: moodul-28-openldap/enesekontroll.md
+          - Laboritöö: moodul-28-openldap/labor.md
+      - "Moodul 29. Active Directory Linuxis: Samba AD DC":
+          - Teooria: moodul-29-samba-ad/index.md
+          - Enesekontroll: moodul-29-samba-ad/enesekontroll.md
+          - Laboritööd: moodul-29-samba-ad/labor.md
+      - "Moodul 30. Linux töölaual ja WSL":
+          - Teooria: moodul-30-toolaud-wsl/index.md
+          - Enesekontroll: moodul-30-toolaud-wsl/enesekontroll.md
+          - Laboritöö: moodul-30-toolaud-wsl/labor.md
+      - "Moodul 31. Virtualiseerimine: KVM, Proxmox VE ja XCP-ng":
+          - Teooria: moodul-31-virtualiseerimine/index.md
+          - Enesekontroll: moodul-31-virtualiseerimine/enesekontroll.md
+          - Laboritöö: moodul-31-virtualiseerimine/labor.md
+      - "Moodul 32. Kubernetes: k3s":
+          - Teooria: moodul-32-kubernetes/index.md
+          - Enesekontroll: moodul-32-kubernetes/enesekontroll.md
+          - Laboritöö: moodul-32-kubernetes/labor.md
+      - "Moodul 33. FreeBSD server":
+          - Teooria: moodul-33-freebsd/index.md
+          - Enesekontroll: moodul-33-freebsd/enesekontroll.md
+          - Laboritöö: moodul-33-freebsd/labor.md
+      - "Moodul 34. Oma sertifikaadikeskus: step-ca, ACME ja usaldamine":
+          - Teooria: moodul-34-sertifikaadikeskus/index.md
+          - Enesekontroll: moodul-34-sertifikaadikeskus/enesekontroll.md
+          - Laboritöö: moodul-34-sertifikaadikeskus/labor.md
   - Lisad:
       - Laborikeskkond ja paigaldus: lisad/paigaldus.md
       - Tõrkeotsingu töövoog: lisad/torkeotsing.md

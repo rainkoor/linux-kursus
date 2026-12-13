@@ -11,6 +11,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | absoluutne tee | absolute path | Juurkataloogist `/` algav tee |
 | ACL | Access Control List | Täpsem õiguste loend lisaks omanikule ja grupile |
 | ACME | Automatic Certificate Management Environment | Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot) |
+| AIDE | Advanced Intrusion Detection Environment | Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi |
 | ajastaja | scheduler | Programm, mis käivitab töid kindlal ajal (cron) |
 | ajavöönd | time zone | Piirkonna ajaarvestus, nt `Europe/Tallinn` |
 | Alertmanager | Alertmanager | Prometheuse komponent, mis rühmitab häireid ja saadab teavitusi |
@@ -57,6 +58,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | CHAP | Challenge-Handshake Authentication Protocol | iSCSI ühenduse autentimine ühise saladusega |
 | chrony | chrony | Täielik NTP klient ja server |
 | chroot | chroot | Protsessi juurkataloogi vahetamine; kasutatakse süsteemi parandamiseks taastemeedialt ja SFTP-kasutajate piiramiseks, konteinerite eelkäija |
+| CIA kolmik | CIA triad | Infoturbe kolm kaitstavat omadust: konfidentsiaalsus, terviklus ja käideldavus |
 | CIFS | Common Internet File System | SMB vanem nimetus; Linuxis haakimise tüüp `cifs` |
 | CIS | Center for Internet Security | Organisatsioon, mis avaldab süsteemide karastamise juhiseid (CIS Benchmarks) |
 | cloud-init | cloud-init | Tööriist, mis seadistab virtuaalmasina esimesel käivitusel (nimi, IP, kasutaja, SSH-võti) |
@@ -188,6 +190,8 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | kataloogiteenus | directory service | Kasutajate, gruppide ja muu info keskne andmebaas (LDAP, AD) |
 | kaughoidla | remote | Teises masinas (nt GitHubis) asuv Giti hoidla, kuhu tehakse `push` ja kust `pull` |
 | kaugtöö VPN | road warrior VPN | VPN, millega üksik kasutaja ühendub asutuse võrku |
+| konfidentsiaalsus | confidentiality | Andmeid näevad ainult need, kellel on selleks õigus |
+| käideldavus | availability | Teenus ja andmed on kättesaadavad, kui neid vaja on |
 | k3s | k3s | Kerge sertifitseeritud Kubernetese distributsioon ühe binaarfailina |
 | KDC | Key Distribution Center | Kerberose server, mis väljastab pileteid (AD-s domeenikontroller) |
 | Kea | ISC Kea | ISC DHCP-server (asendab vana `isc-dhcp-server`-it) |
@@ -244,6 +248,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | libvirt | libvirt | KVM-i ja teiste hüperviisorite haldusliides (`virsh`, `virt-manager`) |
 | lighttpd | lighttpd | Väga kerge veebiserver |
 | ligipääsetavus | accessibility | Võimalused, mis teevad süsteemi kasutatavaks erivajadusega inimestele (ekraanilugeja, luup, kleepuvad klahvid) |
+| ligipääsuvõti (S3) | access key | S3-teenuse võtmepaar (Access Key ID ja Secret Access Key), millele antakse õigused ämbritele |
 | liides | interface | Võrguühenduse lõpp-punkt (nt `ens18`) |
 | liitliides | bond, link aggregation | Mitu füüsilist võrguliidest ühe loogilise liidesena (rikkekindlus või läbilaskevõime) |
 | liitmistaotlus | pull request, merge request | Ettepanek liita haru muudatused põhiharusse koos ülevaatusega |
@@ -254,6 +259,8 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | lisagrupp | supplementary group | Grupp, kuhu kasutaja kuulub lisaks põhigrupile |
 | live-süsteem | live system | Andmekandjalt käivituv OS, mis ei vaja paigaldust |
 | logide rotatsioon | log rotation | Logifailide regulaarne ümbernimetamine, pakkimine ja kustutamine |
+| logiplatvorm | log management platform | Logide kogumise, otsingu ja analüüsi süsteem veebiliidesega (Grafana Loki, Graylog, OpenSearch) |
+| logiserver | log server, central log host | Server, mis võtab vastu ja säilitab teiste masinate logid (nt rsyslog, `imtcp`) |
 | logrotate | logrotate | Tööriist, mis pöörab, pakib ja kustutab vanu logifaile |
 | lokaat | locale | Keele, kuupäevade ja arvude vormingu seaded (nt `et_EE.UTF-8`) |
 | Longhorn | Longhorn | Kubernetese hajus plokksalvestus, mis replikeerib andmeid sõlmede vahel |
@@ -306,7 +313,9 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | NoSQL | NoSQL | Mitterelatsioonilised andmebaasid (võti-väärtus, dokumendid jt) |
 | NSS | Name Service Switch | Linuxi mehhanism, mis määrab, kust otsitakse kasutajaid, gruppe ja nimesid (`/etc/nsswitch.conf`) |
 | NTP | Network Time Protocol | Kellaaja sünkroniseerimise protokoll (port 123/udp) |
+| objektisalvestus | object storage | Andmete hoidmine ämbrites objektidena, kasutatakse HTTP kaudu (S3-protokoll) |
 | objektiklass | object class | LDAP-kirje tüüp, mis määrab kohustuslikud ja lubatud atribuudid |
+| ohumudel | threat model | Ülevaade, mille ja kelle eest süsteemi kaitstakse ning kui tõenäolised ja mõjukad ohud on |
 | olekuleht | status page | Avalik leht, mis näitab teenuste kättesaadavust (nt Uptime Kuma) |
 | olekupõhine tulemüür | stateful firewall | Tulemüür, mis jätab ühendused meelde ja lubab automaatselt vastuspaketid |
 | omanduslik tarkvara | proprietary software | Kinnise lähtekoodiga tarkvara, mille kasutusõigus ostetakse |
@@ -378,6 +387,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | PXE | Preboot Execution Environment | Arvuti käivitamine võrgust |
 | QEMU | Quick Emulator | Riistvara emulaator, mis koos KVM-iga käitab virtuaalmasinaid |
 | Quadlet | Quadlet | Podmani viis kirjeldada konteinereid systemd üksustena (`.container` failid) |
+| rajatis (syslog) | facility | Syslogi teate päritolu liik: `auth`, `cron`, `kern`, `mail`, `local0`-`local7` jne |
 | rc.conf | rc.conf | FreeBSD peamine seadistusfail: hostinimi, võrk ja lubatud teenused |
 | RDN | Relative Distinguished Name | DN-i üks osa, nt `uid=mari` |
 | RDP | Remote Desktop Protocol | Microsofti kaugtöölaua protokoll |
@@ -407,6 +417,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | räsi | hash | Andmetest (nt paroolist või failist) arvutatud lühike pöördumatu väärtus; vt ka kontrollsumma |
 | rühmapoliitika | Group Policy, GPO | Active Directory vahend Windowsi arvutite ja kasutajate seadistuste tsentraalseks haldamiseks |
 | saaleala | swap | Kettaruum, mida kasutatakse mälu laiendusena |
+| S3 | Simple Storage Service | Amazoni objektisalvestuse protokoll, mida toetavad ka teised teenused ja oma serverid (nt Garage) |
 | SAN | Subject Alternative Name | Sertifikaadi väli, kus on loetletud kõik nimed, mille jaoks sertifikaat kehtib |
 | scrub (tervikluse kontroll) | scrub | ZFS-i kõigi andmete läbilugemine ja kontrollsummade kontroll |
 | SDN | Software-Defined Networking | Tarkvaraliselt hallatav võrk (Proxmoxis tsoonid ja VNet-id kogu klastris) |
@@ -491,6 +502,8 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | tellimus | subscription | Tasuline tugi ja uuendused vabale tarkvarale (RHEL, Ubuntu Pro, Proxmox) |
 | terminal | terminal (emulator) | Tekstiakent kuvav programm |
 | Terraform | Terraform | HashiCorpi tööriist infrastruktuuri deklaratiivseks loomiseks koodi järgi (BSL-litsents) |
+| terviklus | integrity | Andmeid ja süsteemi ei muudeta loata ega märkamatult |
+| terviklusekontroll | file integrity monitoring | Failide praeguse seisu võrdlemine varem salvestatud usaldusväärse seisuga (AIDE, `dpkg --verify`) |
 | tervisekontroll | health check | Taustserveri kättesaadavuse regulaarne kontroll |
 | TFTP | Trivial File Transfer Protocol | Lihtne failiedastusprotokoll, mida kasutab PXE |
 | TGT | Ticket Granting Ticket | Kerberose sisselogimispilet, millega küsitakse teenusepileteid |
@@ -506,9 +519,11 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | TTL | Time To Live | DNS-kirje vahemälus hoidmise aeg; IP-paketis lubatud hüpete arv |
 | tulemüür | firewall | Võrguliikluse filtreerimise süsteem |
 | tuned | tuned | Teenus, mis rakendab süsteemile jõudlusprofiile (`tuned-adm`) |
+| turvaintsident | security incident | Sündmus, mis ohustab süsteemi või andmete konfidentsiaalsust, terviklust või käideldavust |
 | turvakontekst | security context | SELinuxi märgis failil, protsessil või pordil |
 | turvaline vaikimisi | secure by default | Põhimõte, et värske paigaldus on turvaline ilma lisaseadistuseta |
 | turvauuendus | security update | Turvaauku parandav tarkvarauuendus |
+| tõsidusaste (logis) | severity, priority | Logiteate tõsidus `emerg` (0) kuni `debug` (7) |
 | täisvarundus | full backup | Varundus, mis kopeerib kõik andmed |
 | töölauakeskkond | desktop environment | Graafiline kasutajaliides (GNOME, KDE Plasma, Xfce) |
 | udev | udev | Teenus, mis reageerib riistvara sündmustele: laadib moodulid, loob seadmefailid ja püsivad nimed, käivitab reeglid |
@@ -572,6 +587,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | WireGuard | WireGuard | Linuxi kernelis sisalduv kaasaegne VPN |
 | WSL | Windows Subsystem for Linux | Linuxi käitamine Windowsi sees |
 | õigused | permissions | Lugemis-, kirjutus- ja käivitusõigus (`rwx`) |
+| ämber | bucket | S3-objektisalvestuse objektide konteiner (nt `varud`) |
 | ühendus (NetworkManager) | connection | NetworkManageri salvestatud võrguseadistus, mis on seotud liidesega |
 | üksik rikkepunkt | single point of failure | Komponent, mille rikke korral lakkab kogu teenus töötamast |
 | üksus | unit | systemd hallatav objekt (teenus, taimer jne) |

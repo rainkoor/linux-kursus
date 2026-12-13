@@ -329,6 +329,9 @@ def on_page_content(html, page, config, files, **kwargs):
     # Aruandemallide .md-failid on allalaaditavad failid, mitte lehed (exclude_docs):
     # MkDocs teisendab lingi "labor-06.md" kujule "labor-06/" või "labor-06.html" - taasta.
     html = re.sub(r'href="([^"]*aruandemallid/labor-\d\d)(?:/|\.html)"', r'href="\1.md" download', html)
+    # Tabelilahtris tuleb toru kirjutada kujul `\|`; Python-Markdown jätab koodi sisse kaldkriipsu alles.
+    html = re.sub(r"<td>.*?</td>", lambda m: re.sub(r"<code>[^<]*</code>", lambda c: c.group(0).replace("\\|", "|"), m.group(0)),
+                  html, flags=re.S)
     # Diagrammi kirjeldus: stiil ja seos diagrammiga ekraanilugeja jaoks
     loendur = [0]
 

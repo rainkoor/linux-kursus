@@ -1,4 +1,4 @@
-# Laboritöö 32. FreeBSD server - aruanne
+# Laboritöö 32. k3s klaster - aruanne
 
 | | |
 |---|---|
@@ -14,83 +14,97 @@ käsu väljund siia
 
 ## K1 (punkt 1.2)
 
-*Mitu sammu oli paigaldajas võrreldes Debiani paigaldajaga? Mis juhtub, kui proovid `su -` kasutajaga, kes ei ole grupis `wheel`?*
+*Milline Kubernetese versioon paigaldati? Milliseid pode on nimeruumis `kube-system` ja mis on igaühe ülesanne (teooria punkt 32.4)? Milline protsess kuulab pordil 6443?*
 
 **Vastus:**
 
 
-## K2 (punkt 2.2)
+## K2 (punkt 2.3)
 
-*Milline on FreeBSD ja kerneli versioon? Millised ZFS-i andmekogumid paigaldaja lõi? Miks ebaõnnestus `sed -i` ilma tühja argumendita ja mida see sulle skriptide kirjutamise kohta ütleb?*
+*Milline on iga sõlme roll (`ROLES`), sisemine IP ja konteinerikäitur (`CONTAINER-RUNTIME`)? Kui palju mälu ja protsessorit on sõlmel `k3s2` podide jaoks saadaval (`Allocatable`)? Miks on agendi liitumisluba saladus?*
 
 **Vastus:**
 
 
 ## K3 (punkt 3.1)
 
-*Kas `freebsd-update` leidis uuendusi? Kus asuvad `bash` ja nginx-i seadistusfail? Miks just seal, mitte `/bin` ja `/etc` all? Kas `pkg audit` leidis haavatavusi?*
+*Millistes sõlmedes podid töötavad? Milline IP-aadress on igal podil ja milline teenusel `kool`? Millisest võrgust need aadressid on (teooria punkt 32.4)?*
 
 **Vastus:**
 
 
-## K4 (punkt 4.2)
+## K4 (punkt 3.3)
 
-*Mis vahe on `pw usermod anna -G grupp` ja `pw groupmod grupp -m anna` vahel? Kus on FreeBSD-s parooliräsid (võrdle Linuxi `/etc/shadow`-ga)? Miks on `peeter`-i kest `/usr/local/bin/bash`, mitte `/bin/bash`?*
-
-**Vastus:**
-
-
-## K5 (punkt 5.2)
-
-*Millises failis on nginx-i lubamise seade ja mis rida `sysrc` sinna kirjutas? Mida sisaldas igapäevane `periodic` aruanne? Kuidas teeksid sama Linuxis (systemd)?*
+*Mis juhtus pärast podi kustutamist ja kui kiiresti? Milline Kubernetese komponent selle tegi ja miks (soovitud ja tegelik olek)?*
 
 **Vastus:**
 
 
-## K6 (punkt 6.1)
+## K5 (punkt 4.2)
 
-*Võrdle FreeBSD võrguseadistust Debiani (`/etc/network/interfaces`), Ubuntu (Netplan) ja AlmaLinuxi (`nmcli`) omaga (moodul 7). Mis on lihtsam, mis on keerulisem?*
-
-**Vastus:**
-
-
-## K7 (punkt 7.2)
-
-*Mis juhtus failiga `/etc/katse-fail` ja paketiga `tmux` pärast vana keskkonna aktiveerimist? Miks ei mõjutanud see kodukataloogi? Kuidas aitab see põhiversiooni uuendamisel?*
+*Mitu podi töötas vigase uuenduse ajal ja milline oli uue podi olek (`STATUS`) ning sündmus `describe` väljundis? Kas teenus katkes? Miks?*
 
 **Vastus:**
 
 
-## K8 (punkt 8.2)
+## K6 (punkt 4.3)
 
-*Kas klient sattus tabelisse `<ryndajad>`? Pärast mitut ühendust? Mida tähendab pf-i reeglite juures „viimane sobiv reegel kehtib“ ja milleks on `quick`? Võrdle seda lahendust fail2ban-iga (moodul 13).*
-
-**Vastus:**
-
-
-## K9 (punkt 9.3)
-
-*Milliseid protsesse ja võrguliideseid nägi jail ja milliseid host? Mis on jaili ja Podmani konteineri (moodul 16) sarnasused ja erinevused?*
+*Miks tuleb muudatus lõpuks teha manifesti, kui sama tulemuse saab ka käsuga `kubectl scale` või `set image`?*
 
 **Vastus:**
 
 
-## K10 (punkt 9.3)
+## K7 (punkt 5.3)
 
-*Mitu megabaiti võttis jail (`zfs list zroot/jails/www`)? Kuidas saaksid hetktõmmisest kiiresti luua teise samasuguse jaili (vihje: `zfs clone`)?*
-
-**Vastus:**
-
-
-## K11 (10. osa)
-
-*Täida tabel kümne toimingu kohta: kuidas seda tehakse Debianis ja kuidas FreeBSD-s (paketid, uuendus, teenus, kasutaja gruppi, staatiline IP, kuulavad pordid, tulemüür, logid, isoleeritud teenus, tagasivõtt pärast uuendust).*
+*Kas lehe muudatus jõudis podidesse ilma taaskäivituseta (vihje: kulub kuni minut)? Milleks on `rollout restart`? Mida näitas Secret'i YAML ja miks ei tohi Secret'i manifesti Giti panna?*
 
 **Vastus:**
 
 
-## K12 (10. osa)
+## K8 (punkt 6.3)
 
-*Millises olukorras valiksid serverile FreeBSD ja millises Linuxi? Too vähemalt kaks argumenti mõlema kohta.*
+*Kas HTTPS töötas ilma hoiatuseta? Viimane käsk saatis päringu sõlmele `k3s3` - kas vastus tuli, isegi kui sellel sõlmel ei pruugi `kool` podi olla? Miks? Milline komponent päringu vastu võttis?*
+
+**Vastus:**
+
+
+## K9 (punkt 6.4)
+
+*Kui kiiresti muutus `k3s3` olekuks `NotReady`? Millal käivitati selle podid teistes sõlmedes ja miks just siis? Kas veebileht vastas kogu aja jooksul aadressil `kool.k8s.lab.example` (kliendi `hosts` failis on `k3s1`)? Mis oleks juhtunud, kui välja oleks lülitatud `k3s1`?*
+
+**Vastus:**
+
+
+## K10 (punkt 7.2)
+
+*Mis olekus oli PVC enne Deploymenti loomist ja pärast (vihje: `WaitForFirstConsumer`)? Kas andmed säilisid podi kustutamisel? Millises sõlmes ja kataloogis andmed asuvad ning mis juhtub selle sõlme rikke korral?*
+
+**Vastus:**
+
+
+## K11 (punkt 8.2)
+
+*Mitu Kubernetese objekti lõi üks `helm install` (`kubectl get all -n demo`)? Mis muutus pärast `upgrade` ja `rollback` käske? Kuidas hoiaksid Helmi paigalduse seadeid korratavana?*
+
+**Vastus:**
+
+
+## K12 (punkt 9.3)
+
+*Millised podid jäid `k3s2`-sse pärast `drain`-i ja miks (vihje: DaemonSet)? Kas veebileht vastas `k3s1` teenuse peatamise ajal? Mis on sinu varukoopias ja mida see **ei** sisalda?*
+
+**Vastus:**
+
+
+## K13 (10. osa)
+
+*Võrdle laboritöö 17 (Podman, Compose, Quadlet) ja selle laboritöö lahendust: mida Kubernetes juurde andis ja mis läks keerulisemaks? Millises olukorras soovitaksid kooli serverile Quadletti ja millises Kubernetest?*
+
+**Vastus:**
+
+
+## K14 (10. osa)
+
+*Joonista (ASCII või Mermaid) oma klastri skeem: sõlmed ja IP-d, Traefik, teenus `kool`, podid, PVC ja klient. Märgi joonisele kõik üksikud rikkepunktid ja kirjuta iga juurde, kuidas selle kõrvaldaksid.*
 
 **Vastus:**

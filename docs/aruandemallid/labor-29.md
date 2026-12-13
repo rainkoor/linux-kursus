@@ -1,4 +1,4 @@
-# Laboritöö 29. Linux töölaual, Kali ja WSL - aruanne
+# Laboritöö 29. Samba AD domeen - aruanne
 
 | | |
 |---|---|
@@ -14,139 +14,125 @@ käsu väljund siia
 
 ## K1 (punkt 1.1)
 
-*Kas seanss on Wayland või X11? Milline programm on sisselogimishaldur? Kas töötab ka XWayland ja miks? Kui palju mälu töölaud kasutab?*
+*Miks peab DC hostinimi lahenduma kohalikuks IP-aadressiks (`10.0.83.156`), mitte `127.0.1.1`-ks?*
 
 **Vastus:**
 
 
 ## K2 (punkt 1.2)
 
-*Mida võimaldab `spice-vdagent`? Mida näed nüüd Proxmoxi VM-i *Summary* lehel (IP-aadressid)?*
+*Miks on kellaaeg AD-s nii oluline? Kui suur võib olla kellade erinevus?*
 
 **Vastus:**
 
 
-## K3 (punkt 2.2)
+## K3 (punkt 2.3)
 
-*Võrdle versioone ja ruumikasutust. Milliseid õigusi Flatpaki GIMP saab? Kumb paigaldusviis on sinu arvates parem koolis kasutamiseks ja miks?*
+*Milliseid porte Samba kuulab? Millist teenust iga port pakub? Mis on `smb.conf` failis jaotises `[global]` peale provisioning'ut?*
 
 **Vastus:**
 
 
 ## K4 (punkt 3.1)
 
-*Kas Xfce töötab Waylandis või X11-s? Võrdle mälukasutust GNOME-iga. Millal eelistaksid kergemat töölauda?*
+*Mida näitavad SRV-kirjed? Miks vajavad kliendid neid? Kust tuli vastus päringule `www.debian.org`?*
 
 **Vastus:**
 
 
-## K5 (punkt 4.1)
+## K5 (punkt 3.2)
 
-*Kas ühendus õnnestus? Mis on RDP eelis Proxmoxi konsooli ees ja mis on riskid, kui RDP port on internetist kättesaadav?*
-
-**Vastus:**
-
-
-## K6 (punkt 4.4)
-
-*Mida Timeshift vaikimisi varundab ja mida mitte (vaata seadeid *Users*)? Mis vahe on Timeshiftil ja Proxmoxi hetktõmmisel?*
+*Milline pilet tekkis `klist` väljundis ja kui kaua see kehtib? Mis veateate andis vale kasutaja?*
 
 **Vastus:**
 
 
-## K7 (punkt 4.5)
+## K6 (punkt 3.4)
 
-*Kas kaart tuvastati? Milliseid pakette ja teenuseid paigaldusjuhend lisas?*
+*Miks on parem suunata ainult domeeni `ad.lab.example` päringud DC-le, mitte panna DC kogu laborivõrgu DNS-iks?*
 
 **Vastus:**
 
 
-## K8 (punkt 5.1)
+## K7 (punkt 4.1)
 
-*Millisel Debiani harul Kali põhineb? Mitu paketti on paigaldatud? Milliseid tööriistade rühmi (`kali-tools-*`) leidsid?*
+*Kirjuta aruandesse käsud, millega lõid kasutaja `mari` ja paigutasid ta OU-sse `Opilased`. Mis on Mari täielik DN?*
+
+**Vastus:**
+
+
+## K8 (punkt 4.2)
+
+*Mis juhtus? Millised on domeeni vaikimisi paroolinõuded?*
 
 **Vastus:**
 
 
 ## K9 (punkt 5.2)
 
-*Milliseid masinaid ja teenuseid leidsid? Kuidas tuvastas `nmap` operatsioonisüsteemi ja teenuste versioonid?*
+*Mida näitasid `whoami` ja `$env:LOGONSERVER`? Milliseid Kerberose pileteid on Windowsi kliendil?*
 
 **Vastus:**
 
 
 ## K10 (punkt 5.3)
 
-*Kas skaneerimist oli serveri poolelt näha? Miks peab testimiseks alati olema luba?*
+*Kas Windowsi klient registreeris ennast DNS-is automaatselt?*
 
 **Vastus:**
 
 
-## K11 (punkt 6.1)
+## K11 (punkt 6.2)
 
-*Mis kernel töötab (`uname -r`)? Kas PID 1 on `systemd` või `init`? Mis on WSL-i masina IP-aadress ja kuidas see erineb Windowsi omast?*
-
-**Vastus:**
-
-
-## K12 (punkt 6.4)
-
-*Kui suur oli erinevus? Kuhu peaksid seega hoidma oma Giti projekte, kui töötad WSL-is?*
+*Kas juhtpaneel oli Jaanile keelatud? Kas see kehtis ka Katile? Miks?*
 
 **Vastus:**
 
 
-## K13 (punkt 6.6)
+## K12 (punkt 6.3)
 
-*Mis on `wsl --export` faili suurus? Millise kasutajana DebianTest käivitus ja miks (vihje: `[user]` jaotis `wsl.conf`-is)? Mida teeb `--unregister` ja miks peab sellega ettevaatlik olema?*
-
-**Vastus:**
-
-
-## K14 (punkt 6.7)
-
-*Milliseid kursuse mooduleid saaks WSL-is täielikult läbi teha ja milliseid mitte? Too kummastki vähemalt kaks näidet ja põhjenda.*
+*Kuidas on GPO-d nimetatud? Miks on vaja SYSVOL eraldi varundada, kui DC-sid on mitu?*
 
 **Vastus:**
 
 
-## K15 (7. osa)
+## K13 (punkt 7.2)
 
-*Joonista Ubuntu töölaua kihid riistvarast rakendusteni ja märgi, millised programmid sinu masinas igal kihil töötavad.*
-
-**Vastus:**
-
-
-## K16 (7. osa)
-
-*Kirjelda, kuidas Proton võimaldab Windowsi mänge Linuxis mängida. Mis on SteamOS-i kui muutumatu distro eelised tavakasutajale?*
+*Mida näitas `realm discover`? Millised kirjed on failis `/etc/krb5.keytab` (`klist -k`) ja milleks neid vaja on?*
 
 **Vastus:**
 
 
-## K17 (7. osa)
+## K14 (punkt 7.4)
 
-*Kool kaalub ühe arvutiklassi viimist Windowsilt Linuxile. Too kolm argumenti poolt ja kolm vastu (nt tarkvara, koolitus, haldus, kulud, sõltumatus, eksamid ja ID-kaart).*
-
-**Vastus:**
-
-
-## K18 (7. osa)
-
-*Milliseid kooli tunnis kasutatavaid programme saab Linuxis kasutada otse, milliseid alternatiiviga ja milliseid ainult brauseris või virtuaalmasinas?*
+*Mis on Mari UID? Kuidas see arvutati (`ldap_id_mapping`)? Kas Maril on pärast sisselogimist Kerberose pilet?*
 
 **Vastus:**
 
 
-## K19 (7. osa)
+## K15 (punkt 8.2)
 
-*Millal kasutaksid Linuxit WSL-is, millal virtuaalmasinas ja millal otse riistvaral? Too igaühe kohta näide.*
+*Kas Mari UID on AlmaLinuxis sama mis Ubuntus? Miks?*
 
 **Vastus:**
 
 
-## K20 (7. osa)
+## K16 (punkt 9.2)
 
-*Miks ei soovitata Kalit igapäevaseks töölauaks?*
+*Kirjuta `realm permit` käsud ja sudoers-rida. Mis juhtus `administrator`-i ja `ain`-i sisselogimisel?*
+
+**Vastus:**
+
+
+## K17 (punkt 10.1)
+
+*Mis veateate said? Miks?*
+
+**Vastus:**
+
+
+## K18 (punkt 10.2)
+
+*Mis juhtus ja miks? Kirjelda kolme põhjust, miks Linuxi masin ei pruugi domeeniga liituda.*
 
 **Vastus:**

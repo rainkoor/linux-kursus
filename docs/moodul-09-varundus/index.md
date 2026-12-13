@@ -11,7 +11,7 @@
 
 Iga süsteemihaldur kaotab kunagi andmeid: ketas rikneb, keegi kustutab vale kataloogi, uuendus rikub seadistuse või lunavara krüpteerib serveri. Vahe on selles, kas see on ebameeldiv pärastlõuna või asutuse katastroof. Selles moodulis paneme kokku varem õpitu - `tar` (moodul 2), `rsync` ja SSH (moodul 7), skriptid (moodul 6), taimerid (moodul 5) ja kettad (moodul 8) - ning ehitame töökindla varunduse, mida oskame ka **taastada**.
 
-Teenuste (veebisait, andmebaas, DNS, failiserver) eripärad on süvendusosa moodulites 17-21 - igaühes on oma alalõik varunduse kohta.
+Teenuste (veebisait, andmebaas, DNS, failiserver) eripärad on süvendusosa moodulites 18-22 - igaühes on oma alalõik varunduse kohta.
 
 > [!NOTE]
 > **Päriselust:** Õpetaja kustutas kogemata terve kursuse hindamistabeli kausta või lunavara krüpteeris failiserveri. Küsimus pole „kas“, vaid „millal“ - ja siis loeb ainult see, kas varukoopia on olemas ja kas taastamist on kunagi proovitud.
@@ -100,12 +100,12 @@ Väiksem RPO ja RTO maksavad rohkem (sagedasem varundus, rohkem salvestust, dubl
 | Seadistus | `/etc` | Väike, kuid selle taastamine käsitsi võtab tunde |
 | Kasutajate andmed | `/home` | |
 | Teenuste andmed | `/srv`, `/var/www`, `/opt` | Veebisaidid, failijagamised |
-| Andmebaasid | `mariadb-dump`, `pg_dump` | **Mitte** andmefailid otse töötava serveri alt (moodul 18) |
+| Andmebaasid | `mariadb-dump`, `pg_dump` | **Mitte** andmefailid otse töötava serveri alt (moodul 19) |
 | Ajastatud tööd | `crontab -l`, `/etc/systemd/system`, `/var/spool/cron` | |
 | Paigaldatud pakettide loend | `dpkg --get-selections`, `rpm -qa` | Süsteemi kiiremaks taastamiseks |
 | Võtmed ja sertifikaadid | `/root/ca`, `/etc/ssl/private`, `/etc/ssh` | Hoia krüpteeritult |
 
-**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 30) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 25).
+**Mida mitte varundada:** `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, vahemälud (`/var/cache`), pakettide failid (need saab uuesti alla laadida). Operatsioonisüsteemi ennast varundatakse tavaliselt kas **virtuaalmasinana tervikuna** (Proxmox Backup Server, moodul 31) või üldse mitte - see paigaldatakse uuesti ja seadistus taastatakse varukoopiast või automaatikaga (moodul 26).
 
 ## 9.5 Täis-, juurdekasvu- ja diferentsiaalvarundus
 
@@ -264,7 +264,7 @@ journalctl -t varundus                       # skripti logi
 
 - `Persistent=true` - kui masin oli kell 02:30 väljas, tehakse varundus kohe pärast käivitust;
 - `Nice` ja `IOSchedulingClass=idle` - varundus ei aeglusta teenuseid;
-- `OnFailure=` käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis 23).
+- `OnFailure=` käivitab vea korral teise üksuse, mis teatab veast (näide laboritöös; e-posti teavitused ja seire on moodulis 24).
 
 **Kontrolli varundust regulaarselt:** taimer, mis on pool aastat vaikselt vigadega töötanud, on halvem kui varunduse puudumine, sest see annab vale kindlustunde.
 
@@ -292,6 +292,18 @@ sudo -E restic check                                # hoidla terviklikkuse kontr
 
 Teise serverisse saab varundada SFTP kaudu: `RESTIC_REPOSITORY=sftp:varu@varuserver:/srv/restic`.
 
+Hoidla võib olla ka **S3-objektisalvestuses** - pilveteenuses (AWS, Backblaze B2, Hetzner jt) või oma S3-serveris (moodul 22, punkt 22.8). Ligipääsuvõtme annab S3-teenus; hoia see failis õigustega `600` nagu restic'u parool:
+
+```bash
+export AWS_ACCESS_KEY_ID=...                  # S3 ligipääsuvõti (Access Key ID)
+export AWS_SECRET_ACCESS_KEY=...              # ja selle saladus
+export AWS_DEFAULT_REGION=...                 # teenuse regioon
+export RESTIC_REPOSITORY=s3:https://s3.teenus.example/ambri-nimi/debian1
+sudo -E restic init
+```
+
+S3 üksi ei kaitse lunavara eest: võti, millega varundad, saab ka kustutada. Vaata punkti 9.11 (objektilukk, *pull*-varundus).
+
 > [!WARNING]
 > **Kaota parool - kaota andmed.** restic'u hoidla on krüpteeritud. Hoia parooli turvaliselt ka väljaspool serverit.
 
@@ -316,7 +328,7 @@ Taastamise kohta tuleb ette teada:
 
 1. **Mida** taastada: üks fail, kataloog, terve server?
 2. **Kust**: milline koopia (kuupäev) ja kus see asub?
-3. **Kuidas**: sammud, mida saab järgida ka keegi teine (moodul 21, käsiraamat);
+3. **Kuidas**: sammud, mida saab järgida ka keegi teine (moodul 22, käsiraamat);
 4. **Kui kaua** see võtab - kas mahub RTO sisse?
 
 Taastamise reeglid:
@@ -336,9 +348,9 @@ Taastamise reeglid:
 | Tööriist | Iseloomustus |
 |---|---|
 | `tar`, `rsync` | Lihtsad, igal pool olemas |
-| **restic** | Krüpteeritud, deduplitseeriv; sihtkohaks kataloog, SFTP, S3, Backblaze jt |
+| **restic** | Krüpteeritud, deduplitseeriv; sihtkohaks kataloog, SFTP, S3 (pilves või oma server, moodul 22), Backblaze jt |
 | **borg** (BorgBackup) | Sarnane restic'uga, väga tõhus; vajab sihtmasinas samuti borg'i |
-| **Proxmox Backup Server** | Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul 30) |
+| **Proxmox Backup Server** | Virtuaalmasinate ja konteinerite deduplitseeriv varundus (valikmoodul 31) |
 | LVM ja ZFS hetktõmmised | Järjepidev seis varundamise ajaks (moodulid 8, 12); ZFS `send/receive` teise masinasse |
 | Bacula, Bareos, Veeam | Suurte asutuste tsentraalsed varunduslahendused |
 
@@ -360,7 +372,7 @@ Varundustööriistad töötavad kõigis distrodes ühtemoodi; erinevus on peamis
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Varunduse põhimõtted (3-2-1, RPO/RTO, taastamise test) ei sõltu süsteemist. `tar` (FreeBSD-s bsdtar), `rsync` ja `restic` (`pkg install rsync restic`) töötavad samamoodi. FreeBSD-s on lisaks kaks ZFS-i võimalust (vt moodul 32, punkt 32.9):
+Varunduse põhimõtted (3-2-1, RPO/RTO, taastamise test) ei sõltu süsteemist. `tar` (FreeBSD-s bsdtar), `rsync` ja `restic` (`pkg install rsync restic`) töötavad samamoodi. FreeBSD-s on lisaks kaks ZFS-i võimalust (vt moodul 33, punkt 33.9):
 
 ```sh
 zfs snapshot -r zroot/usr/home@2026-11-10        # hetktõmmis kõigist kodukataloogidest
@@ -369,7 +381,7 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 ```
 
 - **ZFS-i hetktõmmis** on kohe olemas ega võta alguses ruumi. Samas masinas on see ikkagi ainult tagasivõtu võimalus, mitte varukoopia (punkt 9.1).
-- **`zfs send`** kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (`zfs send -i`). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid 12 ja 21).
+- **`zfs send`** kopeerib hetktõmmise teise masinasse ja edaspidi ainult muutused (`zfs send -i`). Nii töötavad ka Proxmoxi replikatsioon ja TrueNASi varundus (moodulid 12 ja 22).
 - **Alglaadimiskeskkond** (`bectl`) on süsteemiketta kloon, kuhu saab ebaõnnestunud uuenduse järel tagasi minna. See ei asenda andmete varundust.
 
 </details>
@@ -406,11 +418,12 @@ bectl create enne-uuendust                       # alglaadimiskeskkond enne süs
 **Kasutatakse edasi:**
 
 - [12.2 ZFS](../moodul-12-raid-zfs/index.md#122-zfs) - ZFS-i hetktõmmised ja replikatsioon
-- [17.9 Veebiserveri varundus](../moodul-17-veebiserverid/index.md#179-veebiserveri-varundus) - veebiserveri varundus
-- [18.7 Andmebaaside turvalisus ja varundus](../moodul-18-andmebaasid/index.md#187-andmebaaside-turvalisus-ja-varundus) - andmebaaside varundus (`mysqldump`, `pg_dump`)
-- [19.9 DNS-i seadistuse varundus](../moodul-19-dns/index.md#199-dns-i-seadistuse-varundus) - DNS-i seadistuse varundus
-- [21.9 Failiserveri varundus](../moodul-21-failiserverid/index.md#219-failiserveri-varundus) - failiserveri varundus restic'uga
-- [33.8 Turvalisus, varundus ja rikked](../moodul-33-sertifikaadikeskus/index.md#338-turvalisus-varundus-ja-rikked) (valikmoodul) - CA võtmete varundus
+- [18.9 Veebiserveri varundus](../moodul-18-veebiserverid/index.md#189-veebiserveri-varundus) - veebiserveri varundus
+- [19.7 Andmebaaside turvalisus ja varundus](../moodul-19-andmebaasid/index.md#197-andmebaaside-turvalisus-ja-varundus) - andmebaaside varundus (`mysqldump`, `pg_dump`)
+- [20.9 DNS-i seadistuse varundus](../moodul-20-dns/index.md#209-dns-i-seadistuse-varundus) - DNS-i seadistuse varundus
+- [22.8 Objektisalvestus: S3](../moodul-22-failiserverid/index.md#228-objektisalvestus-s3) - restic S3-hoidlasse oma S3-serveris
+- [22.10 Failiserveri varundus](../moodul-22-failiserverid/index.md#2210-failiserveri-varundus) - failiserveri varundus restic'uga
+- [34.8 Turvalisus, varundus ja rikked](../moodul-34-sertifikaadikeskus/index.md#348-turvalisus-varundus-ja-rikked) (valikmoodul) - CA võtmete varundus
 <!-- /seosed -->
 
 ## Lisamaterjal

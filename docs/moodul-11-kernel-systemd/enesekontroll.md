@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="1" data-selgitus="`/proc/sys` muudatus kehtib ainult taaskäivituseni. Püsiv seade käib kataloogi `/etc/sysctl.d/`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`/proc/sys` muudatus kehtib ainult taaskäivituseni. Püsiv seade käib kataloogi `/etc/sysctl.d/`." markdown>
 
 **1.** Kuidas muuta kerneli parameeter `net.ipv4.ip_forward` püsivaks?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Sõltuvus ilma järjekorrata tähendab, et mõlemad võivad käivituda korraga. Tavaliselt on vaja mõlemat." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sõltuvus ilma järjekorrata tähendab, et mõlemad võivad käivituda korraga. Tavaliselt on vaja mõlemat." markdown>
 
 **2.** Mis vahe on systemd seadetel `Requires=` ja `After=`?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="1" data-selgitus="Laaditud mooduleid näitab `lsmod`, mooduli infot `modinfo`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="Laaditud mooduleid näitab `lsmod`, mooduli infot `modinfo`." markdown>
 
 **3.** Mida teeb käsk `modprobe`?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Näitab laaditud mooduleid
 - Kompileerib kerneli
 - Kontrollib ketta tervist
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Need ei asu kettal; sisu luuakse lugemisel." markdown>
+
+**4.** Mis on `/proc` ja `/sys`?
+
+- Kettal olevad süsteemikataloogid
+- Virtuaalsed failisüsteemid, mille kaudu kernel näitab infot ja võtab seadeid
+- Varukoopiate kataloogid
+- Logikataloogid
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Käsitsi saab mooduli siiski laadida." markdown>
+
+**5.** Mida takistab rida `blacklist moodul` failis `/etc/modprobe.d/`?
+
+- Mooduli kustutamist
+- Mooduli automaatset laadimist
+- Mooduli kompileerimist
+- Mooduli uuendamist
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Vana kerneli saab valida GRUB-i menüüst." markdown>
+
+**6.** Miks jätab pakihaldur kerneli uuendamisel alles ka eelmise kerneli?
+
+- Ruumi raiskamiseks
+- Et saaks vana kerneliga käivitada, kui uuega on probleem
+- Nii nõuab GRUB
+- Uus kernel vajab vana
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Koos `RemainAfterExit=yes`-iga loetakse teenus pärast lõppu aktiivseks." markdown>
+
+**7.** Millal kasutatakse teenuse tüüpi `Type=oneshot`?
+
+- Pidevalt töötava teenuse jaoks
+- Lühikese töö jaoks, mis teeb ühe asja ja lõpetab
+- Veebiserveri jaoks
+- Taimerite asendamiseks
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Parameeter on üksuse failis kättesaadav kui `%i`." markdown>
+
+**8.** Mis on systemd **mall** (nt `nimi@.service`)?
+
+- Varukoopia
+- Üksus, millest käivitatakse mitu eksemplari eri parameetriga (`nimi@a.service`, `nimi@b.service`)
+- Teenuse logi
+- Vaikimisi eesmärk
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kontrolli teed ja õigusi (`ls -l`, `chmod +x`)." markdown>
+
+**9.** Teenus näitab `status=203/EXEC`. Mida see tähendab?
+
+- Mälu sai otsa
+- `ExecStart` faili ei leitud või see pole käivitatav
+- Võrk puudub
+- Port on kasutusel
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Seadme omadusi näitab `udevadm info`." markdown>
+
+**10.** Mis on **udev**?
+
+- Kerneli moodul
+- Teenus, mis reageerib seadmete lisamisele ja loob nendele kataloogis `/dev` nimed ning käivitab reegleid
+- Kettahaldur
+- Võrguhaldur
 
 </div>
 <!-- /kiirtest -->
@@ -101,25 +178,7 @@ Failis `/etc/default/grub` peab olema `GRUB_DEFAULT=saved` (ja `update-grub` kä
 
 </details>
 
-**7.** Mida teevad käsud `make olddefconfig`, `make localmodconfig` ja `make bindeb-pkg`?
-
-<details>
-<summary>Vastus</summary>
-
-`olddefconfig` - võtab aluseks olemasoleva `.config`-i ja annab uutele valikutele vaikeväärtused; `localmodconfig` - jätab moodulitest alles ainult praegu laaditud; `bindeb-pkg` - kompileerib kerneli ja loob sellest `.deb` paketid.
-
-</details>
-
-**8.** Miks on parem paigaldada isekompileeritud kernel `.deb` paketina kui käsuga `make install`?
-
-<details>
-<summary>Vastus</summary>
-
-Pakihaldur teab kernelist: selle saab puhtalt eemaldada (`apt remove`), paigaldamisel genereeritakse automaatselt initramfs ja GRUB-i kirje ning paketti saab kopeerida ja paigaldada teistesse masinatesse.
-
-</details>
-
-**9.** Mis vahe on `Requires=` ja `After=` seadetel? Miks on vaja `Wants=network-online.target` ja `After=network-online.target`, mitte ainult `network.target`?
+**7.** Mis vahe on `Requires=` ja `After=` seadetel? Miks on vaja `Wants=network-online.target` ja `After=network-online.target`, mitte ainult `network.target`?
 
 <details>
 <summary>Vastus</summary>
@@ -128,7 +187,7 @@ Pakihaldur teab kernelist: selle saab puhtalt eemaldada (`apt remove`), paigalda
 
 </details>
 
-**10.** Millal kasutad `Type=oneshot` ja millal `Type=notify`? Mida teeb `RemainAfterExit=yes`?
+**8.** Millal kasutad `Type=oneshot` ja millal `Type=notify`? Mida teeb `RemainAfterExit=yes`?
 
 <details>
 <summary>Vastus</summary>
@@ -137,7 +196,7 @@ Pakihaldur teab kernelist: selle saab puhtalt eemaldada (`apt remove`), paigalda
 
 </details>
 
-**11.** Mis on systemd mall (`nimi@.service`) ja pesa aktiveerimine? Too kummagi kohta üks näide.
+**9.** Mis on systemd mall (`nimi@.service`) ja pesa aktiveerimine? Too kummagi kohta üks näide.
 
 <details>
 <summary>Vastus</summary>
@@ -146,7 +205,7 @@ Mall on üksuse fail, millest käivitatakse mitu eksemplari, `%i` asendub eksemp
 
 </details>
 
-**12.** Mida teevad `DynamicUser=yes`, `ProtectSystem=strict` ja `NoNewPrivileges=yes`? Kuidas hinnata teenuse turvalisust?
+**10.** Mida teevad `DynamicUser=yes`, `ProtectSystem=strict` ja `NoNewPrivileges=yes`? Kuidas hinnata teenuse turvalisust?
 
 <details>
 <summary>Vastus</summary>
@@ -155,7 +214,7 @@ Mall on üksuse fail, millest käivitatakse mitu eksemplari, `%i` asendub eksemp
 
 </details>
 
-**13.** Teenus näitab `status=203/EXEC` ja teine teatab „Start request repeated too quickly“. Mida need tähendavad ja kuidas edasi uurid?
+**11.** Teenus näitab `status=203/EXEC` ja teine teatab „Start request repeated too quickly“. Mida need tähendavad ja kuidas edasi uurid?
 
 <details>
 <summary>Vastus</summary>
@@ -164,7 +223,7 @@ Mall on üksuse fail, millest käivitatakse mitu eksemplari, `%i` asendub eksemp
 
 </details>
 
-**14.** Mis on udev ja mida see teeb, kui ühendad masinaga USB-ketta? Kuidas näed seadme omadusi, mille järgi saab udev reegli kirjutada?
+**12.** Mis on udev ja mida see teeb, kui ühendad masinaga USB-ketta? Kuidas näed seadme omadusi, mille järgi saab udev reegli kirjutada?
 
 <details>
 <summary>Vastus</summary>
@@ -205,6 +264,36 @@ lsmod | grep virtio
 ```bash
 echo "vm.swappiness = 20" | sudo tee /etc/sysctl.d/90-swappiness.conf
 sudo sysctl --system && sysctl vm.swappiness
+```
+
+</details>
+
+**4.** Keela püsivalt kerneli moodul `pcspkr` (piiksuv kõlar) ja eemalda see kohe.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+echo 'blacklist pcspkr' | sudo tee /etc/modprobe.d/pcspkr.conf
+sudo modprobe -r pcspkr
+lsmod | grep pcspkr      # tühi väljund
+```
+
+</details>
+
+**5.** Lisa teenusele `nginx` drop-in-fail, mis taaskäivitab teenuse 5 sekundi pärast, kui see kokku jookseb. Kontrolli tulemust.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo systemctl edit nginx
+# avanevasse faili:
+#   [Service]
+#   Restart=on-failure
+#   RestartSec=5
+systemctl cat nginx | tail -4
+systemctl show nginx -p Restart -p RestartUSec
 ```
 
 </details>

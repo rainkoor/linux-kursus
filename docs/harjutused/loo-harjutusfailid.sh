@@ -58,7 +58,7 @@ cat > tekst.txt <<'EOF'
 # Haapsalu õppekooli serverite märkmed
 # Read, mis algavad trellidega, on kommentaarid
 server1    vana    Debian     12
-server2    uus     Ubuntu     24.04
+server2    uus     Ubuntu     25.04
 server3    vana    AlmaLinux  9
 # NB! vana tähendab, et server ootab uuendust
 server4    uus     Debian     13

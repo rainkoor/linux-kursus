@@ -1,4 +1,4 @@
-# Laboritöö 28. Samba AD domeen - aruanne
+# Laboritöö 28. OpenLDAP-kataloog ja Linuxi kliendid - aruanne
 
 | | |
 |---|---|
@@ -12,127 +12,113 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.1)
+## K1 (punkt 1.3)
 
-*Miks peab DC hostinimi lahenduma kohalikuks IP-aadressiks (`10.0.83.156`), mitte `127.0.1.1`-ks?*
+*Millised kirjed on kataloogis kohe pärast paigaldust? Millised skeemid on laaditud (`cn=schema,cn=config` alt)?*
 
 **Vastus:**
 
 
-## K2 (punkt 1.2)
+## K2 (punkt 2.2)
 
-*Miks on kellaaeg AD-s nii oluline? Kui suur võib olla kellade erinevus?*
+*Kirjuta aruandesse ühe kasutaja LDIF (räsi võid lühendada). Miks on igal kasutajal kolm objektiklassi?*
 
 **Vastus:**
 
 
 ## K3 (punkt 2.3)
 
-*Milliseid porte Samba kuulab? Millist teenust iga port pakub? Mis on `smb.conf` failis jaotises `[global]` peale provisioning'ut?*
+*Mis veateate said? Kust tuleb nõue, et atribuut on kohustuslik?*
 
 **Vastus:**
 
 
 ## K4 (punkt 3.1)
 
-*Mida näitavad SRV-kirjed? Miks vajavad kliendid neid? Kust tuli vastus päringule `www.debian.org`?*
+*Kirjuta kõik neli käsku.*
 
 **Vastus:**
 
 
-## K5 (punkt 3.2)
+## K5 (punkt 3.3)
 
-*Milline pilet tekkis `klist` väljundis ja kui kaua see kehtib? Mis veateate andis vale kasutaja?*
-
-**Vastus:**
-
-
-## K6 (punkt 3.4)
-
-*Miks on parem suunata ainult domeeni `ad.lab.example` päringud DC-le, mitte panna DC kogu laborivõrgu DNS-iks?*
+*Kas anonüümne kasutaja nägi räsi? Kas Mari nägi oma räsi? Milline `olcAccess` reegel seda määrab?*
 
 **Vastus:**
 
 
-## K7 (punkt 4.1)
+## K6 (punkt 4.2)
 
-*Kirjuta aruandesse käsud, millega lõid kasutaja `mari` ja paigutasid ta OU-sse `Opilased`. Mis on Mari täielik DN?*
-
-**Vastus:**
-
-
-## K8 (punkt 4.2)
-
-*Mis juhtus? Millised on domeeni vaikimisi paroolinõuded?*
+*Miks esimene käsk õnnestus, aga teine ebaõnnestus? (Vihje: sertifikaadi SAN.)*
 
 **Vastus:**
 
 
-## K9 (punkt 5.2)
+## K7 (punkt 4.3)
 
-*Mida näitasid `whoami` ja `$env:LOGONSERVER`? Milliseid Kerberose pileteid on Windowsi kliendil?*
-
-**Vastus:**
-
-
-## K10 (punkt 5.3)
-
-*Kas Windowsi klient registreeris ennast DNS-is automaatselt?*
+*Mida nägid krüpteerimata ühenduse puhul? Miks on TLS LDAP-i puhul kohustuslik?*
 
 **Vastus:**
 
 
-## K11 (punkt 6.2)
+## K8 (punkt 5.2)
 
-*Kas juhtpaneel oli Jaanile keelatud? Kas see kehtis ka Katile? Miks?*
-
-**Vastus:**
-
-
-## K12 (punkt 6.3)
-
-*Kuidas on GPO-d nimetatud? Miks on vaja SYSVOL eraldi varundada, kui DC-sid on mitu?*
+*Millise UID-numbri LAM andis? Milliseid atribuute lisas LAM, mida sina käsitsi ei lisanud?*
 
 **Vastus:**
 
 
-## K13 (punkt 7.2)
+## K9 (punkt 6.1)
 
-*Mida näitas `realm discover`? Millised kirjed on failis `/etc/krb5.keytab` (`klist -k`) ja milleks neid vaja on?*
-
-**Vastus:**
-
-
-## K14 (punkt 7.4)
-
-*Mis on Mari UID? Kuidas see arvutati (`ldap_id_mapping`)? Kas Maril on pärast sisselogimist Kerberose pilet?*
+*Mida näitas `id mari`? Kust see info tuli (vaata `/etc/nsswitch.conf` rida `passwd:`)?*
 
 **Vastus:**
 
 
-## K15 (punkt 8.2)
+## K10 (punkt 6.2)
 
-*Kas Mari UID on AlmaLinuxis sama mis Ubuntus? Miks?*
-
-**Vastus:**
-
-
-## K16 (punkt 9.2)
-
-*Kirjuta `realm permit` käsud ja sudoers-rida. Mis juhtus `administrator`-i ja `ain`-i sisselogimisel?*
+*Kas kodukataloog loodi automaatselt? Mis on faili `test.txt` numbriline omanik? Miks on see oluline NFS-i puhul (moodul 22)?*
 
 **Vastus:**
 
 
-## K17 (punkt 10.1)
+## K11 (punkt 6.4)
 
-*Mis veateate said? Miks?*
+*Kas sisselogimine õnnestus, kui server oli maas? Miks? Milline `sssd.conf` valik seda mõjutab?*
 
 **Vastus:**
 
 
-## K18 (punkt 10.2)
+## K12 (punkt 6.5)
 
-*Mis juhtus ja miks? Kirjelda kolme põhjust, miks Linuxi masin ei pruugi domeeniga liituda.*
+*Kas `kati` sai `sudo` kasutada? Kas `mari` sai? Miks on parem anda õigused grupi kaudu?*
+
+**Vastus:**
+
+
+## K13 (punkt 6.6)
+
+*Mis juhtus? Mis on teised võimalused konto keelamiseks?*
+
+**Vastus:**
+
+
+## K14 (punkt 7.2)
+
+*Kas `kati` taastus? Miks on vaja eraldi varundada `cn=config` (`-n 0`) ja andmed (`-n 1`)?*
+
+**Vastus:**
+
+
+## K15 (8. osa)
+
+*Joonista skeem: kuidas jõuab `ssh mari@ubuntuklient` sisselogimine LDAP-serverini (SSH → PAM → SSSD → TLS → slapd)?*
+
+**Vastus:**
+
+
+## K16 (8. osa)
+
+*Mis juhtuks koolis, kui ainus LDAP-server rikneks? Kuidas seda riski vähendada?*
 
 **Vastus:**

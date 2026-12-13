@@ -172,10 +172,10 @@ Klahvid `top`-is:
 | 1 | `SIGHUP` | Lõpeta | Paljud teenused loevad seepeale seadistuse uuesti |
 | 2 | `SIGINT` | Lõpeta | Ctrl+C |
 | 9 | `SIGKILL` | Lõpeta kohe | Sundlõpetamine, protsess ei saa seda ignoreerida |
-| 15 | `SIGTERM` | Lõpeta | Viisakas palve lõpetada (vaikimisi signaal) |
-| 18 | `SIGCONT` | Jätka | Jätka peatatud protsessi |
-| 19 | `SIGSTOP` | Peata | Peatamine, ei saa ignoreerida |
-| 20 | `SIGTSTP` | Peata | Ctrl+Z |
+| 16 | `SIGTERM` | Lõpeta | Viisakas palve lõpetada (vaikimisi signaal) |
+| 19 | `SIGCONT` | Jätka | Jätka peatatud protsessi |
+| 20 | `SIGSTOP` | Peata | Peatamine, ei saa ignoreerida |
+| 21 | `SIGTSTP` | Peata | Ctrl+Z |
 
 ```bash
 kill 2345                    # saada SIGTERM (viisakas lõpetamine)
@@ -510,7 +510,7 @@ sudo mkdir -p /var/log/journal
 sudo systemctl restart systemd-journald
 ```
 
-Lisaks journal'ile kirjutab mõnes distros **rsyslog** logisid ka tavalistesse tekstifailidesse (`/var/log/messages`, `/var/log/syslog`). Logide haldusest räägime täpsemalt moodulis 13.
+Lisaks journal'ile kirjutab mõnes distros **rsyslog** logisid ka tavalistesse tekstifailidesse (`/var/log/messages`, `/var/log/syslog`). Logide haldusest ja tsentraalsest logimisest räägime täpsemalt moodulis 14.
 
 ## 5.8 Ülesannete ajastamine
 
@@ -632,7 +632,7 @@ at -c 3                             # töö nr 3 sisu
 atrm 3                              # kustuta
 ```
 
-Väljund saadetakse kasutajale e-postiga (moodul 23). systemd alternatiiv: `sudo systemd-run --on-active=30min systemctl restart nginx`.
+Väljund saadetakse kasutajale e-postiga (moodul 24). systemd alternatiiv: `sudo systemd-run --on-active=30min systemctl restart nginx`.
 
 ## 5.10 Ressursipiirangud: ulimit ja systemd
 
@@ -681,7 +681,7 @@ systemd-cgtop                                                # ressursikasutus c
 sudo systemd-run --scope -p MemoryMax=200M -p CPUQuota=20% stress-ng --vm 1 --vm-bytes 500M   # piiratud ühekordne käsk
 ```
 
-Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid saab seada ka neile (`systemctl set-property user-1000.slice MemoryMax=2G`). Samal mehhanismil põhinevad konteinerite piirangud (moodul 16).
+Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid saab seada ka neile (`systemctl set-property user-1000.slice MemoryMax=2G`). Samal mehhanismil põhinevad konteinerite piirangud (moodul 17).
 
 ---
 
@@ -698,12 +698,12 @@ Kasutajate seansid on systemd-s **lõikudes** (`user-1000.slice`) - piiranguid s
 | SELinux mõjutab teenuseid | Ei (AppArmor) | Ei (AppArmor) | **Jah** - vt märkust allpool |
 
 > [!NOTE]
-> **AlmaLinux ja SELinux:** SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga `mv` kausta `/usr/local/bin` teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga `sudo restorecon -v /usr/local/bin/skript.sh`. SELinuxit käsitleme lähemalt moodulis 14.
+> **AlmaLinux ja SELinux:** SELinux märgistab iga faili. Kui teenus peab käivitama skripti, mis on loodud kodukataloogis ja seejärel käsuga `mv` kausta `/usr/local/bin` teisaldatud, jääb sellele kodukataloogi märgis ja SELinux keelab käivitamise. Lahendus: loo fail otse sihtkataloogis või taasta õige märgis käsuga `sudo restorecon -v /usr/local/bin/skript.sh`. SELinuxit käsitleme lähemalt moodulis 15.
 
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
 
-Protsessid, signaalid, `ps`, `top`, `kill`, `nice`, esi- ja taustatööd ning `cron` töötavad FreeBSD-s samamoodi. Käsu `ps aux` võtmed ongi pärit BSD-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid **rc.d** ja üks seadistusfail `/etc/rc.conf` (vt moodul 32, punkt 32.6):
+Protsessid, signaalid, `ps`, `top`, `kill`, `nice`, esi- ja taustatööd ning `cron` töötavad FreeBSD-s samamoodi. Käsu `ps aux` võtmed ongi pärit BSD-st. FreeBSD-s pole aga systemd-d - teenuseid haldavad lihtsad shelliskriptid **rc.d** ja üks seadistusfail `/etc/rc.conf` (vt moodul 33, punkt 33.6):
 
 | Linux (systemd) | FreeBSD (rc.d) |
 |---|---|
@@ -760,9 +760,9 @@ systemd teeb rohkem (sõltuvused, paralleelne käivitamine, cgroups, journal). r
 - [6.13 Skriptide ajastamine](../moodul-06-bash/index.md#613-skriptide-ajastamine) - skriptide ajastamine cron'i ja systemd taimeritega
 - [9.8 Varundusskript ja ajastamine](../moodul-09-varundus/index.md#98-varundusskript-ja-ajastamine) - igaöine varundus systemd taimeriga
 - [11.5 systemd süvitsi](../moodul-11-kernel-systemd/index.md#115-systemd-süvitsi) - systemd süvitsi: sõltuvused, mallid, pesad, karastamine
-- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - journald-i seadistus ja logide rotatsioon
-- [16.5 Konteiner systemd teenusena: Quadlet](../moodul-16-konteinerid/index.md#165-konteiner-systemd-teenusena-quadlet) - konteiner systemd teenusena (Quadlet)
-- [23.2 Jõudluse tööriistad](../moodul-23-seire/index.md#232-jõudluse-tööriistad) - jõudluse tööriistad: `top`-ist edasi
+- [14.3 journald süvitsi](../moodul-14-logid/index.md#143-journald-süvitsi) - journald süvitsi: väljad, püsivus ja maht
+- [17.5 Konteiner systemd teenusena: Quadlet](../moodul-17-konteinerid/index.md#175-konteiner-systemd-teenusena-quadlet) - konteiner systemd teenusena (Quadlet)
+- [24.2 Jõudluse tööriistad](../moodul-24-seire/index.md#242-jõudluse-tööriistad) - jõudluse tööriistad: `top`-ist edasi
 <!-- /seosed -->
 
 ## Lisamaterjal

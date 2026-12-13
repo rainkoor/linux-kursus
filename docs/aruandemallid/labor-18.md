@@ -1,4 +1,4 @@
-# Laboritöö 18. Andmebaasid (kooli väikeserver, II osa) - aruanne
+# Laboritöö 18. Veebiserverid (kooli väikeserver, I osa) - aruanne
 
 | | |
 |---|---|
@@ -12,99 +12,99 @@ Vasta iga küsimuse alla oma sõnadega. Kui küsimus palub käsu väljundit, lis
 käsu väljund siia
 ```
 
-## K1 (punkt 1.2)
+## K1 (punkt 0.2)
 
-*Milliseid andmebaase nägi kasutaja `kool`? Millisel aadressil MariaDB kuulab ja miks on see turvaline?*
+*Millised teenused käivitusid pärast paigaldamist automaatselt? Millistel portidel need kuulavad (`sudo ss -tulpn`)?*
 
 **Vastus:**
 
 
-## K2 (punkt 1.5)
+## K2 (punkt 1.4)
 
-*Miks kasutab PHP-kood funktsiooni `htmlspecialchars()`? Mis võiks juhtuda, kui andmebaasis oleks õpilase nimi `<script>alert(1)</script>`?*
+*Mida näitas kolmas päring ja miks? (Vihje: kui ükski `server_name` ei sobi, kasutab nginx pordi **vaikeserverit** - kumb plokk see on?)*
 
 **Vastus:**
 
 
 ## K3 (punkt 1.5)
 
-*Parool on PHP-faili sisse kirjutatud. Millised on selle riskid ja kuidas saaks seda paremini teha?*
+*Mida näitas `nginx -t`? Miks on oluline kontrollida süntaksit enne `reload`-i?*
 
 **Vastus:**
 
 
-## K4 (punkt 1.6)
+## K4 (punkt 3.5)
 
-*Mida näitas leht? Millises logis oli viga näha (`/var/log/nginx/kool.error.log`, `journalctl -u php*-fpm`)?*
-
-**Vastus:**
-
-
-## K5 (punkt 2.2)
-
-*Kas lugemine õnnestus? Mis juhtus `DELETE`-iga? Miks on tulemüüri reegel lisaks kasutaja aadressipiirangule ikkagi vajalik?*
+*Mida vastas esimene päring (olekukood ja päis `Location`)? Mis veateate andis teine päring ja miks?*
 
 **Vastus:**
 
 
-## K6 (punkt 2.3)
+## K5 (punkt 3.6)
 
-*Kas MariaDB kuulas taastamise ajal võrgus? Miks on see oluline?*
-
-**Vastus:**
-
-
-## K7 (punkt 3.1)
-
-*Miks ei lubanud `peer`-autentimine süsteemikasutajal `postgres` ühenduda andmebaasi kasutajana `kool`? Mis vahe on `peer` ja `scram-sha-256` meetodil?*
+*Mida näitas `openssl s_client` väljundis `Verify return code`? Miks ei tohi CA privaatvõtit (`labori-ca.key`) kunagi serverist välja anda?*
 
 **Vastus:**
 
 
-## K8 (punkt 3.3)
+## K6 (punkt 4.2)
 
-*Võrdle MariaDB ja PostgreSQL-i: kuidas luuakse kasutaja, kus määratakse, kust võib ühenduda, ja kuidas varundatakse?*
-
-**Vastus:**
-
-
-## K9 (punkt 4.3)
-
-*Kas leidsid süsteemist mõne SQLite'i faili? Milliste programmide omad? (Kui sul on laboritöö 19B Pi-hole või laboritöö 23 Uptime Kuma, uuri ka nende andmebaase.)*
+*Mis vastuse said ja miks? Leia põhjus `sudo ausearch -m AVC -ts recent` abil ja paranda see püsivalt (`semanage fcontext` + `restorecon`, moodul 15).*
 
 **Vastus:**
 
 
-## K10 (punkt 4.3)
+## K7 (punkt 4.3)
 
-*Miks ei ole SQLite'il kasutajaid ega porti? Mis on sellest tulenevad eelised ja puudused? Kuidas kaitsta SQLite'i andmeid?*
-
-**Vastus:**
-
-
-## K11 (punkt 5.2)
-
-*Mis juhtus võtmega `seanss:mari` 31 sekundi pärast? Mitu operatsiooni sekundis Valkey tegi? Miks sobib see vahemäluks ja seansside hoidmiseks?*
+*Mis olekukoodi said? Miks ei saa nginx `.htaccess`-faile kasutada ja miks peetakse neid jõudluse mõttes halvemaks?*
 
 **Vastus:**
 
 
-## K12 (punkt 5.2)
+## K8 (punkt 5.3)
 
-*Millisel aadressil Valkey kuulab? Mis juhtuks, kui port 6379 oleks internetist ilma paroolita kättesaadav?*
-
-**Vastus:**
-
-
-## K13 (6. osa)
-
-*Täida tabel MariaDB, PostgreSQL, SQLite ja Valkey kohta: tüüp, port, klient, kasutajad ja õigused, varundus, sobiv kasutus.*
+*Mitu rida oli Caddyfile'is ja mitu rida vajaks sama nginx-is (koos sertifikaadi loomisega)? Kes oli sertifikaadi väljaandja? Mis juhtuks, kui nimi oleks avalik (nt `www.example.ee`) ja server internetis?*
 
 **Vastus:**
 
 
-## K14 (6. osa)
+## K9 (punkt 6.2)
 
-*Kooli uus rakendus vajab: kasutajate ja hinnete andmebaasi, kiiret seansside hoidlat kahe veebiserveri taga (laboritöö 17 HAProxy) ja väikest seadistuse hoidlat. Milliseid andmebaase kasutaksid ja miks?*
+*Kuidas päringud serverite vahel jagunesid? Miks oli vaja saata päis `Host:`?*
+
+**Vastus:**
+
+
+## K10 (punkt 6.3)
+
+*Mida näitas statistikaleht? Mitu päringut ebaõnnestus pärast Apache'i peatamist ja kui kiiresti HAProxy rikke avastas (`option httpchk`, `check`)?*
+
+**Vastus:**
+
+
+## K11 (punkt 6.4)
+
+*Miks on logis HAProxy aadress, mitte kliendi oma? Kuidas saab taustserver teada kliendi tegeliku IP (vihje: `X-Forwarded-For`, HAProxy `option forwardfor`)?*
+
+**Vastus:**
+
+
+## K12 (punkt 7.2)
+
+*Kes väljastas `www.debian.org` sertifikaadi? Mitu sertifikaati oli ahelas ja mis on vahesertifikaadi roll? Mitu päeva sertifikaat kokku kehtib ja mitu on veel jäänud?*
+
+**Vastus:**
+
+
+## K13 (punkt 7.2)
+
+*Mida näitas crt.sh? Miks ei tasu sisevõrgu masinate nimedele (`proxmox1.lab.kool.ee`) avalikke sertifikaate küsida? Mis oleks lahendus, kui siiski on vaja avalikult usaldatud sertifikaati sisevõrgu serverile?*
+
+**Vastus:**
+
+
+## K14 (8. osa)
+
+*Täida tabel: nginx, Apache, Caddy, HAProxy - milleks kasutasid, seadistusfail, süntaksi kontrolli käsk, logide asukoht. Millise valiksid kooli uuele veebisaidile ja millise mõne konteineris töötava haldusliidese ette?*
 
 **Vastus:**

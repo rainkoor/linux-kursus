@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="3" data-selgitus="`kill PID` saadab `TERM`-i ja palub viisakalt lõpetada. `kill -9` (KILL) lõpetab kohe - kasuta viimase võimalusena." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`kill PID` saadab `TERM`-i ja palub viisakalt lõpetada. `kill -9` (KILL) lõpetab kohe - kasuta viimase võimalusena." markdown>
 
 **1.** Milline signaal lõpetab protsessi jõuga, ilma et protsess saaks ise koristada?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Mõlemat korraga teeb `systemctl enable --now`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Mõlemat korraga teeb `systemctl enable --now`." markdown>
 
 **2.** Mis vahe on käskudel `systemctl start` ja `systemctl enable`?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="1" data-selgitus="`-u` valib teenuse ja `-f` jälgib reaalajas. `-p err` näitab kõigi teenuste vigu." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`-u` valib teenuse ja `-f` jälgib reaalajas. `-p err` näitab kõigi teenuste vigu." markdown>
 
 **3.** Kuidas näed ainult teenuse `nginx` logi ja jälgid seda reaalajas?
 
@@ -44,7 +44,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Taimeri töö väljund on journal&#x27;is ja `Persistent=true` käivitab masina väljalülituse ajal vahele jäänud töö." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Taimeri töö väljund on journal&#x27;is ja `Persistent=true` käivitab masina väljalülituse ajal vahele jäänud töö." markdown>
 
 **4.** Mis eelis on systemd taimeril cron'i ees?
 
@@ -52,6 +52,72 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Taimer logib journal'isse ja saab vahele jäänud töö hiljem käivitada
 - Cron ei oska töid kindlal kellaajal käivitada
 - Taimer ei vaja üksuse faile
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Iga protsess on loodud teise protsessi poolt; `ps -ef` näitab ka PPID-d." markdown>
+
+**5.** Mis on **PPID**?
+
+- Protsessi prioriteet
+- Vanemprotsessi ID
+- Protsessi mälukasutus
+- Protsessi kasutaja ID
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="systemd käivitab teised teenused ja võtab üle orvuks jäänud protsessid." markdown>
+
+**6.** Mis protsess on **PID 1** tänapäeva Linuxis?
+
+- `bash`
+- `systemd`
+- `kernel`
+- `sshd`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Koormust võrreldakse tuumade arvuga; `nproc` näitab tuumi." markdown>
+
+**7.** Masinal on 2 protsessorituuma ja koormus (*load average*) on püsivalt 6. Mida see tähendab?
+
+- Kõik on korras
+- Töid on palju rohkem, kui tuumad jõuavad teha - masin on ülekoormatud
+- Masinal on 6 tuuma
+- Mälu on täis
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ctrl+Z peatab töö, `bg` jätkab seda taustal." markdown>
+
+**8.** Kuidas saata juba töötav käsk taustale?
+
+- Ctrl+C ja siis `&`
+- Ctrl+Z ja siis `bg`
+- `fg`
+- `kill -9`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`reload` töötab ainult teenustega, mis seda toetavad (nt nginx)." markdown>
+
+**9.** Mis vahe on `systemctl restart` ja `systemctl reload`?
+
+- Vahet ei ole
+- `restart` peatab ja käivitab teenuse uuesti; `reload` laeb seadistuse ilma ühendusi katkestamata
+- `reload` taaskäivitab kogu serveri
+- `restart` töötab ainult taimeritel
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`systemctl edit` loob drop-in-faili kataloogi `/etc/systemd/system/teenus.service.d/`, mida paketiuuendus üle ei kirjuta." markdown>
+
+**10.** Kuidas muuta teenuse seadistust õigesti, ilma faile kataloogis `/usr/lib/systemd/system/` muutmata?
+
+- `systemctl edit teenus`
+- `nano /usr/lib/systemd/system/teenus.service`
+- `systemctl reload teenus`
+- `apt purge teenus`
 
 </div>
 <!-- /kiirtest -->
@@ -112,25 +178,7 @@ Vajuta **Ctrl+Z** (peatab) ja kirjuta `bg` (jätkab taustal).
 
 </details>
 
-**7.** Miks lõpevad kesta taustatööd väljalogimisel? Kuidas seda vältida?
-
-<details>
-<summary>Vastus</summary>
-
-Väljalogimisel saavad kesta tööd signaali `SIGHUP`. Vältimiseks: `nohup`, `tmux`/`screen` või püsiva programmi puhul systemd teenus.
-
-</details>
-
-**8.** Mida tähendab nice-väärtus 19? Kes saab nice-väärtust vähendada?
-
-<details>
-<summary>Vastus</summary>
-
-Madalaim prioriteet - protsess annab protsessori meelsasti teistele. Nice-väärtust vähendada (prioriteeti tõsta) saab ainult juurkasutaja.
-
-</details>
-
-**9.** Mis vahe on käskudel `systemctl start` ja `systemctl enable`?
+**7.** Mis vahe on käskudel `systemctl start` ja `systemctl enable`?
 
 <details>
 <summary>Vastus</summary>
@@ -139,7 +187,7 @@ Madalaim prioriteet - protsess annab protsessori meelsasti teistele. Nice-väär
 
 </details>
 
-**10.** Mis vahe on käskudel `systemctl restart` ja `systemctl reload`?
+**8.** Mis vahe on käskudel `systemctl restart` ja `systemctl reload`?
 
 <details>
 <summary>Vastus</summary>
@@ -148,7 +196,7 @@ Madalaim prioriteet - protsess annab protsessori meelsasti teistele. Nice-väär
 
 </details>
 
-**11.** Miks ei tohi muuta faile kataloogis `/usr/lib/systemd/system/`? Kuidas teenuse seadistust õigesti muuta?
+**9.** Miks ei tohi muuta faile kataloogis `/usr/lib/systemd/system/`? Kuidas teenuse seadistust õigesti muuta?
 
 <details>
 <summary>Vastus</summary>
@@ -157,16 +205,7 @@ Paketi uuendus kirjutab need failid üle ja muudatus kaob. Õige viis: `systemct
 
 </details>
 
-**12.** Millal on vaja käivitada `systemctl daemon-reload`?
-
-<details>
-<summary>Vastus</summary>
-
-Pärast üksuse failide käsitsi loomist või muutmist (`systemctl edit` teeb selle ise).
-
-</details>
-
-**13.** Kuidas näha teenuse `nginx` viimase tunni logisid?
+**10.** Kuidas näha teenuse `nginx` viimase tunni logisid?
 
 <details>
 <summary>Vastus</summary>
@@ -175,7 +214,7 @@ Pärast üksuse failide käsitsi loomist või muutmist (`systemctl edit` teeb se
 
 </details>
 
-**14.** Selgita crontab'i rida `15 3 * * 1 /usr/local/bin/puhastus.sh`.
+**11.** Selgita crontab'i rida `15 3 * * 1 /usr/local/bin/puhastus.sh`.
 
 <details>
 <summary>Vastus</summary>
@@ -184,30 +223,12 @@ Iga esmaspäeva kell 03:15 käivitatakse skript `/usr/local/bin/puhastus.sh`.
 
 </details>
 
-**15.** Nimeta kaks systemd taimeri eelist cron'i ees.
+**12.** Nimeta kaks systemd taimeri eelist cron'i ees.
 
 <details>
 <summary>Vastus</summary>
 
 Näiteks: logid on automaatselt journal'is; `Persistent=true` käivitab vahelejäänud töö; olekut ja järgmist käivitust näeb käsuga `systemctl list-timers`; töö saab käivitada käsitsi `systemctl start`-iga.
-
-</details>
-
-**16.** Mis vahe on cron-il, systemd taimeril ja `at`-il?
-
-<details>
-<summary>Vastus</summary>
-
-cron ja taimer käivitavad tööd korduvalt kindla ajakava järgi; `at` käivitab töö ühe korra määratud ajal.
-
-</details>
-
-**17.** Miks ei mõju `/etc/security/limits.conf` systemd teenustele ja kuidas teenuse ressursse piirata?
-
-<details>
-<summary>Vastus</summary>
-
-`limits.conf`-i rakendab `pam_limits` kasutaja sisselogimisel; teenused käivitab systemd ilma PAM-ita. Teenustele: üksuse seaded `MemoryMax=`, `CPUQuota=`, `TasksMax=`, `LimitNOFILE=` (`systemctl edit` või `set-property`).
 
 </details>
 
@@ -224,18 +245,7 @@ ps -eo pid,%cpu,cmd --sort=-%cpu | head -4
 
 </details>
 
-**2.** Leia, mitu protsessi töötab juurkasutaja õigustes.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-ps -U root -u root --no-headers | wc -l
-```
-
-</details>
-
-**3.** Käivita `sleep 500` taustal madalaima prioriteediga ja kontrolli selle nice-väärtust.
+**2.** Käivita `sleep 500` taustal madalaima prioriteediga ja kontrolli selle nice-väärtust.
 
 <details>
 <summary>Lahendus</summary>
@@ -247,7 +257,7 @@ ps -o pid,ni,cmd -C sleep
 
 </details>
 
-**4.** Leia kõik teenused, mis on lubatud automaatselt käivituma.
+**3.** Leia kõik teenused, mis on lubatud automaatselt käivituma.
 
 <details>
 <summary>Lahendus</summary>
@@ -258,7 +268,7 @@ systemctl list-unit-files --type=service --state=enabled
 
 </details>
 
-**5.** Kuva praeguse alglaadimise hoiatused ja vead.
+**4.** Kuva praeguse alglaadimise hoiatused ja vead.
 
 <details>
 <summary>Lahendus</summary>
@@ -269,7 +279,7 @@ journalctl -b -p warning
 
 </details>
 
-**6.** Loo crontab'i kirje, mis kustutab iga päev kell 04:00 kataloogist `~/tmp` failid, mis on vanemad kui 7 päeva.
+**5.** Loo crontab'i kirje, mis kustutab iga päev kell 04:00 kataloogist `~/tmp` failid, mis on vanemad kui 7 päeva.
 
 <details>
 <summary>Lahendus</summary>

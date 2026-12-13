@@ -4,7 +4,7 @@
 
 # Tõrkeotsingu töövoog
 
-Iga moodul õpetab oma teema tõrkeotsingut: võrk (moodul 7), teenused ja logid (moodul 5), alglaadimine (moodul 10), DNS (moodul 19), DHCP (moodul 20). Selle lisa töövoog on nende kõigi ühine alus. Kogenud haldur ei arva ega proovi juhuslikult - ta liigub samm-sammult ja kirjutab üles, mida nägi.
+Iga moodul õpetab oma teema tõrkeotsingut: võrk (moodul 7), teenused ja logid (moodul 5), alglaadimine (moodul 10), DNS (moodul 20), DHCP (moodul 21). Selle lisa töövoog on nende kõigi ühine alus. Kogenud haldur ei arva ega proovi juhuslikult - ta liigub samm-sammult ja kirjutab üles, mida nägi.
 
 > [!TIP]
 > **Lühidalt:** 1) kirjelda sümptom täpselt, 2) selgita ulatus, 3) vaata olekut ja logisid, 4) sõnasta oletus, 5) muuda üht asja korraga, 6) kontrolli tulemust, 7) dokumenteeri. Kui oletus ei pidanud paika, võta muudatus tagasi ja mine tagasi 3. sammu juurde.
@@ -44,7 +44,7 @@ Ulatus kitsendab põhjust kõige kiiremini:
 | Kas viga on **ainult ühel kasutajal**? | kasutaja õigustest, paroolist, tema arvutist |
 | Kas viga on **kõigil**? | serverist või võrgust |
 | Kas töötab **serveris endas** (`curl localhost`), aga mitte väljast? | tulemüürist, kuulamisaadressist, võrgust |
-| Kas töötab **IP-aadressiga**, aga mitte nimega? | DNS-ist (moodul 19) |
+| Kas töötab **IP-aadressiga**, aga mitte nimega? | DNS-ist (moodul 20) |
 | **Millest alates?** Mis vahepeal muutus? | viimasest muudatusest - vaata muudatuste logi, `dnf history`, `/var/log/apt/history.log`, `git log` |
 
 Kõige sagedasem põhjus on **viimane muudatus**. Küsi alati: „mis muutus?“
@@ -56,13 +56,13 @@ Enne kui midagi muudad, **vaata**. Need käsud ei muuda midagi ja neid võib ala
 | Mida | Käsk | Moodul |
 |---|---|---|
 | Kas teenus töötab? | `systemctl status teenus`, `systemctl --failed` | 5 |
-| Mida teenus ütles? | `journalctl -u teenus -n 50`, `journalctl -p err -b` | 5, 13 |
+| Mida teenus ütles? | `journalctl -u teenus -n 50`, `journalctl -p err -b` | 5, 14 |
 | Kas port on avatud? | `sudo ss -tulpn` | 7 |
 | Kas võrk töötab? | `ip -br a`, `ip r`, `ping`, `getent hosts nimi` | 7 |
 | Kas kettal on ruumi? | `df -h`, `df -i` | 8 |
-| Kas mälu ja protsessorit jätkub? | `free -h`, `uptime`, `top` | 5, 23 |
+| Kas mälu ja protsessorit jätkub? | `free -h`, `uptime`, `top` | 5, 24 |
 | Kas seadistus on korras? | `nginx -t`, `named-checkconf`, `kea-dhcp4 -t`, `sshd -t`, `findmnt --verify` | eri moodulid |
-| Kas õigused on korras? | `ls -l`, `namei -l /tee/failini`, `ausearch -m AVC` (SELinux) | 3, 14 |
+| Kas õigused on korras? | `ls -l`, `namei -l /tee/failini`, `ausearch -m AVC` (SELinux) | 3, 15 |
 
 Võrgu puhul liigu **kihtide kaupa alt üles**: liides ja aadress → lüüs → internet IP-ga → nimelahendus → teenus ja port (moodul 7, punkt 7.5). Ära kontrolli teenust enne, kui tead, et võrk töötab.
 
@@ -122,8 +122,8 @@ Ennetus:    vaata enne uuendust, mida apt paigaldab (apt -s upgrade)
 
 - Moodul 7, punkt 7.5 - võrguprobleemide diagnoosimine
 - Moodul 10, punkt 10.6 - süsteemi taastamine
-- Moodul 19, punkt 19.8 ja moodul 20, punkt 20.6 - DNS-i ja DHCP tõrkeotsing
-- Moodul 23, punkt 23.1 - USE meetod jõudlusprobleemide otsimiseks
+- Moodul 20, punkt 20.8 ja moodul 21, punkt 21.6 - DNS-i ja DHCP tõrkeotsing
+- Moodul 24, punkt 24.1 - USE meetod jõudlusprobleemide otsimiseks
 
 <!-- navigatsioon -->
 ---

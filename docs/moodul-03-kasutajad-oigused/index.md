@@ -589,7 +589,7 @@ flowchart LR
 
 *Joonise kirjeldus:* Programmid nagu `login`, `sshd` ja `sudo` küsivad PAM-ilt (`/etc/pam.d/`) nelja asja: kes sa oled (auth), kas tohid (account), parooli muutmine (password) ja seansi algus (session). Iga etapi teevad moodulid, nt `pam_unix`, `pam_faillock`, `pam_pwquality`.
 
-Näiteks moodulid: `pam_unix` (tavaline parool), `pam_pwquality` (parooli tugevus), `pam_faillock` (lukustamine valede katsete järel), `pam_limits` (ressursipiirangud, moodul 5), `pam_mkhomedir` (kodukataloog, moodulid 27–28), `pam_sss` (LDAP/AD).
+Näiteks moodulid: `pam_unix` (tavaline parool), `pam_pwquality` (parooli tugevus), `pam_faillock` (lukustamine valede katsete järel), `pam_limits` (ressursipiirangud, moodul 5), `pam_mkhomedir` (kodukataloog, moodulid 28–29), `pam_sss` (LDAP/AD).
 
 > **Hoiatus:** vigane PAM-i seadistus võib takistada **kõigil** sisselogimist, ka `sudo`-t. Hoia muutmise ajal teises aknas juurkasutaja kest lahti ja testi uues aknas. Debianis ja Ubuntus muuda PAM-i võimalusel käsuga `pam-auth-update`, AlmaLinuxis käsuga `authselect`, mitte faile käsitsi.
 
@@ -684,7 +684,7 @@ sudo localectl set-x11-keymap ee               # graafiline (X11) paigutus
 | Lisaturvalisus | AppArmor | AppArmor | SELinux |
 | Lokaadid | `dpkg-reconfigure locales` | `locale-gen et_EE.UTF-8` | `glibc-langpack-et` |
 
-Seepärast kasuta skriptides ja juhendites alati täielikku kuju `useradd -m -s /bin/bash`, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis 14.
+Seepärast kasuta skriptides ja juhendites alati täielikku kuju `useradd -m -s /bin/bash`, mis töötab kõigis distrodes ühtemoodi. AppArmorit ja SELinuxit käsitleme moodulis 15.
 
 <details>
 <summary>Loe lähemalt: Kuidas on see FreeBSD-s?</summary>
@@ -699,7 +699,7 @@ Kasutajate ja õiguste põhimõtted (omanik, grupp, `rwx`, `chmod`, `chown`, `um
 | Halduriõigus | `sudo` (grupp `sudo` või `wheel`) | `su` ainult grupi `wheel` liikmetele; `sudo` või `doas` paigalda paketina |
 | ACL | `setfacl`, `getfacl` | samad käsud, UFS-il tuleb ACL haakimisel lubada, ZFS-il on NFSv4 ACL-id |
 
-Lähemalt vt moodul 32, punkt 32.7.
+Lähemalt vt moodul 33, punkt 32.7.
 
 </details>
 
@@ -742,9 +742,9 @@ Lähemalt vt moodul 32, punkt 32.7.
 - [6.7 Tsüklid](../moodul-06-bash/index.md#67-tsüklid) - kasutajate loomine skriptiga CSV-failist (laboritöö 6)
 - [7.6 SSH lähemalt](../moodul-07-vork-ssh/index.md#76-ssh-lähemalt) - SSH-võtmete failide õigused (`chmod 600`, `~/.ssh` 700)
 - [9.6 tar: arhiiv varukoopiana](../moodul-09-varundus/index.md#96-tar-arhiiv-varukoopiana) - varundamisel tuleb säilitada õigused, omanikud ja ACL-id
-- [14.1 Kohustuslik juurdepääsukontroll](../moodul-14-mac-audit/index.md#141-kohustuslik-juurdepääsukontroll) - SELinux ja AppArmor lisavad tavaõigustele teise kaitsekihi
-- [21.5 Ühiskausta õigused: SGID ja ACL](../moodul-21-failiserverid/index.md#215-ühiskausta-õigused-sgid-ja-acl) - ühiskausta SGID ja ACL failiserveris
-- [27.1 Miks tsentraalne autentimine?](../moodul-27-openldap/index.md#271-miks-tsentraalne-autentimine) (valikmoodul) - kasutajad ja grupid kesksest kataloogist (LDAP)
+- [15.1 Kohustuslik juurdepääsukontroll](../moodul-15-mac-audit/index.md#151-kohustuslik-juurdepääsukontroll) - SELinux ja AppArmor lisavad tavaõigustele teise kaitsekihi
+- [22.5 Ühiskausta õigused: SGID ja ACL](../moodul-22-failiserverid/index.md#225-ühiskausta-õigused-sgid-ja-acl) - ühiskausta SGID ja ACL failiserveris
+- [28.1 Miks tsentraalne autentimine?](../moodul-28-openldap/index.md#281-miks-tsentraalne-autentimine) (valikmoodul) - kasutajad ja grupid kesksest kataloogist (LDAP)
 <!-- /seosed -->
 
 ## Lisamaterjal

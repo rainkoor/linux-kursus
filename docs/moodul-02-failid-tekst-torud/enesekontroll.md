@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="`&gt;` kirjutab faili üle ilma küsimata. Lõppu lisamiseks on `&gt;&gt;`, veateadete suunamiseks `2&gt;`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`&gt;` kirjutab faili üle ilma küsimata. Lõppu lisamiseks on `&gt;&gt;`, veateadete suunamiseks `2&gt;`." markdown>
 
 **1.** Mida teeb `käsk > fail.txt`, kui `fail.txt` on juba olemas?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="1" data-selgitus="`uniq` võrdleb iga rida eelmisega. Sorteerimine paneb samad read kõrvuti, nii et kõik kordused loendatakse." markdown>
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`uniq` võrdleb iga rida eelmisega. Sorteerimine paneb samad read kõrvuti, nii et kõik kordused loendatakse." markdown>
 
 **2.** Miks on käsus `sort nimed.txt | uniq -c` vaja enne `uniq`-i `sort`-i?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="3" data-selgitus="`^` tähendab rea algust ja `$` rea lõppu. `[root]` sobib ühe märgiga loetelust r, o või t." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="`^` tähendab rea algust ja `$` rea lõppu. `[root]` sobib ühe märgiga loetelust r, o või t." markdown>
 
 **3.** Milline regulaaravaldis leiab read, mis **algavad** sõnaga `root`?
 
@@ -44,7 +44,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Nimeviit osutab teele ja jääb katki, kui algne fail kustutatakse. Kõvaviit on sama andmetega teine nimi." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Nimeviit osutab teele ja jääb katki, kui algne fail kustutatakse. Kõvaviit on sama andmetega teine nimi." markdown>
 
 **4.** Mis vahe on nimeviidal (`ln -s`) ja kõvaviidal (`ln`)?
 
@@ -52,6 +52,72 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Nimeviit on otsetee teisele failinimele; kõvaviit on sama faili teine nimi
 - Nimeviit kopeerib faili sisu
 - Vahet ei ole, `-s` teeb käsu lihtsalt kiiremaks
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`:wq` ja `:x` salvestavad ja väljuvad; `:q!` väljub ilma salvestamata." markdown>
+
+**5.** Kuidas väljuda vim-ist muudatusi **salvestamata**?
+
+- `:wq`
+- `:q!`
+- `Ctrl+C`
+- `:x`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Voog 2 on veateated; `/dev/null` neelab kõik sinna kirjutatu." markdown>
+
+**6.** Mida teeb `2>/dev/null`?
+
+- Kustutab faili
+- Suunab veateated prügikasti
+- Suunab väljundi teise faili
+- Peatab käsu 2 sekundiks
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Toru ühendab programmid ahelaks, ümbersuunamine ühendab programmi failiga." markdown>
+
+**7.** Mis vahe on ümbersuunamisel `>` ja torul `|`?
+
+- Vahet ei ole
+- `>` kirjutab väljundi faili, `|` annab selle sisendiks järgmisele käsule
+- `|` kirjutab faili, `>` järgmisele käsule
+- `>` töötab ainult veateadetega
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`-v` pöörab valiku ümber; `-i` on tõstutundetu, `-c` loendab." markdown>
+
+**8.** Mida teeb `grep -v viga logi.txt`?
+
+- Näitab ridu, kus on sõna `viga`
+- Näitab ridu, kus **ei ole** sõna `viga`
+- Loendab ridu
+- Otsib tõstutundetult
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`c` loob, `x` pakib lahti, `t` näitab sisu, `z` kasutab gzip-i, `f` annab faili nime." markdown>
+
+**9.** Mida teeb `tar -czf varu.tar.gz kataloog/`?
+
+- Pakib arhiivi lahti
+- Loob gzip-iga pakitud arhiivi
+- Näitab arhiivi sisu
+- Kontrollib arhiivi
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`sed -i.bak` teeb koopia ise." markdown>
+
+**10.** Miks teha enne `sed -i` käsku koopia või proovida muster ilma `-i`-ta?
+
+- `sed -i` on aeglane
+- `sed -i` muudab faili kohe ja tagasivõtmist pole
+- Ilma `-i`-ta ei tööta regulaaravaldised
+- `-i` kustutab faili
 
 </div>
 <!-- /kiirtest -->
@@ -112,16 +178,7 @@ Otsib kogu failisüsteemist faile, mille nimi lõpeb laiendiga `.log`, ja peidab
 
 </details>
 
-**7.** Mida teeb käsk `cut -d: -f1,3 /etc/passwd`?
-
-<details>
-<summary>Vastus</summary>
-
-Kuvab failist `/etc/passwd` 1. välja (kasutajanimi) ja 3. välja (UID), kasutades eraldajana koolonit.
-
-</details>
-
-**8.** Mida teevad `grep` võtmed `-i`, `-v`, `-c` ja `-r`?
+**7.** Mida teevad `grep` võtmed `-i`, `-v`, `-c` ja `-r`?
 
 <details>
 <summary>Vastus</summary>
@@ -130,7 +187,7 @@ Kuvab failist `/etc/passwd` 1. välja (kasutajanimi) ja 3. välja (UID), kasutad
 
 </details>
 
-**9.** Mida tähendavad regulaaravaldises `^`, `$`, `.` ja `*`?
+**8.** Mida tähendavad regulaaravaldises `^`, `$`, `.` ja `*`?
 
 <details>
 <summary>Vastus</summary>
@@ -139,16 +196,7 @@ Kuvab failist `/etc/passwd` 1. välja (kasutajanimi) ja 3. välja (UID), kasutad
 
 </details>
 
-**10.** Miks võib `*` tähendada kestas ja regulaaravaldises eri asju? Too näide.
-
-<details>
-<summary>Vastus</summary>
-
-Kestas on `*` metamärk, mis tähendab „suvaline hulk mis tahes märke failinimes“ (nt `*.txt`). Regulaaravaldises tähendab `*` „eelmine märk null või rohkem korda“ (nt `ko*t` sobib sõnadega `kt`, `kot`, `koot`). Seepärast tuleb regulaaravaldised panna ülakomadesse, et kest neid ei laiendaks.
-
-</details>
-
-**11.** Mis vahe on sümbolviidal ja kõvaviidal?
+**9.** Mis vahe on sümbolviidal ja kõvaviidal?
 
 <details>
 <summary>Vastus</summary>
@@ -157,7 +205,7 @@ Sümbolviit viitab faili **nimele** ja läheb katki, kui algne fail kustutatakse
 
 </details>
 
-**12.** Mida tähendavad `tar` võtmed `c`, `x`, `t`, `z` ja `f`?
+**10.** Mida tähendavad `tar` võtmed `c`, `x`, `t`, `z` ja `f`?
 
 <details>
 <summary>Vastus</summary>
@@ -166,16 +214,7 @@ Sümbolviit viitab faili **nimele** ja läheb katki, kui algne fail kustutatakse
 
 </details>
 
-**13.** Mis juhtub algse failiga, kui pakid selle käsuga `gzip`?
-
-<details>
-<summary>Vastus</summary>
-
-Algne fail asendatakse pakitud failiga (`fail` → `fail.gz`).
-
-</details>
-
-**14.** Kuidas muuta failis kõik sõnad `http` sõnadeks `https` nii, et muudatus salvestatakse faili? Mida peaks enne tegema?
+**11.** Kuidas muuta failis kõik sõnad `http` sõnadeks `https` nii, et muudatus salvestatakse faili? Mida peaks enne tegema?
 
 <details>
 <summary>Vastus</summary>
@@ -184,57 +223,12 @@ Algne fail asendatakse pakitud failiga (`fail` → `fail.gz`).
 
 </details>
 
-**15.** Mida teeb käsk `sort | uniq -c | sort -rn | head -5`?
+**12.** Mida teeb käsk `sort | uniq -c | sort -rn | head -5`?
 
 <details>
 <summary>Vastus</summary>
 
 Loendab, mitu korda iga rida esineb, ja kuvab 5 kõige sagedamini esinevat rida koos nende arvuga.
-
-</details>
-
-**16.** Milleks kasutatakse `diff -u` ja `patch`-i? Mida tähendavad `+` ja `-` read?
-
-<details>
-<summary>Vastus</summary>
-
-`diff -u` näitab failide erinevusi ühtses vormingus (paik); `patch` rakendab selle teisele failile. `-` on eemaldatud rida, `+` lisatud rida.
-
-</details>
-
-**17.** Mida teeb `xargs` ja miks kasutatakse koos sellega `find -print0` ja `xargs -0`?
-
-<details>
-<summary>Vastus</summary>
-
-`xargs` loeb sisendist sõnu/ridu ja annab need käsule argumentideks. `-print0`/`-0` eraldavad failinimed nullmärgiga, nii et tühikute ja erimärkidega failinimed ei lähe katki.
-
-</details>
-
-**18.** Selgita UNIX-i filosoofia põhimõtteid käsuahela `cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn` näitel.
-
-<details>
-<summary>Vastus</summary>
-
-Iga käsk teeb üht asja (`cut` võtab välja, `sort` sorteerib, `uniq -c` loendab, `sort -rn` järjestab arvu järgi), käsud töötavad koos torude kaudu ja nende vaheline liides on tekst. Ükski käsk ei tea, et tegu on kestadega - sama ahelaga saab loendada ka logide IP-aadresse.
-
-</details>
-
-**19.** Kust pärinevad käsud `ls`, `find` ja `mount`? Kuidas leiad, millisest paketist mõni käsk pärineb?
-
-<details>
-<summary>Vastus</summary>
-
-`ls` on GNU paketis `coreutils`, `find` GNU paketis `findutils` ja `mount` Linuxi projekti paketis `util-linux`. Paketi leiab Debianis/Ubuntus käsuga `dpkg -S /usr/bin/ls`, AlmaLinuxis `rpm -qf /usr/bin/ls`; `type käsk` näitab enne, kas tegu on üldse programmiga.
-
-</details>
-
-**20.** Miks võib Linuxis töötav skript FreeBSD-s, macOS-is või Alpine'i konteineris vea anda?
-
-<details>
-<summary>Vastus</summary>
-
-Linuxi distrodes on GNU tööriistad, millel on lisavõtmeid (`sed -i`, `grep -P`, `date -d`, pikad võtmed), mida POSIX ei nõua. FreeBSD-s ja macOS-is on BSD tööriistad, Alpine'is BusyBox, kus neid võtmeid pole või need töötavad teisiti. Kõikjal töötav skript peab kasutama ainult POSIX-võtmeid.
 
 </details>
 
@@ -275,18 +269,7 @@ Võti `-maxdepth 1` piirab otsingu ainult kataloogi `/etc` enda sisuga.
 
 </details>
 
-**4.** Kuva käsu `df -h` väljundist ainult failisüsteemi nimi ja kasutuse protsent.
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-df -h | awk '{print $1, $5}'
-```
-
-</details>
-
-**5.** Asenda failis `test.txt` (loo see enne) kõik sõnad `kass` sõnaga `koer`, kontrollides tulemust enne faili muutmist.
+**4.** Asenda failis `test.txt` (loo see enne) kõik sõnad `kass` sõnaga `koer`, kontrollides tulemust enne faili muutmist.
 
 <details>
 <summary>Lahendus</summary>
@@ -299,7 +282,7 @@ sed -i 's/kass/koer/g' test.txt       # muuda
 
 </details>
 
-**6.** Loo kataloogist `/etc/ssh` arhiiv `ssh-varu.tar.gz` oma kodukataloogi. (Vihje: mõnele failile pole tavakasutajal lugemisõigust - mida teed veateadetega?)
+**5.** Loo kataloogist `/etc/ssh` arhiiv `ssh-varu.tar.gz` oma kodukataloogi. (Vihje: mõnele failile pole tavakasutajal lugemisõigust - mida teed veateadetega?)
 
 <details>
 <summary>Lahendus</summary>

@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="2" data-selgitus="Püsivara (BIOS/UEFI) leiab alglaadija, GRUB laadib kerneli ja initramfs-i, kernel käivitab systemd (PID 1)." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Püsivara (BIOS/UEFI) leiab alglaadija, GRUB laadib kerneli ja initramfs-i, kernel käivitab systemd (PID 1)." markdown>
 
 **1.** Milline on alglaadimise etappide õige järjekord?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Muudatus jõuab GRUB-i seadistusse alles pärast `update-grub` (AlmaLinuxis `grub2-mkconfig`)." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Muudatus jõuab GRUB-i seadistusse alles pärast `update-grub` (AlmaLinuxis `grub2-mkconfig`)." markdown>
 
 **2.** Muutsid faili `/etc/default/grub` Debianis. Mida pead veel tegema?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Kui juurfailisüsteem on nt LVM-il või RAID-il, on selle haakimiseks vaja draivereid initramfs-ist." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kui juurfailisüsteem on nt LVM-il või RAID-il, on selle haakimiseks vaja draivereid initramfs-ist." markdown>
 
 **3.** Milleks on **initramfs**?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Väike ajutine juurfailisüsteem draiveritega, millega haakida päris juurfailisüsteem
 - GRUB-i varukoopia
 - systemd logifail
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kui kataloog `/sys/firmware/efi` on olemas, käivitus masin UEFI-ga." markdown>
+
+**4.** Mis vahe on BIOS-il ja UEFI-l?
+
+- Vahet ei ole
+- UEFI on uuem püsivara: GPT, ESP partitsioon, turvaline alglaadimine; BIOS on vana
+- BIOS on uuem
+- UEFI töötab ainult serverites
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Muudatus kehtib ainult sellel alglaadimisel." markdown>
+
+**5.** Kuidas muuta kerneli parameetreid **ainult üheks** alglaadimiseks?
+
+- Muuta `/etc/default/grub`
+- Vajutada GRUB-i menüüs `e` ja muuta rida `linux`
+- Käivitada `sysctl`
+- Muuta `/etc/fstab`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`emergency` sobib, kui viga on failisüsteemides (nt `fstab`)." markdown>
+
+**6.** Mis vahe on eesmärkidel `rescue.target` ja `emergency.target`?
+
+- Vahet ei ole
+- `rescue` haagib failisüsteemid ja käivitab põhiteenused; `emergency` ainult juurfailisüsteemi (kirjutuskaitstult)
+- `emergency` käivitab graafilise liidese
+- `rescue` töötab ainult UEFI-ga
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="1" data-selgitus="`systemd-analyze critical-chain` näitab kõige aeglasemat sõltuvuste ahelat." markdown>
+
+**7.** Kuidas leida, milline teenus alglaadimist kõige rohkem aeglustab?
+
+- `systemd-analyze blame`
+- `top`
+- `journalctl -f`
+- `uptime`
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Paranda `fstab`, lisa vajadusel `nofail` ja kontrolli `mount -a`." markdown>
+
+**8.** Mis on hädaolukorra režiimi kõige sagedasem põhjus?
+
+- Vale parool
+- Viga failis `/etc/fstab` (nt olematu ketas)
+- Täis mälu
+- Puuduv internet
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Ilma selleta ei pruugi sisselogimine töötada." markdown>
+
+**9.** Miks käivitatakse AlmaLinuxis pärast parooli lähtestamist `touch /.autorelabel`?
+
+- Et parool kehtiks
+- Et SELinux märgistaks järgmisel alglaadimisel failid uuesti - muudetud `/etc/shadow`-l võib olla vale kontekst
+- Et GRUB uueneks
+- Et kustutada logid
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Sageli on vaja ka `--rbind` ja LVM-i korral `vgchange -ay`." markdown>
+
+**10.** Miks seotakse enne `chroot`-i kataloogid `/dev`, `/proc` ja `/sys`?
+
+- Nii nõuab `chroot`
+- Et chroot'i sees töötavad tööriistad (nt `grub-install`, `update-initramfs`) näeksid seadmeid ja kerneli infot
+- Et vabastada ruumi
+- Et kaitsta faile
 
 </div>
 <!-- /kiirtest -->
@@ -185,6 +262,29 @@ journalctl -b -1 -p err
 <summary>Lahendus</summary>
 
 Muuda failis `/etc/default/grub` rida `GRUB_CMDLINE_LINUX="nomodeset"` ja käivita `sudo update-grub`. Kontrolli pärast taaskäivitust käsuga `cat /proc/cmdline`. (`GRUB_CMDLINE_LINUX` kehtib kõigile kirjetele, ka taastamisrežiimile, `GRUB_CMDLINE_LINUX_DEFAULT` ainult tavalisele käivitusele.)
+
+</details>
+
+**4.** Muuda vaikimisi eesmärgiks `multi-user.target` (ilma graafilise liideseta) ja kontrolli tulemust.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+sudo systemctl set-default multi-user.target
+systemctl get-default
+```
+
+</details>
+
+**5.** Leia ühe käsureaga, kas masin käivitus UEFI või BIOS-iga.
+
+<details>
+<summary>Lahendus</summary>
+
+```bash
+[ -d /sys/firmware/efi ] && echo UEFI || echo BIOS
+```
 
 </details>
 

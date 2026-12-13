@@ -21,20 +21,25 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 - Iga laboritöö juures on allalaaditav aruande mall (Markdown ja ODT) ning osade kaupa ajakulu hinnang.
 - Kopeerimisnupp kopeerib konsoolinäidetest ainult käsud, mitte viipa ega väljundit.
 - Sõnastiku lühendid (SSH, LVM, DNS jt) näitavad hõljumisel selgitust.
-- Enesekontrollis on kiirtest: valikvastustega küsimused, mida kontrollitakse kohe brauseris.
+- Enesekontrollid on ühetaolised: igas moodulis kiirtest (5 juhuslikku küsimust 10-st pangast, vastused segatud), 12 küsimust vastustega ja 5 praktilist miniülesannet lahendustega. Liiga peensusi küsivad küsimused on välja võetud.
 - Lehti saab printida või salvestada PDF-ina (nupp lehe ülaosas); avatavad plokid avanevad printimisel.
 - Kursusest on võrguta versioon (ZIP), mis töötab ka ilma internetita.
 - Diagrammidel on tekstiline kirjeldus.
 
 **Sisu**
 
-- Ühised [harjutusfailid](lisad/harjutusfailid.md) (moodul 2), mida kasutatakse ka moodulites 3, 6, 9 ja 17.
+- **Endine moodul 13 „Turvalisus ja logid“ on jagatud kaheks mooduliks** ja mõlemat on laiendatud. Kõigi järgnevate moodulite numbrid suurenesid ühe võrra: SELinux on nüüd moodul 15, kooli väikeserveri moodulid 18-22, seire 24 ja valikmoodulid 25-34.
+  - [Moodul 13. Turvalisus](moodul-13-turvalisus/index.md): lisaks endisele sisule konfidentsiaalsus, terviklus ja käideldavus, ohumudel, taaskäivituse vajaduse kontroll, SUID-failide ja riskantsete õiguste audit, pakettide ja failide terviklus (`dpkg --verify`, `rpm -Va`, AIDE) ning turvaintsidendi käsitlemine. Laboritöös uuritakse simuleeritud sissetungi.
+  - [Moodul 14. Logid ja tsentraalne logimine](moodul-14-logid/index.md): tõsidusastmed ja rajatised, journald süvitsi, rsyslogi reeglid, logrotate, **oma logiserver rsyslogiga**, kuhu saadavad logid Debian, Ubuntu ja AlmaLinux, logide analüüs, logiplatvormid (Grafana Loki ja Alloy, Graylog, OpenSearch), ajasünkroon ja isikuandmete kaitse.
+  - Mõlemad moodulid on 6 tundi (5 kontakttundi + 1 h iseseisvat tööd). Selleks lühenesid moodulid 16, 17, 18 ja 20 ühe kontakttunni võrra ning süvendusosa lõpuprojekt 16 tunnilt 14 tunnile; õppeaasta maht on endiselt 80 + 24 tundi.
+- Moodulis 22 uus punkt 22.8 **Objektisalvestus: S3** (Garage konteineris, `rclone`, restic S3-hoidlasse) ja laboritöö 7. osa; moodulis 9 restic S3-hoidlasse. Mooduli 22 järgmised punktid nihkusid ühe võrra (CUPS 22.9, varundus 22.10, dokumenteerimine 22.11).
+- Ühised [harjutusfailid](lisad/harjutusfailid.md) (moodul 2), mida kasutatakse ka moodulites 3, 6, 9 ja 18.
 - *Here document* (`<<'EOF'`) on nüüd õpetatud punktis 2.3.
 - Iga mooduli lõpus on jaotis **Seosed teiste moodulitega**: millele moodul toetub ja kus seda hiljem kasutatakse.
 - Iga mooduli alguses on kast **Päriselust** - üks tegelik tööolukord.
-- Uued terminalianimatsioonid ja infograafikad moodulites 1-25 ning interaktiivsed tööriistad (chmod, alamvõrk, cron).
-- Uus valikmoodul 33: oma sertifikaadikeskus (step-ca, ACME, CA usaldamine Linuxis ja Windowsis).
-- Moodulis 6 aliased ja kestafunktsioonid; moodulis 21 NFS Windowsis ja Samba Linuxis.
+- Uued terminalianimatsioonid ja infograafikad moodulites 1-26 ning interaktiivsed tööriistad (chmod, alamvõrk, cron).
+- Uus valikmoodul 34: oma sertifikaadikeskus (step-ca, ACME, CA usaldamine Linuxis ja Windowsis).
+- Moodulis 6 aliased ja kestafunktsioonid; moodulis 22 NFS Windowsis ja Samba Linuxis.
 - Kõigis moodulites kihiline ülesehitus: **Lühidalt** kastid ja peidetud taustaselgitused.
 - Tunnijaotus: kummalgi aastal 80 kontakttundi ja 24 tundi iseseisvat tööd; põhiosa lõpuprojekt.
 

@@ -93,7 +93,7 @@ Millistest kataloogidest kest käske otsib, määrab keskkonnamuutuja `PATH` (`e
 | Kus | Tööriistad | Mida arvestada |
 |---|---|---|
 | Debian, Ubuntu, AlmaLinux | GNU | Kõik selle kursuse näited |
-| FreeBSD, macOS | BSD | Võtmed osaliselt erinevad (`sed -i ''`, `ls -G`), vt moodul 32 |
+| FreeBSD, macOS | BSD | Võtmed osaliselt erinevad (`sed -i ''`, `ls -G`), vt moodul 33 |
 | Alpine, konteinerid, ruuterid | **BusyBox**: üks väike programm, mis asendab sadu käske | Ainult põhivõtmed; pikki GNU võtmeid sageli pole |
 
 Kui kirjutad skripti, mis peab töötama igal pool, kasuta ainult POSIX-võtmeid. Kui skript töötab ainult sinu Linuxi serverites, võid GNU lisavõimalusi julgelt kasutada.
@@ -167,7 +167,7 @@ cat > tekst.txt <<'EOF'
 # Haapsalu õppekooli serverite märkmed
 # Read, mis algavad trellidega, on kommentaarid
 server1    vana    Debian     12
-server2    uus     Ubuntu     24.04
+server2    uus     Ubuntu     25.04
 server3    vana    AlmaLinux  9
 # NB! vana tähendab, et server ootab uuendust
 server4    uus     Debian     13
@@ -548,7 +548,7 @@ $ awk '{print $1}' juurdepaas.log | sort | uniq -c | sort -rn | head -3
       3 172.16.5.2
 ```
 
-Aadress `10.0.0.7` küsis lehti nagu `/wp-login.php`, `/phpmyadmin` ja `/.env` - nii näeb välja automaatne turvaaukude otsimine. Päris veebiserveri logis (`/var/log/nginx/access.log`, moodul 17) leiad samade käskudega samasuguseid ridu ja moodul 13 näitab, kuidas `fail2ban` selliseid aadresse automaatselt blokeerib.
+Aadress `10.0.0.7` küsis lehti nagu `/wp-login.php`, `/phpmyadmin` ja `/.env` - nii näeb välja automaatne turvaaukude otsimine. Päris veebiserveri logis (`/var/log/nginx/access.log`, moodul 18) leiad samade käskudega samasuguseid ridu ja moodul 13 näitab, kuidas `fail2ban` selliseid aadresse automaatselt blokeerib.
 
 Millised kested on süsteemis kasutusel ja kui paljudel kasutajatel?
 
@@ -882,7 +882,7 @@ FreeBSD kasutab GNU tööriistade asemel **BSD tööriistu** (vt punkt 2.1). Sam
 | Süsteemilogi | journald, osaliselt `/var/log/syslog` või `/var/log/messages` | ainult tekstifailid, peamine `/var/log/messages` |
 | `locate` andmebaas | `plocate` uuendab ise | uuendab iganädalane `periodic`-töö (`/usr/libexec/locate.updatedb`) |
 
-Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldised töötavad samamoodi. FreeBSD-ga tutvume moodulis 32.
+Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldised töötavad samamoodi. FreeBSD-ga tutvume moodulis 33.
 
 </details>
 
@@ -927,8 +927,8 @@ Torud, ümbersuunamine, `grep`, `sort`, `uniq`, `cut`, `awk` ja regulaaravaldise
 - [6.7 Tsüklid](../moodul-06-bash/index.md#67-tsüklid) - skriptid loevad harjutusfaile rea kaupa ja kasutavad samu torusid
 - [6.14 Git](../moodul-06-bash/index.md#614-git) - `diff -u` vorming on ka Giti muudatuste vorming
 - [9.6 tar: arhiiv varukoopiana](../moodul-09-varundus/index.md#96-tar-arhiiv-varukoopiana) - `tar` varundusvahendina koos õiguste ja juurdekasvuga
-- [13.3 Logid](../moodul-13-turvalisus/index.md#133-logid) - logifailid ja journald, mida filtreerid samade käskudega
-- [17.2 Veebiserver nginx](../moodul-17-veebiserverid/index.md#172-veebiserver-nginx) - nginx-i juurdepääsulogi on sama vorminguga nagu harjutusfail `juurdepaas.log`
+- [14.7 Logide analüüs](../moodul-14-logid/index.md#147-logide-analüüs) - logide analüüs samade käskudega: `grep`, `awk`, `sort | uniq -c`
+- [18.2 Veebiserver nginx](../moodul-18-veebiserverid/index.md#182-veebiserver-nginx) - nginx-i juurdepääsulogi on sama vorminguga nagu harjutusfail `juurdepaas.log`
 <!-- /seosed -->
 
 ## Lisamaterjal

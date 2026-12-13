@@ -9,9 +9,9 @@ Vasta igale küsimusele kõigepealt ise, ilma materjali vaatamata. Seejärel ava
 ## Kiirtest
 
 <!-- kiirtest -->
-Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrata. (GitHubis on näha ainult küsimused - vastuseid kontrollib kursuse veebileht.)
+Veebilehel näed iga kord 5 juhuslikku küsimust 10-st ja vastusevariandid on segatud - nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. (GitHubis on näha kõik 10 küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)
 
-<div class="kiirtest" data-oige="3" data-selgitus="IP-aadressid näitab `ip -br a`, marsruudid `ip r`." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="IP-aadressid näitab `ip -br a`, marsruudid `ip r`." markdown>
 
 **1.** Mida näitab `sudo ss -tulpn`?
 
@@ -22,7 +22,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="3" data-selgitus="Kui IP-aadress vastab, töötavad liides, lüüs ja internet. Nimega ebaõnnestub - otsi viga DNS-ist." markdown>
+<div class="kiirtest" data-naita="5" data-oige="3" data-selgitus="Kui IP-aadress vastab, töötavad liides, lüüs ja internet. Nimega ebaõnnestub - otsi viga DNS-ist." markdown>
 
 **2.** `ping 1.1.1.1` töötab, aga `ping debian.org` mitte. Kus on tõenäoliselt viga?
 
@@ -33,7 +33,7 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 
 </div>
 
-<div class="kiirtest" data-oige="2" data-selgitus="Muidu lukustad end serverist välja. Testi uus seadistus enne, kui vana ühenduse sulged." markdown>
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Muidu lukustad end serverist välja. Testi uus seadistus enne, kui vana ühenduse sulged." markdown>
 
 **3.** Mida teha **enne** tulemüüri sisselülitamist kaugserveris?
 
@@ -41,6 +41,83 @@ Vali õige vastus - tulemust näed kohe. Midagi ei salvestata; testi saab korrat
 - Lubada SSH port
 - Keelata IPv6
 - Kustutada vanad reeglid
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="`ip r` rida `default via …` näitab vaikelüüsi." markdown>
+
+**4.** Mis on **vaikelüüs**?
+
+- DNS-server
+- Ruuter, kuhu saadetakse paketid kõigisse võrkudesse, mille kohta pole eraldi marsruuti
+- Võrgukaart
+- Tulemüüri reegel
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Debianis `/etc/network/interfaces`, Ubuntus Netplan, AlmaLinuxis NetworkManager." markdown>
+
+**5.** Miks kaovad `ip address add` muudatused pärast taaskäivitust?
+
+- Need on vigased
+- `ip` muudab ainult töötavat olekut; püsiv seadistus on distro võrguseadistuses
+- Need kustutab tulemüür
+- DHCP kirjutab need üle
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Andmebaas, mida kasutab ainult sama masina rakendus, peaks kuulama `127.0.0.1` peal." markdown>
+
+**6.** Mis vahe on teenusel, mis kuulab `0.0.0.0:3306`, ja teenusel, mis kuulab `127.0.0.1:3306`?
+
+- Vahet ei ole
+- Esimene on kättesaadav kõigilt võrkudelt, teine ainult masinast endast
+- Esimene kasutab IPv6
+- Teine on kiirem
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Avalik võti läheb serveri faili `authorized_keys`; privaatvõti jääb ainult sinu arvutisse." markdown>
+
+**7.** Milliseid SSH-võtmeid tohib jagada?
+
+- Privaatvõtit
+- Avalikku võtit (`.pub`)
+- Mõlemat
+- Kumbagi
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Kontrolli enne vana kirje eemaldamist (`ssh-keygen -R host`), miks võti muutus." markdown>
+
+**8.** Mida tähendab SSH hoiatus `REMOTE HOST IDENTIFICATION HAS CHANGED`?
+
+- Parool on aegunud
+- Serveri võti erineb salvestatust: server on uuesti paigaldatud või keegi on vahel
+- Klient vajab uuendust
+- Võrk on aeglane
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Liiga laiade õiguste korral keeldub `sshd` võtit kasutamast." markdown>
+
+**9.** Millised õigused peavad olema kataloogil `~/.ssh` ja failil `authorized_keys`?
+
+- 777 ja 666
+- 700 ja 600
+- 755 ja 644
+- Õigused ei loe
+
+</div>
+
+<div class="kiirtest" data-naita="5" data-oige="2" data-selgitus="Enne paroolide keelamist kontrolli, et võtmega sisselogimine töötab." markdown>
+
+**10.** Mida soovitatakse SSH-serveri karastamiseks?
+
+- Lubada juurkasutaja parooliga sisselogimine
+- Keelata parooliga ja juurkasutajana sisselogimine (`PasswordAuthentication no`, `PermitRootLogin no`)
+- Avada port 22 kõigile ilma tulemüürita
+- Kasutada Telnetti
 
 </div>
 <!-- /kiirtest -->
@@ -92,16 +169,7 @@ Tavaliselt kõigepealt fail `/etc/hosts`, seejärel DNS. Järjekord on määratu
 
 </details>
 
-**6.** Miks ei tohi Ubuntus faili `/etc/resolv.conf` käsitsi muuta?
-
-<details>
-<summary>Vastus</summary>
-
-Ubuntus haldab nimelahendust systemd-resolved ja fail genereeritakse automaatselt - käsitsi tehtud muudatused kirjutatakse üle. DNS-serverid määratakse Netplanis.
-
-</details>
-
-**7.** Mis vahe on teenusel, mis kuulab aadressil `0.0.0.0:3306`, ja teenusel, mis kuulab aadressil `127.0.0.1:3306`?
+**6.** Mis vahe on teenusel, mis kuulab aadressil `0.0.0.0:3306`, ja teenusel, mis kuulab aadressil `127.0.0.1:3306`?
 
 <details>
 <summary>Vastus</summary>
@@ -110,7 +178,7 @@ Ubuntus haldab nimelahendust systemd-resolved ja fail genereeritakse automaatsel
 
 </details>
 
-**8.** Kirjelda samm-sammult, kuidas diagnoosida olukorda „veebileht ei avane“.
+**7.** Kirjelda samm-sammult, kuidas diagnoosida olukorda „veebileht ei avane“.
 
 <details>
 <summary>Vastus</summary>
@@ -119,7 +187,7 @@ Kontrolli järjest: liides ja aadress (`ip -br a`), vaikelüüs (`ip r`), lüüs
 
 </details>
 
-**9.** Kuidas töötab SSH võtmepõhine autentimine? Kumba võtit tohib jagada?
+**8.** Kuidas töötab SSH võtmepõhine autentimine? Kumba võtit tohib jagada?
 
 <details>
 <summary>Vastus</summary>
@@ -128,7 +196,7 @@ Kasutajal on võtmepaar: privaatvõti jääb tema arvutisse, avalik võti kopeer
 
 </details>
 
-**10.** Millised peavad olema kataloogi `~/.ssh` ja faili `authorized_keys` õigused?
+**9.** Millised peavad olema kataloogi `~/.ssh` ja faili `authorized_keys` õigused?
 
 <details>
 <summary>Vastus</summary>
@@ -137,7 +205,7 @@ Kasutajal on võtmepaar: privaatvõti jääb tema arvutisse, avalik võti kopeer
 
 </details>
 
-**11.** Mida tähendab hoiatus `REMOTE HOST IDENTIFICATION HAS CHANGED`? Mida teha?
+**10.** Mida tähendab hoiatus `REMOTE HOST IDENTIFICATION HAS CHANGED`? Mida teha?
 
 <details>
 <summary>Vastus</summary>
@@ -146,16 +214,7 @@ Serveri võti erineb failis `~/.ssh/known_hosts` salvestatust. See võib tähend
 
 </details>
 
-**12.** Mis vahe on käskudel `rsync -av kataloog/ siht/` ja `rsync -av kataloog siht/`?
-
-<details>
-<summary>Vastus</summary>
-
-Kaldkriipsuga kopeeritakse kataloogi **sisu** sihtkohta, ilma kaldkriipsuta kopeeritakse kataloog **ise** (tulemuseks `siht/kataloog/`).
-
-</details>
-
-**13.** Milliseid SSH-serveri seadeid soovitatakse karastamiseks muuta?
+**11.** Milliseid SSH-serveri seadeid soovitatakse karastamiseks muuta?
 
 <details>
 <summary>Vastus</summary>
@@ -164,75 +223,12 @@ Näiteks `PermitRootLogin no`, `PasswordAuthentication no`, `KbdInteractiveAuthe
 
 </details>
 
-**14.** Miks tuleb enne `ufw enable` käivitamist lubada SSH?
+**12.** Miks tuleb enne `ufw enable` käivitamist lubada SSH?
 
 <details>
 <summary>Vastus</summary>
 
 Muidu blokeerib tulemüür SSH-ühenduse ja kaotad ligipääsu masinale.
-
-</details>
-
-**15.** Mis vahe on `firewall-cmd` käskudel võtmega `--permanent` ja ilma selleta?
-
-<details>
-<summary>Vastus</summary>
-
-Ilma `--permanent`-ita kehtib muudatus kohe, kuid kaob `firewalld` taaskäivitusel. `--permanent` salvestab muudatuse püsivalt, kuid see rakendub alles pärast `firewall-cmd --reload`.
-
-</details>
-
-**16.** Too kolm probleemi, mis tekivad, kui serverite kellad on valed. Mis vahe on systemd-timesyncd-l ja chronyl?
-
-<details>
-<summary>Vastus</summary>
-
-Logisid ei saa võrrelda, TLS-sertifikaadid tunduvad kehtetud, Kerberos/AD keeldub autentimast, ajastatud tööd käivituvad valel ajal. systemd-timesyncd on lihtne klient; chrony on täielik NTP-teenus, mis korrigeerib täpsemalt ja võib olla ka sisevõrgu ajaserver.
-
-</details>
-
-**17.** Mis on hüppeserver ja kuidas ühenduda sisevõrgu masinaga ühe SSH käsuga?
-
-<details>
-<summary>Vastus</summary>
-
-Server, mille kaudu pääseb sisevõrku (bastion). `ssh -J kasutaja@hupe kasutaja@sisemasin` või `~/.ssh/config`-is `ProxyJump`.
-
-</details>
-
-**18.** Miks ei tohi kahel masinal samas alamvõrgus olla sama IP-aadress? Kuidas kontrollid enne staatilise aadressi seadistamist, et aadress on vaba?
-
-<details>
-<summary>Vastus</summary>
-
-Võrk ei tea, kummale masinale pakette saata (ARP-tabelis vahetub MAC-aadress): ühendused katkevad juhuslikult ja SSH võib ühenduda valesse masinasse. Kontrolli aadressiplaani ja teisest masinast `ping`, `ip neigh show <aadress>` või `arping -D`; kooli laboris kasuta ainult õpetaja antud aadressi.
-
-</details>
-
-**19.** Kuidas lubad kasutajal ainult SFTP kaudu faile laadida, nii et ta ei näe ülejäänud failisüsteemi? Millised nõuded on chroot-kataloogi omanikule ja õigustele?
-
-<details>
-<summary>Vastus</summary>
-
-`sshd` seadistuses `Match Group …` plokk koos `ChrootDirectory /srv/sftp/%u` ja `ForceCommand internal-sftp`. Chroot-kataloog ja kõik selle ülemkataloogid peavad kuuluma juurkasutajale ega tohi olla teistele kirjutatavad; kasutaja kirjutab alamkataloogi, mis kuulub talle.
-
-</details>
-
-**20.** Mis on TOTP ja miks peab serveri kell selle kasutamisel täpne olema? Mida tähendab `AuthenticationMethods publickey,keyboard-interactive`?
-
-<details>
-<summary>Vastus</summary>
-
-Ajapõhine ühekordne kood, mille telefonirakendus ja server arvutavad ühisest saladusest ja kellaajast; kood vahetub iga 30 sekundi järel, seega vale kellaga server ei aktsepteeri õiget koodi. `AuthenticationMethods publickey,keyboard-interactive` nõuab mõlemat: kõigepealt võti, seejärel PAM-i kaudu küsitav kood.
-
-</details>
-
-**21.** Võrk `10.10.0.0/16` on kättesaadav ruuteri `10.0.83.254` kaudu. Kuidas lisad selle marsruudi püsivalt AlmaLinuxis ja kuidas kontrollid, millist marsruuti kasutatakse?
-
-<details>
-<summary>Vastus</summary>
-
-`sudo nmcli connection modify ens18 +ipv4.routes "10.10.0.0/16 10.0.83.254"` ja `sudo nmcli connection up ens18`. Kontroll: `ip route` ja `ip route get 10.10.1.5`. Ubuntus lisatakse marsruut Netplani `routes:` alla, Debianis `up ip route add …` rida faili `/etc/network/interfaces`.
 
 </details>
 
@@ -260,18 +256,7 @@ sudo ss -tlpn | awk 'NR>1 {print $4}' | awk -F: '{print $NF}' | sort -nu
 
 </details>
 
-**3.** Leia domeeni `debian.org` nimeserverid (NS-kirjed).
-
-<details>
-<summary>Lahendus</summary>
-
-```bash
-dig NS debian.org +short
-```
-
-</details>
-
-**4.** Kirjuta `~/.ssh/config` kirje, mis võimaldab käsuga `ssh varu` ühenduda masinaga `10.0.5.20` pordil `2222` kasutajana `backup`.
+**3.** Kirjuta `~/.ssh/config` kirje, mis võimaldab käsuga `ssh varu` ühenduda masinaga `10.0.5.20` pordil `2222` kasutajana `backup`.
 
 <details>
 <summary>Lahendus</summary>
@@ -287,7 +272,7 @@ Host varu
 
 </details>
 
-**5.** Sünkroniseeri kataloog `/var/www/` masinasse `varu` kataloogi `/srv/www-varu/` nii, et sihtkohas kustutatakse ka allikast kustutatud failid. Kirjuta kõigepealt proovikäsk.
+**4.** Sünkroniseeri kataloog `/var/www/` masinasse `varu` kataloogi `/srv/www-varu/` nii, et sihtkohas kustutatakse ka allikast kustutatud failid. Kirjuta kõigepealt proovikäsk.
 
 <details>
 <summary>Lahendus</summary>
@@ -299,7 +284,7 @@ rsync -av --delete /var/www/ varu:/srv/www-varu/
 
 </details>
 
-**6.** AlmaLinuxis: luba püsivalt HTTPS-teenus ja port `8443/tcp` ning kontrolli tulemust.
+**5.** AlmaLinuxis: luba püsivalt HTTPS-teenus ja port `8443/tcp` ning kontrolli tulemust.
 
 <details>
 <summary>Lahendus</summary>

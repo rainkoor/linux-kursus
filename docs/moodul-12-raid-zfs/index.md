@@ -151,7 +151,7 @@ Ketta vahetus peeglis: `sudo zpool replace tank /dev/sdc /dev/sdf` ja jälgi `zp
 <summary>Loe lähemalt: ZFS Proxmoxis ja TrueNASis</summary>
 
 - **Proxmox VE:** paigaldaja pakub süsteemikettale ZFS-i (nt *ZFS RAID1*), pool nimega `rpool`. Virtuaalmasinate kettad on zvol-id (`rpool/data/vm-101-disk-0`), Proxmoxi hetktõmmised on ZFS-i hetktõmmised ja **Storage Replication** kasutab `zfs send`-i, et kopeerida VM-e teise sõlme. Mälu: ARC võtab vaikimisi kuni poole RAM-ist (uuemates versioonides väiksema piiriga) - seda saab piirata failis `/etc/modprobe.d/zfs.conf` (`options zfs zfs_arc_max=…`).
-- **TrueNAS** (Community Edition põhineb Debianil, vanem CORE FreeBSD-l) on ZFS-ile ehitatud NAS: poolid, dataset'id, SMB- ja NFS-jagamised, automaatsed hetktõmmised ja replikatsioon on veebiliideses. TrueNASi kasutamist failiserverina käsitleb moodul 21 (punkt 21.7).
+- **TrueNAS** (Community Edition põhineb Debianil, vanem CORE FreeBSD-l) on ZFS-ile ehitatud NAS: poolid, dataset'id, SMB- ja NFS-jagamised, automaatsed hetktõmmised ja replikatsioon on veebiliideses. TrueNASi kasutamist failiserverina käsitleb moodul 22 (punkt 22.7).
 
 </details>
 
@@ -172,7 +172,7 @@ ZFS-i CDDL-litsents ei ühildu Linuxi kerneli GPL-iga, mistõttu ZFS ei ole kern
 
 FreeBSD on ZFS-i teine kodu. ZFS lisati FreeBSD-sse juba 2008. aastal (versioon 7.0), ammu enne kui see Linuxis kasutatavaks muutus. BSD litsents ühildub CDDL-iga, nii et ZFS on FreeBSD baassüsteemi osa ja kerneli kaasas - eraldi moodulit ega DKMS-i pole vaja. Alates FreeBSD 13-st kasutavad FreeBSD ja Linux sama **OpenZFS**-i koodi, seega selle punkti käsud (`zpool`, `zfs`) töötavad FreeBSD-s samamoodi.
 
-FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogum `zroot`). Koos alglaadimiskeskkondadega (`bectl`) saab süsteemi pärast ebaõnnestunud uuendust sekunditega eelmisse olekusse tagasi viia. Vanem TrueNAS CORE ja paljud salvestusseadmed põhinevad seetõttu FreeBSD-l. Vt moodul 32, punkt 32.9.
+FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogum `zroot`). Koos alglaadimiskeskkondadega (`bectl`) saab süsteemi pärast ebaõnnestunud uuendust sekunditega eelmisse olekusse tagasi viia. Vanem TrueNAS CORE ja paljud salvestusseadmed põhinevad seetõttu FreeBSD-l. Vt moodul 33, punkt 32.9.
 
 </details>
 
@@ -209,9 +209,9 @@ FreeBSD paigaldaja pakub vaikimisi juurfailisüsteemi ZFS-il (*Auto (ZFS)*, kogu
 
 **Kasutatakse edasi:**
 
-- [21.7 Valmis NAS-lahendused: TrueNAS](../moodul-21-failiserverid/index.md#217-valmis-nas-lahendused-truenas) - TrueNAS on ZFS-il põhinev NAS
-- [30.3 Proxmox VE](../moodul-30-virtualiseerimine/index.md#303-proxmox-ve) (valikmoodul) - Proxmox VE salvestus ZFS-il
-- [32.9 ZFS ja alglaadimiskeskkonnad](../moodul-32-freebsd/index.md#329-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD ja ZFS alglaadimiskeskkonnad
+- [22.7 Valmis NAS-lahendused: TrueNAS](../moodul-22-failiserverid/index.md#227-valmis-nas-lahendused-truenas) - TrueNAS on ZFS-il põhinev NAS
+- [31.3 Proxmox VE](../moodul-31-virtualiseerimine/index.md#313-proxmox-ve) (valikmoodul) - Proxmox VE salvestus ZFS-il
+- [33.9 ZFS ja alglaadimiskeskkonnad](../moodul-33-freebsd/index.md#339-zfs-ja-alglaadimiskeskkonnad) (valikmoodul) - FreeBSD ja ZFS alglaadimiskeskkonnad
 <!-- /seosed -->
 
 ## Lisamaterjal
