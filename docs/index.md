@@ -74,7 +74,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Redaktorid, ümbersuunamine, `grep`, `awk`, `sed`, `find` ja arhiivid.
 
-    *9 h · Debian*
+    *9 h: 8 kontakttundi + 1 iseseisvat · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-02-failid-tekst-torud/index.md) · [Enesekontroll](moodul-02-failid-tekst-torud/enesekontroll.md) · [Labor](moodul-02-failid-tekst-torud/labor.md)
 
@@ -114,7 +114,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Muutujad, tingimused, tsüklid, funktsioonid, ShellCheck ja Git.
 
-    *14 h · Debian*
+    *14 h: 12 kontakttundi + 2 iseseisvat · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-06-bash/index.md) · [Enesekontroll](moodul-06-bash/enesekontroll.md) · [Labor](moodul-06-bash/labor.md)
 
@@ -124,7 +124,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     IP ja DNS, SSH-võtmed, failide kopeerimine, tulemüür ja NTP.
 
-    *10 h · Ubuntu*
+    *10 h: 8 kontakttundi + 2 iseseisvat · Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-07-vork-ssh/index.md) · [Enesekontroll](moodul-07-vork-ssh/enesekontroll.md) · [Labor](moodul-07-vork-ssh/labor.md)
 
@@ -134,7 +134,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Partitsioonid, failisüsteemid, fstab, LVM, LUKS, ketta kiirus, SMART ja TestDisk.
 
-    *10 h · AlmaLinux*
+    *10 h: 8 kontakttundi + 2 iseseisvat · AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-08-kettad-lvm/index.md) · [Enesekontroll](moodul-08-kettad-lvm/enesekontroll.md) · [Labor](moodul-08-kettad-lvm/labor.md)
 
@@ -144,7 +144,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     3-2-1, tar, rsync, restic, varundusskript ja taimer, taastamistest.
 
-    *8 h · Debian, Ubuntu*
+    *8 h: 6 kontakttundi + 2 iseseisvat · Debian, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-09-varundus/index.md) · [Enesekontroll](moodul-09-varundus/enesekontroll.md) · [Labor](moodul-09-varundus/labor.md)
 
@@ -154,7 +154,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     UEFI, GRUB, initramfs, alglaadimise analüüs ja mittekäivituva süsteemi päästmine.
 
-    *7 h · Debian*
+    *7 h: 6 kontakttundi + 1 iseseisvat · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-10-alglaadimine/index.md) · [Enesekontroll](moodul-10-alglaadimine/enesekontroll.md) · [Labor](moodul-10-alglaadimine/labor.md)
 
@@ -164,11 +164,13 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     /proc ja /sys, kerneli moodulid ja parameetrid, kernelite vahetus, udev ja systemd üksused.
 
-    *8 h · Debian*
+    *8 h: 6 kontakttundi + 2 iseseisvat · Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-11-kernel-systemd/index.md) · [Enesekontroll](moodul-11-kernel-systemd/enesekontroll.md) · [Labor](moodul-11-kernel-systemd/labor.md)
 
 </div>
+
+**1. aasta kokku 104 h:** moodulid 90 h (78 kontakttundi + 12 h iseseisvat tööd) + [proovieksam](proovieksam-pohiosa.md) 2 h + [lõpuprojekt](lopuprojekt-pohiosa.md) 12 h iseseisvat tööd = **80 kontakttundi + 24 h iseseisvat tööd**. Jaotus moodulite kaupa on [kursuse kavas](kava.md).
 
 ### Süvendusosa (2. aasta): turvalisus, serverid ja taristuteenused
 
@@ -190,7 +192,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Ohumudel, karastamine, automaatsed uuendused, fail2ban, Lynis, AIDE, GnuPG ja intsidendi uurimine.
 
-    *6 h · Ubuntu, AlmaLinux, Debian*
+    *6 h: 5 kontakttundi + 1 iseseisvat · Ubuntu, AlmaLinux, Debian*
 
     [:octicons-arrow-right-24: Teooria](moodul-13-turvalisus/index.md) · [Enesekontroll](moodul-13-turvalisus/enesekontroll.md) · [Labor](moodul-13-turvalisus/labor.md)
 
@@ -200,7 +202,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     journald süvitsi, rsyslog, logrotate, oma logiserver kolme distro logidele ja logide analüüs.
 
-    *6 h · Debian, Ubuntu, AlmaLinux*
+    *6 h: 5 kontakttundi + 1 iseseisvat · Debian, Ubuntu, AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-14-logid/index.md) · [Enesekontroll](moodul-14-logid/enesekontroll.md) · [Labor](moodul-14-logid/labor.md)
 
@@ -210,7 +212,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Kohustuslik juurdepääsukontroll, auditd ja Wazuhi tutvustus.
 
-    *8 h · AlmaLinux, Ubuntu*
+    *8 h: 6 kontakttundi + 2 iseseisvat · AlmaLinux, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-15-mac-audit/index.md) · [Enesekontroll](moodul-15-mac-audit/enesekontroll.md) · [Labor](moodul-15-mac-audit/labor.md)
 
@@ -240,7 +242,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     nginx, Apache, Caddy, TLS, pöördpuhver, HAProxy ja keepalived.
 
-    *10 h · Debian, AlmaLinux, Ubuntu*
+    *10 h: 8 kontakttundi + 2 iseseisvat · Debian, AlmaLinux, Ubuntu*
 
     [:octicons-arrow-right-24: Teooria](moodul-18-veebiserverid/index.md) · [Enesekontroll](moodul-18-veebiserverid/enesekontroll.md) · [Labor](moodul-18-veebiserverid/labor.md)
 
@@ -280,7 +282,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     NFS, autofs, Samba, ühiskaustade õigused, objektisalvestus (S3), prindiserver (CUPS), TrueNAS, varundus ja dokumenteerimine.
 
-    *10 h · Debian, Ubuntu, Windows*
+    *10 h: 8 kontakttundi + 2 iseseisvat · Debian, Ubuntu, Windows*
 
     [:octicons-arrow-right-24: Teooria](moodul-22-failiserverid/index.md) · [Enesekontroll](moodul-22-failiserverid/enesekontroll.md) · [Labor](moodul-22-failiserverid/labor.md)
 
@@ -290,7 +292,7 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     Võrgust alglaadimine (PXE), automaatne paigaldus ja iSCSI.
 
-    *8 h · Debian, AlmaLinux*
+    *8 h: 6 kontakttundi + 2 iseseisvat · Debian, AlmaLinux*
 
     [:octicons-arrow-right-24: Teooria](moodul-23-pxe-iscsi/index.md) · [Enesekontroll](moodul-23-pxe-iscsi/enesekontroll.md) · [Labor](moodul-23-pxe-iscsi/labor.md)
 
@@ -305,6 +307,8 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
     [:octicons-arrow-right-24: Teooria](moodul-24-seire/index.md) · [Enesekontroll](moodul-24-seire/enesekontroll.md) · [Labor](moodul-24-seire/labor.md)
 
 </div>
+
+**2. aasta kokku 104 h:** moodulid 86 h (76 kontakttundi + 10 h iseseisvat tööd) + [proovieksam](proovieksam.md) 4 h + [lõpuprojekt](lopuprojekt.md) 14 h iseseisvat tööd = **80 kontakttundi + 24 h iseseisvat tööd**.
 
 ### Proovieksamid ja lõpuprojekt
 
@@ -324,6 +328,8 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
 
     1. aasta lõpus: üks seadistatud, turvatud, varundatud ja taastatav server.
 
+    *12 h iseseisvat tööd*
+
     [:octicons-arrow-right-24: Ava](lopuprojekt-pohiosa.md)
 
 -   :material-flag-checkered:{ .lg .middle } **Lõpuprojekt: süvendusosa**
@@ -331,6 +337,8 @@ Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jä�
     ---
 
     2. aasta lõpus: mitme masinaga terviklahendus kahel tasemel, edasijõudnud ja meister.
+
+    *14 h iseseisvat tööd (meistritase 24-32 h)*
 
     [:octicons-arrow-right-24: Ava](lopuprojekt.md)
 
