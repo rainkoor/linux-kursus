@@ -15,6 +15,16 @@
 
 > **Aruanne:** vasta küsimustele **K1–K23**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
+<!-- kontroll -->
+> [!TIP]
+> **Kontrolli oma tööd:** Pärast 7. osa koristamist (8.-10. osa ei kontrollita): laadi masinasse [kontrollskript](../kontroll/labor-08.sh) ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed `OK` või `VIGA`.
+>
+> ```bash
+> curl -fsSLO https://rainkoor.github.io/linux-kursus/kontroll/labor-08.sh
+> sudo bash labor-08.sh
+> ```
+<!-- /kontroll -->
+
 ### Lisaketaste lisamine
 
 **Proxmoxis:** vali virtuaalmasin → *Hardware* → *Add* → *Hard Disk*. Lisa kaks ketast suurusega 5 GiB ja 3 GiB (siini tüüp SCSI). Kettaid saab lisada ka töötavale masinale.
@@ -290,13 +300,13 @@ lsblk /dev/sdb
 
 > **K12.** Mida teeb `wipefs`? Miks oli vaja enne kustutada fstab-i read?
 
-**5.7** Lisa ketas köitegruppi ja kasuta kogu vaba ruum andmebaasi köite jaoks:
+**5.7** Lisa ketas köitegruppi ja anna suurem osa vabast ruumist andmebaasi köitele. Umbes viiendik vabast ruumist jääb alles, sest järgmises punktis on hetktõmmise jaoks vaja köitegrupis vaba ruumi (`-l +100%FREE` kasutaks kõik ära ja hetktõmmist ei saaks luua):
 
 ```bash
 sudo pvcreate /dev/sdb
 sudo vgextend vg_andmed /dev/sdb
 sudo vgs
-sudo lvextend -r -l +100%FREE /dev/vg_andmed/lv_db
+sudo lvextend -r -l +80%FREE /dev/vg_andmed/lv_db
 sudo lvs
 df -h /srv/db
 lsblk

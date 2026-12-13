@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Käskude loend](kasud.md) · [Sisukord](../../README.md#sisukord) · [Muudatuste logi →](../muudatused.md)
+[← Spikker: moodulite kokkuvõtted](spikker.md) · [Sisukord](../../README.md#sisukord) · [Muudatuste logi →](../muudatused.md)
 <!-- /navigatsioon -->
 
 # Harjutusfailid
@@ -157,5 +157,5 @@ Failid eraldi on kursuse hoidla kataloogis `docs/harjutused/failid/`. Kui muudad
 <!-- navigatsioon -->
 ---
 
-[← Käskude loend](kasud.md) · [Sisukord](../../README.md#sisukord) · [Muudatuste logi →](../muudatused.md)
+[← Spikker: moodulite kokkuvõtted](spikker.md) · [Sisukord](../../README.md#sisukord) · [Muudatuste logi →](../muudatused.md)
 <!-- /navigatsioon -->

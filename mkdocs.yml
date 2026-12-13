@@ -55,6 +55,11 @@ plugins:
       separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])|\.(?!\d)|&[lg]t;'
   - offline:
       enabled: !ENV [OFFLINE, false]
+  # Google Fonts jm välised failid laaditakse ehitamisel alla ja serveeritakse kursuse enda
+  # aadressilt (isikuandmete kaitse, töötab ka võrguta versioonis). Vajab ehitamisel internetti,
+  # seepärast on sees ainult GitHub Actionsis (CI=true); kohapeal: CI=true mkdocs build
+  - privacy:
+      enabled: !ENV [CI, false]
 
 hooks:
   - hooks/callouts.py
@@ -69,6 +74,8 @@ extra_javascript:
   - javascripts/kopeeri.js
   - javascripts/kiirtest.js
   - javascripts/prindi.js
+  - javascripts/edenemine.js
+  - javascripts/masinad.js
 
 markdown_extensions:
   - tables
@@ -247,9 +254,13 @@ nav:
   - Lisad:
       - Laborikeskkond ja paigaldus: lisad/paigaldus.md
       - Tõrkeotsingu töövoog: lisad/torkeotsing.md
+      - Tõrkeotsingu väljakutsed: lisad/valjakutsed.md
+      - Süsteemiadministraatori töö: lisad/haldaja-too.md
+      - Python haldajale: lisad/python.md
       - Distrode ülevaade: lisad/distrod.md
       - UNIX-i ja Linuxi ajalugu: lisad/ajalugu.md
       - Sõnastik: lisad/sonastik.md
       - Käskude loend: lisad/kasud.md
+      - Spikker (kokkuvõtted): lisad/spikker.md
       - Harjutusfailid: lisad/harjutusfailid.md
       - Muudatuste logi: muudatused.md

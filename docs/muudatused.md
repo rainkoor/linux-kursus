@@ -12,6 +12,12 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Veebilehe kasutamise mugavus**
 
+- **Edenemine:** iga mooduli lehe lõpus on nupp **Märgi läbituks**; läbitud lehed on menüüs ja avalehel märgitud ✓. Laboritöö sammude juures on linnukesed ja kiirtest jätab meelde eelmise tulemuse. Kõik märked jäävad ainult sinu brauserisse.
+- **Minu masinad:** laboritöö lehel saad sisestada oma masinate aadressid (`UBUNTU_IP`, `DEBIAN_IP` jt) ja käsud lehel muutuvad nii, et neid saab otse kopeerida.
+- **Kontrollskriptid** laboritöödele 3, 5, 7, 8 ja 9: skript näitab iga nõude kohta `OK` või `VIGA`.
+- **Spikker:** kõigi moodulite kokkuvõtte tabelid ühel prinditaval lehel.
+- Avalehel on nupud alustamiseks; laboritöö päisetabelis ei ole enam tühja rida; tabelites näidatakse torumärki `|` õigesti.
+- Mermaidi joonised ja fondid tulevad kursuse enda aadressilt, mitte välistest serveritest (töötab ka võrguta versioonis).
 - Ülaribal on vahelehed (Põhiosa, Süvendusosa, Valikmoodulid, Lisad); külgmenüüs on ainult valitud osa.
 - Iga mooduli lehe ülaosas on riba **Teooria · Enesekontroll · Laboritöö** koos mahu ja eeldustega. Enesekontroll on enne laboritööd, et õppija näeks enne laborit, mida korrata.
 - Brauseri sakkide pealkirjad näitavad moodulit ja lehte, nt „M6 Labor: Bashi skriptimine ja Git“.
@@ -28,6 +34,9 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 **Sisu**
 
+- Uued lisad: [Tõrkeotsingu väljakutsed](lisad/valjakutsed.md) (katkised masinad, mille põhjuse leiad ise), [Süsteemiadministraatori töö](lisad/haldaja-too.md) (piletid, muudatused, tööjuhendid, järelanalüüs) ja [Python haldajale](lisad/python.md).
+- Laboritöödes 6 ja 7 lisaülesanne: kontrolli tehisintellekti pakutud lahendust ja leia sellest vead.
+- Laboritöö 8 punktis 5.7 jääb köitegruppi vaba ruumi, et järgmises punktis saaks hetktõmmise luua (varem kasutati kogu vaba ruum ära ja hetktõmmise loomine ebaõnnestus).
 - **Endine moodul 13 „Turvalisus ja logid“ on jagatud kaheks mooduliks** ja mõlemat on laiendatud. Kõigi järgnevate moodulite numbrid suurenesid ühe võrra: SELinux on nüüd moodul 15, kooli väikeserveri moodulid 18-22, seire 24 ja valikmoodulid 25-34.
   - [Moodul 13. Turvalisus](moodul-13-turvalisus/index.md): lisaks endisele sisule konfidentsiaalsus, terviklus ja käideldavus, ohumudel, taaskäivituse vajaduse kontroll, SUID-failide ja riskantsete õiguste audit, pakettide ja failide terviklus (`dpkg --verify`, `rpm -Va`, AIDE) ning turvaintsidendi käsitlemine. Laboritöös uuritakse simuleeritud sissetungi.
   - [Moodul 14. Logid ja tsentraalne logimine](moodul-14-logid/index.md): tõsidusastmed ja rajatised, journald süvitsi, rsyslogi reeglid, logrotate, **oma logiserver rsyslogiga**, kuhu saadavad logid Debian, Ubuntu ja AlmaLinux, logide analüüs, logiplatvormid (Grafana Loki ja Alloy, Graylog, OpenSearch), ajasünkroon ja isikuandmete kaitse.

@@ -33,7 +33,7 @@ for lisa in (L1, L2, L3):
 def plokk(kys):
     assert len(kys) == PANK, len(kys)
     osad = [f"Veebilehel näed iga kord {NAITA} juhuslikku küsimust {PANK}-st ja vastusevariandid on segatud - "
-            "nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; midagi ei salvestata. "
+            "nupp **Uued küsimused** annab uue valiku. Tulemust näed kohe; eelmine tulemus jääb meelde ainult sinu brauseris. "
             f"(GitHubis on näha kõik {PANK} küsimust ilma vastusteta - vastuseid kontrollib kursuse veebileht.)", ""]
     for i, (kysimus, valikud, oige, selgitus) in enumerate(kys, 1):
         assert 1 <= oige <= len(valikud), kysimus

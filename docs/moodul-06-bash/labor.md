@@ -500,6 +500,19 @@ git push -u github main
 2. Kirjuta skript `seire`, mis kontrollib ketta täituvust, mälu ja koormust ning kirjutab hoiatuse, kui mõni ületab skripti alguses määratud piiri. Kasuta väljumiskoode: 0 - kõik korras, 1 - hoiatus, 2 - kriitiline.
 3. Muuda `logianalyys` nii, et logifaili võib anda ka torust: `cat juurdepaas.log | logianalyys kokku -`.
 4. **Teised kestad:** paigalda `zsh` ja `fish` ning proovi neid käsuga `zsh` ja `fish` (ilma sisselogimiskesta muutmata). Kas `for i in {1..3}; do echo $i; done` ja `x=5; echo $x` töötavad mõlemas? Mis on `fish`-i vaste? Käivita mõlemast oma skript `~/bin/varunda` - miks see töötab? Kui tahad, muuda oma sisselogimiskest `chsh`-ga ja kontrolli uues SSH-seansis `echo $SHELL` ning `ps -p $$`.
+5. **AI-vastuse kontroll.** Küsisid vestlusrobotilt skripti kodukataloogide varundamiseks ja said vastuse:
+
+    ```bash
+    #!/bin/bash
+    # Varundab kõik kodukataloogid
+    for kasutaja in $(ls /home); do
+        tar -czf /varu/$kasutaja.tar.gz /home/$kasutaja
+    done
+    rm -rf /varu/*.tar.gz.old
+    echo "Varundus õnnestus!"
+    ```
+
+    Ära käivita seda. Leia vähemalt neli probleemi (vihje: jutumärgid, mis juhtub eilse varukoopiaga, mis juhtub vea korral, kas kataloog `/varu` on olemas, mida ütleb ShellCheck), kirjuta parandatud versioon ja kontrolli see `shellcheck`-iga. Mida see ütleb AI vastuste kohta üldiselt (moodul 1, „Tehisintellekt abilisena“)?
 
 ---
 

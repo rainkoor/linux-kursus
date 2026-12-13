@@ -326,6 +326,12 @@ def _suhteline(src, siht):
 
 
 def on_page_content(html, page, config, files, **kwargs):
+    # Mermaid kursuse enda failist (mitte unpkg.com-ist) ja ainult joonistega lehtedel.
+    # Skript peab käivituma enne Materiali paketti, siis Material seda enam ise ei laadi.
+    if 'class="mermaid"' in html:
+        from mkdocs.utils import get_relative_url
+        src = get_relative_url("javascripts/vendor/mermaid.min.js", page.url)
+        html = f'<script src="{src}"></script>\n' + html
     # Aruandemallide .md-failid on allalaaditavad failid, mitte lehed (exclude_docs):
     # MkDocs teisendab lingi "labor-06.md" kujule "labor-06/" või "labor-06.html" - taasta.
     html = re.sub(r'href="([^"]*aruandemallid/labor-\d\d)(?:/|\.html)"', r'href="\1.md" download', html)

@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Tõrkeotsingu töövoog](torkeotsing.md) · [Sisukord](../../README.md#sisukord) · [UNIX-i ja Linuxi ajalugu →](ajalugu.md)
+[← Python haldajale](python.md) · [Sisukord](../../README.md#sisukord) · [UNIX-i ja Linuxi ajalugu →](ajalugu.md)
 <!-- /navigatsioon -->
 
 # Linuxi distributsioonide ülevaade
@@ -211,5 +211,5 @@ Kursusel käsitletakse BSD-d kahes valikmoodulis: [moodul 25](../moodul-25-opnse
 <!-- navigatsioon -->
 ---
 
-[← Tõrkeotsingu töövoog](torkeotsing.md) · [Sisukord](../../README.md#sisukord) · [UNIX-i ja Linuxi ajalugu →](ajalugu.md)
+[← Python haldajale](python.md) · [Sisukord](../../README.md#sisukord) · [UNIX-i ja Linuxi ajalugu →](ajalugu.md)
 <!-- /navigatsioon -->

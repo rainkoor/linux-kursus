@@ -15,6 +15,16 @@
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kus küsitakse käsku, kirjuta üles kogu käsk. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
+<!-- kontroll -->
+> [!TIP]
+> **Kontrolli oma tööd:** Pärast 7. osa punkti 7.1 (enne koristamist): laadi masinasse [kontrollskript](../kontroll/labor-03.sh) ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed `OK` või `VIGA`.
+>
+> ```bash
+> wget https://rainkoor.github.io/linux-kursus/kontroll/labor-03.sh
+> sudo bash labor-03.sh
+> ```
+<!-- /kontroll -->
+
 **Stsenaarium:** väike IT-ettevõte Näidis OÜ võtab kasutusele uue failiserveri. Sinu ülesanne on luua töötajatele kontod ja seadistada osakondadele kataloogid nii, et igaüks pääseb ligi ainult sellele, mida tal on vaja.
 
 | Töötaja | Kasutajanimi | Osakond | Erinõuded |

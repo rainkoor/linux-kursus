@@ -15,6 +15,16 @@
 
 > **Aruanne:** vasta küsimustele **K1–K12** ja lisa 7. osas koostatud varundusplaan. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
+<!-- kontroll -->
+> [!TIP]
+> **Kontrolli oma tööd:** Debianis pärast 5. osa (varuserverit kontrollitakse SSH kaudu): laadi masinasse [kontrollskript](../kontroll/labor-09.sh) ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed `OK` või `VIGA`.
+>
+> ```bash
+> wget https://rainkoor.github.io/linux-kursus/kontroll/labor-09.sh
+> sudo bash labor-09.sh
+> ```
+<!-- /kontroll -->
+
 Laboris kasutatavad tähised:
 
 | Tähis | Tähendus |

@@ -10,6 +10,8 @@ Eestikeelne avatud õppematerjal Linuxi (ja BSD) õppimiseks: esimesest käsust 
 
 Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on kirjutatud nii, et sobib ka iseseisvaks õppimiseks.
 
+[Alusta moodulist 1 :octicons-arrow-right-24:](moodul-01-sissejuhatus/index.md){ .md-button .md-button--primary } [Laborikeskkonna seadistamine](lisad/paigaldus.md){ .md-button } [Kursuse kava ja õpetajale](kava.md){ .md-button }
+
 **Kolm distrot.** Kursusel kasutatakse Debianit, Ubuntut ja AlmaLinuxit, sest töökohtades on kasutusel nii Debiani kui ka Red Hati perekonna distrod ja lõpetaja peab saama hakkama mõlemaga. Iga laboritöö kasutab üht distrot ja erinevused on teoorias koondatud. Põhjendus: [kursuse kava](kava.md#miks-kolm-distrot).
 
 **Linux ja BSD.** Kursus on Linuxi-keskne: põhi- ja süvendusosa õpetavad Linuxit (Debian, Ubuntu, AlmaLinux) ja näitavad igas põhiteemas võrdluseks, kuidas sama asi käib FreeBSD-s (plokid „Kuidas on see FreeBSD-s?“). BSD-d harjutatakse praktiliselt valikmoodulites [33. FreeBSD server](moodul-33-freebsd/index.md) ja 25 (OPNsense).
@@ -47,6 +49,10 @@ Kursus koosneb **24 moodulist** (põhiosa 1–11 ja süvendusosa 12–24), kahes
 Vaata [kursuse täielikku kava](kava.md), mõistete [eesti-inglise sõnastikku](lisad/sonastik.md) ja [käskude loendit](lisad/kasud.md). Laborikeskkonna (Proxmoxi virtuaalmasinate, võrguplaani ja distrode paigalduse) kirjeldus on lisas [Laborikeskkond ja paigaldus](lisad/paigaldus.md).
 
 ## Moodulid
+
+Läbitud lehti saad märkida iga mooduli lehe lõpus olevast nupust (märge jääb ainult sinu brauserisse) - siis näed siin ja menüüs, kus sa pooleli oled.
+
+<div class="edenemine-avaleht"></div>
 
 ### Põhiosa (1. aasta): Linuxi kasutamine ja haldus
 

@@ -72,10 +72,14 @@ Materjal on loodud Haapsalu Kutsehariduskeskuse (HKHK) IT-õppe tarbeks, kuid on
 
 - [Laborikeskkond ja paigaldus](docs/lisad/paigaldus.md)
 - [Tõrkeotsingu töövoog](docs/lisad/torkeotsing.md)
+- [Tõrkeotsingu väljakutsed](docs/lisad/valjakutsed.md)
+- [Süsteemiadministraatori töö](docs/lisad/haldaja-too.md)
+- [Python haldajale](docs/lisad/python.md)
 - [Distrode ülevaade](docs/lisad/distrod.md)
 - [UNIX-i ja Linuxi ajalugu](docs/lisad/ajalugu.md)
 - [Sõnastik](docs/lisad/sonastik.md)
 - [Käskude loend](docs/lisad/kasud.md)
+- [Spikker (kokkuvõtted)](docs/lisad/spikker.md)
 - [Harjutusfailid](docs/lisad/harjutusfailid.md)
 - [Muudatuste logi](docs/muudatused.md)
 <!-- /sisukord -->
@@ -182,3 +186,15 @@ Leidsid vea või on ettepanek? Ava *issue* või tee *pull request*.
 Kui lisad, kustutad või nimetad ümber lehti, muuda menüüd failis `mkdocs.yml` ja käivita seejärel `python3 tools/navigatsioon.py`. See uuendab selle README sisukorra ning iga lehe alguses ja lõpus olevad lingid eelmisele ja järgmisele lehele.
 
 Kui muudad laboritöö küsimusi (**K1.** jne), käivita `python3 tools/kysimused.py` - see uuendab laboritöö lõpus olevat aruande küsimuste loendit.
+
+Teised genereerivad tööriistad (käivita kursuse juurkataloogis pärast vastava sisu muutmist):
+
+| Tööriist | Mida teeb |
+|---|---|
+| `tools/laborid.py` | laboritööde ajakulu hinnangud ja aruande mallid (`docs/aruandemallid/`) |
+| `tools/kiirtestid.py` | enesekontrolli kiirtestid andmetest `tools/kiirtestid_*.py` |
+| `tools/moodle_gift.py` | samad kiirtestid Moodle'i küsimustepanka (GIFT) |
+| `tools/seosed.py` | moodulite lõpus olev jaotis „Seosed teiste moodulitega“ |
+| `tools/kontrollskriptid.py` | laboritööde kontrollskriptid (`docs/kontroll/`) allikatest `tools/kontroll/` |
+| `tools/spikrid.py` | spikri leht moodulite kokkuvõtetest (`docs/lisad/spikker.md`) |
+| `tools/harjutusfailid.py` | harjutusfailide loend ja loomise skript |

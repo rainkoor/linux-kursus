@@ -1,5 +1,5 @@
 <!-- navigatsioon -->
-[← Laborikeskkond ja serverite paigaldus](paigaldus.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
+[← Laborikeskkond ja serverite paigaldus](paigaldus.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu väljakutsed →](valjakutsed.md)
 <!-- /navigatsioon -->
 
 # Tõrkeotsingu töövoog
@@ -128,5 +128,5 @@ Ennetus:    vaata enne uuendust, mida apt paigaldab (apt -s upgrade)
 <!-- navigatsioon -->
 ---
 
-[← Laborikeskkond ja serverite paigaldus](paigaldus.md) · [Sisukord](../../README.md#sisukord) · [Linuxi distributsioonide ülevaade →](distrod.md)
+[← Laborikeskkond ja serverite paigaldus](paigaldus.md) · [Sisukord](../../README.md#sisukord) · [Tõrkeotsingu väljakutsed →](valjakutsed.md)
 <!-- /navigatsioon -->

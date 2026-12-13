@@ -15,6 +15,16 @@
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
+<!-- kontroll -->
+> [!TIP]
+> **Kontrolli oma tööd:** Ubuntu masinas pärast 10. osa (enne koristamist): laadi masinasse [kontrollskript](../kontroll/labor-07.sh) ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed `OK` või `VIGA`.
+>
+> ```bash
+> wget https://rainkoor.github.io/linux-kursus/kontroll/labor-07.sh
+> sudo bash labor-07.sh
+> ```
+<!-- /kontroll -->
+
 > [!WARNING]
 > **Turvavõrk:** selles laboris muudad võrgu- ja SSH-seadistust, mis võib katkestada sinu ühenduse. Hoia Ubuntu masina konsool brauseris avatuna. Kui midagi läheb valesti, saad konsooli kaudu parandada.
 
@@ -470,6 +480,15 @@ Kui õpetaja ei ole teisiti öelnud, jäta seadistus alles. Iseõppija võib soo
 5. **SFTP chroot:** loo Ubuntu masinas grupp `sftp-kasutajad` ja kasutaja `partner`, kes saab ainult SFTP kaudu faile laadida kataloogi `/srv/sftp/partner/failid` (teooria punkt 7.7). Kontrolli Debianist: `sftp partner@ubuntusrv` töötab ja `ls /` näitab ainult `failid`, `ssh partner@ubuntusrv` ei anna käsurida. Muuda siis meelega `sudo chmod 775 /srv/sftp/partner`, proovi uuesti ühenduda ja leia põhjus logist (`journalctl -u ssh`).
 6. **TOTP:** seadista Ubuntu masinas oma kasutajale kaheastmeline autentimine (võti + kood telefonist, teooria punkt 7.7). Kontrolli uues aknas, et küsitakse koodi. Mis juhtub, kui Ubuntu kell on 2 minutit vale (`sudo timedatectl set-ntp false; sudo date -s '+2 min'`)? Taasta lõpuks `sudo timedatectl set-ntp true`.
 7. **Staatiline marsruut:** lisa AlmaLinuxis püsiv marsruut võrku `10.10.0.0/16` läbi `10.0.83.254` (teooria punkt 7.2) ja Ubuntus sama Netplaniga. Kontrolli `ip route get 10.10.1.5` ning veendu pärast taaskäivitust, et marsruut on alles. (Ruuterit `.254` ei pea olemas olema - kontrollime ainult marsruutimistabelit.)
+8. **AI-vastuse kontroll.** Kolleeg küsis vestlusrobotilt, miks tema veebileht Ubuntus ei avane, ja sai soovituse:
+
+    ```bash
+    sudo ufw disable
+    sudo chmod -R 777 /var/www
+    sudo systemctl restart nginx
+    ```
+
+    Selgita iga rea kohta, mida see teeb, miks see on ohtlik või ebavajalik ja mida tegelikult tuleks kontrollida (9. osa tõrkeotsingu järjekord). Kirjuta kolleegile lühike vastus koos õigete käskudega.
 
 ---
 

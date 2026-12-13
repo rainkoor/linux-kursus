@@ -15,6 +15,16 @@
 
 > **Aruanne:** vasta küsimustele **K1–K20**. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)).
 
+<!-- kontroll -->
+> [!TIP]
+> **Kontrolli oma tööd:** Pärast punkti 6.6, enne koristamist (6.7): laadi masinasse [kontrollskript](../kontroll/labor-05.sh) ja käivita see. Skript ainult loeb süsteemi olekut ega muuda midagi; iga kontrolli kohta näed `OK` või `VIGA`.
+>
+> ```bash
+> curl -fsSLO https://rainkoor.github.io/linux-kursus/kontroll/labor-05.sh
+> sudo bash labor-05.sh
+> ```
+<!-- /kontroll -->
+
 ---
 
 ## 1. osa. Protsesside uurimine
