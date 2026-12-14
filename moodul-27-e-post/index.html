@@ -2208,7 +2208,7 @@ opetajad:   mari, jaan
 <p><strong>Dovecot</strong> annab kasutajatele IMAP-ligipääsu postkastidele ja autendib kasutajad - ka Postfixi jaoks.</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>dovecot-imapd<span class="w"> </span>dovecot-lmtpd
 </code></pre></div>
-<p>Postkasti asukoht (Ubuntu 25.04, Dovecot 2.3) failis <code>/etc/dovecot/conf.d/10-mail.conf</code>:</p>
+<p>Postkasti asukoht (Ubuntu 24.04, Dovecot 2.3) failis <code>/etc/dovecot/conf.d/10-mail.conf</code>:</p>
 <div class="language-text highlight"><pre><span></span><code>mail_location = maildir:~/Maildir
 </code></pre></div>
 <p><abbr title="Transport Layer Security - Krüpteeritud ühenduse protokoll (HTTPS, LDAPS, SMTPS)">TLS</abbr> failis <code>/etc/dovecot/conf.d/10-ssl.conf</code> (sertifikaat oma CA-st, moodul <a href="../moodul-18-veebiserverid/">18</a>, või Let's Encryptist):</p>
@@ -2387,7 +2387,7 @@ sudo<span class="w"> </span>doveadm<span class="w"> </span>log<span class="w"> <
 <tr>
 <th></th>
 <th><strong>Debian 13</strong></th>
-<th><strong>Ubuntu 25.04</strong></th>
+<th><strong>Ubuntu 24.04</strong></th>
 <th><strong>AlmaLinux 10</strong></th>
 </tr>
 </thead>
@@ -2489,7 +2489,7 @@ sudo<span class="w"> </span>doveadm<span class="w"> </span>log<span class="w"> <
 <li>M3AAWG ja Google'i saatjate juhised (<em>Email sender guidelines</em>) <abbr title="Sender Policy Framework - DNS-kirje, mis loetleb domeeni nimel e-kirju saata lubatud serverid">SPF</abbr>, <abbr title="DomainKeys Identified Mail - Väljuva e-kirja krüptograafiline allkiri, mida saaja kontrollib DNS-ist">DKIM</abbr> ja <abbr title="Domain-based Message Authentication, Reporting and Conformance - DNS-is avaldatud reegel, mida teha kirjaga, mis ei läbi SPF-i ega DKIM-i kontrolli">DMARC</abbr> kohta</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M27%20Teooria%3A%20E-posti%20server&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-27-e-post/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M27%20Teooria%3A%20E-posti%20server&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-27-e-post/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

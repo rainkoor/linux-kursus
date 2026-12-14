@@ -1589,7 +1589,7 @@
 <th>Liik</th>
 <th>Näited</th>
 <th>Võib kasutada kinnises tootes?</th>
-<th>Muudetud versiooni levitamisel tuleb avaldada lähtekood?</th>
+<th>Mis kohustus tekib, kui programmi levitad (annad koopia teistele)?</th>
 </tr>
 </thead>
 <tbody>
@@ -1609,19 +1609,19 @@
 <td><strong>Nõrk copyleft</strong></td>
 <td><abbr title="GNU Lesser General Public License - Teekide copyleft-litsents: teeki võib kasutada ka kinnine programm">LGPL</abbr>, <abbr title="Mozilla Public License - Failipõhine copyleft-litsents (nt OpenTofu)">MPL</abbr> 2.0, EPL 2.0, <abbr title="Common Development and Distribution License - ZFS-i failipõhine copyleft-litsents, mis ei ühildu Linuxi kerneli GPL-iga">CDDL</abbr></td>
 <td>jah, kui teeki ainult kasutad</td>
-<td>ainult muudetud teegi või failide oma</td>
+<td>saajatele tuleb anda muudetud teegi või failide lähtekood</td>
 </tr>
 <tr>
 <td><strong>Tugev copyleft</strong></td>
 <td>GPLv2, GPLv3</td>
 <td>ei, kui levitad tervikut</td>
-<td>jah, kogu tuletatud teose oma</td>
+<td>saajatele tuleb anda (või pakkuda) kogu tuletatud teose lähtekood sama litsentsiga</td>
 </tr>
 <tr>
 <td><strong>Võrgu copyleft</strong></td>
 <td>AGPLv3</td>
 <td>ei</td>
-<td>jah, ka siis, kui pakud programmi ainult <strong>teenusena võrgu kaudu</strong></td>
+<td>nagu <abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr>; lisaks: kui <strong>muudetud</strong> programmiga suhtlevad kasutajad üle võrgu, tuleb lähtekood pakkuda ka neile</td>
 </tr>
 <tr>
 <td><strong>Lähtekoodiga, kuid mitte avatud</strong> (<em>source-available</em>)</td>
@@ -1637,6 +1637,7 @@
 </tr>
 </tbody>
 </table>
+<p>Pane tähele: kohustused ei teki programmi <strong>kasutamisest</strong>. Kui käivitad <abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr>-programmi oma serveris või muudad seda ainult enda tarbeks, ei pea sa midagi avaldama. Kohustus tekib <strong>levitamisel</strong> - kui annad programmi (ka binaarfaili) kellelegi teisele - ja siis tuleb lähtekood anda <strong>saajatele</strong>, mitte tingimata kogu maailmale. <abbr title="GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui muudetud programmi pakutakse teenusena üle võrgu">AGPL</abbr>-i võrgutingimus kehtib ainult <strong>muudetud</strong> programmile, millega teised üle võrgu suhtlevad.</p>
 <p><strong>Copyleft</strong> (eesti keeles ka <em>vastastikune litsents</em>) tähendab, et vabadus „kandub edasi“: kes levitab muudetud versiooni, peab andma ka teistele samad õigused. <strong>Lubav</strong> litsents seda ei nõua.</p>
 <h2 id="vaba-tarkvara-ja-avatud-lähtekood">Vaba tarkvara ja avatud lähtekood<a class="headerlink" href="#vaba-tarkvara-ja-avatud-lähtekood" title="Permanent link">&para;</a></h2>
 <p>Kaks lähedast mõistet:</p>
@@ -1696,7 +1697,7 @@
 </tr>
 <tr>
 <td><strong>LGPLv2.1 / LGPLv3</strong></td>
-<td>Teekide jaoks: teeki võib kasutada ka kinnine programm; muudetud <strong>teegi</strong> lähtekood tuleb avaldada</td>
+<td>Teekide jaoks: teeki võib kasutada ka kinnine programm; muudetud <strong>teegi</strong> levitamisel tuleb saajatele anda selle lähtekood</td>
 </tr>
 <tr>
 <td><strong><abbr title="Mozilla Public License - Failipõhine copyleft-litsents (nt OpenTofu)">MPL</abbr> 2.0</strong></td>
@@ -1810,12 +1811,12 @@
 <td>sobib</td>
 </tr>
 <tr>
-<td><abbr title="GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui programmi pakutakse teenusena üle võrgu">AGPL</abbr>-programm oma muudatustega avalikus veebiteenuses</td>
+<td><abbr title="GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui muudetud programmi pakutakse teenusena üle võrgu">AGPL</abbr>-programm oma muudatustega avalikus veebiteenuses</td>
 <td>lubatud, kuid muudetud lähtekood tuleb kasutajatele anda</td>
 </tr>
 </tbody>
 </table>
-<p>Pane tähele, et <strong>ainult kasutamine</strong> (programmi käivitamine oma serveris) ei kohusta <abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr>-i järgi midagi avaldama. Kohustused tekivad <strong>levitamisel</strong> (ja <abbr title="GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui programmi pakutakse teenusena üle võrgu">AGPL</abbr>-i puhul ka teenusena pakkumisel).</p>
+<p>Pane tähele, et <strong>ainult kasutamine</strong> (programmi käivitamine oma serveris) ei kohusta <abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr>-i järgi midagi avaldama. Kohustused tekivad <strong>levitamisel</strong> (ja <abbr title="GNU Affero General Public License - Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui muudetud programmi pakutakse teenusena üle võrgu">AGPL</abbr>-i puhul ka teenusena pakkumisel).</p>
 <h2 id="kursusel-kasutatud-tarkvara-litsentsid">Kursusel kasutatud tarkvara litsentsid<a class="headerlink" href="#kursusel-kasutatud-tarkvara-litsentsid" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1955,7 +1956,7 @@ dnf<span class="w"> </span>info<span class="w"> </span>nginx<span class="w"> </s
 <li>creativecommons.org/licenses - Creative Commonsi litsentsid</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Tarkvara%20litsentsid&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/litsentsid/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20Tarkvara%20litsentsid&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/lisad/litsentsid/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

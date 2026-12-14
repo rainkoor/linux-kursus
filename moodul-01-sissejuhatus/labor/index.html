@@ -826,6 +826,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#töö-on-valmis-kui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Töö on valmis, kui…
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lisaülesanne-valikuline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1727,6 +1738,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#töö-on-valmis-kui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Töö on valmis, kui…
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lisaülesanne-valikuline" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1905,7 +1927,7 @@
 <p><a class="samm" href="#s1-1" id="s1-1" title="Link sellele sammule"><strong>1.1</strong></a> Ava oma arvutis terminal (Windowsis nt Windows Terminal või PowerShell) ja ühendu virtuaalmasinaga. Asenda kasutajanimi ja aadress enda omadega:</p>
 <div class="language-bash highlight"><pre><span></span><code>ssh<span class="w"> </span>kasutaja@aadress
 </code></pre></div>
-<p>Kinnita serveri võti (<code>yes</code>) ja sisesta parool.</p>
+<p>Esimesel ühendumisel näitab SSH serveri võtme sõrmejälge (<code>SHA256:...</code>) ja küsib, kas jätkata. Vasta <code>yes</code> <strong>alles siis, kui sõrmejälg ühtib sellega, mille said usaldusväärsest kanalist</strong>: õpetajalt või virtuaalmasina konsoolist (nt Proxmoxi veebiliidesest), kus käsk <code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code> näitab õiget sõrmejälge. Kui sõrmejäljed erinevad, vasta <code>no</code> ja anna õpetajale teada. Seejärel sisesta parool (teooria punkt <a href="../#14-ühendumine-serveriga-ssh-kaudu">1.4</a>).</p>
 <div class="admonition kysimus">
 <p class="admonition-title">Küsimus K1</p>
 <p>Mis on sinu viip? Mida tähendab selle iga osa?</p>
@@ -2117,6 +2139,19 @@ ls<span class="w"> </span>/usr/share/licenses/<span class="w"> </span><span clas
 <p>Millised litsentsid leidsid? Mille poolest erineb <abbr title="GNU General Public License - Copyleft-litsents, mille all on muu hulgas Linuxi kernel">GPL</abbr> lubavast litsentsist (MIT, <abbr title="Berkeley Software Distribution - UNIX-ist pärinev operatsioonisüsteemide perekond (FreeBSD, OpenBSD); OPNsense põhineb FreeBSD-l">BSD</abbr>)? Mille eest maksab asutus, kes ostab Red Hat Enterprise Linuxi tellimuse, kui tarkvara ise on vaba?</p>
 </div>
 <hr />
+<!-- valmis -->
+<h2 id="töö-on-valmis-kui">Töö on valmis, kui…<a class="headerlink" href="#töö-on-valmis-kui" title="Permanent link">&para;</a></h2>
+<p>Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Saad oma arvutist masinaga SSH kaudu ühendust ja kinnitasid serveri võtme alles pärast sõrmejälje võrdlemist (1. osa).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>ls -R ~/labor01</code> näitab punkti <a href="./#s5-1">5.1</a> struktuuri ning: <code>veebileht/html/tutvustus.html</code> on olemas (<code>meist.html</code> ei ole), kataloog <code>logid</code> asub otse <code>~/labor01</code> all ja <code>varukoopiad/veebileht-varu</code> on kataloogi <code>veebileht</code> täielik koopia.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Kataloogis <code>~/labor01/varukoopiad</code> ei ole enam <code>.jpg</code> faile, kuid <code>.html</code> failid on alles (6.1).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> <code>cat ~/labor01/veebileht/html/index.html</code> näitab rida <code>&lt;h1&gt;Tere tulemast!&lt;/h1&gt;</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Aruandes on vastus igale küsimusele K1-K20 ja seal, kus küsitakse käsku, on kirjas käsk ise, mitte ainult tulemus.</li>
+</ul>
+<!-- /valmis -->
+
+<hr />
 <h2 id="lisaülesanne-valikuline">Lisaülesanne (valikuline)<a class="headerlink" href="#lisaülesanne-valikuline" title="Permanent link">&para;</a></h2>
 <p>Jätka Banditiga tasemetel 6–15 - need kasutavad mooduli <a href="../../moodul-02-failid-tekst-torud/">2</a> teemasid (<code>find</code>, <code>grep</code>, <code>sort</code>, <code>uniq</code>, torud).</p>
 <hr />
@@ -2153,7 +2188,7 @@ ls<span class="w"> </span>/usr/share/licenses/<span class="w"> </span><span clas
 <p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
 </div>
 <div class="lehe-info">
-<p>Viimati uuendatud 12.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Labor%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M1%20Labor%3A%20Linux%20ja%20k%C3%A4surida&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-01-sissejuhatus/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

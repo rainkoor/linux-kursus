@@ -2323,39 +2323,45 @@ df<span class="w"> </span>-h<span class="w"> </span>/srv/veeb
 <h2 id="7-osa-krüpteeritud-köide-luks-iga">7. osa. Krüpteeritud köide <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr>-iga<a class="headerlink" href="#7-osa-krüpteeritud-köide-luks-iga" title="Permanent link">&para;</a></h2>
 <p><em>Ajakulu: umbes 25 min</em></p>
 <p>Harjutame faili peal, et lisakettaid mitte puutuda.</p>
+<div class="admonition warning">
+<p class="admonition-title">Kasuta seadet, mille <code>losetup</code> tagastas</p>
+<p><code>losetup -f</code> võtab <strong>esimese vaba</strong> loop-seadme. See ei pruugi olla <code>/dev/loop0</code>: näiteks snap-paketid ja varasemad harjutused hõivavad loop-seadmeid. Seepärast salvestame tagastatud nime muutujasse <code>LOOP</code> ja kasutame edaspidi ainult seda. Enne iga hävitavat käsku (<code>luksFormat</code>, <code>wipefs</code>, <code>testdisk</code>) kontrolli käsuga <code>sudo losetup -l $LOOP</code>, et seadme taga (veerg BACK-FILE) on õige fail. Kui avasid vahepeal uue terminali, on muutuja tühi: leia seade uuesti, nt <code>LOOP=$(sudo losetup -j /var/tmp/salajane.img | cut -d: -f1)</code>.</p>
+</div>
 <p><a class="samm" href="#s7-1" id="s7-1" title="Link sellele sammule"><strong>7.1</strong></a> Loo <abbr title="Linux Unified Key Setup - Linuxi ketta krüpteerimise standard (cryptsetup)">LUKS</abbr> konteiner (teooria punkt <a href="../#810-ketta-krüpteerimine-luks">8.10</a>):</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>cryptsetup
 truncate<span class="w"> </span>-s<span class="w"> </span>500M<span class="w"> </span>/var/tmp/salajane.img
-sudo<span class="w"> </span>losetup<span class="w"> </span>-f<span class="w"> </span>--show<span class="w"> </span>/var/tmp/salajane.img<span class="w">          </span><span class="c1"># nt /dev/loop0</span>
-sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksFormat<span class="w"> </span>/dev/loop0<span class="w">                  </span><span class="c1"># kirjuta YES ja vali parool</span>
-sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span>/dev/loop0<span class="w"> </span>salajane
+<span class="nv">LOOP</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>losetup<span class="w"> </span>-f<span class="w"> </span>--show<span class="w"> </span>/var/tmp/salajane.img<span class="k">)</span>
+<span class="nb">echo</span><span class="w"> </span><span class="nv">$LOOP</span><span class="w">                                             </span><span class="c1"># nt /dev/loop0, võib olla ka muu</span>
+sudo<span class="w"> </span>losetup<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOOP</span><span class="w">                                  </span><span class="c1"># BACK-FILE peab olema /var/tmp/salajane.img</span>
+sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksFormat<span class="w"> </span><span class="nv">$LOOP</span><span class="w">                       </span><span class="c1"># kirjuta YES ja vali parool</span>
+sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span>salajane
 sudo<span class="w"> </span>mkfs.ext4<span class="w"> </span>/dev/mapper/salajane
 sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/srv/salajane
 sudo<span class="w"> </span>mount<span class="w"> </span>/dev/mapper/salajane<span class="w"> </span>/srv/salajane
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Konfidentsiaalne"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/srv/salajane/fail.txt
-lsblk<span class="w"> </span>/dev/loop0
+lsblk<span class="w"> </span><span class="nv">$LOOP</span>
 </code></pre></div>
 <p><a class="samm" href="#s7-2" id="s7-2" title="Link sellele sammule"><strong>7.2</strong></a> Sule konteiner ja proovi andmeid otse failist leida:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>umount<span class="w"> </span>/srv/salajane
 sudo<span class="w"> </span>cryptsetup<span class="w"> </span>close<span class="w"> </span>salajane
-sudo<span class="w"> </span>strings<span class="w"> </span>/dev/loop0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>konfidentsiaalne
-sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span>/dev/loop0<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-30
+sudo<span class="w"> </span>strings<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>konfidentsiaalne
+sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksDump<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-30
 </code></pre></div>
 <div class="admonition kysimus">
 <p class="admonition-title">Küsimus K17</p>
 <p>Kas teksti leidus krüpteeritud seadmest? Milline krüpteerimisalgoritm ja mitu võtmepesa on kasutusel?</p>
 </div>
 <p><a class="samm" href="#s7-3" id="s7-3" title="Link sellele sammule"><strong>7.3</strong></a> Lisa teine parool, kontrolli, et mõlemaga saab avada, ja tee päisest varukoopia:</p>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksAddKey<span class="w"> </span>/dev/loop0
-sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span>--test-passphrase<span class="w"> </span>/dev/loop0<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>OK
-sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksHeaderBackup<span class="w"> </span>/dev/loop0<span class="w"> </span>--header-backup-file<span class="w"> </span>/root/salajane-header.img
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksAddKey<span class="w"> </span><span class="nv">$LOOP</span>
+sudo<span class="w"> </span>cryptsetup<span class="w"> </span>open<span class="w"> </span>--test-passphrase<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>OK
+sudo<span class="w"> </span>cryptsetup<span class="w"> </span>luksHeaderBackup<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span>--header-backup-file<span class="w"> </span>/root/salajane-header.img
 </code></pre></div>
 <div class="admonition kysimus">
 <p class="admonition-title">Küsimus K18</p>
 <p>Miks on päise varukoopia oluline? Kus tohib seda hoida ja kus mitte?</p>
 </div>
 <p><a class="samm" href="#s7-4" id="s7-4" title="Link sellele sammule"><strong>7.4</strong></a> Koristamine:</p>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span>/dev/loop0
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span><span class="nv">$LOOP</span>
 rm<span class="w"> </span>/var/tmp/salajane.img
 </code></pre></div>
 <hr />
@@ -2398,32 +2404,35 @@ sudo<span class="w"> </span>smartctl<span class="w"> </span>-H<span class="w"> <
 <p><a class="samm" href="#s10-1" id="s10-1" title="Link sellele sammule"><strong>10.1</strong></a> Loo tõmmisfail, sellele partitsioon, failisüsteem ja failid:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>dnf<span class="w"> </span>install<span class="w"> </span>testdisk<span class="w">                 </span><span class="c1"># EPEL (moodul 4)</span>
 truncate<span class="w"> </span>-s<span class="w"> </span>300M<span class="w"> </span>/var/tmp/taaste.img
-sudo<span class="w"> </span>losetup<span class="w"> </span>-fP<span class="w"> </span>--show<span class="w"> </span>/var/tmp/taaste.img<span class="w">      </span><span class="c1"># nt /dev/loop0</span>
-sudo<span class="w"> </span>parted<span class="w"> </span>-s<span class="w"> </span>/dev/loop0<span class="w"> </span>mklabel<span class="w"> </span>gpt<span class="w"> </span>mkpart<span class="w"> </span>andmed<span class="w"> </span>ext4<span class="w"> </span>1MiB<span class="w"> </span><span class="m">100</span>%
-sudo<span class="w"> </span>mkfs.ext4<span class="w"> </span>-L<span class="w"> </span>TAASTE<span class="w"> </span>/dev/loop0p1
+<span class="nv">LOOP</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>losetup<span class="w"> </span>-fP<span class="w"> </span>--show<span class="w"> </span>/var/tmp/taaste.img<span class="k">)</span>
+sudo<span class="w"> </span>losetup<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOOP</span><span class="w">                             </span><span class="c1"># BACK-FILE peab olema /var/tmp/taaste.img</span>
+sudo<span class="w"> </span>parted<span class="w"> </span>-s<span class="w"> </span><span class="nv">$LOOP</span><span class="w"> </span>mklabel<span class="w"> </span>gpt<span class="w"> </span>mkpart<span class="w"> </span>andmed<span class="w"> </span>ext4<span class="w"> </span>1MiB<span class="w"> </span><span class="m">100</span>%
+sudo<span class="w"> </span>mkfs.ext4<span class="w"> </span>-L<span class="w"> </span>TAASTE<span class="w"> </span><span class="si">${</span><span class="nv">LOOP</span><span class="si">}</span>p1
 sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/taaste
-sudo<span class="w"> </span>mount<span class="w"> </span>/dev/loop0p1<span class="w"> </span>/mnt/taaste
+sudo<span class="w"> </span>mount<span class="w"> </span><span class="si">${</span><span class="nv">LOOP</span><span class="si">}</span>p1<span class="w"> </span>/mnt/taaste
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"Väga olulised andmed"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/mnt/taaste/oluline.txt
 sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>/etc/ssh<span class="w"> </span>/mnt/taaste/
 sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/taaste
 </code></pre></div>
 <p><a class="samm" href="#s10-2" id="s10-2" title="Link sellele sammule"><strong>10.2</strong></a> „Õnnetus“: kustuta partitsioonitabel.</p>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>wipefs<span class="w"> </span>-a<span class="w"> </span>/dev/loop0
-sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span>/dev/loop0
-sudo<span class="w"> </span>losetup<span class="w"> </span>-fP<span class="w"> </span>--show<span class="w"> </span>/var/tmp/taaste.img
-lsblk<span class="w"> </span>/dev/loop0
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>losetup<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOOP</span><span class="w">                             </span><span class="c1"># veel kord: kas see on taaste.img?</span>
+sudo<span class="w"> </span>wipefs<span class="w"> </span>-a<span class="w"> </span><span class="nv">$LOOP</span>
+sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span><span class="nv">$LOOP</span>
+<span class="nv">LOOP</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>losetup<span class="w"> </span>-fP<span class="w"> </span>--show<span class="w"> </span>/var/tmp/taaste.img<span class="k">)</span><span class="w">   </span><span class="c1"># uus seade võib olla teine</span>
+lsblk<span class="w"> </span><span class="nv">$LOOP</span>
 </code></pre></div>
 <div class="admonition kysimus">
 <p class="admonition-title">Küsimus K22</p>
-<p>Kas <code>loop0p1</code> on alles? Kas andmed on kustutatud?</p>
+<p>Kas partitsioon (<code>${LOOP}p1</code>, nt <code>loop0p1</code>) on alles? Kas andmed on kustutatud?</p>
 </div>
 <p><a class="samm" href="#s10-3" id="s10-3" title="Link sellele sammule"><strong>10.3</strong></a> Taasta partitsioonitabel:</p>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>testdisk<span class="w"> </span>/dev/loop0
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>losetup<span class="w"> </span>-l<span class="w"> </span><span class="nv">$LOOP</span><span class="w">                             </span><span class="c1"># kontrolli enne kirjutamist</span>
+sudo<span class="w"> </span>testdisk<span class="w"> </span><span class="nv">$LOOP</span>
 </code></pre></div>
 <p>Vali <em>Create</em> → ketas → <em>EFI GPT</em> → <em>Analyse</em> → <em>Quick Search</em>. Leitud partitsioonil vajuta <strong>P</strong> ja kontrolli, kas fail <code>oluline.txt</code> on näha (<strong>q</strong> - tagasi). Vali <em>Enter</em> → <em>Write</em> → kinnita <strong>Y</strong>.</p>
-<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>partprobe<span class="w"> </span>/dev/loop0
-lsblk<span class="w"> </span>-f<span class="w"> </span>/dev/loop0
-sudo<span class="w"> </span>mount<span class="w"> </span>/dev/loop0p1<span class="w"> </span>/mnt/taaste
+<div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>partprobe<span class="w"> </span><span class="nv">$LOOP</span>
+lsblk<span class="w"> </span>-f<span class="w"> </span><span class="nv">$LOOP</span>
+sudo<span class="w"> </span>mount<span class="w"> </span><span class="si">${</span><span class="nv">LOOP</span><span class="si">}</span>p1<span class="w"> </span>/mnt/taaste
 cat<span class="w"> </span>/mnt/taaste/oluline.txt
 </code></pre></div>
 <div class="admonition kysimus">
@@ -2432,7 +2441,7 @@ cat<span class="w"> </span>/mnt/taaste/oluline.txt
 </div>
 <p><a class="samm" href="#s10-4" id="s10-4" title="Link sellele sammule"><strong>10.4</strong></a> Koristamine:</p>
 <div class="language-bash highlight"><pre><span></span><code>sudo<span class="w"> </span>umount<span class="w"> </span>/mnt/taaste
-sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span>/dev/loop0
+sudo<span class="w"> </span>losetup<span class="w"> </span>-d<span class="w"> </span><span class="nv">$LOOP</span>
 rm<span class="w"> </span>/var/tmp/taaste.img
 </code></pre></div>
 <hr />
@@ -2478,7 +2487,7 @@ sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb<span class=
 <li><strong>K19.</strong> <em>(punkt <a href="./#s8-1">8.1</a>)</em> Pane tulemused tabelisse. Miks oli <code>oflag=dsync</code> kiirus väiksem? Miks erinesid kaks lugemise tulemust?</li>
 <li><strong>K20.</strong> <em>(punkt <a href="./#s8-2">8.2</a>)</em> Mitu <abbr title="Input/Output Operations Per Second - Ketta sisend-väljundoperatsioonide arv sekundis">IOPS</abbr>-i ja MB/s said kummagi testiga? Miks on 4 KiB juhusliku testi MB/s palju väiksem? Mida näitas <code>iostat</code> veerg <code>%util</code>?</li>
 <li><strong>K21.</strong> <em>(punkt <a href="./#s9-1">9.1</a>)</em> Mida <code>smartctl</code> virtuaalse ketta kohta näitas? Kus tuleks virtuaalmasinate puhul ketaste tervist jälgida? Kui sul on ligipääs mõnele füüsilisele Linuxi arvutile, vaata seal <code>smartctl -a</code> väljundist atribuute <code>Reallocated_Sector_Ct</code> ja <code>Power_On_Hours</code>.</li>
-<li><strong>K22.</strong> <em>(punkt <a href="./#s10-2">10.2</a>)</em> Kas <code>loop0p1</code> on alles? Kas andmed on kustutatud?</li>
+<li><strong>K22.</strong> <em>(punkt <a href="./#s10-2">10.2</a>)</em> Kas partitsioon (<code>${LOOP}p1</code>, nt <code>loop0p1</code>) on alles? Kas andmed on kustutatud?</li>
 <li><strong>K23.</strong> <em>(punkt <a href="./#s10-3">10.3</a>)</em> Kas andmed taastusid? Milline oli taastatud partitsiooni algus ja nimi? Miks ei tohi kahjustatud kettale enne taastamist midagi kirjutada?</li>
 </ul>
 <!-- /kysimused -->
@@ -2489,7 +2498,7 @@ sudo<span class="w"> </span>pvremove<span class="w"> </span>/dev/sdb<span class=
 <p>Kontrollvastused ja märkused on eraldi õpetaja materjalides (privaatne hoidla <code>linux-kursus-opetajale</code>).</p>
 </div>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Labor%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M8%20Labor%3A%20Kettad%2C%20failis%C3%BCsteemid%20ja%20LVM&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-08-kettad-lvm/labor/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

@@ -3567,7 +3567,7 @@ cat<span class="w"> </span>/etc/network/interfaces<span class="w">            </
 <ol>
 <li>
 <p>Vaata, mis fail seal on ja mida see sisaldab:</p>
-<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/etc/netplan/<span class="w">                  </span><span class="c1"># nt 50-cloud-init.yaml (25.04) või 00-installer-config.yaml (23.04)</span>
+<div class="language-bash highlight"><pre><span></span><code>ls<span class="w"> </span>/etc/netplan/<span class="w">                  </span><span class="c1"># nt 50-cloud-init.yaml (24.04) või 00-installer-config.yaml (22.04)</span>
 sudo<span class="w"> </span>cat<span class="w"> </span>/etc/netplan/50-cloud-init.yaml
 </code></pre></div>
 </li>
@@ -4587,7 +4587,7 @@ sudo<span class="w"> </span>timedatectl<span class="w"> </span>set-timezone<span
 <tbody>
 <tr>
 <td><strong>systemd-timesyncd</strong></td>
-<td>Debian, Ubuntu 25.04</td>
+<td>Debian, Ubuntu 24.04</td>
 <td>lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server</td>
 </tr>
 <tr>
@@ -4682,7 +4682,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <tr>
 <td>Ajasünkroonimine</td>
 <td><code>systemd-timesyncd</code></td>
-<td><code>systemd-timesyncd</code> (25.04)</td>
+<td><code>systemd-timesyncd</code> (24.04)</td>
 <td><code>chronyd</code></td>
 </tr>
 </tbody>
@@ -4857,7 +4857,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <li>Linux Upskill Challenge - SSH ja tulemüüri päevad</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 13.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 
