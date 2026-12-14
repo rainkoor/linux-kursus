@@ -30,7 +30,7 @@
 ssh kasutaja@aadress
 ```
 
-Kinnita serveri võti (`yes`) ja sisesta parool.
+Esimesel ühendumisel näitab SSH serveri võtme sõrmejälge (`SHA256:...`) ja küsib, kas jätkata. Vasta `yes` **alles siis, kui sõrmejälg ühtib sellega, mille said usaldusväärsest kanalist**: õpetajalt või virtuaalmasina konsoolist (nt Proxmoxi veebiliidesest), kus käsk `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` näitab õiget sõrmejälge. Kui sõrmejäljed erinevad, vasta `no` ja anna õpetajale teada. Seejärel sisesta parool (teooria punkt 1.4).
 
 > **K1.** Mis on sinu viip? Mida tähendab selle iga osa?
 
@@ -289,6 +289,20 @@ ls /usr/share/licenses/ | head             # AlmaLinux
 ```
 
 > **K20.** Millised litsentsid leidsid? Mille poolest erineb GPL lubavast litsentsist (MIT, BSD)? Mille eest maksab asutus, kes ostab Red Hat Enterprise Linuxi tellimuse, kui tarkvara ise on vaba?
+
+---
+
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] Saad oma arvutist masinaga SSH kaudu ühendust ja kinnitasid serveri võtme alles pärast sõrmejälje võrdlemist (1. osa).
+- [ ] `ls -R ~/labor01` näitab punkti 5.1 struktuuri ning: `veebileht/html/tutvustus.html` on olemas (`meist.html` ei ole), kataloog `logid` asub otse `~/labor01` all ja `varukoopiad/veebileht-varu` on kataloogi `veebileht` täielik koopia.
+- [ ] Kataloogis `~/labor01/varukoopiad` ei ole enam `.jpg` faile, kuid `.html` failid on alles (6.1).
+- [ ] `cat ~/labor01/veebileht/html/index.html` näitab rida `<h1>Tere tulemast!</h1>`.
+- [ ] Aruandes on vastus igale küsimusele K1-K20 ja seal, kus küsitakse käsku, on kirjas käsk ise, mitte ainult tulemus.
+<!-- /valmis -->
 
 ---
 

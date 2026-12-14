@@ -221,7 +221,7 @@ sudo newaliases
 sudo apt install dovecot-imapd dovecot-lmtpd
 ```
 
-Postkasti asukoht (Ubuntu 25.04, Dovecot 2.3) failis `/etc/dovecot/conf.d/10-mail.conf`:
+Postkasti asukoht (Ubuntu 24.04, Dovecot 2.3) failis `/etc/dovecot/conf.d/10-mail.conf`:
 
 ```text
 mail_location = maildir:~/Maildir
@@ -386,7 +386,7 @@ Maildiri vorming (üks fail kirja kohta) on varundamiseks mugav: muutunud on ain
 
 ## Distrode erinevused
 
-| | **Debian 13** | **Ubuntu 25.04** | **AlmaLinux 10** |
+| | **Debian 13** | **Ubuntu 24.04** | **AlmaLinux 10** |
 |---|---|---|---|
 | Postfix | `postfix`, paigaldaja küsib tüüpi | sama | `postfix`, vaikimisi ainult localhost (`inet_interfaces`) |
 | Dovecot | `dovecot-imapd` (versioon **2.4**, uued seadete nimed) | `dovecot-imapd` (2.3) | `dovecot` (2.3) |

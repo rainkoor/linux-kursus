@@ -274,6 +274,20 @@ Kui sinu Debianil on eraldi `/boot` või `/var` partitsioon, haagi need enne `ch
 
 ---
 
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] Tead, kas masin käivitub BIOS-i või UEFI-ga, ja aruandes on `systemd-analyze blame` aeglaseimad üksused (1.-2. osa).
+- [ ] Oled käinud nii taastamisrežiimis kui ka hädaolukorra režiimis ning parandanud rikutud `/etc/fstab`-i; masin käivitub jälle ilma käsitsi sekkumiseta (4. osa).
+- [ ] Juurkasutaja parool on lähtestatud ja sisselogimine töötab; kui juurkasutajal enne parooli ei olnud, on konto jälle lukus (`sudo passwd -S root` näitab `L`) (5. osa).
+- [ ] GRUB on rikutud ja parandatud mõlemal viisil (taastamisrežiim ja `chroot`) ning masin käivitub kõvakettalt, paigaldusmeedia on Proxmoxis eemaldatud (6. osa).
+- [ ] `/etc/default/grub` ja `/etc/fstab` on taastatud (või muudatus on teadlik ja aruandes kirjas) ning masin taaskäivitub vigadeta.
+<!-- /valmis -->
+
+---
+
 ## Lisaülesanded (valikulised)
 
 1. Genereeri alglaadimise ajajoon pildina (`systemd-analyze plot > alglaadimine.svg`), kopeeri see oma arvutisse (`scp`) ja ava brauseris. Milline teenus on pudelikael?

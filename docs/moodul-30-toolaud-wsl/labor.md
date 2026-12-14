@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Distrod** | Ubuntu Desktop 25.04 (HKHK Proxmoxi laboris graafiline Ubuntu VM), Kali Linux, Windows 11 (WSL) |
+| **Distrod** | Ubuntu Desktop 24.04 (HKHK Proxmoxi laboris graafiline Ubuntu VM), Kali Linux, Windows 11 (WSL) |
 | **Kestus** | 3 × 90 minutit |
 | **Vajalik** | Graafiline Ubuntu VM (2 vCPU, 4 GiB RAM, *Display*: SPICE või VirtIO-GPU), Kali VM isoleeritud laborivõrgus, Windows 11 arvuti või VM pesastatud virtualiseerimisega (6. osa). Oma arvutisse SPICE-i jaoks `virt-viewer` (valikuline) |
 | **Eesmärk** | Tutvuda töölaua Linuxi ülesehituse ja haldusega, kasutada Kalit vastutustundlikult ja töötada Linuxiga Windowsi sees |

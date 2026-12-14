@@ -10,6 +10,16 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 ## Detsember 2026
 
+**Parandused tagasiside põhjal**
+
+- **Laboritöö 8:** LUKS-i ja TestDiski harjutustes ei eeldata enam, et loop-seade on `/dev/loop0`. `losetup` tagastatud seade salvestatakse muutujasse `LOOP` ja enne iga hävitavat käsku kontrollitakse `losetup -l`-ga, et seadme taga on õige fail.
+- **Laboritöö 1:** serveri võtit kinnitatakse (`yes`) alles siis, kui sõrmejälg ühtib õpetajalt või VM-i konsoolist saaduga; sama täpsustus on teooria punktis 1.4.
+- **Ubuntu versioon:** kursus kasutab Ubuntu Server **24.04 LTS**-i (ekslikult oli mitmes kohas „25.04 LTS“). Sihtversioonide tabelis on eraldi märgitud, et sihtversioon ja tegelikult läbi proovitud versioon võivad erineda; AlmaLinuxi sihtversioon on 10.3.
+- **Avaleht:** osade tunnid on lahti kirjutatud (moodulid + proovieksam + lõpuprojekt = 104 h).
+- **Litsentsid:** täpsustatud, et copyleft-kohustus tekib levitamisel (lähtekood tuleb anda saajatele), mitte kasutamisel, ja AGPL-i võrgutingimus puudutab muudetud programmi.
+- **Edenemise märked** salvestuvad ainult selle seadme brauserisse; seda on nüüd selgelt öeldud.
+- Põhiosa laboritöödel 1, 2, 4, 6, 10 ja 11 (millel ei ole kontrollskripti) on jaotis **„Töö on valmis, kui…“** kontrollnimekirjaga.
+
 **Veebilehe kasutamise mugavus**
 
 - Kast **„Kuidas seda lehte lugeda“** on alles ainult moodulis 1; teistes moodulites seda enam ei korrata. Lehe ülesehitus (Päriselust, Lühidalt, Loe lähemalt, Lisaväljakutse, Kokkuvõte, Seosed) on avalehe jaotises [Kuidas materjali kasutada?](index.md#kuidas-materjali-kasutada) tabelina.

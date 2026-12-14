@@ -378,19 +378,24 @@ df -h /srv/veeb
 
 Harjutame faili peal, et lisakettaid mitte puutuda.
 
+!!! warning "Kasuta seadet, mille `losetup` tagastas"
+    `losetup -f` võtab **esimese vaba** loop-seadme. See ei pruugi olla `/dev/loop0`: näiteks snap-paketid ja varasemad harjutused hõivavad loop-seadmeid. Seepärast salvestame tagastatud nime muutujasse `LOOP` ja kasutame edaspidi ainult seda. Enne iga hävitavat käsku (`luksFormat`, `wipefs`, `testdisk`) kontrolli käsuga `sudo losetup -l $LOOP`, et seadme taga (veerg BACK-FILE) on õige fail. Kui avasid vahepeal uue terminali, on muutuja tühi: leia seade uuesti, nt `LOOP=$(sudo losetup -j /var/tmp/salajane.img | cut -d: -f1)`.
+
 **7.1** Loo LUKS konteiner (teooria punkt 8.10):
 
 ```bash
 sudo dnf install -y cryptsetup
 truncate -s 500M /var/tmp/salajane.img
-sudo losetup -f --show /var/tmp/salajane.img          # nt /dev/loop0
-sudo cryptsetup luksFormat /dev/loop0                  # kirjuta YES ja vali parool
-sudo cryptsetup open /dev/loop0 salajane
+LOOP=$(sudo losetup -f --show /var/tmp/salajane.img)
+echo $LOOP                                             # nt /dev/loop0, võib olla ka muu
+sudo losetup -l $LOOP                                  # BACK-FILE peab olema /var/tmp/salajane.img
+sudo cryptsetup luksFormat $LOOP                       # kirjuta YES ja vali parool
+sudo cryptsetup open $LOOP salajane
 sudo mkfs.ext4 /dev/mapper/salajane
 sudo mkdir -p /srv/salajane
 sudo mount /dev/mapper/salajane /srv/salajane
 echo "Konfidentsiaalne" | sudo tee /srv/salajane/fail.txt
-lsblk /dev/loop0
+lsblk $LOOP
 ```
 
 **7.2** Sule konteiner ja proovi andmeid otse failist leida:
@@ -398,8 +403,8 @@ lsblk /dev/loop0
 ```bash
 sudo umount /srv/salajane
 sudo cryptsetup close salajane
-sudo strings /dev/loop0 | grep -i konfidentsiaalne
-sudo cryptsetup luksDump /dev/loop0 | head -30
+sudo strings $LOOP | grep -i konfidentsiaalne
+sudo cryptsetup luksDump $LOOP | head -30
 ```
 
 > **K17.** Kas teksti leidus krüpteeritud seadmest? Milline krüpteerimisalgoritm ja mitu võtmepesa on kasutusel?
@@ -407,9 +412,9 @@ sudo cryptsetup luksDump /dev/loop0 | head -30
 **7.3** Lisa teine parool, kontrolli, et mõlemaga saab avada, ja tee päisest varukoopia:
 
 ```bash
-sudo cryptsetup luksAddKey /dev/loop0
-sudo cryptsetup open --test-passphrase /dev/loop0 && echo OK
-sudo cryptsetup luksHeaderBackup /dev/loop0 --header-backup-file /root/salajane-header.img
+sudo cryptsetup luksAddKey $LOOP
+sudo cryptsetup open --test-passphrase $LOOP && echo OK
+sudo cryptsetup luksHeaderBackup $LOOP --header-backup-file /root/salajane-header.img
 ```
 
 > **K18.** Miks on päise varukoopia oluline? Kus tohib seda hoida ja kus mitte?
@@ -417,7 +422,7 @@ sudo cryptsetup luksHeaderBackup /dev/loop0 --header-backup-file /root/salajane-
 **7.4** Koristamine:
 
 ```bash
-sudo losetup -d /dev/loop0
+sudo losetup -d $LOOP
 rm /var/tmp/salajane.img
 ```
 
@@ -475,11 +480,12 @@ Harjutame tõmmisfailiga, et päris kettaid mitte ohustada.
 ```bash
 sudo dnf install testdisk                 # EPEL (moodul 4)
 truncate -s 300M /var/tmp/taaste.img
-sudo losetup -fP --show /var/tmp/taaste.img      # nt /dev/loop0
-sudo parted -s /dev/loop0 mklabel gpt mkpart andmed ext4 1MiB 100%
-sudo mkfs.ext4 -L TAASTE /dev/loop0p1
+LOOP=$(sudo losetup -fP --show /var/tmp/taaste.img)
+sudo losetup -l $LOOP                             # BACK-FILE peab olema /var/tmp/taaste.img
+sudo parted -s $LOOP mklabel gpt mkpart andmed ext4 1MiB 100%
+sudo mkfs.ext4 -L TAASTE ${LOOP}p1
 sudo mkdir -p /mnt/taaste
-sudo mount /dev/loop0p1 /mnt/taaste
+sudo mount ${LOOP}p1 /mnt/taaste
 echo "Väga olulised andmed" | sudo tee /mnt/taaste/oluline.txt
 sudo cp -r /etc/ssh /mnt/taaste/
 sudo umount /mnt/taaste
@@ -488,26 +494,28 @@ sudo umount /mnt/taaste
 **10.2** „Õnnetus“: kustuta partitsioonitabel.
 
 ```bash
-sudo wipefs -a /dev/loop0
-sudo losetup -d /dev/loop0
-sudo losetup -fP --show /var/tmp/taaste.img
-lsblk /dev/loop0
+sudo losetup -l $LOOP                             # veel kord: kas see on taaste.img?
+sudo wipefs -a $LOOP
+sudo losetup -d $LOOP
+LOOP=$(sudo losetup -fP --show /var/tmp/taaste.img)   # uus seade võib olla teine
+lsblk $LOOP
 ```
 
-> **K22.** Kas `loop0p1` on alles? Kas andmed on kustutatud?
+> **K22.** Kas partitsioon (`${LOOP}p1`, nt `loop0p1`) on alles? Kas andmed on kustutatud?
 
 **10.3** Taasta partitsioonitabel:
 
 ```bash
-sudo testdisk /dev/loop0
+sudo losetup -l $LOOP                             # kontrolli enne kirjutamist
+sudo testdisk $LOOP
 ```
 
 Vali *Create* → ketas → *EFI GPT* → *Analyse* → *Quick Search*. Leitud partitsioonil vajuta **P** ja kontrolli, kas fail `oluline.txt` on näha (**q** - tagasi). Vali *Enter* → *Write* → kinnita **Y**.
 
 ```bash
-sudo partprobe /dev/loop0
-lsblk -f /dev/loop0
-sudo mount /dev/loop0p1 /mnt/taaste
+sudo partprobe $LOOP
+lsblk -f $LOOP
+sudo mount ${LOOP}p1 /mnt/taaste
 cat /mnt/taaste/oluline.txt
 ```
 
@@ -517,7 +525,7 @@ cat /mnt/taaste/oluline.txt
 
 ```bash
 sudo umount /mnt/taaste
-sudo losetup -d /dev/loop0
+sudo losetup -d $LOOP
 rm /var/tmp/taaste.img
 ```
 
@@ -572,7 +580,7 @@ Kõik selle laboritöö küsimused ühes kohas. Sulgudes on punkt, mille juures 
 - **K19.** *(punkt 8.1)* Pane tulemused tabelisse. Miks oli `oflag=dsync` kiirus väiksem? Miks erinesid kaks lugemise tulemust?
 - **K20.** *(punkt 8.2)* Mitu IOPS-i ja MB/s said kummagi testiga? Miks on 4 KiB juhusliku testi MB/s palju väiksem? Mida näitas `iostat` veerg `%util`?
 - **K21.** *(punkt 9.1)* Mida `smartctl` virtuaalse ketta kohta näitas? Kus tuleks virtuaalmasinate puhul ketaste tervist jälgida? Kui sul on ligipääs mõnele füüsilisele Linuxi arvutile, vaata seal `smartctl -a` väljundist atribuute `Reallocated_Sector_Ct` ja `Power_On_Hours`.
-- **K22.** *(punkt 10.2)* Kas `loop0p1` on alles? Kas andmed on kustutatud?
+- **K22.** *(punkt 10.2)* Kas partitsioon (`${LOOP}p1`, nt `loop0p1`) on alles? Kas andmed on kustutatud?
 - **K23.** *(punkt 10.3)* Kas andmed taastusid? Milline oli taastatud partitsiooni algus ja nimi? Miks ei tohi kahjustatud kettale enne taastamist midagi kirjutada?
 <!-- /kysimused -->
 

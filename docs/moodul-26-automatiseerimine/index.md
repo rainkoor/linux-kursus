@@ -253,7 +253,7 @@ ansible-playbook mänguraamat.yml --ask-vault-pass
 # Vagrantfile
 MASINAD = {
   "debian" => { box: "debian/trixie64",  ip: "192.168.60.11" },
-  "ubuntu" => { box: "bento/ubuntu-25.04", ip: "192.168.60.12" },
+  "ubuntu" => { box: "bento/ubuntu-24.04", ip: "192.168.60.12" },
   "alma"   => { box: "almalinux/10",     ip: "192.168.60.13" },
 }
 

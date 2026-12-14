@@ -11,15 +11,17 @@ Kiire ülevaade levinud litsentsitüüpidest ja sellest, mida need süsteemihald
 
 ## Kiirülevaade
 
-| Liik | Näited | Võib kasutada kinnises tootes? | Muudetud versiooni levitamisel tuleb avaldada lähtekood? |
+| Liik | Näited | Võib kasutada kinnises tootes? | Mis kohustus tekib, kui programmi levitad (annad koopia teistele)? |
 |---|---|---|---|
 | **Avalik omand** | CC0, Unlicense | jah | ei |
 | **Lubav** (*permissive*) | MIT, BSD, ISC, Apache 2.0 | jah | ei; säilita autoriõiguse märge (Apache: ka muudatuste märge) |
-| **Nõrk copyleft** | LGPL, MPL 2.0, EPL 2.0, CDDL | jah, kui teeki ainult kasutad | ainult muudetud teegi või failide oma |
-| **Tugev copyleft** | GPLv2, GPLv3 | ei, kui levitad tervikut | jah, kogu tuletatud teose oma |
-| **Võrgu copyleft** | AGPLv3 | ei | jah, ka siis, kui pakud programmi ainult **teenusena võrgu kaudu** |
+| **Nõrk copyleft** | LGPL, MPL 2.0, EPL 2.0, CDDL | jah, kui teeki ainult kasutad | saajatele tuleb anda muudetud teegi või failide lähtekood |
+| **Tugev copyleft** | GPLv2, GPLv3 | ei, kui levitad tervikut | saajatele tuleb anda (või pakkuda) kogu tuletatud teose lähtekood sama litsentsiga |
+| **Võrgu copyleft** | AGPLv3 | ei | nagu GPL; lisaks: kui **muudetud** programmiga suhtlevad kasutajad üle võrgu, tuleb lähtekood pakkuda ka neile |
 | **Lähtekoodiga, kuid mitte avatud** (*source-available*) | BSL 1.1, SSPL, Elastic License 2.0, RSALv2 | sõltub litsentsist | lähtekood on näha, kuid kasutust on piiratud (nt konkureeriv teenus keelatud) |
 | **Omanduslik** (*proprietary*) | Windows, Oracle Database, VMware, Docker Desktop | - | lähtekoodi ei anta; kasutusõigus ostetakse või tellitakse |
+
+Pane tähele: kohustused ei teki programmi **kasutamisest**. Kui käivitad GPL-programmi oma serveris või muudad seda ainult enda tarbeks, ei pea sa midagi avaldama. Kohustus tekib **levitamisel** - kui annad programmi (ka binaarfaili) kellelegi teisele - ja siis tuleb lähtekood anda **saajatele**, mitte tingimata kogu maailmale. AGPL-i võrgutingimus kehtib ainult **muudetud** programmile, millega teised üle võrgu suhtlevad.
 
 **Copyleft** (eesti keeles ka *vastastikune litsents*) tähendab, et vabadus „kandub edasi“: kes levitab muudetud versiooni, peab andma ka teistele samad õigused. **Lubav** litsents seda ei nõua.
 
@@ -50,7 +52,7 @@ Oluline: **tasuta ei tähenda avatud** (nt *freeware* - tasuta, kuid lähtekoodi
 |---|---|
 | **GPLv2** | Linuxi kernel on **ainult GPLv2** („GPL-2.0-only“), mitte uuem versioon |
 | **GPLv3** | Lisab patenditingimused ja keelab nn *tivoiseerimise* (seade, mis lubab käivitada ainult tootja allkirjastatud tarkvara, kuigi kood on GPL) |
-| **LGPLv2.1 / LGPLv3** | Teekide jaoks: teeki võib kasutada ka kinnine programm; muudetud **teegi** lähtekood tuleb avaldada |
+| **LGPLv2.1 / LGPLv3** | Teekide jaoks: teeki võib kasutada ka kinnine programm; muudetud **teegi** levitamisel tuleb saajatele anda selle lähtekood |
 | **MPL 2.0** | Copyleft failipõhiselt: muudetud MPL-failid avalikuks, oma failid võivad olla kinnised |
 | **CDDL** | Failipõhine copyleft (Suni/Oracle'i); ZFS-i litsents |
 | **AGPLv3** | GPLv3 + võrgutingimus: kui kasutajad suhtlevad muudetud programmiga üle võrgu, tuleb neile anda lähtekood |

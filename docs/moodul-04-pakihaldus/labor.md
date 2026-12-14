@@ -352,6 +352,20 @@ cat /etc/apt/sources.list.d/debian.sources
 
 ---
 
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] Kõik kolm masinat on uuendatud ja 1. osa võrdlustabelis on iga sammu käsk ja tulemus kõigi kolme distro kohta.
+- [ ] AlmaLinuxis on EPEL lubatud, `dnf history` näitab `ncdu` paigaldust ja selle tagasivõtmist ning `rpm -q ncdu` ütleb, et pakett ei ole paigaldatud (2. osa).
+- [ ] Debianis on lähtekoodist kompileeritud ja hoidlast paigaldatud programm mõlemad eemaldatud (4.6) ning `which` neid enam ei leia.
+- [ ] Kataloogis `~/muudatus` on oleku failid enne ja pärast muudatust ning `rpm -q httpd` kinnitab, et veebiserver on tagasi võetud (5. osa).
+- [ ] Debian 12 masin on uuendatud versioonile 13, olek enne ja pärast on võrreldud ning hetktõmmise taastamise järel näitab `cat /etc/debian_version` uuesti versiooni 12 (6. osa).
+<!-- /valmis -->
+
+---
+
 ## Lisaülesanne (valikuline)
 
 1. Debianis: uuri hoidlate seadistust ja lisa **backports** hoidla (vt Debiani dokumentatsioonist „Backports“). Võrdle mõne paketi versiooni tava- ja backports hoidlas käsuga `apt policy`.

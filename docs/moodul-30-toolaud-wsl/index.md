@@ -253,7 +253,7 @@ Virtuaalmasinas tuleb USB-kaardilugeja VM-ile edasi suunata (Proxmox: *Hardware*
 | Viis | Protokoll | Märkus |
 |---|---|---|
 | Proxmoxi konsool | noVNC, **SPICE** | SPICE: parem pilt, lõikelaud, USB; kliendis `virt-viewer`, VM-is `spice-vdagent` |
-| GNOME Remote Desktop | **RDP** | Ubuntu 25.04: *Settings* → *System* → *Remote Desktop*; Windowsist `mstsc` |
+| GNOME Remote Desktop | **RDP** | Ubuntu 24.04: *Settings* → *System* → *Remote Desktop*; Windowsist `mstsc` |
 | xrdp | RDP | Töötab nt Xfce-ga, eraldi seanss igale kasutajale |
 | VNC (TigerVNC jt) | VNC | Lihtne, kuid krüpteeri SSH tunneliga |
 | RustDesk, Remmina | erinev | Kasutajatoe ja klientprogrammid |

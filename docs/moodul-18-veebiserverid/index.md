@@ -427,7 +427,7 @@ Seadistus: `/etc/httpd/conf/httpd.conf`, virtuaalhostid failidena `/etc/httpd/co
 **Caddy** on Go-s kirjutatud moodne veebiserver, mille eripära on **automaatne HTTPS**: avaliku DNS-nimega saidile hangib ja uuendab Caddy sertifikaadi Let's Encryptilt ise. Seadistus (`Caddyfile`) on väga lühike.
 
 ```bash
-sudo apt install caddy           # Debian 13 / Ubuntu 25.04 (uusim versioon Caddy enda hoidlast)
+sudo apt install caddy           # Debian 13 / Ubuntu 24.04 (uusim versioon Caddy enda hoidlast)
 ```
 
 `/etc/caddy/Caddyfile`:

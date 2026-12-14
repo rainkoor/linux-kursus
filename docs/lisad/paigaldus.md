@@ -165,7 +165,7 @@ Proxmoxi veebiliideses: paremklõps sõlmel → **Create VM**.
 | Distro | Paigaldusmeedia | Allalaadimine |
 |---|---|---|
 | Debian 13 | `debian-13.x.x-amd64-netinst.iso` | debian.org/distrib |
-| Ubuntu Server 25.04 LTS | `ubuntu-24.04.x-live-server-amd64.iso` | ubuntu.com/download/server |
+| Ubuntu Server 24.04 LTS | `ubuntu-24.04.x-live-server-amd64.iso` | ubuntu.com/download/server |
 | AlmaLinux 10 | `AlmaLinux-10-latest-x86_64-minimal.iso` või `…-x86_64_v2-minimal.iso` | almalinux.org/get-almalinux |
 
 Eestis on kiire peegel **mirrors.xtom.ee**, kust saab alla laadida kõiki kolme. Proxmoxis saab ISO laadida otse URL-ilt: *local* → *ISO Images* → *Download from URL*.
@@ -190,7 +190,7 @@ Eestis on kiire peegel **mirrors.xtom.ee**, kust saab alla laadida kõiki kolme.
 
 <!-- PILT: ../pildid/lisa-debian-tarkvara-valik.png | Debiani paigaldaja tarkvara valik: ainult *SSH server* ja *standard system utilities* -->
 
-## 5. Ubuntu Server 25.04 LTS paigaldus
+## 5. Ubuntu Server 24.04 LTS paigaldus
 
 1. **Keel:** English (eesti keelt paigaldaja ei paku). **Klaviatuur:** Estonian.
 2. **Paigalduse tüüp:** *Ubuntu Server* (mitte *Minimized* - sealt puuduvad paljud haldustööriistad). Kolmanda osapoole draivereid pole vaja.
@@ -379,13 +379,13 @@ Windowsi kettad on Linuxis kataloogis `/mnt/c`, Linuxi failid Windowsis aadressi
 
 Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfaili vormingut või käsu väljundit. Seepärast on siin kirjas, **millise versiooniga iga laboritöö viimati algusest lõpuni läbi tehti**. Täida tabelit enne iga kursuse algust: tee laboritöö puhtast hetktõmmisest läbi ja kirjuta üles versioon (`cat /etc/os-release`, FreeBSD-s `freebsd-version`), kuupäev ja leitud probleemid.
 
-**Sihtversioonid** (kursuse kirjutamise ajal, november 2026):
+**Sihtversioonid** - millise versiooniga kursus on kirjutatud ja millist soovitame paigaldada (seis: detsember 2026). Sihtversioon ei tähenda, et iga laboritöö on sellega läbi proovitud: tegelikult läbi proovitud versioonid on allolevas laboritööde tabelis.
 
 | Distro | Versioon | Kontrolli uusimat |
 |---|---|---|
-| Debian | 13 „trixie“ (13.8) | debian.org/releases/stable |
-| Ubuntu Server | 25.04 LTS | ubuntu.com/about/release-cycle |
-| AlmaLinux | 10 (10.2) | almalinux.org |
+| Debian | 13 „trixie“ (punktväljalase 13.8, november 2026) | debian.org/releases/stable |
+| Ubuntu Server | 24.04 LTS (tugi kuni 2029). Järgmine LTS 26.04 ilmus aprillis 2026; kursus kasutab veel 24.04-t | ubuntu.com/about/release-cycle |
+| AlmaLinux | 10 (10.3, ilmus 16.11.2026) | almalinux.org |
 | FreeBSD | 15.1-RELEASE | freebsd.org/releases |
 | Proxmox VE | 9 | proxmox.com |
 
@@ -419,10 +419,10 @@ Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfail
 | [24. Seire ja jõudlus](../moodul-24-seire/labor.md) | Debian, Ubuntu, AlmaLinux | | | |
 | [25. OPNsense laborivõrgu tulemüürina](../moodul-25-opnsense/labor.md) | OPNsense | | | |
 | [26. Ansible ja Vagrant](../moodul-26-automatiseerimine/labor.md) | AlmaLinux, Debian ja Ubuntu | | | |
-| [27. E-posti server](../moodul-27-e-post/labor.md) | Ubuntu 25.04, Debian, klient: Debian või Ubuntu töölaud | | | |
+| [27. E-posti server](../moodul-27-e-post/labor.md) | Ubuntu 24.04, Debian, klient: Debian või Ubuntu töölaud | | | |
 | [28. OpenLDAP-kataloog ja Linuxi kliendid](../moodul-28-openldap/labor.md) | Debian, Ubuntu ja AlmaLinux | | | |
 | [29. Samba AD domeen](../moodul-29-samba-ad/labor.md) | Debian, Ubuntu ja AlmaLinux - domeeni liikmed, Windows 10/11 Pro või Education | | | |
-| [30. Linux töölaual, Kali ja WSL](../moodul-30-toolaud-wsl/labor.md) | Ubuntu Desktop 25.04, Kali Linux, Windows 11 | | | |
+| [30. Linux töölaual, Kali ja WSL](../moodul-30-toolaud-wsl/labor.md) | Ubuntu Desktop 24.04, Kali Linux, Windows 11 | | | |
 | [31. KVM, Proxmox VE ja XCP-ng](../moodul-31-virtualiseerimine/labor.md) | Proxmox VE, XCP-ng | | | |
 | [32. k3s klaster](../moodul-32-kubernetes/labor.md) | Debian 13 | | | |
 | [33. FreeBSD server](../moodul-33-freebsd/labor.md) | FreeBSD 15 | | | |

@@ -157,7 +157,7 @@ flowchart LR
 ## 1.4 Ühendumine serveriga SSH kaudu
 
 > [!TIP]
-> **Lühidalt:** Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu **SSH**-ga. Ühendud käsuga `ssh kasutaja@aadress`. Esimesel korral küsib SSH, kas usaldad serveri võtit, sest sinu arvuti ei saa ise teada, kas vastas on päris server või võltsing - võrdle sõrmejälge ja vasta `yes`. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
+> **Lühidalt:** Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu **SSH**-ga. Ühendud käsuga `ssh kasutaja@aadress`. Esimesel korral küsib SSH, kas usaldad serveri võtit, sest sinu arvuti ei saa ise teada, kas vastas on päris server või võltsing - võrdle sõrmejälge usaldusväärsest kanalist saaduga ja vasta `yes` alles siis, kui need ühtivad. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
 
 Server ei asu tavaliselt sinu laual: see on serveriruumis, andmekeskuses või virtuaalmasinana Proxmoxis ning sellel pole sageli isegi ekraani. Seepärast hallatakse servereid üle võrgu. **SSH** (*Secure Shell*) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi: kõik, mida kirjutad, ja kõik, mida server vastab, liigub krüpteeritult, nii et keegi vahepeal ei näe sinu parooli ega käske. SSH klient on olemas Windowsis, macOS-is ja Linuxis.
 
@@ -187,7 +187,7 @@ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 
 Seda nimetatakse **usalduseks esimesel kasutusel**: esimesel korral otsustad sina, kas võti on õige, edaspidi kontrollib SSH seda iga kord ise. Laborimasinatega on risk väike, kuid ära harjuta päris serverites pimesi `yes` vastama - kui keegi on end sinu ja serveri vahele seadnud, saadaksid sa oma parooli talle.
 
-Kirjuta `yes` ja vajuta Enter. Sinu arvuti salvestab võtme faili `~/.ssh/known_hosts` ega küsi järgmisel korral enam. Kui sama aadressiga serveri võti hiljem muutub, annab SSH suure hoiatuse ja keeldub ühendumast - mida see tähendab ja mida siis teha, õpid moodulis 7 ([serveri hostivõtmed](../moodul-07-vork-ssh/index.md#serveri-hostivõtmed)). Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
+Kui sõrmejäljed ühtivad, kirjuta `yes` ja vajuta Enter (kui erinevad, vasta `no` ja uuri enne edasi). Sinu arvuti salvestab võtme faili `~/.ssh/known_hosts` ega küsi järgmisel korral enam. Kui sama aadressiga serveri võti hiljem muutub, annab SSH suure hoiatuse ja keeldub ühendumast - mida see tähendab ja mida siis teha, õpid moodulis 7 ([serveri hostivõtmed](../moodul-07-vork-ssh/index.md#serveri-hostivõtmed)). Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
 
 Ühenduse lõpetamiseks kirjuta `exit` või vajuta **Ctrl+D**.
 
@@ -623,7 +623,7 @@ Linux ja suurem osa selle tarkvarast on **vaba ja avatud lähtekoodiga** - seda 
 
 | Litsentsitüüp | Näited | Põhitingimus |
 |---|---|---|
-| **Vastastikune** (*copyleft*) | GPL (Linuxi kernel, GNU tööriistad, MariaDB) | Kui levitad muudetud versiooni, pead avaldama ka selle lähtekoodi sama litsentsiga |
+| **Vastastikune** (*copyleft*) | GPL (Linuxi kernel, GNU tööriistad, MariaDB) | Kasutada ja enda tarbeks muuta võib vabalt. Kui **levitad** programmi (eriti muudetud versiooni) teistele, pead andma saajatele ka lähtekoodi sama litsentsiga. AGPL-i puhul kehtib see ka muudetud programmile, mida teised kasutavad üle võrgu |
 | **Lubav** (*permissive*) | MIT, BSD, Apache 2.0 (nginx, PostgreSQL, FreeBSD, Kubernetes) | Koodi võib kasutada ka kinnises tootes; tuleb säilitada autoriõiguse märge |
 | **Omanduslik** (*proprietary*) | Windows, Oracle Database, osa draivereid ja püsivara | Kasutusõigus ostetakse; lähtekoodi ei saa, tingimused määrab tootja (sageli kasutajate, tuumade või serverite arvu järgi) |
 

@@ -39,7 +39,7 @@
     nupp.className = "md-button";
     var info = document.createElement("span");
     info.className = "edenemine-info";
-    info.textContent = "Märge jääb ainult sellesse brauserisse.";
+    info.textContent = "Märge jääb ainult selle seadme sellesse brauserisse (ei sünkroniseeru teise arvutisse).";
     function joonista() {
       var on = loe("lk:labitud:" + oma) === "1";
       nupp.textContent = on ? "Läbitud ✓ (tühista)" : "Märgi läbituks";
@@ -128,7 +128,7 @@
     });
     if (!tehtud) return;
     var p = document.createElement("p");
-    p.textContent = "Sinu edenemine selles brauseris: " + tehtud + "/" + lehti + " lehte läbitud (märgitud ✓). ";
+    p.textContent = "Sinu edenemine selle seadme selles brauseris: " + tehtud + "/" + lehti + " lehte läbitud (märgitud ✓). ";
     var b = document.createElement("button");
     b.type = "button";
     b.className = "sammud-tyhjenda";

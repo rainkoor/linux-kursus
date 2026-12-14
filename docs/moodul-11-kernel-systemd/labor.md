@@ -339,6 +339,20 @@ sudo systemctl reset-failed vigane2
 
 ---
 
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] Moodul `dummy` oli taaskäivituse järel `lsmod` väljundis (2.3), oskad selgitada, mida `blacklist` tegelikult takistab (K4), ning failid `/etc/modules-load.d/dummy.conf` ja `/etc/modprobe.d/blacklist-dummy.conf` on eemaldatud (2. osa).
+- [ ] `sysctl net.ipv4.ip_forward vm.swappiness` näitas sinu seatud väärtusi ka pärast taaskäivitust (3.3; koristamisel võid faili eemaldada).
+- [ ] Oskad valida GRUB-is järgmiseks käivituseks teise kerneli (`grub-reboot`) ja `uname -r` kinnitas mõlemat kernelit; lõpuks käivitub jälle uusim kernel (4. osa).
+- [ ] 5. osa üksused töötasid: `tervitaja@` kaks eksemplari, `kell.socket` vastas pordist, `tootle.path` reageeris failile, `systemd-analyze security aeg.service` hinne paranes ja mõlema vigase teenuse viga on leitud.
+- [ ] Koristamine on tehtud: 5. osa failid on eemaldatud, `systemctl --failed` ei näita labori üksusi ja masin taaskäivitub vigadeta.
+<!-- /valmis -->
+
+---
+
 ## Lisaülesanded (valikulised)
 
 ### Oma kerneli kompileerimine

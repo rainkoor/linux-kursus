@@ -262,6 +262,20 @@ zgrep '" 500 ' /tmp/vana.log.gz
 
 ---
 
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] Kataloogis `~/labor02` on näidislogi `juurdepaas.log` ja redaktoriga loodud `markmed.txt`, mille lõpus on käsuga `date >>` lisatud kuupäev (1.-2. osa).
+- [ ] `~/labor02/kokkuvote.txt` on loodud ainult käskudega (3.12) ja selle arvud ühtivad sellega, mida käsud ekraanile andsid.
+- [ ] `ls -l ~/logi` näitab sümbolviita `-> …/labor02/juurdepaas.log` ja `ls -i` näitab failidel `markmed.txt` ja `markmed-koopia.txt` sama i-sõlme numbrit (5.4-5.5).
+- [ ] `tar -tzf ~/labor02-varu.tar.gz` loetleb kataloogi `labor02` failid ja koristamise järel ei ole `/tmp/taastamine` ega `/tmp/vana.log.gz` enam olemas (6. osa).
+- [ ] Aruandes on iga analüüsiküsimuse juures nii käsk kui ka selle tulemus.
+<!-- /valmis -->
+
+---
+
 ## Lisaülesanne (valikuline)
 
 1. Kirjuta üks käsuahel, mis näitab iga IP-aadressi kohta, mitu **404** vastust see sai.

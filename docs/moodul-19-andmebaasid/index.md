@@ -209,7 +209,7 @@ PostgreSQL-is tehakse koopiast põhiserver käsuga `SELECT pg_promote();` (või 
 **PostgreSQL** on võimas avatud lähtekoodiga andmebaas, mida eelistatakse uutes rakendustes (nt GitLab, Mastodon, paljud ettevõtte süsteemid) ja keerukamate andmete jaoks.
 
 ```bash
-sudo apt install postgresql              # Debian 13: PostgreSQL 17, Ubuntu 25.04: 16
+sudo apt install postgresql              # Debian 13: PostgreSQL 17, Ubuntu 24.04: 16
 # AlmaLinux:
 # sudo dnf install postgresql-server && sudo postgresql-setup --initdb && sudo systemctl enable --now postgresql
 sudo -u postgres psql                    # haldur on süsteemikasutaja 'postgres'
@@ -321,7 +321,7 @@ Tüüpiline kasutus:
 - **järjekorrad ja loendurid**.
 
 ```bash
-sudo apt install valkey-server          # Debian 13 (kui paketti pole: redis-server); Ubuntu 25.04: redis-server
+sudo apt install valkey-server          # Debian 13 (kui paketti pole: redis-server); Ubuntu 24.04: redis-server
 # AlmaLinux 10: sudo dnf install valkey && sudo systemctl enable --now valkey
 valkey-cli ping                         # PONG  (Redisega: redis-cli)
 ```

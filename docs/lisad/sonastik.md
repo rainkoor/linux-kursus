@@ -11,7 +11,7 @@ Kursusel kasutatavad mõisted koos ingliskeelse vastega. Sõnastikku täiendatak
 | absoluutne tee | absolute path | Juurkataloogist `/` algav tee |
 | ACL | Access Control List | Täpsem õiguste loend lisaks omanikule ja grupile |
 | ACME | Automatic Certificate Management Environment | Protokoll sertifikaatide automaatseks hankimiseks ja uuendamiseks (Let's Encrypt, certbot) |
-| AGPL | GNU Affero General Public License | Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui programmi pakutakse teenusena üle võrgu |
+| AGPL | GNU Affero General Public License | Copyleft-litsents, mis nõuab lähtekoodi andmist ka siis, kui muudetud programmi pakutakse teenusena üle võrgu |
 | AIDE | Advanced Intrusion Detection Environment | Terviklusekontrolli tööriist: salvestab süsteemifailide algseisu ja näitab hiljem muudatusi |
 | ajastaja | scheduler | Programm, mis käivitab töid kindlal ajal (cron) |
 | ajavöönd | time zone | Piirkonna ajaarvestus, nt `Europe/Tallinn` |

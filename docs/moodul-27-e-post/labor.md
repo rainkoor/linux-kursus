@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Distro** | Ubuntu 25.04 (`ubuntusrv` - e-posti server `mail.lab.example`), Debian (`debian1` - laboritöö 20 DNS-server), klient: Debian või Ubuntu töölaud |
+| **Distro** | Ubuntu 24.04 (`ubuntusrv` - e-posti server `mail.lab.example`), Debian (`debian1` - laboritöö 20 DNS-server), klient: Debian või Ubuntu töölaud |
 | **Kestus** | 4 × 90 minutit |
 | **Vajalik** | Laboritöö 20 BIND9 DNS-server tsooniga `lab.example`, laboritöö 18 oma CA (`debian1:/root/ca`) või isesigneeritud sertifikaat |
 | **Eesmärk** | Ehitada sisevõrgu e-posti server: Postfix, Dovecot, autenditud saatmine, DKIM ja DNS-kirjed ning testida ja varundada seda |

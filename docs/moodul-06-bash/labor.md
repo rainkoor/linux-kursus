@@ -494,6 +494,20 @@ git push -u github main
 
 ---
 
+<!-- valmis -->
+## Töö on valmis, kui…
+
+Sellel laboritööl ei ole kontrollskripti. Kontrolli enne esitamist ise, et kõik allolev kehtib.
+
+- [ ] `~/bin` on muutujas `PATH` ja skriptid `minuinfo`, `tervita`, `failiinfo`, `loo_kasutajad`, `varunda` ja `logianalyys` käivituvad ainult nime järgi.
+- [ ] `shellcheck ~/bin/*` ei anna hoiatusi (või oskad iga allesjäänud hoiatuse aruandes põhjendada) ja parandatud `vigane.sh` töötab ka tühikutega failinimedega (6. osa).
+- [ ] `loo_kasutajad` töötab proovirežiimis ja teisel päriskäivitusel ei tekita vigu ega topeltkasutajaid; testkasutajad ja grupid on pärast kustutatud (3. osa).
+- [ ] `systemctl list-timers` näitab taimerit `varunda.timer`, käsitsi käivitatud `varunda.service` lõppes edukalt ja kataloogis `/srv/varundus` ei ole rohkem koopiaid, kui skriptile ette andsid (4. osa).
+- [ ] Hoidlas `~/infra` on `.gitignore`, skriptid ja mitu sisulise teatega kommitit, konflikt on lahendatud (piir on `75`, konfliktimärke ei ole) ja `git status` on puhas (7. osa).
+<!-- /valmis -->
+
+---
+
 ## Lisaülesanne (valikuline)
 
 1. Täienda `loo_kasutajad` nii, et see genereerib igale kasutajale juhusliku parooli (`openssl rand -base64 12`), määrab selle (`chpasswd`), sunnib esimesel sisselogimisel parooli vahetama (`chage -d 0`) ja kirjutab kasutajanimed ja paroolid faili, millel on õigused `600`.

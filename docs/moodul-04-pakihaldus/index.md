@@ -477,7 +477,7 @@ Lõpuks eemalda pakid, mida enam ei vajata: `sudo apt autoremove --purge`.
 </details>
 
 <details>
-<summary>Loe lähemalt: Ubuntu 23.04 → 25.04</summary>
+<summary>Loe lähemalt: Ubuntu 24.04 → 26.04</summary>
 
 Ubuntul on selleks eraldi tööriist, mis kontrollib eeldusi, muudab hoidlad ja teeb uuenduse:
 
@@ -486,7 +486,7 @@ sudo apt update && sudo apt full-upgrade
 sudo do-release-upgrade
 ```
 
-LTS-versioonilt pakutakse vaikimisi uuendust järgmisele LTS-ile alles pärast selle esimest punktväljalaset (nt 24.04.1). Seadistus on failis `/etc/update-manager/release-upgrades` (`Prompt=lts`). SSH kaudu käivitades avab `do-release-upgrade` turvalisuse mõttes lisapordi 1022 varuühenduse jaoks.
+LTS-versioonilt pakutakse vaikimisi uuendust järgmisele LTS-ile alles pärast selle esimest punktväljalaset (nt 26.04.1). Seadistus on failis `/etc/update-manager/release-upgrades` (`Prompt=lts`). SSH kaudu käivitades avab `do-release-upgrade` turvalisuse mõttes lisapordi 1022 varuühenduse jaoks.
 
 </details>
 

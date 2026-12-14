@@ -425,7 +425,7 @@ Netplan loeb kõik `.yaml` failid kataloogist `/etc/netplan/` ja paneb need kokk
 1. Vaata, mis fail seal on ja mida see sisaldab:
 
     ```bash
-    ls /etc/netplan/                  # nt 50-cloud-init.yaml (25.04) või 00-installer-config.yaml (23.04)
+    ls /etc/netplan/                  # nt 50-cloud-init.yaml (24.04) või 00-installer-config.yaml (22.04)
     sudo cat /etc/netplan/50-cloud-init.yaml
     ```
 
@@ -1399,7 +1399,7 @@ Klient küsib aega mitmelt serverilt, mõõdab võrgu viivitust ja arvutab, kui 
 
 | Klient | Kus vaikimisi | Omadused |
 |---|---|---|
-| **systemd-timesyncd** | Debian, Ubuntu 25.04 | lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server |
+| **systemd-timesyncd** | Debian, Ubuntu 24.04 | lihtne SNTP klient, ainult sünkroniseerib, ei saa olla server |
 | **chrony** | AlmaLinux, uuemad Ubuntud | täielik NTP: kiire korrigeerimine, katkendlik võrk, võib olla ka **server** |
 | **ntpd** / **ntpsec** | vanemad süsteemid | klassikaline NTP-teenus |
 
@@ -1467,7 +1467,7 @@ Kliendid saavad ajaserveri aadressi ka DHCP-st (valik 42, moodul 21).
 | SSH teenus | `ssh` | `ssh` (käivitub vajadusel `ssh.socket` kaudu) | `sshd` |
 | Tulemüür | Vaikimisi puudub, soovitatav `nftables` | `ufw` (vaikimisi väljas) | `firewalld` (vaikimisi sees) |
 | `dig` pakett | `bind9-dnsutils` | `bind9-dnsutils` | `bind-utils` |
-| Ajasünkroonimine | `systemd-timesyncd` | `systemd-timesyncd` (25.04) | `chronyd` |
+| Ajasünkroonimine | `systemd-timesyncd` | `systemd-timesyncd` (24.04) | `chronyd` |
 
 > [!NOTE]
 > **Ubuntu ja SSH pordi muutmine:** Ubuntu uuemates versioonides käivitab SSH-serveri vajadusel `ssh.socket`. Kui muudad SSH porti, tuleb pärast seadistuse muutmist käivitada `sudo systemctl daemon-reload` ja `sudo systemctl restart ssh.socket`, muidu jääb kuulama vana port.

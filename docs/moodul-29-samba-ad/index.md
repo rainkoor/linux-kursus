@@ -550,7 +550,7 @@ Kliendis suurenda SSSD logitaset: lisa `[domain/…]` jaotisesse `debug_level = 
 
 ## Distrode erinevused
 
-| | Debian 13 | Ubuntu 25.04 | AlmaLinux 10 |
+| | Debian 13 | Ubuntu 24.04 | AlmaLinux 10 |
 |---|---|---|---|
 | Samba AD DC | jah (`samba-ad-dc`) | jah (`samba-ad-dc` / `samba`) | **ei** - RHEL-i Samba on ehitatud MIT Kerberosega ja DC rolli ei toetata |
 | Domeeniliikme paketid | `realmd sssd adcli …` | sama | `realmd sssd adcli samba-common-tools` |
