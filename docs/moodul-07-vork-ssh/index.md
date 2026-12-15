@@ -37,25 +37,9 @@ Mooduli läbinud õppija:
 > [!TIP]
 > **Lühidalt:** Arvutivõrk on masinad, mis saadavad üksteisele andmeid väikeste tükkidena - **pakettidena**. Et pakett jõuaks õigesse kohta, on igal tasemel oma aadress: **MAC-aadress** kohtvõrgus, **IP-aadress** võrkude vahel ja **port** õige programmini masina sees. Sama alamvõrgu masinad suhtlevad otse, teistesse võrkudesse läheb pakett **vaikelüüsi** (ruuteri) kaudu. Nimed teisendab aadressideks **DNS**. Neid mõisteid on vaja kogu ülejäänud moodulis ja iga serveriteenuse juures.
 
-Server ilma võrguta on kasutu: kasutajad, teised serverid ja administraator jõuavad selleni ainult võrgu kaudu. Kui „midagi ei tööta“, on põhjus väga sageli võrgus - ja selle leidmiseks pead teadma, mis teekonna andmed läbivad. Enne käskude juurde minekut vaatame üle mõisted, millele kõik järgnev toetub.
+Server ilma võrguta on kasutu ja kui „midagi ei tööta“, on põhjus väga sageli võrgus. Vea leidmiseks pead teadma, mis teekonna andmed läbivad. Enne käskude juurde minekut vaatame üle mõisted, millele kõik järgnev toetub. Kõik mõisted on ühes tabelis selle jaotise lõpus.
 
 **Võrdlus postiga.** IP-aadress on nagu maja aadress, port nagu korteri number majas, ruuter nagu postkontor, mis saadab kirja teise linna, ja DNS nagu aadressiraamat, kust nime järgi aadressi otsid. Kohtvõrgus (samal tänaval) viib kirja kohale kommutaator ja selleks kasutatakse MAC-aadressi.
-
-| Mõiste | Mis see on | Näide laboris |
-|---|---|---|
-| **Pakett** | Väike andmetükk koos saatja ja saaja aadressiga; suured andmed jagatakse paljudeks pakettideks | |
-| **Kohtvõrk** (LAN) | Ühe kommutaatori (või virtuaalse silla) taga olevad masinad, mis näevad üksteist otse | Proxmoxi sild `vmbr0` |
-| **Liides** | Koht, kus masin võrguga ühendub: võrgukaart, Wi-Fi, ka virtuaalne | `ens18`, `lo` |
-| **MAC-aadress** | Võrgukaardi riistvara-aadress, kehtib ainult kohtvõrgus | `bc:24:11:2a:1b:3c` |
-| **IP-aadress** | Masina aadress võrkude vahel; koosneb võrguosast ja masinaosast | `10.0.83.154` |
-| **Alamvõrk ja prefiks** | Aadresside vahemik, mis on samas kohtvõrgus; prefiks ütleb, mitu bitti on võrguosa | `10.0.83.0/24` |
-| **Vaikelüüs** | Ruuter, kuhu saadetakse kõik paketid, mis ei ole oma alamvõrku | `10.0.83.1` |
-| **Ruuter** | Seade, mis edastab pakette võrkude vahel | OPNsense, kooli ruuter |
-| **Port** | Number, mis ütleb, milline programm masinas paketi saab | SSH `22`, HTTPS `443` |
-| **TCP / UDP** | Transpordiprotokollid: TCP loob kindla ühenduse, UDP saadab ilma ühenduseta | SSH - TCP, DNS - UDP |
-| **DNS** | Teenus, mis teisendab nimed IP-aadressideks | `www.hkhk.edu.ee` → aadress |
-| **DHCP** | Teenus, mis annab masinale aadressi automaatselt | klientarvutid; serverid on staatilise aadressiga |
-| **NAT** | Ruuter asendab sisevõrgu aadressi oma välise aadressiga | kogu klass on internetis ühe aadressi taga |
 
 ```mermaid
 flowchart LR
@@ -120,6 +104,21 @@ Kui pikk on võrguosa, ütleb **prefiks** (`/24`) või sama asi vanemal kujul **
 
 **Sama alamvõrk = otse.** Kui saaja aadressi võrguosa on sama mis sinul, saadab masin paketi otse kohtvõrgus. Kui erineb, saadab ta paketi vaikelüüsile.
 
+![IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa](../pildid/infograafika/m07-ip-aadress.svg)
+
+*Prefiks `/24` tähendab, et esimesed 24 bitti on võrguosa.*
+
+<div class="vidin" data-vidin="alamvork" markdown>
+
+> **Alamvõrgu kalkulaator** on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt `10.0.83.152/24`) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.
+
+</div>
+
+<details>
+<summary>Loe lähemalt: levinud prefiksid ja alamvõrgu arvutamine bittides</summary>
+
+Levinud prefiksid:
+
 | Prefiks | Mask | Aadresse masinatele | Tüüpiline kasutus |
 |---|---|---|---|
 | `/8` | `255.0.0.0` | ~16,7 miljonit | suur sisevõrk (`10.0.0.0/8`) |
@@ -128,20 +127,6 @@ Kui pikk on võrguosa, ütleb **prefiks** (`/24`) või sama asi vanemal kujul **
 | `/26` | `255.255.255.192` | 62 | väiksem alamvõrk |
 | `/30` | `255.255.255.252` | 2 | kahe ruuteri vaheline ühendus |
 | `/32` | `255.255.255.255` | 1 | üks kindel aadress (tulemüürireeglites) |
-
-**Erilised aadressid:**
-
-| Aadress | Tähendus |
-|---|---|
-| `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` | **Privaatsed** aadressid: kasutatakse sisevõrkudes, internetis neid ei marsruudita |
-| `127.0.0.0/8` (tavaliselt `127.0.0.1`) | **Tagasisidestus** (*loopback*): masin ise. Teenus, mis kuulab ainult siin, ei ole võrgust kättesaadav |
-| `169.254.0.0/16` | Lingikohalik aadress: masin pani selle endale ise, sest **DHCP-server ei vastanud** - tavaline veamärk |
-| `0.0.0.0` | Kuulavas teenuses: „kõik selle masina aadressid“; marsruudis: „kõik sihtkohad“ (vaikemarsruut) |
-
-IPv4-aadresse on ainult umbes 4,3 miljardit ja need on otsas. Seepärast kasutatakse sisevõrkudes privaatseid aadresse ja **NAT**-i: ruuter asendab väljaminevas paketis sisevõrgu aadressi oma avaliku aadressiga ja vastuse saabudes vastupidi. Tagajärg: internetist ei saa sisevõrgu masinaga ise ühendust võtta, kui ruuteris pole pordisuunamist (moodulid 16 ja 25). Pikemas plaanis lahendab aadresside puuduse **IPv6** (128-bitised aadressid, nt `fd83::154/64`), mida käsitleb süvendusosa moodul 16.
-
-<details>
-<summary>Loe lähemalt: alamvõrgu arvutamine bittides</summary>
 
 Arvuti näeb aadressi 32 bitina. Aadress `10.0.83.154` on kahendsüsteemis:
 
@@ -168,7 +153,27 @@ Seega on `10.0.83.154/26` võrgus `10.0.83.128/26`, masinatele jäävad aadressi
 
 **Proovi:** kas `10.0.83.152/26` ja `10.0.83.100/26` on samas alamvõrgus? (Ei: `.152` on plokis 128-191, `.100` plokis 64-127, nii et nad suhtlevad ruuteri kaudu.)
 
-Kontrolli arvutust kursuse veebilehe alamvõrgu kalkulaatoriga (punkt 7.1) või käsuga `ipcalc 10.0.83.154/26` (pakett `ipcalc`).
+Kontrolli arvutust ülal oleva alamvõrgu kalkulaatoriga või käsuga `ipcalc 10.0.83.154/26` (pakett `ipcalc`).
+
+</details>
+
+**Erilised aadressid:**
+
+| Aadress | Tähendus |
+|---|---|
+| `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` | **Privaatsed** aadressid: kasutatakse sisevõrkudes, internetis neid ei marsruudita |
+| `127.0.0.0/8` (tavaliselt `127.0.0.1`) | **Tagasisidestus** (*loopback*): masin ise. Teenus, mis kuulab ainult siin, ei ole võrgust kättesaadav |
+| `169.254.0.0/16` | Lingikohalik aadress: masin pani selle endale ise, sest **DHCP-server ei vastanud** - tavaline veamärk |
+| `0.0.0.0` | Kuulavas teenuses: „kõik selle masina aadressid“; marsruudis: „kõik sihtkohad“ (vaikemarsruut) |
+
+IPv4-aadresse on vähe, seepärast kasutatakse sisevõrkudes privaatseid aadresse ja **NAT**-i: ruuter asendab väljaminevas paketis sisevõrgu aadressi oma avaliku aadressiga. Tagajärg: internetist ei saa sisevõrgu masinaga ise ühendust võtta, kui ruuteris pole pordisuunamist (moodulid 16 ja 25).
+
+<details>
+<summary>Loe lähemalt: NAT ja IPv6</summary>
+
+IPv4-aadresse on ainult umbes 4,3 miljardit ja need on otsas. NAT-i abil saab terve klass või kodu kasutada internetis üht avalikku aadressi: ruuter jätab meelde, milline sisevõrgu masin millise ühenduse avas, ja saadab vastuse õigele masinale tagasi. Uut ühendust väljast sisse ruuter ise ei suuna, kui selleks pole pordisuunamise reeglit.
+
+Pikemas plaanis lahendab aadresside puuduse **IPv6**: aadressid on 128-bitised ja kirjutatakse kuueteistkümnendsüsteemis (nt `fd83::154/64`). Aadresse on nii palju, et NAT-i pole vaja ja igal masinal võib olla avalik aadress. IPv6 käsitleb süvendusosa moodul 16.
 
 </details>
 
@@ -222,7 +227,28 @@ Masin saab aadressi kahel viisil:
 - **DHCP** - masin küsib võrgust ja DHCP-server annab aadressi, maski, vaikelüüsi ja DNS-serveri automaatselt (moodul 21). Nii saavad aadressi tööjaamad, sülearvutid ja telefonid.
 - **Staatiline** - aadress kirjutatakse masina seadistusse käsitsi (punkt 7.2). Nii seadistatakse **serverid**: teised masinad, DNS-kirjed ja tulemüürireeglid peavad teadma, kust serverit leida, ja see aadress ei tohi muutuda.
 
-Kui masin peaks DHCP-ga aadressi saama, kuid näitab `169.254.x.x` aadressi või aadressi pole üldse, ei jõudnud DHCP vastus kohale.
+Kui masin peaks DHCP-ga aadressi saama, kuid aadressi pole või see on `169.254.x.x` (vt [erilised aadressid](#ip-aadress-ja-alamvõrk)), ei jõudnud DHCP vastus kohale.
+
+<details>
+<summary>Loe lähemalt: põhimõisted ühes tabelis (kordamiseks)</summary>
+
+| Mõiste | Mis see on | Näide laboris |
+|---|---|---|
+| **Pakett** | Väike andmetükk koos saatja ja saaja aadressiga; suured andmed jagatakse paljudeks pakettideks | |
+| **Kohtvõrk** (LAN) | Ühe kommutaatori (või virtuaalse silla) taga olevad masinad, mis näevad üksteist otse | Proxmoxi sild `vmbr0` |
+| **Liides** | Koht, kus masin võrguga ühendub: võrgukaart, Wi-Fi, ka virtuaalne | `ens18`, `lo` |
+| **MAC-aadress** | Võrgukaardi riistvara-aadress, kehtib ainult kohtvõrgus | `bc:24:11:2a:1b:3c` |
+| **IP-aadress** | Masina aadress võrkude vahel; koosneb võrguosast ja masinaosast | `10.0.83.154` |
+| **Alamvõrk ja prefiks** | Aadresside vahemik, mis on samas kohtvõrgus; prefiks ütleb, mitu bitti on võrguosa | `10.0.83.0/24` |
+| **Vaikelüüs** | Ruuter, kuhu saadetakse kõik paketid, mis ei ole oma alamvõrku | `10.0.83.1` |
+| **Ruuter** | Seade, mis edastab pakette võrkude vahel | OPNsense, kooli ruuter |
+| **Port** | Number, mis ütleb, milline programm masinas paketi saab | SSH `22`, HTTPS `443` |
+| **TCP / UDP** | Transpordiprotokollid: TCP loob kindla ühenduse, UDP saadab ilma ühenduseta | SSH - TCP, DNS - UDP |
+| **DNS** | Teenus, mis teisendab nimed IP-aadressideks | `www.hkhk.edu.ee` → aadress |
+| **DHCP** | Teenus, mis annab masinale aadressi automaatselt | klientarvutid; serverid on staatilise aadressiga |
+| **NAT** | Ruuter asendab sisevõrgu aadressi oma välise aadressiga | kogu klass on internetis ühe aadressi taga |
+
+</details>
 
 ---
 
@@ -255,18 +281,8 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 | `lo` | Tagasisidestusliides (*loopback*): masin räägib iseendaga, aadress `127.0.0.1` |
 | `ens18` | Võrgukaart. Nime annab süsteem riistvara asukoha järgi (Proxmoxi VirtIO kaart on sageli `ens18`) |
 | `UP` | Liides on aktiivne |
-| `10.0.83.154/24` | IPv4-aadress ja võrgumask (`/24` = `255.255.255.0`) |
+| `10.0.83.154/24` | IPv4-aadress koos prefiksiga ([IP-aadress ja alamvõrk](#ip-aadress-ja-alamvõrk)) |
 | `fe80::...` | IPv6 lingikohalik aadress |
-
-![IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa](../pildid/infograafika/m07-ip-aadress.svg)
-
-*Prefiks `/24` tähendab, et esimesed 24 bitti on võrguosa.*
-
-<div class="vidin" data-vidin="alamvork" markdown>
-
-> **Alamvõrgu kalkulaator** on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt `10.0.83.152/24`) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.
-
-</div>
 
 ### Marsruudid
 
@@ -370,7 +386,7 @@ Kernel ise võrgu seadistust ei mäleta. Seda teeb alglaadimisel **võrguhaldur*
 | Debian (server) | ifupdown | `/etc/network/interfaces`, DNS `/etc/resolv.conf` | `sudo ifdown ens18 && sudo ifup ens18` |
 | AlmaLinux | NetworkManager | `nmcli` või `nmtui` | `sudo nmcli connection up ens18` |
 
-Näidetes on igal masinal oma aadress (punkt 7.1): Ubuntu (`ubuntusrv`) `10.0.83.154/24`, Debian (`debian1`) `10.0.83.152/24` ja AlmaLinux (`alma`) `10.0.83.155/24`. Vaikelüüs ja DNS-server on `10.0.83.1`, domeen `lab.example`. **Kui kopeerid näite, kirjuta sinna oma masina aadress ja liidese nimi.**
+Näidetes kasutame punkti 7.1 aadresse; vaikelüüs ja DNS-server on `10.0.83.1`, domeen `lab.example`. **Kui kopeerid näite, kirjuta sinna oma masina aadress ja liidese nimi.**
 
 **Kiirviited:**
 
@@ -710,7 +726,7 @@ host www.debian.org                  # lihtne päring
 > [!TIP]
 > **Lühidalt:** IP-aadress viib õige masinani, **port** õige teenuseni (SSH 22, HTTP 80, HTTPS 443). Iga kuulav port on uks, mille kaudu teenusega saab ühendust - ka ründaja. Seepärast pead teadma, mis sinu serveris kuulab: `sudo ss -tulpn` näitab programmid ja nende pordid.
 
-Võrguteenus kuulab kindlat **porti**. IP-aadress ütleb, millise masinaga ühenduda, port ütleb, millise teenusega.
+Mis on port ning kuidas TCP ja UDP erinevad, on selgitatud [mooduli alguses](#tcp-udp-ja-pordid). Levinud pordid:
 
 | Port | Protokoll | Teenus |
 |---|---|---|
@@ -880,8 +896,6 @@ ls -l /etc/ssh/ssh_host_*
 -rw------- 1 root root 2590 ssh_host_rsa_key
 -rw-r--r-- 1 root root  566 ssh_host_rsa_key.pub
 ```
-
-Ühenduse alguses tõestab server privaatse hostivõtmega, et tal on just see võti. Klient võrdleb serveri avalikku võtit sellega, mis tal on failis `~/.ssh/known_hosts`.
 
 **Miks SSH esimesel korral küsib?** Klient ei ole serverit varem näinud ega saa ise teada, kas võti kuulub päris serverile. Kui keegi on end sinu ja serveri vahele seadnud (*man-in-the-middle*), näitab ta oma võtit - ja kui vastad pimesi `yes`, saadad oma parooli talle. Seepärast näitab SSH võtme **sõrmejälge** (*fingerprint*, võtme lühike kontrollsumma) ja küsib, kas usaldad seda. Seda põhimõtet nimetatakse **usaldus esimesel kasutusel** (*trust on first use*, TOFU): esimene kord kontrollib inimene, edaspidi kontrollib SSH ise.
 
@@ -1220,8 +1234,6 @@ Punktis 7.4 nägid, et iga kuulav port on võimalik sisenemistee. Mõni teenus p
 | Ubuntu | `ufw` | Paigaldatud, kuid välja lülitatud |
 | AlmaLinux | `firewalld` | Sisse lülitatud, lubatud on SSH (ja Cockpit) |
 
-**Põhimõte:** keela kõik sissetulev liiklus ja luba ainult vajalik (*default deny*).
-
 <details>
 <summary>Loe lähemalt: kuidas tulemüür paketti hindab</summary>
 
@@ -1360,7 +1372,7 @@ Soovi korral saab ka Debianis kasutada `ufw`-d (`sudo apt install ufw`). **Kasut
 - ajastatud tööd (cron, systemd taimerid) käivituvad valel ajal;
 - failide muutmisajad, varundus ja replikatsioon lähevad sassi.
 
-Riistvara kell (*RTC*) triivib päevas sekundeid; virtuaalmasina kell võib pärast hetktõmmise taastamist või peatamist olla tunde vales. Seepärast sünkroniseeritakse kell võrgust protokolliga **NTP** (*Network Time Protocol*, port **123/udp**).
+Riistvara kell (*RTC*) triivib päevas sekundeid, seepärast sünkroniseeritakse kell võrgust protokolliga **NTP** (*Network Time Protocol*, port **123/udp**).
 
 ### Kellaaja ja ajavööndi vaatamine
 

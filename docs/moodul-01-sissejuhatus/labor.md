@@ -16,7 +16,7 @@
 > **Aruanne:** vasta küsimustele **K1–K20** aruandes, mille vorm (paber, Moodle, tekstifail) määrab õpetaja. Kõik küsimused on koos ka lehe lõpus ([Aruande küsimused](#aruande-küsimused)). Iga käsu järel vaata hoolega, mida see väljastas.
 
 > [!NOTE]
-> **Iseõppijale:** sobib iga Debiani virtuaalmasin, nt VirtualBoxis. Paigalda Debian ilma graafilise töölauata ja vali paigaldamisel tarkvara hulka „SSH server“. Täpsed paigaldussammud on lisas [Laborikeskkond ja paigaldus](../lisad/paigaldus.md).
+> **Iseõppijale:** sobib iga Debiani virtuaalmasin, nt VirtualBoxis. Paigalda Debian ilma graafilise töölauata ja vali paigaldamisel tarkvara hulka „SSH server“. Täpsed paigaldussammud on lisas [Laborikeskkond ja paigaldus](../lisad/paigaldus.md). Kiireim on luua kõik kursuse masinad VirtualBoxis kursuse Vagrantfile'iga ([paigalduse lisa, punkt 10](../lisad/paigaldus.md#10-vagrant-ja-virtualbox)).
 
 ---
 

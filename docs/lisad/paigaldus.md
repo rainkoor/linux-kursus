@@ -7,9 +7,9 @@
 Kursuse laboritööd eeldavad, et sul on olemas **Debiani**, **Ubuntu** ja **AlmaLinuxi** virtuaalmasinad, millele saad SSH kaudu ligi. See lisa kirjeldab, kuidas laborikeskkond planeerida, virtuaalmasinad luua ja kõik kolm distrot serveriks paigaldada.
 
 > [!NOTE]
-> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 23 PXE-paigaldus, moodul 31, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte.
+> **HKHK õppijale: masinad on enamasti juba olemas.** Kooli Proxmoxis on iga laboritöö jaoks vajalikud virtuaalmasinad valmis tehtud mallidest - **ise ei pea midagi paigaldama**. Sinu jaoks on olulised punktid 1 (sisselogimine ja oma võrk), 2 (võrguplaan) ja 7 (esimesed sammud: parool, hostinimi, IP-aadress, uuendused). Punktid 3-6 ja 8 (VM-i loomine, distrode paigaldus, mallid) on vajalikud ainult erijuhtudel: kui laboritöö või projekt seda eraldi nõuab (nt moodul 23 PXE-paigaldus, moodul 31, lõpuprojekt) või kui õpetaja nii ütleb. Iseõppija vajab kõiki punkte või saab punktid 3-7 asendada Vagrantiga (punkt 10).
 
-Juhend on kirjutatud eelkõige **Proxmox VE** jaoks (HKHK labor), kuid lisatud on ka märkused **VirtualBoxi** ja **WSL-i** kasutajatele.
+Juhend on kirjutatud eelkõige **Proxmox VE** jaoks (HKHK labor), kuid lisatud on ka märkused **VirtualBoxi** ja **WSL-i** kasutajatele ning valmis **Vagrantfile** kõigi põhimasinate loomiseks.
 
 ---
 
@@ -337,7 +337,107 @@ Kursuse laboreid saab teha ka oma arvutis VirtualBoxiga.
 
 ---
 
-## 10. WSL - kiirstart iseõppijale
+## 10. Vagrant ja VirtualBox
+
+Kui teed kursust iseseisvalt oma arvutis, saad kõik neli põhimasinat (`debian1`, `debian2`, `ubuntusrv`, `alma`) luua **ühe käsuga**. **Vagrant** loob virtuaalmasinad tekstifaili `Vagrantfile` järgi valmis põhitõmmistest (*box*), nii et ISO-sid ja paigaldusviisardit ei ole vaja. Kursusel on valmis [Vagrantfile](vagrant/Vagrantfile), mille masinatel on samad hostinimed ja sama aadressi lõpp nagu HKHK laboris.
+
+Vagrant asendab punktid 3-6 ja suure osa punktist 7. **Paigaldamist ennast see ei õpeta**, seega soovitame vähemalt ühe masina (nt Debiani, punkt 4) paigaldada kord ka käsitsi. Vagranti tööpõhimõtet selgitab lähemalt [moodul 26](../moodul-26-automatiseerimine/index.md).
+
+> [!NOTE]
+> Vagrantfile on uus ja seda on proovitud vähem kui Proxmoxi laborit. Kui midagi ei tööta, anna teada lehe lõpus oleva lingiga **Teata veast**.
+
+### Mida on vaja
+
+| | |
+|---|---|
+| **Tarkvara** | [VirtualBox](https://www.virtualbox.org/) 7.x ja [Vagrant](https://developer.hashicorp.com/vagrant/install) (tasuta; litsents BSL 1.1, vt [litsentsid](litsentsid.md)) |
+| **Mälu** | Neli masinat kasutavad kokku umbes 7 GB. Soovitatav on 16 GB mäluga arvuti; 8 GB arvutis käivita korraga ainult vajalikud masinad (nt `vagrant up debian1`) |
+| **Kettaruum** | umbes 40 GB (boxid laaditakse esimesel korral alla, kokku mõni GB) |
+| **Protsessor** | 64-bitine Intel või AMD (x86-64), riistvaraline virtualiseerimine BIOS-is/UEFI-s lubatud |
+
+- **Windows:** kui arvutis on sisse lülitatud Hyper-V (sh WSL 2 või Windowsi turvafunktsioon *Memory integrity*), töötab VirtualBox selle peal aeglasemalt. Enamasti see siiski töötab.
+- **Apple Silicon (M1-M4) Mac:** Inteli/AMD boxid seal ei käivitu. Mõnel boxil on ka ARM-versioon, kuid kursuse Vagrantfile'i ei ole Macis proovitud.
+
+### Sammud
+
+1. Paigalda VirtualBox ja Vagrant ning taaskäivita arvuti.
+2. Loo kaust (nt `linux-labor`) ja laadi sinna kursuse Vagrantfile. Ava terminal (Windowsis PowerShell) selles kaustas:
+
+    ```bash
+    # Windows PowerShell
+    curl.exe -O https://rainkoor.github.io/linux-kursus/lisad/vagrant/Vagrantfile
+    # macOS ja Linux
+    curl -O https://rainkoor.github.io/linux-kursus/lisad/vagrant/Vagrantfile
+    ```
+
+3. Ava `Vagrantfile` tekstiredaktoriga (nt Notepad, VS Code, `nano`) ja muuda jaotises **SEADED** oma kasutajanimi (`KASUTAJA`). Vajadusel muuda mälu (`malu`) või võrku (`VORK`). Iga seade on failis kommentaariga lahti seletatud.
+4. Loo masinad. Esimesel korral laaditakse boxid alla, mis võtab sõltuvalt ühendusest 10-30 minutit:
+
+    ```bash
+    vagrant up                  # kõik neli põhimasinat
+    vagrant up debian1          # või ainult üks (moodulitele 1-3 piisab sellest)
+    vagrant status              # masinate olek
+    ```
+
+5. Sea igas masinas oma kasutaja parool (kasutaja loodi automaatselt ja tal on sudo õigus):
+
+    ```bash
+    vagrant ssh debian1 -c "sudo passwd mari"
+    ```
+
+6. Ühendu oma arvuti terminalist, nagu teeksid päris serveriga. Enne `yes` vastamist võrdle sõrmejälge (moodul 1, punkt 1.4) sellega, mida näitab masin ise:
+
+    ```bash
+    vagrant ssh debian1 -c "ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub"
+    ssh mari@192.168.56.152
+    ```
+
+7. Tee kohe puhastest masinatest hetktõmmis: `vagrant snapshot save puhas`. Laboritöö lehel vajuta paneelis **Minu masinad** nuppu *Kasutan kursuse Vagrantfile'i*, siis on käskudes sinu aadressid.
+
+| Masin | Aadress | Box |
+|---|---|---|
+| `debian1` | `192.168.56.152` | `bento/debian-13` |
+| `debian2` | `192.168.56.153` | `bento/debian-13` |
+| `ubuntusrv` | `192.168.56.154` | `bento/ubuntu-24.04` |
+| `alma` | `192.168.56.155` (lisakettad `/dev/sdb` 5 GB ja `/dev/sdc` 3 GB) | `almalinux/10` |
+| `debian12` (ei käivitu automaatselt) | `192.168.56.157` | `bento/debian-12` |
+
+### Mis on Proxmoxi laboriga võrreldes teisiti
+
+| Proxmoxi laboris | Vagrantiga |
+|---|---|
+| aadressid `10.0.83.152`-`.155`, vaikelüüs `10.0.83.1` | aadressid `192.168.56.152`-`.155` (host-only võrk). Internet käib eraldi NAT-liidese kaudu, laborivõrgus ruuterit ei ole |
+| üks võrguliides (`ens18`) | kaks liidest: 1. NAT (Vagranti ja interneti jaoks), 2. laborivõrk. Nimed on nt `enp0s3` ja `enp0s8` (vaata `ip -br a`) |
+| hetktõmmis Proxmoxi *Snapshots* | `vagrant snapshot save alma enne-labor08` ja `vagrant snapshot restore alma enne-labor08` |
+| konsool Proxmoxi veebiliideses | VirtualBoxi halduris vali masin → *Show* (või Vagrantfile'is `vb.gui = true`) |
+| lisaketas: *Hardware* → *Add* → *Hard Disk* | Vagrantfile'is `LABOR12_KETTAD` või `LABOR23_KETAS`, seejärel `vagrant reload MASIN` |
+| ISO lisamine (laboritöö 10, punkt 6.3) | VirtualBoxi halduris *Settings* → *Storage* → optiline seade → vali ISO |
+| lisaks kasutaja `vagrant` | Vagrant vajab seda (`vagrant ssh`). **Ära kustuta ega muuda seda kontot**; laboritöödes kasuta oma kasutajat |
+
+Mõne laboritöö juures pea meeles:
+
+- **Laboritöö 3 ja moodul 13:** kasutajal `vagrant` on sudo ilma paroolita. See on mugavuse pärast; sudo-reeglite ja auditi harjutustes kasuta oma kasutajat.
+- **Moodul 7:** laborivõrgu liidese on Vagrant juba seadistanud (tavaliselt Debianis `/etc/network/interfaces`, Ubuntus `/etc/netplan/50-vagrant.yaml`, AlmaLinuxis NetworkManageri ühendus). Uuri seda staatilise IP harjutuses, kuid **ära muuda NAT-liidest**, muidu `vagrant ssh` ja internet lakkavad töötamast. Tulemüüri sisselülitamisel luba enne SSH. Parooliga SSH on lubatud failis `/etc/ssh/sshd_config.d/90-vagrant-labor.conf`; SSH karastamise fail `10-karastamine.conf` on sellest tugevam.
+- **Laboritöö 8:** lisakettad on juba olemas, Proxmoxi sammu jäta vahele. Kontrolli `lsblk`-iga, et need on `/dev/sdb` ja `/dev/sdc`.
+- **Laboritöö 12:** sea `LABOR12_KETTAD = 2`, käivita `vagrant reload alma`; punktis 1.5 sea `3` ja käivita uuesti.
+- **Laboritööd 21 ja 23 (DHCP, PXE):** VirtualBoxi host-only võrgul võib olla oma DHCP-server. Lülita see enne välja: VirtualBoxi halduris *File* → *Tools* → *Network Manager* → *Host-only Networks* → eemalda linnuke *DHCP Server*. PXE-kliendiks loo VirtualBoxis tühi masin samasse host-only võrku ja vali alglaadimiseks *Network*.
+- **Masinad, mida Vagrantfile ei loo** (`dc1`, `ubuntuklient`, `winklient`, `k3s1-3`, `pbs`, `fbsd`): loo need VirtualBoxis käsitsi (punkt 9) ja vali võrguks *Host-only Adapter* sama võrguga, kus on Vagranti masinad.
+- **Moodul 31 (virtualiseerimine):** virtuaalmasina sees virtuaalmasinate käivitamiseks luba VirtualBoxis *Settings* → *System* → *Processor* → *Enable Nested VT-x/AMD-V*.
+
+### Probleemid ja lahendused
+
+| Probleem | Lahendus |
+|---|---|
+| `The box ... could not be found` | Boxi nimi on muutunud. Otsi uus nimi [Vagranti kataloogist](https://portal.cloud.hashicorp.com/vagrant/discover) ja muuda Vagrantfile'is |
+| AlmaLinux ei käivitu (kerneli paanika, viide `x86-64-v3`-le) | Arvuti protsessor on liiga vana; kasuta boxi `almalinux/10-x86_64_v2` |
+| `The IP address configured for the host-only network is not within the allowed ranges` | VirtualBox lubab vaikimisi ainult aadresse `192.168.56.0/21`. Jäta `VORK` väärtuseks `192.168.56` |
+| Lisakettaid ei teki | Uuenda Vagrant. Väga vanas versioonis oli kettahaldus katseline: käivita `VAGRANT_EXPERIMENTAL=disks vagrant reload alma` |
+| `vagrant up` jääb ootama `SSH auth method: private key` | Masin ei käivitu: ava VirtualBoxi halduris konsool ja vaata, mis ekraanil on. Kontrolli, et virtualiseerimine on BIOS-is/UEFI-s lubatud |
+| Masinad on väga aeglased | Vähenda masinate arvu korraga töös, kontrolli Windowsis Hyper-V-d (vt eespool) |
+
+---
+
+## 11. WSL - kiirstart iseõppijale
 
 Kui sul ei ole veel virtuaalmasinat, saad **moodulitega 1–4 ja 6 alustada kümne minutiga** Windowsi arvutis. **WSL** (*Windows Subsystem for Linux*) käivitab Linuxi otse Windowsis, kasutades kerget virtuaalmasinat päris Linuxi kerneliga.
 
@@ -371,11 +471,11 @@ wsl --shutdown                   # peata kõik
 
 Windowsi kettad on Linuxis kataloogis `/mnt/c`, Linuxi failid Windowsis aadressil `\\wsl.localhost\Debian`. Täpsemalt (seadistus, systemd, failid, varundus) vt valikmoodul 30, punkt 29.9.
 
-**Piirangud:** WSL sobib moodulitele 1–4 ja 6 (osaliselt 17 ja 26), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi NAT-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad (punktid 3–7) - VirtualBoxis (punkt 9) või oma Proxmoxis.
+**Piirangud:** WSL sobib moodulitele 1–4 ja 6 (osaliselt 17 ja 26), kuid ei sobi ülejäänud serverilaboriteks, sest võrk on vaikimisi NAT-i taga ning alglaadimine, GRUB, kettahaldus ja tulemüür erinevad päris süsteemist. Kui jõuad moodulini 5, loo virtuaalmasinad: kiireim on Vagrant (punkt 10), käsitsi VirtualBoxis (punktid 3-7 ja 9) või oma Proxmoxis.
 
 ---
 
-## 11. Testitud versioonid
+## 12. Testitud versioonid
 
 Distrod uuenevad pidevalt: uus väljalase võib muuta paketi nime, seadistusfaili vormingut või käsu väljundit. Seepärast on siin kirjas, **millise versiooniga iga laboritöö viimati algusest lõpuni läbi tehti**. Täida tabelit enne iga kursuse algust: tee laboritöö puhtast hetktõmmisest läbi ja kirjuta üles versioon (`cat /etc/os-release`, FreeBSD-s `freebsd-version`), kuupäev ja leitud probleemid.
 

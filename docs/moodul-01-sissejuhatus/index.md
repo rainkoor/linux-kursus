@@ -157,7 +157,7 @@ flowchart LR
 ## 1.4 Ühendumine serveriga SSH kaudu
 
 > [!TIP]
-> **Lühidalt:** Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu **SSH**-ga. Ühendud käsuga `ssh kasutaja@aadress`. Esimesel korral küsib SSH, kas usaldad serveri võtit, sest sinu arvuti ei saa ise teada, kas vastas on päris server või võltsing - võrdle sõrmejälge usaldusväärsest kanalist saaduga ja vasta `yes` alles siis, kui need ühtivad. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
+> **Lühidalt:** Serverid asuvad serveriruumis või pilves, mitte sinu laual - neid hallatakse üle võrgu **SSH**-ga. Ühendud käsuga `ssh kasutaja@aadress`. Esimesel korral küsib SSH, kas usaldad serveri võtit: vasta `yes` alles siis, kui ekraanil olev sõrmejälg ühtib õpetajalt või serveri konsoolist saaduga. Parooli sisestamisel ekraanil midagi ei kuvata - see on normaalne. Välja saad käsuga `exit`.
 
 Server ei asu tavaliselt sinu laual: see on serveriruumis, andmekeskuses või virtuaalmasinana Proxmoxis ning sellel pole sageli isegi ekraani. Seepärast hallatakse servereid üle võrgu. **SSH** (*Secure Shell*) on krüpteeritud protokoll, millega saab üle võrgu teise arvuti käsureale ligi: kõik, mida kirjutad, ja kõik, mida server vastab, liigub krüpteeritult, nii et keegi vahepeal ei näe sinu parooli ega käske. SSH klient on olemas Windowsis, macOS-is ja Linuxis.
 
@@ -179,15 +179,14 @@ ED25519 key fingerprint is SHA256:...
 Are you sure you want to continue connecting (yes/no/[fingerprint])?
 ```
 
-**Miks see küsimus?** Igal SSH-serveril on oma võti (*hostivõti*), mis on nagu serveri isikutunnistus. Sinu arvuti ei ole seda serverit varem näinud ega saa seepärast ise teada, kas vastas on päris server või keegi, kes on end sinu ja serveri vahele seadnud ja tahab sinu parooli kätte saada. Sõrmejälg (`SHA256:...`) on võtme lühike kontrollsumma: kui tead serveri õiget sõrmejälge (nt õpetajalt või serveri konsoolist), võrdle seda ekraanil olevaga. Serveris endas näitab õiget sõrmejälge käsk:
+Igal SSH-serveril on oma **hostivõti**, mis on nagu serveri isikutunnistus, ja **sõrmejälg** (`SHA256:...`) on selle võtme lühike kontrollsumma. Sinu arvuti ei ole seda serverit varem näinud ega tea, kas vastas on ikka õige server. Seepärast:
 
-```bash
-ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
-```
+1. võrdle ekraanil olevat sõrmejälge sellega, mille said usaldusväärsest kohast: laboris õpetajalt või serveri konsoolist, kus seda näitab käsk `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`;
+2. kui sõrmejäljed ühtivad, kirjuta `yes` ja vajuta Enter. Kui need erinevad, vasta `no` ja küsi õpetajalt.
 
-Seda nimetatakse **usalduseks esimesel kasutusel**: esimesel korral otsustad sina, kas võti on õige, edaspidi kontrollib SSH seda iga kord ise. Laborimasinatega on risk väike, kuid ära harjuta päris serverites pimesi `yes` vastama - kui keegi on end sinu ja serveri vahele seadnud, saadaksid sa oma parooli talle.
+Sinu arvuti jätab võtme meelde (fail `~/.ssh/known_hosts`) ega küsi järgmisel korral enam. Miks see kontroll kaitseb sinu parooli ja mida teha, kui SSH hiljem võtme muutumise pärast hoiatab, õpid moodulis 7 ([serveri hostivõtmed](../moodul-07-vork-ssh/index.md#serveri-hostivõtmed)).
 
-Kui sõrmejäljed ühtivad, kirjuta `yes` ja vajuta Enter (kui erinevad, vasta `no` ja uuri enne edasi). Sinu arvuti salvestab võtme faili `~/.ssh/known_hosts` ega küsi järgmisel korral enam. Kui sama aadressiga serveri võti hiljem muutub, annab SSH suure hoiatuse ja keeldub ühendumast - mida see tähendab ja mida siis teha, õpid moodulis 7 ([serveri hostivõtmed](../moodul-07-vork-ssh/index.md#serveri-hostivõtmed)). Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
+Seejärel küsitakse parooli. **Parooli sisestamisel ei kuvata ekraanil midagi** - ei tärne ega punkte. See on normaalne.
 
 Ühenduse lõpetamiseks kirjuta `exit` või vajuta **Ctrl+D**.
 

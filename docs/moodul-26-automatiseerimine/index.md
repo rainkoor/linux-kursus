@@ -280,6 +280,8 @@ end
 > [!NOTE]
 > **Märkus:** boxide nimed ja saadavus muutuvad. Kontrolli enne kasutamist Vagranti kataloogist (portal.cloud.hashicorp.com/vagrant/discover), et box on olemas ja uuendatud - eelista distrode ametlikke (`debian/…`, `almalinux/…`) või Bento (`bento/…`) boxe. AlmaLinux 10 vajab ka VirtualBoxis x86-64-v3 toega protsessorit.
 
+Kursuse kõigi põhimasinate valmis Vagrantfile koos kommentaaride ja lisaketastega on [paigalduse lisas](../lisad/paigaldus.md#10-vagrant-ja-virtualbox) - see on hea näide päris kasutuses olevast mitme masinaga Vagrantfile'ist.
+
 ### Põhikäsud
 
 ```bash

@@ -10,6 +10,12 @@ Kui leiad vea või ebaselge koha, kasuta lehe lõpus olevat linki **Teata veast*
 
 ## Detsember 2026
 
+**Vagrant ja mooduli 7 korrastus**
+
+- **Vagrant:** paigalduse lisas on uus punkt [Vagrant ja VirtualBox](lisad/paigaldus.md#10-vagrant-ja-virtualbox) ning kommenteeritud [Vagrantfile](lisad/vagrant/Vagrantfile), mis loob ühe käsuga masinad `debian1`, `debian2`, `ubuntusrv` ja `alma` (aadressid `192.168.56.152`-`.155`, laboritöö 8 lisakettad, valikuliselt laboritöö 12 ja 23 kettad ning Debian 12 masin laboritöö 4 jaoks). Paneelis **Minu masinad** on nupp Vagranti aadresside täitmiseks.
+- **Moodul 1, punkt 1.4:** SSH serveri võtme selgitus on lühem; usaldus esimesel kasutusel ja võltsserveri oht on lahti seletatud moodulis 7.
+- **Moodul 7:** võrgu põhimõistete osa on kergem: mõistete tabel on jaotise lõpus kordamiseks, levinud prefiksid ning NAT ja IPv6 on Loe lähemalt kastides. Eemaldatud kordused (alamvõrgu selgitus punktis 7.1, pordi mõiste punktis 7.4, hostivõtme kontroll punktis 7.6, tulemüüri põhimõte punktis 7.8, kella triivimine punktis 7.9).
+
 **Parandused tagasiside põhjal**
 
 - **Laboritöö 8:** LUKS-i ja TestDiski harjutustes ei eeldata enam, et loop-seade on `/dev/loop0`. `losetup` tagastatud seade salvestatakse muutujasse `LOOP` ja enne iga hävitavat käsku kontrollitakse `losetup -l`-ga, et seadme taga on õige fail.
