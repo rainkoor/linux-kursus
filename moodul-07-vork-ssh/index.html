@@ -2943,84 +2943,8 @@
 <p class="admonition-title">Lühidalt</p>
 <p>Arvutivõrk on masinad, mis saadavad üksteisele andmeid väikeste tükkidena - <strong>pakettidena</strong>. Et pakett jõuaks õigesse kohta, on igal tasemel oma aadress: <strong>MAC-aadress</strong> kohtvõrgus, <strong>IP-aadress</strong> võrkude vahel ja <strong>port</strong> õige programmini masina sees. Sama alamvõrgu masinad suhtlevad otse, teistesse võrkudesse läheb pakett <strong>vaikelüüsi</strong> (ruuteri) kaudu. Nimed teisendab aadressideks <strong><abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr></strong>. Neid mõisteid on vaja kogu ülejäänud moodulis ja iga serveriteenuse juures.</p>
 </div>
-<p>Server ilma võrguta on kasutu: kasutajad, teised serverid ja administraator jõuavad selleni ainult võrgu kaudu. Kui „midagi ei tööta“, on põhjus väga sageli võrgus - ja selle leidmiseks pead teadma, mis teekonna andmed läbivad. Enne käskude juurde minekut vaatame üle mõisted, millele kõik järgnev toetub.</p>
+<p>Server ilma võrguta on kasutu ja kui „midagi ei tööta“, on põhjus väga sageli võrgus. Vea leidmiseks pead teadma, mis teekonna andmed läbivad. Enne käskude juurde minekut vaatame üle mõisted, millele kõik järgnev toetub. Kõik mõisted on ühes tabelis selle jaotise lõpus.</p>
 <p><strong>Võrdlus postiga.</strong> IP-aadress on nagu maja aadress, port nagu korteri number majas, ruuter nagu postkontor, mis saadab kirja teise linna, ja <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> nagu aadressiraamat, kust nime järgi aadressi otsid. Kohtvõrgus (samal tänaval) viib kirja kohale kommutaator ja selleks kasutatakse MAC-aadressi.</p>
-<table>
-<thead>
-<tr>
-<th>Mõiste</th>
-<th>Mis see on</th>
-<th>Näide laboris</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Pakett</strong></td>
-<td>Väike andmetükk koos saatja ja saaja aadressiga; suured andmed jagatakse paljudeks pakettideks</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>Kohtvõrk</strong> (<abbr title="Local Area Network - Kohtvõrk; tulemüüri sisemine võrk">LAN</abbr>)</td>
-<td>Ühe kommutaatori (või virtuaalse silla) taga olevad masinad, mis näevad üksteist otse</td>
-<td>Proxmoxi sild <code>vmbr0</code></td>
-</tr>
-<tr>
-<td><strong>Liides</strong></td>
-<td>Koht, kus masin võrguga ühendub: võrgukaart, Wi-Fi, ka virtuaalne</td>
-<td><code>ens18</code>, <code>lo</code></td>
-</tr>
-<tr>
-<td><strong>MAC-aadress</strong></td>
-<td>Võrgukaardi riistvara-aadress, kehtib ainult kohtvõrgus</td>
-<td><code>bc:24:11:2a:1b:3c</code></td>
-</tr>
-<tr>
-<td><strong>IP-aadress</strong></td>
-<td>Masina aadress võrkude vahel; koosneb võrguosast ja masinaosast</td>
-<td><code>10.0.83.154</code></td>
-</tr>
-<tr>
-<td><strong>Alamvõrk ja prefiks</strong></td>
-<td>Aadresside vahemik, mis on samas kohtvõrgus; prefiks ütleb, mitu bitti on võrguosa</td>
-<td><code>10.0.83.0/24</code></td>
-</tr>
-<tr>
-<td><strong>Vaikelüüs</strong></td>
-<td>Ruuter, kuhu saadetakse kõik paketid, mis ei ole oma alamvõrku</td>
-<td><code>10.0.83.1</code></td>
-</tr>
-<tr>
-<td><strong>Ruuter</strong></td>
-<td>Seade, mis edastab pakette võrkude vahel</td>
-<td>OPNsense, kooli ruuter</td>
-</tr>
-<tr>
-<td><strong>Port</strong></td>
-<td>Number, mis ütleb, milline programm masinas paketi saab</td>
-<td>SSH <code>22</code>, HTTPS <code>443</code></td>
-</tr>
-<tr>
-<td><strong>TCP / <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr></strong></td>
-<td>Transpordiprotokollid: TCP loob kindla ühenduse, <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> saadab ilma ühenduseta</td>
-<td>SSH - TCP, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> - <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr></td>
-</tr>
-<tr>
-<td><strong><abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr></strong></td>
-<td>Teenus, mis teisendab nimed IP-aadressideks</td>
-<td><code>www.hkhk.edu.ee</code> → aadress</td>
-</tr>
-<tr>
-<td><strong><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr></strong></td>
-<td>Teenus, mis annab masinale aadressi automaatselt</td>
-<td>klientarvutid; serverid on staatilise aadressiga</td>
-</tr>
-<tr>
-<td><strong><abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></strong></td>
-<td>Ruuter asendab sisevõrgu aadressi oma välise aadressiga</td>
-<td>kogu klass on internetis ühe aadressi taga</td>
-</tr>
-</tbody>
-</table>
 <pre class="mermaid" role="img" aria-describedby="joonis-1"><code>flowchart LR
     subgraph LAN["Kohtvõrk 10.0.83.0/24"]
         U["ubuntusrv&lt;br&gt;10.0.83.154"]
@@ -3151,6 +3075,16 @@
 </tbody>
 </table>
 <p><strong>Sama alamvõrk = otse.</strong> Kui saaja aadressi võrguosa on sama mis sinul, saadab masin paketi otse kohtvõrgus. Kui erineb, saadab ta paketi vaikelüüsile.</p>
+<p><img alt="IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa" src="../pildid/infograafika/m07-ip-aadress.svg" /></p>
+<p><em>Prefiks <code>/24</code> tähendab, et esimesed 24 bitti on võrguosa.</em></p>
+<div class="vidin" data-vidin="alamvork">
+<blockquote>
+<p><strong>Alamvõrgu kalkulaator</strong> on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt <code>10.0.83.152/24</code>) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.</p>
+</blockquote>
+</div>
+<details class="note">
+<summary>Loe lähemalt: levinud prefiksid ja alamvõrgu arvutamine bittides</summary>
+<p>Levinud prefiksid:</p>
 <table>
 <thead>
 <tr>
@@ -3199,6 +3133,22 @@
 </tr>
 </tbody>
 </table>
+<p>Arvuti näeb aadressi 32 bitina. Aadress <code>10.0.83.154</code> on kahendsüsteemis:</p>
+<div class="language-text highlight"><pre><span></span><code>10       .0        .83       .154
+00001010 .00000000 .01010011 .10011010
+</code></pre></div>
+<p>Prefiks <code>/26</code> tähendab, et võrguosa on 26 esimest bitti, masinaosa 6 viimast. Mask on seega 26 ühte ja 6 nulli:</p>
+<div class="language-text highlight"><pre><span></span><code>mask /26: 11111111.11111111.11111111.11000000 = 255.255.255.192
+</code></pre></div>
+<p>Võrgu aadressi saab, kui jätad masinaosa bitid nulliks, leviaadressi, kui paned need üheks:</p>
+<div class="language-text highlight"><pre><span></span><code>aadress   : 00001010.00000000.01010011.10 011010   (10.0.83.154)
+võrk      : 00001010.00000000.01010011.10 000000   (10.0.83.128)
+leviaadress: 00001010.00000000.01010011.10 111111   (10.0.83.191)
+</code></pre></div>
+<p>Seega on <code>10.0.83.154/26</code> võrgus <code>10.0.83.128/26</code>, masinatele jäävad aadressid <code>.129</code> … <code>.190</code> (62 tk). Kiirreegel: <code>/26</code> jagab viimase arvu neljaks 64-ga plokiks (0-63, 64-127, 128-191, 192-255).</p>
+<p><strong>Proovi:</strong> kas <code>10.0.83.152/26</code> ja <code>10.0.83.100/26</code> on samas alamvõrgus? (Ei: <code>.152</code> on plokis 128-191, <code>.100</code> plokis 64-127, nii et nad suhtlevad ruuteri kaudu.)</p>
+<p>Kontrolli arvutust ülal oleva alamvõrgu kalkulaatoriga või käsuga <code>ipcalc 10.0.83.154/26</code> (pakett <code>ipcalc</code>).</p>
+</details>
 <p><strong>Erilised aadressid:</strong></p>
 <table>
 <thead>
@@ -3226,24 +3176,11 @@
 </tr>
 </tbody>
 </table>
-<p>IPv4-aadresse on ainult umbes 4,3 miljardit ja need on otsas. Seepärast kasutatakse sisevõrkudes privaatseid aadresse ja <strong><abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></strong>-i: ruuter asendab väljaminevas paketis sisevõrgu aadressi oma avaliku aadressiga ja vastuse saabudes vastupidi. Tagajärg: internetist ei saa sisevõrgu masinaga ise ühendust võtta, kui ruuteris pole pordisuunamist (moodulid <a href="../moodul-16-vorgu-suvendus/">16</a> ja <a href="../moodul-25-opnsense/">25</a>). Pikemas plaanis lahendab aadresside puuduse <strong>IPv6</strong> (128-bitised aadressid, nt <code>fd83::154/64</code>), mida käsitleb süvendusosa moodul <a href="../moodul-16-vorgu-suvendus/">16</a>.</p>
+<p>IPv4-aadresse on vähe, seepärast kasutatakse sisevõrkudes privaatseid aadresse ja <strong><abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></strong>-i: ruuter asendab väljaminevas paketis sisevõrgu aadressi oma avaliku aadressiga. Tagajärg: internetist ei saa sisevõrgu masinaga ise ühendust võtta, kui ruuteris pole pordisuunamist (moodulid <a href="../moodul-16-vorgu-suvendus/">16</a> ja <a href="../moodul-25-opnsense/">25</a>).</p>
 <details class="note">
-<summary>Loe lähemalt: alamvõrgu arvutamine bittides</summary>
-<p>Arvuti näeb aadressi 32 bitina. Aadress <code>10.0.83.154</code> on kahendsüsteemis:</p>
-<div class="language-text highlight"><pre><span></span><code>10       .0        .83       .154
-00001010 .00000000 .01010011 .10011010
-</code></pre></div>
-<p>Prefiks <code>/26</code> tähendab, et võrguosa on 26 esimest bitti, masinaosa 6 viimast. Mask on seega 26 ühte ja 6 nulli:</p>
-<div class="language-text highlight"><pre><span></span><code>mask /26: 11111111.11111111.11111111.11000000 = 255.255.255.192
-</code></pre></div>
-<p>Võrgu aadressi saab, kui jätad masinaosa bitid nulliks, leviaadressi, kui paned need üheks:</p>
-<div class="language-text highlight"><pre><span></span><code>aadress   : 00001010.00000000.01010011.10 011010   (10.0.83.154)
-võrk      : 00001010.00000000.01010011.10 000000   (10.0.83.128)
-leviaadress: 00001010.00000000.01010011.10 111111   (10.0.83.191)
-</code></pre></div>
-<p>Seega on <code>10.0.83.154/26</code> võrgus <code>10.0.83.128/26</code>, masinatele jäävad aadressid <code>.129</code> … <code>.190</code> (62 tk). Kiirreegel: <code>/26</code> jagab viimase arvu neljaks 64-ga plokiks (0-63, 64-127, 128-191, 192-255).</p>
-<p><strong>Proovi:</strong> kas <code>10.0.83.152/26</code> ja <code>10.0.83.100/26</code> on samas alamvõrgus? (Ei: <code>.152</code> on plokis 128-191, <code>.100</code> plokis 64-127, nii et nad suhtlevad ruuteri kaudu.)</p>
-<p>Kontrolli arvutust kursuse veebilehe alamvõrgu kalkulaatoriga (punkt <a href="./#71-võrguliidesed-ja-aadressid">7.1</a>) või käsuga <code>ipcalc 10.0.83.154/26</code> (pakett <code>ipcalc</code>).</p>
+<summary>Loe lähemalt: <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr> ja IPv6</summary>
+<p>IPv4-aadresse on ainult umbes 4,3 miljardit ja need on otsas. <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr>-i abil saab terve klass või kodu kasutada internetis üht avalikku aadressi: ruuter jätab meelde, milline sisevõrgu masin millise ühenduse avas, ja saadab vastuse õigele masinale tagasi. Uut ühendust väljast sisse ruuter ise ei suuna, kui selleks pole pordisuunamise reeglit.</p>
+<p>Pikemas plaanis lahendab aadresside puuduse <strong>IPv6</strong>: aadressid on 128-bitised ja kirjutatakse kuueteistkümnendsüsteemis (nt <code>fd83::154/64</code>). Aadresse on nii palju, et <abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr>-i pole vaja ja igal masinal võib olla avalik aadress. IPv6 käsitleb süvendusosa moodul <a href="../moodul-16-vorgu-suvendus/">16</a>.</p>
 </details>
 <h3 id="vaikelüüs-ja-marsruutimine">Vaikelüüs ja marsruutimine<a class="headerlink" href="#vaikelüüs-ja-marsruutimine" title="Permanent link">&para;</a></h3>
 <p>Iga paketi kohta otsustab kernel <strong>marsruutimistabeli</strong> järgi, kuhu see saata:</p>
@@ -3304,7 +3241,86 @@ leviaadress: 00001010.00000000.01010011.10 111111   (10.0.83.191)
 <li><strong><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr></strong> - masin küsib võrgust ja <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-server annab aadressi, maski, vaikelüüsi ja <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-serveri automaatselt (moodul <a href="../moodul-21-dhcp/">21</a>). Nii saavad aadressi tööjaamad, sülearvutid ja telefonid.</li>
 <li><strong>Staatiline</strong> - aadress kirjutatakse masina seadistusse käsitsi (punkt <a href="./#72-püsiv-võrguseadistus">7.2</a>). Nii seadistatakse <strong>serverid</strong>: teised masinad, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-kirjed ja tulemüürireeglid peavad teadma, kust serverit leida, ja see aadress ei tohi muutuda.</li>
 </ul>
-<p>Kui masin peaks <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-ga aadressi saama, kuid näitab <code>169.254.x.x</code> aadressi või aadressi pole üldse, ei jõudnud <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> vastus kohale.</p>
+<p>Kui masin peaks <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr>-ga aadressi saama, kuid aadressi pole või see on <code>169.254.x.x</code> (vt <a href="#ip-aadress-ja-alamvõrk">erilised aadressid</a>), ei jõudnud <abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr> vastus kohale.</p>
+<details class="note">
+<summary>Loe lähemalt: põhimõisted ühes tabelis (kordamiseks)</summary>
+<table>
+<thead>
+<tr>
+<th>Mõiste</th>
+<th>Mis see on</th>
+<th>Näide laboris</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pakett</strong></td>
+<td>Väike andmetükk koos saatja ja saaja aadressiga; suured andmed jagatakse paljudeks pakettideks</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Kohtvõrk</strong> (<abbr title="Local Area Network - Kohtvõrk; tulemüüri sisemine võrk">LAN</abbr>)</td>
+<td>Ühe kommutaatori (või virtuaalse silla) taga olevad masinad, mis näevad üksteist otse</td>
+<td>Proxmoxi sild <code>vmbr0</code></td>
+</tr>
+<tr>
+<td><strong>Liides</strong></td>
+<td>Koht, kus masin võrguga ühendub: võrgukaart, Wi-Fi, ka virtuaalne</td>
+<td><code>ens18</code>, <code>lo</code></td>
+</tr>
+<tr>
+<td><strong>MAC-aadress</strong></td>
+<td>Võrgukaardi riistvara-aadress, kehtib ainult kohtvõrgus</td>
+<td><code>bc:24:11:2a:1b:3c</code></td>
+</tr>
+<tr>
+<td><strong>IP-aadress</strong></td>
+<td>Masina aadress võrkude vahel; koosneb võrguosast ja masinaosast</td>
+<td><code>10.0.83.154</code></td>
+</tr>
+<tr>
+<td><strong>Alamvõrk ja prefiks</strong></td>
+<td>Aadresside vahemik, mis on samas kohtvõrgus; prefiks ütleb, mitu bitti on võrguosa</td>
+<td><code>10.0.83.0/24</code></td>
+</tr>
+<tr>
+<td><strong>Vaikelüüs</strong></td>
+<td>Ruuter, kuhu saadetakse kõik paketid, mis ei ole oma alamvõrku</td>
+<td><code>10.0.83.1</code></td>
+</tr>
+<tr>
+<td><strong>Ruuter</strong></td>
+<td>Seade, mis edastab pakette võrkude vahel</td>
+<td>OPNsense, kooli ruuter</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Number, mis ütleb, milline programm masinas paketi saab</td>
+<td>SSH <code>22</code>, HTTPS <code>443</code></td>
+</tr>
+<tr>
+<td><strong>TCP / <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr></strong></td>
+<td>Transpordiprotokollid: TCP loob kindla ühenduse, <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> saadab ilma ühenduseta</td>
+<td>SSH - TCP, <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr> - <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr></td>
+</tr>
+<tr>
+<td><strong><abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr></strong></td>
+<td>Teenus, mis teisendab nimed IP-aadressideks</td>
+<td><code>www.hkhk.edu.ee</code> → aadress</td>
+</tr>
+<tr>
+<td><strong><abbr title="Dynamic Host Configuration Protocol - Protokoll, millega võrguseadmed saavad automaatselt IP-aadressi ja võrguseaded">DHCP</abbr></strong></td>
+<td>Teenus, mis annab masinale aadressi automaatselt</td>
+<td>klientarvutid; serverid on staatilise aadressiga</td>
+</tr>
+<tr>
+<td><strong><abbr title="Network Address Translation - Aadresside teisendus, millega sisevõrgu masinad kasutavad ühist avalikku aadressi">NAT</abbr></strong></td>
+<td>Ruuter asendab sisevõrgu aadressi oma välise aadressiga</td>
+<td>kogu klass on internetis ühe aadressi taga</td>
+</tr>
+</tbody>
+</table>
+</details>
 <hr />
 <h2 id="71-võrguliidesed-ja-aadressid">7.1 Võrguliidesed ja aadressid<a class="headerlink" href="#71-võrguliidesed-ja-aadressid" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -3345,7 +3361,7 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 </tr>
 <tr>
 <td><code>10.0.83.154/24</code></td>
-<td>IPv4-aadress ja võrgumask (<code>/24</code> = <code>255.255.255.0</code>)</td>
+<td>IPv4-aadress koos prefiksiga (<a href="#ip-aadress-ja-alamvõrk">IP-aadress ja alamvõrk</a>)</td>
 </tr>
 <tr>
 <td><code>fe80::...</code></td>
@@ -3353,13 +3369,6 @@ ens18            UP             10.0.83.154/24 fe80::be24:11ff:fe2a:1b3c/64
 </tr>
 </tbody>
 </table>
-<p><img alt="IP-aadressi 10.0.83.152/24 võrgu- ja masinaosa" src="../pildid/infograafika/m07-ip-aadress.svg" /></p>
-<p><em>Prefiks <code>/24</code> tähendab, et esimesed 24 bitti on võrguosa.</em></p>
-<div class="vidin" data-vidin="alamvork">
-<blockquote>
-<p><strong>Alamvõrgu kalkulaator</strong> on kursuse veebilehel: kirjuta aadress koos prefiksiga (nt <code>10.0.83.152/24</code>) ja näed võrgumaski, võrgu- ja leviaadressi ning masinate vahemikku.</p>
-</blockquote>
-</div>
 <h3 id="marsruudid">Marsruudid<a class="headerlink" href="#marsruudid" title="Permanent link">&para;</a></h3>
 <p>Marsruutimistabel ütleb kernelile, kuhu iga pakett saata (vt <a href="#vaikelüüs-ja-marsruutimine">vaikelüüs ja marsruutimine</a>). Tavalisel serveril on selles ainult kaks rida: oma kohtvõrk ja vaikelüüs.</p>
 <div class="language-bash highlight"><pre><span></span><code>ip<span class="w"> </span>route
@@ -3501,7 +3510,7 @@ sudo<span class="w"> </span>hostnamectl<span class="w"> </span>set-hostname<span
 </tr>
 </tbody>
 </table>
-<p>Näidetes on igal masinal oma aadress (punkt <a href="./#71-võrguliidesed-ja-aadressid">7.1</a>): Ubuntu (<code>ubuntusrv</code>) <code>10.0.83.154/24</code>, Debian (<code>debian1</code>) <code>10.0.83.152/24</code> ja AlmaLinux (<code>alma</code>) <code>10.0.83.155/24</code>. Vaikelüüs ja <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-server on <code>10.0.83.1</code>, domeen <code>lab.example</code>. <strong>Kui kopeerid näite, kirjuta sinna oma masina aadress ja liidese nimi.</strong></p>
+<p>Näidetes kasutame punkti <a href="./#71-võrguliidesed-ja-aadressid">7.1</a> aadresse; vaikelüüs ja <abbr title="Domain Name System - Nimede ja IP-aadresside teisendamise süsteem">DNS</abbr>-server on <code>10.0.83.1</code>, domeen <code>lab.example</code>. <strong>Kui kopeerid näite, kirjuta sinna oma masina aadress ja liidese nimi.</strong></p>
 <p><strong>Kiirviited:</strong></p>
 <table>
 <thead>
@@ -3789,7 +3798,7 @@ host<span class="w"> </span>www.debian.org<span class="w">                  </sp
 <p class="admonition-title">Lühidalt</p>
 <p>IP-aadress viib õige masinani, <strong>port</strong> õige teenuseni (SSH 22, HTTP 80, HTTPS 443). Iga kuulav port on uks, mille kaudu teenusega saab ühendust - ka ründaja. Seepärast pead teadma, mis sinu serveris kuulab: <code>sudo ss -tulpn</code> näitab programmid ja nende pordid.</p>
 </div>
-<p>Võrguteenus kuulab kindlat <strong>porti</strong>. IP-aadress ütleb, millise masinaga ühenduda, port ütleb, millise teenusega.</p>
+<p>Mis on port ning kuidas TCP ja <abbr title="User Datagram Protocol - Ühenduseta transpordiprotokoll (DNS, DHCP, NTP, WireGuard)">UDP</abbr> erinevad, on selgitatud <a href="#tcp-udp-ja-pordid">mooduli alguses</a>. Levinud pordid:</p>
 <table>
 <thead>
 <tr>
@@ -4089,7 +4098,6 @@ sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </
 -rw------- 1 root root 2590 ssh_host_rsa_key
 -rw-r--r-- 1 root root  566 ssh_host_rsa_key.pub
 </code></pre></div>
-<p>Ühenduse alguses tõestab server privaatse hostivõtmega, et tal on just see võti. Klient võrdleb serveri avalikku võtit sellega, mis tal on failis <code>~/.ssh/known_hosts</code>.</p>
 <p><strong>Miks SSH esimesel korral küsib?</strong> Klient ei ole serverit varem näinud ega saa ise teada, kas võti kuulub päris serverile. Kui keegi on end sinu ja serveri vahele seadnud (<em>man-in-the-middle</em>), näitab ta oma võtit - ja kui vastad pimesi <code>yes</code>, saadad oma parooli talle. Seepärast näitab SSH võtme <strong>sõrmejälge</strong> (<em>fingerprint</em>, võtme lühike kontrollsumma) ja küsib, kas usaldad seda. Seda põhimõtet nimetatakse <strong>usaldus esimesel kasutusel</strong> (<em>trust on first use</em>, TOFU): esimene kord kontrollib inimene, edaspidi kontrollib SSH ise.</p>
 <p>Õige sõrmejälje näed serveris endas (nt Proxmoxi konsoolis, mis ei sõltu võrgust) või küsid administraatorilt:</p>
 <div class="language-bash highlight"><pre><span></span><code>ssh-keygen<span class="w"> </span>-lf<span class="w"> </span>/etc/ssh/ssh_host_ed25519_key.pub<span class="w">     </span><span class="c1"># serveris</span>
@@ -4376,7 +4384,6 @@ ssh<span class="w"> </span>mari@ubuntusrv<span class="w">               </span><
 </tr>
 </tbody>
 </table>
-<p><strong>Põhimõte:</strong> keela kõik sissetulev liiklus ja luba ainult vajalik (<em>default deny</em>).</p>
 <details class="note">
 <summary>Loe lähemalt: kuidas tulemüür paketti hindab</summary>
 <p>Linuxi tulemüür (netfilter) vaatab paketti eri kohtades ehk <strong>ahelates</strong>:</p>
@@ -4551,7 +4558,7 @@ sudo<span class="w"> </span>nft<span class="w"> </span>list<span class="w"> </sp
 <li>ajastatud tööd (cron, systemd taimerid) käivituvad valel ajal;</li>
 <li>failide muutmisajad, varundus ja replikatsioon lähevad sassi.</li>
 </ul>
-<p>Riistvara kell (<em>RTC</em>) triivib päevas sekundeid; virtuaalmasina kell võib pärast hetktõmmise taastamist või peatamist olla tunde vales. Seepärast sünkroniseeritakse kell võrgust protokolliga <strong><abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr></strong> (<em>Network Time Protocol</em>, port <strong>123/udp</strong>).</p>
+<p>Riistvara kell (<em>RTC</em>) triivib päevas sekundeid, seepärast sünkroniseeritakse kell võrgust protokolliga <strong><abbr title="Network Time Protocol - Kellaaja sünkroniseerimise protokoll (port 123/udp)">NTP</abbr></strong> (<em>Network Time Protocol</em>, port <strong>123/udp</strong>).</p>
 <h3 id="kellaaja-ja-ajavööndi-vaatamine">Kellaaja ja ajavööndi vaatamine<a class="headerlink" href="#kellaaja-ja-ajavööndi-vaatamine" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code>timedatectl
 </code></pre></div>
@@ -4857,7 +4864,7 @@ chronyc<span class="w"> </span>clients<span class="w">             </span><span 
 <li>Linux Upskill Challenge - SSH ja tulemüüri päevad</li>
 </ul>
 <div class="lehe-info">
-<p>Viimati uuendatud 14.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
+<p>Viimati uuendatud 15.12.2026 · <a href="https://github.com/rainkoor/linux-kursus/issues/new?title=Viga%3A%20M7%20Teooria%3A%20V%C3%B5rk%2C%20SSH%20ja%20tulem%C3%BC%C3%BCr&amp;body=Leht%3A%20https%3A//rainkoor.github.io/linux-kursus/moodul-07-vork-ssh/%0A%0AMis%20on%20valesti%20v%C3%B5i%20ebaselge%3A%0A"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.8-1.07-1.5-1.82-2L17 4.41 15.59 3l-2.17 2.17a6 6 0 0 0-2.83 0L8.41 3 7 4.41 8.62 6c-.75.5-1.36 1.21-1.81 2H4v2h2.09c-.06.33-.09.66-.09 1v1H4v2h2v1c0 .34.03.67.09 1H4v2h2.81A5.99 5.99 0 0 0 15 20.18c.91-.52 1.67-1.28 2.19-2.18H20v-2h-2.09c.06-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.03-.67-.09-1H20zm-4 7a4 4 0 0 1-4 4 4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4 4 4 0 0 1 4 4zm-2-5v2h-4v-2zm-4 4h4v2h-4z"/></svg></span> Teata veast või ebaselgest kohast</a> · <a href="../muudatused/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08zM13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.9 8.9 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg></span> Muudatuste logi</a></p>
 </div>
 <!-- Genereeritud: hooks/veebileht.py sõnastikust docs/lisad/sonastik.md. Ära muuda käsitsi. -->
 

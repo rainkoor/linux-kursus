@@ -10,6 +10,9 @@
 
   var YLDISED = { UBUNTU_IP: "10.0.83.154", DEBIAN_IP: "10.0.83.152", DEBIAN2_IP: "10.0.83.153",
                   ALMA_IP: "10.0.83.155", SINU_KASUTAJA: "" };
+  // kursuse Vagrantfile'i aadressid (lisad/vagrant/Vagrantfile)
+  var VAGRANT = { UBUNTU_IP: "192.168.56.154", DEBIAN_IP: "192.168.56.152", DEBIAN2_IP: "192.168.56.153",
+                  ALMA_IP: "192.168.56.155" };
   var MUSTER = /\b(?:[A-Z][A-Z0-9]*_)+IP\b|\bSINU_KASUTAJA\b/g;
 
   function loe(v) { try { return localStorage.getItem(v); } catch (e) { return null; } }
@@ -67,6 +70,7 @@
     kast.appendChild(selgitus);
     var vorm = document.createElement("div");
     vorm.className = "masinad-vorm";
+    var sisendid = {};
     nimed.forEach(function (n) {
       var silt = document.createElement("label");
       var nimi = document.createElement("code");
@@ -76,6 +80,7 @@
       sisend.spellcheck = false;
       sisend.autocomplete = "off";
       sisend.value = loe(voti(n)) || "";
+      sisendid[n] = sisend;
       if (YLDISED[n]) sisend.placeholder = "nt " + YLDISED[n];
       sisend.addEventListener("change", function () { kirjuta(voti(n), sisend.value.trim()); rakenda(); });
       silt.appendChild(nimi);
@@ -83,6 +88,18 @@
       vorm.appendChild(silt);
     });
     kast.appendChild(vorm);
+    var vagrantNimed = nimed.filter(function (n) { return n in VAGRANT; });
+    if (vagrantNimed.length) {
+      var nupp = document.createElement("button");
+      nupp.type = "button";
+      nupp.className = "md-button masinad-vagrant";
+      nupp.textContent = "Kasutan kursuse Vagrantfile'i (192.168.56.x)";
+      nupp.addEventListener("click", function () {
+        vagrantNimed.forEach(function (n) { sisendid[n].value = VAGRANT[n]; kirjuta(voti(n), VAGRANT[n]); });
+        rakenda();
+      });
+      kast.appendChild(nupp);
+    }
     var olek = document.createElement("p");
     olek.className = "masinad-olek";
     kast.appendChild(olek);

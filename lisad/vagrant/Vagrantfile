@@ -1,0 +1,150 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+#
+# Linuxi ja BSD kursuse laborikeskkond VirtualBoxis
+# Juhend: https://rainkoor.github.io/linux-kursus/lisad/paigaldus/#10-vagrant-ja-virtualbox
+#
+# See fail loob kursuse põhimasinad (debian1, debian2, ubuntusrv, alma)
+# sama hostinimede ja aadresside lõpuga nagu HKHK Proxmoxi laboris.
+#
+# Kasutamine (selles kataloogis, kus see fail on):
+#   vagrant up                  loo ja käivita kõik automaatselt käivituvad masinad
+#   vagrant up alma             loo või käivita ainult üks masin
+#   vagrant ssh debian1         logi masinasse kasutajana vagrant
+#   vagrant halt                lülita kõik masinad välja
+#   vagrant reload alma         taaskäivita masin ja rakenda selle faili muudatused
+#   vagrant snapshot save alma enne-labor08
+#   vagrant snapshot restore alma enne-labor08
+#   vagrant destroy -f alma     kustuta masin (andmed kaovad!)
+#
+# Õppijale: muuda ainult jaotist "SEADED". Pärast muutmist käivita
+# muudetud masinale "vagrant reload NIMI".
+#
+# Litsents: CC BY-SA 4.0, Rain Koor, HKHK
+
+# =====================================================================
+# SEADED - muuda neid
+# =====================================================================
+
+# Sinu kasutajanimi masinates (nagu paigaldusel valitud kasutaja).
+# Kasuta väiketähti ja ära kasuta täpitähti, nt "mari".
+# Parooli määrad pärast esimest käivitust:
+#   vagrant ssh debian1 -c "sudo passwd mari"
+KASUTAJA = "opilane"
+
+# Laborivõrgu kolm esimest numbrit. VirtualBox lubab host-only võrgus
+# vaikimisi aadresse vahemikust 192.168.56.0/21 (192.168.56.x - 192.168.63.x).
+# Proxmoxi laboris on see 10.0.83; masinate viimased numbrid on samad.
+VORK = "192.168.56"
+
+# Ajavöönd, mis seatakse igale masinale.
+AJAVOOND = "Europe/Tallinn"
+
+# Lisakettad laboritöö 12 jaoks (RAID). 0 - pole veel vaja,
+# 2 - kaks ketast (punkt 1.1), 3 - ka kolmas ketas (punkt 1.5).
+# Muuda arvu ja käivita "vagrant reload alma".
+LABOR12_KETTAD = 0
+
+# Lisaketas debian2-le laboritöö 23 (iSCSI) jaoks: true või false.
+LABOR23_KETAS = false
+
+# Masinad. Muudetavad väljad:
+#   box       - Vagranti põhitõmmis (vt https://portal.cloud.hashicorp.com/vagrant/discover)
+#   ip        - aadressi viimane number laborivõrgus
+#   malu      - mälu megabaitides; kui arvutis on vähe mälu, vähenda 1024-ni
+#   cpu       - protsessorituumade arv
+#   autostart - kas "vagrant up" (ilma nimeta) käivitab masina
+MASINAD = {
+  # Moodulid 1-3, 5-7, 9-11 jt. Hiljem veebi-, andmebaasi-, DNS- ja failiserver.
+  "debian1"   => { box: "bento/debian-13",    ip: 152, malu: 2048, cpu: 2, autostart: true },
+  # Logiserver (moodul 14), DNS-i sekundaarserver (20), iSCSI (23).
+  "debian2"   => { box: "bento/debian-13",    ip: 153, malu: 1024, cpu: 1, autostart: true },
+  # Tulemüür (7, 13), varuserver (9), konteinerid (17), seire (24), e-post (27).
+  "ubuntusrv" => { box: "bento/ubuntu-24.04", ip: 154, malu: 2048, cpu: 2, autostart: true },
+  # Pakihaldus (4), kettad ja LVM (8), RAID (12), SELinux (15).
+  # AlmaLinux 10 vajab x86-64-v3 toega protsessorit. Vanemas arvutis
+  # (nt enne 2013. aastat) kasuta boxi "almalinux/10-x86_64_v2".
+  "alma"      => { box: "almalinux/10",       ip: 155, malu: 2048, cpu: 2, autostart: true },
+  # Laboritöö 4, 6. osa: väljalaske uuendus Debian 12 -> 13.
+  # Käivita ainult siis, kui seda vajad: "vagrant up debian12".
+  "debian12"  => { box: "bento/debian-12",    ip: 157, malu: 1024, cpu: 1, autostart: false },
+}
+
+# =====================================================================
+# Alates siit ei ole tavaliselt vaja midagi muuta
+# =====================================================================
+
+# Skript, mis käivitub masina esmakordsel loomisel (ja "vagrant provision" korral).
+# Loob sinu kasutaja ja annab talle sudo õiguse. Parooli ei sea:
+# selle valid ise, nagu paigaldamisel.
+PROVISION = <<~SHELL
+  set -e
+  KASUTAJA="$1"
+  AJAVOOND="$2"
+
+  timedatectl set-timezone "$AJAVOOND" || true
+
+  # Debianis ja Ubuntus on administraatorite grupp "sudo", AlmaLinuxis "wheel".
+  if getent group sudo >/dev/null; then ADMIN=sudo; else ADMIN=wheel; fi
+
+  if ! id "$KASUTAJA" >/dev/null 2>&1; then
+    useradd -m -s /bin/bash -G "$ADMIN" "$KASUTAJA"
+    echo "Kasutaja $KASUTAJA on loodud. Sea parool: sudo passwd $KASUTAJA"
+  fi
+
+  # Luba parooliga SSH sisselogimine (nagu tavalises paigalduses),
+  # et saaksid ühenduda oma arvuti terminalist: ssh KASUTAJA@AADRESS
+  # Fail on numbriga 90: sshd kasutab esimest leitud väärtust, nii et
+  # moodulis 7 loodud 10-karastamine.conf on sellest tugevam.
+  if [ -d /etc/ssh/sshd_config.d ]; then
+    echo "PasswordAuthentication yes" > /etc/ssh/sshd_config.d/90-vagrant-labor.conf
+    systemctl reload ssh 2>/dev/null || systemctl reload sshd 2>/dev/null || true
+  fi
+SHELL
+
+Vagrant.configure("2") do |config|
+  # Kausta jagamine (/vagrant) ei ole laborites vajalik ja vajab
+  # VirtualBoxi lisasid (Guest Additions). Jätame selle välja.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # Ära uuenda boxe iga käivitusega automaatselt; uuenda käsuga "vagrant box update".
+  config.vm.box_check_update = false
+
+  MASINAD.each do |nimi, m|
+    config.vm.define nimi, autostart: m[:autostart] do |masin|
+      masin.vm.box      = m[:box]
+      masin.vm.hostname = nimi
+
+      # 1. võrguliides (lisab Vagrant ise): NAT - internet ja "vagrant ssh".
+      # 2. võrguliides: host-only laborivõrk. Selle kaudu ühendud masinaga
+      #    oma arvutist ja masinad näevad üksteist.
+      masin.vm.network "private_network", ip: "#{VORK}.#{m[:ip]}"
+
+      masin.vm.provider "virtualbox" do |vb|
+        vb.name   = "#{nimi}-linuxi-kursus"   # nimi VirtualBoxi halduris
+        vb.memory = m[:malu]
+        vb.cpus   = m[:cpu]
+        # Konsooliaken: VirtualBoxi halduris vali masin ja "Show".
+        # Kui tahad, et aken avaneks kohe (moodul 10), muuda väärtuseks true.
+        vb.gui    = false
+      end
+
+      # Lisakettad. Vagrant lisab need süsteemiketta kontrollerile, seega on
+      # need masinas tavaliselt /dev/sdb, /dev/sdc jne. Kontrolli alati: lsblk
+      if nimi == "alma"
+        # Laboritöö 8: kaks lisaketast (5 GiB ja 3 GiB).
+        masin.vm.disk :disk, name: "labor08-a", size: "5GB"
+        masin.vm.disk :disk, name: "labor08-b", size: "3GB"
+        # Laboritöö 12: RAID-i kettad (vt LABOR12_KETTAD üleval).
+        LABOR12_KETTAD.times do |i|
+          masin.vm.disk :disk, name: "labor12-#{i + 1}", size: "2GB"
+        end
+      end
+      if nimi == "debian2" && LABOR23_KETAS
+        masin.vm.disk :disk, name: "labor23", size: "10GB"
+      end
+
+      masin.vm.provision "shell", inline: PROVISION, args: [KASUTAJA, AJAVOOND]
+    end
+  end
+end
